@@ -1,0 +1,1 @@
+Lemma D: 1063 cases (ell in 3,7,11,13,19,31,43,101; several e including e divisible by 5; all y), mismatches 0

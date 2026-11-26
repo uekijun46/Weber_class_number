@@ -1,0 +1,6 @@
+# progress: 20 lines done, all ok so far: True, next ell 287501, 94s
+# progress: 40 lines done, all ok so far: True, next ell 481249, 226s
+# progress: 60 lines done, all ok so far: True, next ell 637499, 378s
+# progress: 80 lines done, all ok so far: True, next ell 825001, 556s
+checked lines 97 all layers ok 97 layers 2527 lines needing a shifted zeta 0 time 717.9
+ell range 112501 991693

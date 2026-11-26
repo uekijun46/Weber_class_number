@@ -1,0 +1,4 @@
+Q(sqrt 5): |log eta| / log eps = 2.000000000   (expected 2h = 2)
+Q(sqrt 13): |log eta| / log eps = 2.000000000   (expected 2h = 2)
+Q(sqrt 17): |log eta| / log eps = 2.000000000   (expected 2h = 2)
+Q(sqrt 229): |log eta| / log eps = 6.000000000   (expected 2h = 6)

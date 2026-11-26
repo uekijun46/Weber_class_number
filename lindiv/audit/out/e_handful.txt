@@ -1,0 +1,11 @@
+3 s=1 f=4 needs1prime=True OK pairs 1 0.0s
+7 s=2 f=4 needs1prime=True OK pairs 1 0.0s
+11 s=1 f=1 needs1prime=True OK pairs 6 0.0s
+19 s=1 f=2 needs1prime=True OK pairs 1 0.0s
+43 s=2 f=4 needs1prime=True OK pairs 1 0.0s
+101 s=2 f=1 needs1prime=True OK pairs 3 0.0s
+251 s=3 f=1 needs1prime=True OK pairs 8 0.0s
+13 s=1 f=4 needs1prime=True OK pairs 1 0.0s
+23 s=1 f=4 needs1prime=False OK pairs 1 0.0s
+31 s=1 f=1 needs1prime=False OK pairs 3 0.0s
+tested 10 ok 10

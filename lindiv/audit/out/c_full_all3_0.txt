@@ -1,0 +1,21 @@
+# progress: 2000 lines done, all ok so far: True, next ell 38239, 32s
+# progress: 4000 lines done, all ok so far: True, next ell 82567, 76s
+# progress: 6000 lines done, all ok so far: True, next ell 129313, 130s
+# progress: 8000 lines done, all ok so far: True, next ell 177677, 163s
+# progress: 10000 lines done, all ok so far: True, next ell 226813, 203s
+# progress: 12000 lines done, all ok so far: True, next ell 276907, 260s
+# progress: 14000 lines done, all ok so far: True, next ell 327799, 325s
+# progress: 16000 lines done, all ok so far: True, next ell 379451, 387s
+# progress: 18000 lines done, all ok so far: True, next ell 431657, 455s
+# progress: 20000 lines done, all ok so far: True, next ell 484067, 524s
+# progress: 22000 lines done, all ok so far: True, next ell 537007, 593s
+# progress: 24000 lines done, all ok so far: True, next ell 590437, 657s
+# progress: 26000 lines done, all ok so far: True, next ell 644599, 738s
+# progress: 28000 lines done, all ok so far: True, next ell 698507, 837s
+# progress: 30000 lines done, all ok so far: True, next ell 753143, 955s
+# progress: 32000 lines done, all ok so far: True, next ell 807607, 1071s
+# progress: 34000 lines done, all ok so far: True, next ell 862493, 1183s
+# progress: 36000 lines done, all ok so far: True, next ell 917809, 1296s
+# progress: 38000 lines done, all ok so far: True, next ell 973397, 1387s
+checked lines 38939 all layers ok 38939 layers 703850 lines needing a shifted zeta 0 time 1422.6
+ell range 3 999983

@@ -1,0 +1,8 @@
+# progress: 1 lines done, all ok so far: True, next ell 281251, 28s
+# progress: 2 lines done, all ok so far: True, next ell 437501, 59s
+# progress: 3 lines done, all ok so far: True, next ell 672943, 99s
+# progress: 4 lines done, all ok so far: True, next ell 733307, 126s
+# progress: 5 lines done, all ok so far: True, next ell 829193, 168s
+# progress: 6 lines done, all ok so far: True, next ell 920807, 206s
+checked lines 7 all layers ok 7 layers 197 lines needing a shifted zeta 0 time 245.6
+ell range 218749 920807

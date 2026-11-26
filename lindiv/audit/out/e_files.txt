@@ -1,0 +1,5 @@
+non-data line: small_0.txt # primes tested in [3,20000): 95
+non-data line: small_1.txt # primes tested in [20000,1000000): 322
+primes needing Theorem 1' below 1e6: 417  by s: {1: 5, 2: 17, 3: 56, 4: 210, 5: 108, 6: 19, 7: 2}
+listed 417 missing [] not ok / duplicated / s,f mismatch [] extra []
+largest needed prime 991693

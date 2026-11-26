@@ -1,0 +1,23 @@
+# progress: 20 lines done, all ok so far: True, next ell 134999, 15s
+# progress: 40 lines done, all ok so far: True, next ell 171251, 32s
+# progress: 60 lines done, all ok so far: True, next ell 213307, 49s
+# progress: 80 lines done, all ok so far: True, next ell 250807, 66s
+# progress: 100 lines done, all ok so far: True, next ell 289193, 83s
+# progress: 120 lines done, all ok so far: True, next ell 329557, 101s
+# progress: 140 lines done, all ok so far: True, next ell 384193, 119s
+# progress: 160 lines done, all ok so far: True, next ell 419999, 136s
+# progress: 180 lines done, all ok so far: True, next ell 457057, 155s
+# progress: 200 lines done, all ok so far: True, next ell 497501, 174s
+# progress: 220 lines done, all ok so far: True, next ell 530807, 192s
+# progress: 240 lines done, all ok so far: True, next ell 582499, 210s
+# progress: 260 lines done, all ok so far: True, next ell 633751, 230s
+# progress: 280 lines done, all ok so far: True, next ell 678749, 249s
+# progress: 300 lines done, all ok so far: True, next ell 734557, 268s
+# progress: 320 lines done, all ok so far: True, next ell 769999, 288s
+# progress: 340 lines done, all ok so far: True, next ell 807943, 308s
+# progress: 360 lines done, all ok so far: True, next ell 856693, 328s
+# progress: 380 lines done, all ok so far: True, next ell 897499, 348s
+# progress: 400 lines done, all ok so far: True, next ell 941249, 368s
+# progress: 420 lines done, all ok so far: True, next ell 989999, 388s
+checked lines 426 all layers ok 426 layers 10232 lines needing a shifted zeta 0 time 393.9
+ell range 101693 998749

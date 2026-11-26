@@ -1,0 +1,5 @@
+lines 78496 problems 0 distinct ell 78496 duplicates 0
+odd primes !=5 below 1e6: 78496 missing: 0 first missing: []
+complete up to (first missing prime): None
+exceptional entries 68 of which = 1 mod 2 ell 5^n0: 68 only mod 2 ell 5^(n+1): 0
+time 10.6

@@ -1,0 +1,2 @@
+checked lines 428 all layers ok 428 layers 4619 lines needing a shifted zeta 0 time 7.0
+ell range 3 2999

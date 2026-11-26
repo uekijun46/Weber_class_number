@@ -212,3 +212,19 @@ VPN 経由。対象は「GRH 下で $h(k_{37})=h(k_{41})=h(k_{43})=1$」と、�
   - 問題 3 の補足：序文は「Miller は $K_8^+$ の単数群全体を計算し Sinnott の指数公式で証明した」「Fukuda–Komatsu は GRH の下で Bach の上界により $k\le12$ まで確かめ、Schoof が独立に確かめた」と書く。前者は Miller の論文（原論文で確認済み。判別式の評価と単項素イデアルによる）の内容と合わない。後者に当たる結果は、確認した文献の範囲にはない。
   - そのほか：計算のコードも出力も示されていない。$k=12$ では 726 桁の数の素因数分解が要るとされ、本文が挙げる素因数分解の能力（約 250 桁）を超える。証明の文が途中で切れている箇所がある。
   - 外部の評価：同じ著者の連作（Part IV まで）を取り上げた解説記事（postquantum.com、2026-05-25）は、Part I には具体的な批判も確認も載せていない。査読は受けていない。数論の側からの確認は見つからなかった。
+
+## 追記（2026-11-26 夜）：全 layer での $\ell$ 非可除性の文献
+
+「すべての $n$ で $\ell\nmid h(k_{p^n})$」型の結果。$f$ は $\ell$ の $\bmod p$ での位数、$s$ は $p^s\,\|\,\ell^f-1$。
+
+| | $p=2$ | $p=3$ | $p\ge5$ |
+|---|---|---|---|
+| 合同条件 | $\ell\not\equiv\pm1 \pmod{64}$（Morisawa–Okazaki 2016, Cor. B） | $\ell\not\equiv\pm1 \pmod{27}$（Morisawa） | $3\le p\le23$ で $\ell$ が $\bmod p^2$ の原始根（Horie–Horie）。$p=5$ では $\ell \bmod 25\in\{2,3,4,8,9,12,13,14,17,19,22,23\}$（Horie–Horie 2009） |
+| 大きい $\ell$ | $\ell>G(p,s,f)$（Morisawa–Okazaki 2016, Thm. A） | 同左 | 同左 |
+| 小さい $\ell$ | $\ell<10^9$（Fukuda–Komatsu III） | $\ell<4\cdot10^5$（Morisawa）、$\ell<10^9$（Fukuda–Komatsu–Morisawa、Miller の引用による） | $\ell=2$ かつ $p\le509$（Ichimura–Nakajima, J. Math. Soc. Japan 64 (2012), 317–342）、$3\le\ell\le13$ かつ $p\le101$（Horie–Horie, J. Math. Soc. Japan 64 (2012), 1071–1089） |
+
+- 確認の手段：Morisawa–Okazaki 2013（Tohoku Math. J. 65, pp. 254–255）と 2016（J. Théor. Nombres Bordeaux 28, p. 813 の Theorem A の式）は PDF を画面で読んだ。Remark 1.7（小さい $\ell$ の 2 個の結果）は本文の抽出による。
+- $p=5$ の Theorem A の定数（式から計算）：$G(5,1,1)\approx375.26$、$G(5,1,2)\approx19.37$、$G(5,1,4)\approx4.40$、$G(5,2,4)\approx13980.2$、$G(5,2,2)\approx1.95\cdot10^8$、$G(5,2,1)\approx3.8\cdot10^{16}$。$p=7$：$G(7,1,1)\approx1.42\cdot10^5$、$G(7,1,2)\approx376$、$G(7,1,3)\approx52$。
+- MathSciNet（2026-11-26）：Morisawa–Okazaki 2013（MR3079288）、2016（MR3610699）、Fukuda–Komatsu III（MR2835816）、Fukuda–Komatsu–Morisawa 2014（MR3586814）、Horie–Horie 2009（MR2598249）のいずれかを引用する 23 件の題名を見た。$p\ge5$ の小さい $\ell$ を扱う新しい結果は題名からは見つからなかった。Morisawa, J. Ramanujan Math. Soc. 39 (2024)（MR4804482）は相対単数の filtration で、非可除性の主張ではない。MR3586814 にはレビューがない。
+- 読めていないもの：Horie–Horie, J. Math. Soc. Japan 64 (2012), 1071–1089（MR2998917）の本文（Project Euclid は CAPTCHA、J-STAGE は購読者限定）。レビューによれば、$\ell$ を固定して $p$ を動かし、Leopoldt の鏡映定理と類数公式の代数的な考察を使う。`lindiv/` の方法と重なる可能性が高い。
+- なぜ $p\ge5$ が難しいか：$p=2,3$ では $k_{p^n}$ は実円分体で $\Delta=\{\pm1\}$。$p\ge5$ では $\Delta=\mu_{p-1}$ の元の $p$ 進展開の桁が入る（Washington の定理の証明で使われる部分）。$p=5$ では $\mathbb{Z}[\sqrt{-1}]$ の正方格子の問題になり、明示的に扱える（`lindiv/README.md`）。
