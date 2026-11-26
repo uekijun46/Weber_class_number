@@ -1,0 +1,31 @@
+p=7 ell=3 (s,f)=(1,6) n=1 n>=2s-1:True alphas=7(all) mismatches=0 relation_bad=0 OK
+p=7 ell=3 (s,f)=(1,6) n=2 n>=2s-1:True alphas=49(all) mismatches=0 relation_bad=0 OK
+p=7 ell=3 (s,f)=(1,6) n=3 n>=2s-1:True alphas=343(all) mismatches=0 relation_bad=0 OK
+p=7 ell=3 (s,f)=(1,6) n=4 n>=2s-1:True alphas=400(random) mismatches=0 relation_bad=0 OK
+p=7 ell=5 (s,f)=(1,6) n=2 n>=2s-1:True alphas=49(all) mismatches=0 relation_bad=0 OK
+p=7 ell=5 (s,f)=(1,6) n=3 n>=2s-1:True alphas=343(all) mismatches=0 relation_bad=0 OK
+p=7 ell=11 (s,f)=(1,3) n=2 n>=2s-1:True alphas=49(all) mismatches=0 relation_bad=0 OK
+p=7 ell=11 (s,f)=(1,3) n=3 n>=2s-1:True alphas=343(all) mismatches=0 relation_bad=0 OK
+p=7 ell=13 (s,f)=(1,2) n=1 n>=2s-1:True alphas=7(all) mismatches=0 relation_bad=0 OK
+p=7 ell=13 (s,f)=(1,2) n=3 n>=2s-1:True alphas=343(all) mismatches=0 relation_bad=0 OK
+p=7 ell=29 (s,f)=(1,1) n=2 n>=2s-1:True alphas=49(all) mismatches=0 relation_bad=0 OK
+p=7 ell=29 (s,f)=(1,1) n=3 n>=2s-1:True alphas=343(all) mismatches=0 relation_bad=0 OK
+p=7 ell=43 (s,f)=(1,1) n=2 n>=2s-1:True alphas=49(all) mismatches=0 relation_bad=0 OK
+p=7 ell=31 (s,f)=(2,6) n=3 n>=2s-1:True alphas=343(all) mismatches=0 relation_bad=0 OK
+p=7 ell=31 (s,f)=(2,6) n=4 n>=2s-1:True alphas=400(random) mismatches=0 relation_bad=0 OK
+p=7 ell=67 (s,f)=(2,3) n=3 n>=2s-1:True alphas=343(all) mismatches=0 relation_bad=0 OK
+p=7 ell=67 (s,f)=(2,3) n=4 n>=2s-1:True alphas=400(random) mismatches=0 relation_bad=0 OK
+p=7 ell=97 (s,f)=(2,2) n=3 n>=2s-1:True alphas=343(all) mismatches=0 relation_bad=0 OK
+p=7 ell=97 (s,f)=(2,2) n=4 n>=2s-1:True alphas=400(random) mismatches=0 relation_bad=0 OK
+p=7 ell=197 (s,f)=(2,1) n=3 n>=2s-1:True alphas=343(all) mismatches=0 relation_bad=0 OK
+p=7 ell=19 (s,f)=(3,6) n=5 n>=2s-1:True alphas=400(random) mismatches=0 relation_bad=0 OK
+p=7 ell=19 (s,f)=(3,6) n=6 n>=2s-1:True alphas=400(random) mismatches=0 relation_bad=0 OK
+p=7 ell=31 (s,f)=(2,6) n=2 n>=2s-1:False alphas=49(all) mismatches=49 relation_bad=0 OK
+p=7 ell=97 (s,f)=(2,2) n=2 n>=2s-1:False alphas=49(all) mismatches=49 relation_bad=0 OK
+p=7 ell=67 (s,f)=(2,3) n=2 n>=2s-1:False alphas=49(all) mismatches=49 relation_bad=0 OK
+p=7 ell=19 (s,f)=(3,6) n=4 n>=2s-1:False alphas=400(random) mismatches=400 relation_bad=0 OK
+TOTAL UNEXPECTED: 0
+
+real	0m18.221s
+user	0m7.110s
+sys	0m0.054s

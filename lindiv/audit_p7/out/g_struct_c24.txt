@@ -1,0 +1,5 @@
+mode=5c files=['../out/c24_0.txt', '../out/c24_1.txt']
+expected primes: 430634; lines: 430634; distinct ell: 430634; missing: 0; duplicates: 0; problems: 0
+layers certified: 11276371; primes R checked (Pocklington): 430635; lines with exceptional entries: 1; exceptional entries: 1; max top: 29; max digits of R: 32
+s distribution: {2: 430634}
+(s,f) distribution: {(2, 2): 430634}

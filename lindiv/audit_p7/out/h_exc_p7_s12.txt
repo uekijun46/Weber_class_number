@@ -1,0 +1,6 @@
+p=7 select=lt:1000000000000 part=None files=['out/exc_lines_p7_s12.txt']
+lines checked: 83 (ell from 3 to 768371); layers checked: 1232; method counts (layers): {'gcd': 1136, 'shift': 96}; FAILED layers: 0; layers that needed a conjugate zeta: 0; shift form: layers where k=0 failed: 0, largest k: 0; disagreements between the two methods: n/a; time 3s
+
+real	0m2.928s
+user	0m2.776s
+sys	0m0.111s

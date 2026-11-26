@@ -1,0 +1,7 @@
+lt:20000: 2260 lines (2260 distinct), 31762 layers, new distinct lines: 2260
+s3:200000: 362 lines (362 distinct), 8151 layers, new distinct lines: 314
+s3:1000000:200000: 1239 lines (1239 distinct), 30451 layers, new distinct lines: 1239
+rand:650:7771:20000:200000: 650 lines (650 distinct), 11779 layers, new distinct lines: 642
+rand:4000:555:20000:200000: 4000 lines (4000 distinct), 72827 layers, new distinct lines: 3907
+file:out/exc_lines_p7_s12.txt: 83 lines (83 distinct), 1232 layers, new distinct lines: 29
+TOTAL distinct lines: 8391 of 78496; distinct layers: 152236 of 1422038

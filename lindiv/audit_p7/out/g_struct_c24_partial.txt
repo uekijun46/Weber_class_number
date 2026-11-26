@@ -1,0 +1,10 @@
+mode=5c files=['../out/c24_0.txt', '../out/c24_1.txt']
+expected primes: 430634; lines: 249175; distinct ell: 249175; missing: 181459; duplicates: 0; problems: 0
+ first missing: [110014649, 110015099, 110016149, 110016649, 110017549, 110018099, 110018899, 110020649, 110021699, 110022299]  last missing: [195499049, 195499399, 195499699]
+layers certified: 6371768; primes R checked (Pocklington): 249176; lines with exceptional entries: 1; exceptional entries: 1; max top: 28; max digits of R: 31
+s distribution: {2: 249175}
+(s,f) distribution: {(2, 2): 249175}
+
+real	0m18.608s
+user	0m12.707s
+sys	0m0.128s

@@ -1,0 +1,29 @@
+p=7 ell=3 (s,f)=(1,6)
+ n=4: alphas=2401 groups=2100 groups_with_pair=203 tested=30 hyp_fail=0 brute_mismatch=0 formula_mismatch=0
+ n=5: alphas=16807 groups=2646 groups_with_pair=588 tested=30 hyp_fail=0 brute_mismatch=0 formula_mismatch=0
+p=5 ell=3 (s,f)=(1,4)
+ n=2: alphas=25 groups=25 groups_with_pair=0
+ n=3: alphas=125 groups=125 groups_with_pair=0
+ n=4: alphas=625 groups=425 groups_with_pair=130 tested=30 hyp_fail=0 brute_mismatch=0 formula_mismatch=0
+ n=5: alphas=3125 groups=450 groups_with_pair=300 tested=30 hyp_fail=0 brute_mismatch=0 formula_mismatch=0
+ n=6: alphas=15625 groups=450 groups_with_pair=300 tested=30 hyp_fail=0 brute_mismatch=0 formula_mismatch=0
+ n=7: alphas=78125 groups=450 groups_with_pair=300 tested=30 hyp_fail=0 brute_mismatch=0 formula_mismatch=0
+ n=8: alphas=390625 groups=450 groups_with_pair=300 tested=30 hyp_fail=0 brute_mismatch=0 formula_mismatch=0
+p=5 ell=11 (s,f)=(1,1)
+ n=2: alphas=25 groups=25 groups_with_pair=0
+ n=3: alphas=125 groups=125 groups_with_pair=0
+ n=4: alphas=625 groups=625 groups_with_pair=0
+ n=5: alphas=3125 groups=3125 groups_with_pair=0
+ n=6: alphas=15625 groups=6050 groups_with_pair=5250 tested=30 hyp_fail=0 brute_mismatch=0 formula_mismatch=0
+ n=7: alphas=78125 groups=6050 groups_with_pair=5500 tested=30 hyp_fail=0 brute_mismatch=0 formula_mismatch=0
+p=5 ell=7 (s,f)=(2,4)
+ n=3: alphas=125 groups=125 groups_with_pair=0
+ n=4: alphas=625 groups=625 groups_with_pair=0
+ n=5: alphas=3125 groups=3125 groups_with_pair=0
+ n=6: alphas=15625 groups=15625 groups_with_pair=0
+ n=7: alphas=78125 groups=78125 groups_with_pair=0
+ n=8: alphas=390625 groups=262425 groups_with_pair=109950 tested=30 hyp_fail=0 brute_mismatch=n/a formula_mismatch=0
+
+real	0m2.736s
+user	0m0.854s
+sys	0m0.193s

@@ -1,0 +1,2 @@
+p=7: out7/u_a.txt out7/u_b0.txt out7/u_b1.txt (odd primes != 7 in [3, 10^6); X = 10^6)
+p=5 class 24: out/c24_0.txt out/c24_1.txt (10^6 < ell < 195500000) and out/c24x_0.txt out/c24x_1.txt (195500000 <= ell < 220000000, added as a safety margin after audit finding B2)

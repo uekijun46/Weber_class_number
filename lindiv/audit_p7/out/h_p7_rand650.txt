@@ -1,0 +1,2 @@
+p=7 select=rand:650:7771:20000:200000 part=None files=['../out7/u_a.txt', '../out7/u_b0.txt', '../out7/u_b1.txt']
+lines checked: 650 (ell from 20681 to 999563); layers checked: 11779; method counts (layers): {'gcd': 4797, 'shift': 6982}; FAILED layers: 0; layers that needed a conjugate zeta: 0; shift form: layers where k=0 failed: 0, largest k: 0; disagreements between the two methods: n/a; time 23s

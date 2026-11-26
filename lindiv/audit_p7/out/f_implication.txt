@@ -1,0 +1,9 @@
+file=../out7/u_a.txt ell<700: lines=123 certificate layers=1300
+ all (R, layer) pairs tried   (factor,gcd) counts: {(0, 0): 33, (0, 1): 116, (1, 0): 0, (1, 1): 4035}
+ certificate (R, layer) pairs (factor,gcd) counts: {(0, 0): 0, (0, 1): 11, (1, 0): 0, (1, 1): 1289}
+ shift != gcd: 0;  largest shift k needed: 3
+ factor passes but gcd fails (must be 0): 0
+
+real	0m3.852s
+user	0m1.479s
+sys	0m0.020s

@@ -1,0 +1,37 @@
+p=7 ell=3 (s=1, f=6) n=2: 49 values of alpha: match
+p=7 ell=3 (s=1, f=6) n=3: 343 values of alpha: match
+p=7 ell=3 (s=1, f=6) n=4: 300 values of alpha: match
+p=7 ell=5 (s=1, f=6) n=2: 49 values of alpha: match
+p=7 ell=5 (s=1, f=6) n=3: 343 values of alpha: match
+p=7 ell=13 (s=1, f=2) n=2: 49 values of alpha: match
+p=7 ell=13 (s=1, f=2) n=3: 343 values of alpha: match
+p=7 ell=29 (s=1, f=1) n=2: 49 values of alpha: match
+p=7 ell=29 (s=1, f=1) n=3: 343 values of alpha: match
+p=7 ell=97 (s=2, f=2) n=3: 343 values of alpha: match
+p=7 ell=97 (s=2, f=2) n=4: 300 values of alpha: match
+p=7 ell=197 (s=2, f=1) n=3: 343 values of alpha: match
+p=7 ell=19 (s=3, f=6) n=5: 300 values of alpha: match
+ell=3 (s=1,f=6) n=7 (n1=7): 7^N/a=43.2 d/a=(1.94,-1.38,-0.56) base points found: 3; difference identity: ok
+ell=3 (s=1,f=6) n=8 (n1=7): 7^N/a=114.3 d/a=(2.31,-1.25,-1.05) base points found: 3; difference identity: ok
+ell=5 (s=1,f=6) n=7 (n1=7): 7^N/a=25.9 d/a=(1.94,-1.38,-0.56) base points found: 3; difference identity: ok
+ell=5 (s=1,f=6) n=8 (n1=7): 7^N/a=68.6 d/a=(2.31,-1.25,-1.05) base points found: 3; difference identity: ok
+ell=13 (s=1,f=2) n=8 (n1=8): 7^N/a=26.4 d/a=(2.31,-1.25,-1.05) base points found: 3; difference identity: ok
+ell=13 (s=1,f=2) n=9 (n1=8): 7^N/a=69.8 d/a=(1.98,-0.75,-1.23) base points found: 3; difference identity: ok
+ell=29 (s=1,f=1) n=9 (n1=9): 7^N/a=31.3 d/a=(1.98,-0.75,-1.23) base points found: 3; difference identity: ok
+ell=29 (s=1,f=1) n=10 (n1=9): 7^N/a=82.8 d/a=(1.96,-1.31,-0.65) base points found: 3; difference identity: ok
+ell=97 (s=2,f=2) n=13 (n1=13): 7^N/a=24.8 d/a=(1.97,-0.66,-1.30) base points found: 3; difference identity: ok
+ell=97 (s=2,f=2) n=14 (n1=13): 7^N/a=65.5 d/a=(1.98,-1.24,-0.74) base points found: 3; difference identity: ok
+ell=197 (s=2,f=1) n=14 (n1=14): 7^N/a=32.2 d/a=(1.98,-1.24,-0.74) base points found: 3; difference identity: ok
+ell=197 (s=2,f=1) n=15 (n1=14): 7^N/a=85.3 d/a=(2.31,-1.07,-1.24) base points found: 3; difference identity: ok
+ell=19 (s=3,f=6) n=15 (n1=15): 7^N/a=47.8 d/a=(1.98,-1.24,-0.74) base points found: 3; difference identity: ok
+ell=19 (s=3,f=6) n=16 (n1=15): 7^N/a=126.4 d/a=(2.31,-1.07,-1.24) base points found: 3; difference identity: ok
+ell=3 n=7 alpha=374760 alpha'=411783: St(alpha)-St(alpha') from the definition = [0, 0, 0, 2, 0, 0, 0], predicted [0, 0, 0, 2, 0, 0, 0]: ok
+ell=3 n=7 alpha=374781 alpha'=411804: St(alpha)-St(alpha') from the definition = [0, 0, 0, 2, 0, 0, 0], predicted [0, 0, 0, 2, 0, 0, 0]: ok
+ell=3 n=7 alpha=374802 alpha'=411825: St(alpha)-St(alpha') from the definition = [0, 0, 0, 2, 0, 0, 0], predicted [0, 0, 0, 2, 0, 0, 0]: ok
+ell=5 n=7 alpha=350085 alpha'=411790: St(alpha)-St(alpha') from the definition = [0, 0, 0, 2, 0, 0, 0], predicted [0, 0, 0, 2, 0, 0, 0]: ok
+ell=5 n=7 alpha=350120 alpha'=411825: St(alpha)-St(alpha') from the definition = [0, 0, 0, 2, 0, 0, 0], predicted [0, 0, 0, 2, 0, 0, 0]: ok
+ell=5 n=7 alpha=350155 alpha'=411860: St(alpha)-St(alpha') from the definition = [0, 0, 0, 2, 0, 0, 0], predicted [0, 0, 0, 2, 0, 0, 0]: ok
+
+real	0m19.524s
+user	0m7.391s
+sys	0m0.240s

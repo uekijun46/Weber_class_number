@@ -1,0 +1,39 @@
+ell=3 (s,f)=(1,6) n1=7 n=1: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+ell=3 (s,f)=(1,6) n1=7 n=2: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+ell=3 (s,f)=(1,6) n1=7 n=3: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+ell=3 (s,f)=(1,6) n1=7 n=4: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+ell=3 (s,f)=(1,6) n1=7 n=5: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+ell=3 (s,f)=(1,6) n1=7 n=6: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+ell=3 (s,f)=(1,6) n1=7 n=7: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+ell=5 (s,f)=(1,6) n1=7 n=1: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+ell=5 (s,f)=(1,6) n1=7 n=2: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+ell=5 (s,f)=(1,6) n1=7 n=3: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+ell=5 (s,f)=(1,6) n1=7 n=4: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+ell=5 (s,f)=(1,6) n1=7 n=5: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+ell=5 (s,f)=(1,6) n1=7 n=6: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+ell=5 (s,f)=(1,6) n1=7 n=7: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+ell=13 (s,f)=(1,2) n1=8 n=1: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+ell=13 (s,f)=(1,2) n1=8 n=2: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+ell=13 (s,f)=(1,2) n1=8 n=3: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+ell=13 (s,f)=(1,2) n1=8 n=4: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+ell=13 (s,f)=(1,2) n1=8 n=5: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+ell=13 (s,f)=(1,2) n1=8 n=6: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+ell=29 (s,f)=(1,1) n1=9 n=1: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+ell=29 (s,f)=(1,1) n1=9 n=2: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+ell=29 (s,f)=(1,1) n1=9 n=3: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+ell=29 (s,f)=(1,1) n1=9 n=4: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+ell=29 (s,f)=(1,1) n1=9 n=5: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+ell=31 (s,f)=(2,6) n1=12 n=1: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+ell=31 (s,f)=(2,6) n1=12 n=2: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+ell=31 (s,f)=(2,6) n1=12 n=3: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+ell=31 (s,f)=(2,6) n1=12 n=4: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+ell=31 (s,f)=(2,6) n1=12 n=5: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+ell=19 (s,f)=(3,6) n1=15 n=1: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+ell=19 (s,f)=(3,6) n1=15 n=2: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+ell=19 (s,f)=(3,6) n1=15 n=3: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+ell=19 (s,f)=(3,6) n1=15 n=4: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+ell=19 (s,f)=(3,6) n1=15 n=5: deg gcd(sum c_j X^j, Phi_(7^n)) = 0  -> all S(chi) != 0
+
+real	0m27.845s
+user	0m10.565s
+sys	0m0.446s

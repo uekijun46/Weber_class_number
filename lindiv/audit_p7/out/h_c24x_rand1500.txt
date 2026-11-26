@@ -1,0 +1,2 @@
+p=5 select=rand:1500:778 part=None files=['../out/c24x_0.txt', '../out/c24x_1.txt']
+lines checked: 1500 (ell from 195501199 to 219989449); layers checked: 42000; method counts (layers): {'gcd': 0, 'shift': 42000}; FAILED layers: 0; layers that needed a conjugate zeta: 0; shift form: layers where k=0 failed: 0, largest k: 0; disagreements between the two methods: n/a; time 25s

@@ -1,0 +1,12 @@
+lt:20000: 2260 lines (2260 distinct), 31762 layers, new distinct lines: 2260
+s3:200000: 362 lines (362 distinct), 8151 layers, new distinct lines: 314
+rand:650:7771:20000:200000: 650 lines (650 distinct), 11779 layers, new distinct lines: 650
+rand:4000:555:20000:200000: 4000 lines (4000 distinct), 72827 layers, new distinct lines: 3972
+TOTAL distinct lines: 7196 of 78496; distinct layers: 123043 of 1422038
+rand:2200:20261126: 2200 lines (2200 distinct), 57606 layers, new distinct lines: 2200
+rand:300:424242: 300 lines (300 distinct), 7856 layers, new distinct lines: 299
+rand:10000:777: 10000 lines (10000 distinct), 261856 layers, new distinct lines: 9954
+TOTAL distinct lines: 12453 of 430634; distinct layers: 326104 of 11276371
+rand:300:99: 300 lines (300 distinct), 8400 layers, new distinct lines: 300
+rand:1500:778: 1500 lines (1500 distinct), 42000 layers, new distinct lines: 1487
+TOTAL distinct lines: 1787 of 51085; distinct layers: 50036 of 1430380

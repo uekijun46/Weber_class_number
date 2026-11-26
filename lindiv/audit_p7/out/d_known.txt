@@ -1,0 +1,27 @@
+--- ell divides h: expected 0 passes
+q=229 d=2 h=3 ell=3 (ell | h): primes R tried=30 per-factor passes=0 gcd passes=0 per-factor-pass-but-gcd-fail=0 identity_bad=0 passes per factor=[0]
+q=257 d=2 h=3 ell=3 (ell | h): primes R tried=30 per-factor passes=0 gcd passes=0 per-factor-pass-but-gcd-fail=0 identity_bad=0 passes per factor=[0]
+q=401 d=2 h=5 ell=5 (ell | h): primes R tried=30 per-factor passes=0 gcd passes=0 per-factor-pass-but-gcd-fail=0 identity_bad=0 passes per factor=[0]
+q=313 d=3 h=7 ell=7 (ell | h): primes R tried=30 per-factor passes=0 gcd passes=0 per-factor-pass-but-gcd-fail=0 identity_bad=0 passes per factor=[0, 24]
+q=877 d=3 h=7 ell=7 (ell | h): primes R tried=30 per-factor passes=0 gcd passes=0 per-factor-pass-but-gcd-fail=0 identity_bad=0 passes per factor=[0, 26]
+q=191 d=5 h=11 ell=11 (ell | h): primes R tried=30 per-factor passes=0 gcd passes=0 per-factor-pass-but-gcd-fail=0 identity_bad=0 passes per factor=[0, 30, 28, 30]
+--- ell prime to h: expected some passes
+q=229 d=2 h=3 ell=5 (ell prime to h): primes R tried=30 per-factor passes=22 gcd passes=22 per-factor-pass-but-gcd-fail=0 identity_bad=0 passes per factor=[22]
+q=229 d=2 h=3 ell=7 (ell prime to h): primes R tried=30 per-factor passes=26 gcd passes=26 per-factor-pass-but-gcd-fail=0 identity_bad=0 passes per factor=[26]
+q=313 d=3 h=7 ell=5 (ell prime to h): primes R tried=30 per-factor passes=23 gcd passes=27 per-factor-pass-but-gcd-fail=0 identity_bad=0 passes per factor=[23]
+q=313 d=3 h=7 ell=13 (ell prime to h): primes R tried=30 per-factor passes=23 gcd passes=23 per-factor-pass-but-gcd-fail=0 identity_bad=0 passes per factor=[25, 27]
+q=877 d=3 h=7 ell=5 (ell prime to h): primes R tried=30 per-factor passes=23 gcd passes=28 per-factor-pass-but-gcd-fail=0 identity_bad=0 passes per factor=[23]
+q=877 d=3 h=7 ell=19 (ell prime to h): primes R tried=30 per-factor passes=27 gcd passes=27 per-factor-pass-but-gcd-fail=0 identity_bad=0 passes per factor=[27, 30]
+q=7 d=3 h=1 ell=5 (ell prime to h): primes R tried=30 per-factor passes=25 gcd passes=30 per-factor-pass-but-gcd-fail=0 identity_bad=0 passes per factor=[25]
+q=13 d=3 h=1 ell=7 (ell prime to h): primes R tried=30 per-factor passes=18 gcd passes=18 per-factor-pass-but-gcd-fail=0 identity_bad=0 passes per factor=[22, 25]
+q=191 d=5 h=11 ell=3 (ell prime to h): primes R tried=30 per-factor passes=22 gcd passes=29 per-factor-pass-but-gcd-fail=0 identity_bad=0 passes per factor=[22]
+q=191 d=5 h=11 ell=7 (ell prime to h): primes R tried=30 per-factor passes=25 gcd passes=30 per-factor-pass-but-gcd-fail=0 identity_bad=0 passes per factor=[25]
+q=401 d=2 h=5 ell=3 (ell prime to h): primes R tried=30 per-factor passes=21 gcd passes=21 per-factor-pass-but-gcd-fail=0 identity_bad=0 passes per factor=[21]
+q=11 d=5 h=1 ell=3 (ell prime to h): primes R tried=30 per-factor passes=21 gcd passes=30 per-factor-pass-but-gcd-fail=0 identity_bad=0 passes per factor=[21]
+q=43 d=7 h=1 ell=3 (ell prime to h): primes R tried=30 per-factor passes=20 gcd passes=30 per-factor-pass-but-gcd-fail=0 identity_bad=0 passes per factor=[20]
+q=29 d=7 h=1 ell=5 (ell prime to h): primes R tried=30 per-factor passes=26 gcd passes=30 per-factor-pass-but-gcd-fail=0 identity_bad=0 passes per factor=[26]
+UNEXPECTED: 0
+
+real	0m0.809s
+user	0m0.295s
+sys	0m0.029s

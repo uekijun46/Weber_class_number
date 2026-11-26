@@ -1,0 +1,12 @@
+3 s=1 DIFFERENT line: 3 1 4 4 22501 1:11251  | file: 3 1 4 4 11251
+7 s=2 DIFFERENT line: 7 2 4 7 1093751 3:10937501 5:13125001 6:20781251  | file: 7 2 4 7 1093751
+11 s=1 same line as audited file
+43 s=2 same line as audited file
+101 s=2 same line as audited file
+149 s=2 same line as audited file
+251 s=3 same line as audited file
+443 s=4 same line as audited file
+1249 s=4 same line as audited file
+1999 s=3 same line as audited file
+2749 s=3 same line as audited file
+4999 s=4 same line as audited file

@@ -1,0 +1,19 @@
+offset 0: cases=468 pair_constructed=468 failures=0 cases_with_failed_intermediate_claims=0 formula_checked=429 formula_bad=0 min H/a=(9.582098061573546, 877, 12)
+ first failures: []
+ first intermediate problems: []
+offset 1: cases=206 pair_constructed=206 failures=0 cases_with_failed_intermediate_claims=0 formula_checked=167 formula_bad=0 min H/a=(25.351848509157684, 877, 13)
+ first failures: []
+ first intermediate problems: []
+offset -1: cases=206 pair_constructed=150 failures=56 cases_with_failed_intermediate_claims=0 formula_checked=119 formula_bad=0 min H/a=(4.333935018050542, 277, 10)
+ first failures: [(17, 1, 7, 'no base point w0 on the grid'), (37, 1, 8, 'no base point w0 on the grid'), (41, 1, 8, 'no base point w0 on the grid'), (43, 1, 8, 'no base point w0 on the grid'), (47, 1, 8, 'no base point w0 on the grid'), (97, 2, 12, 'no base point w0 on the grid'), (107, 1, 9, 'no base point w0 on the grid'), (109, 1, 9, 'no base point w0 on the grid')]
+ first intermediate problems: []
+offset -2: cases=206 pair_constructed=0 failures=206 cases_with_failed_intermediate_claims=92 formula_checked=0 formula_bad=0 min H/a=None
+ first failures: [(3, 1, 5, 'no base point w0 on the grid'), (5, 1, 5, 'no base point w0 on the grid'), (11, 1, 6, 'no base point w0 on the grid'), (13, 1, 6, 'no base point w0 on the grid'), (17, 1, 6, 'no base point w0 on the grid'), (19, 3, 13, 'no base point w0 on the grid'), (23, 1, 7, 'no base point w0 on the grid'), (29, 1, 7, 'no base point w0 on the grid')]
+ first intermediate problems: [(5, 5, ['D_1 >= H']), (13, 6, ['D_1 >= H']), (17, 6, ['D_1 >= H']), (37, 7, ['D_1 >= H'])]
+offset -3: cases=206 pair_constructed=0 failures=206 cases_with_failed_intermediate_claims=206 formula_checked=0 formula_bad=0 min H/a=None
+ first failures: [(3, 1, 4, 'no base point w0 on the grid'), (5, 1, 4, 'no base point w0 on the grid'), (11, 1, 5, 'no base point w0 on the grid'), (13, 1, 5, 'no base point w0 on the grid'), (17, 1, 5, 'no base point w0 on the grid'), (19, 3, 12, 'no base point w0 on the grid'), (23, 1, 6, 'no base point w0 on the grid'), (29, 1, 6, 'no base point w0 on the grid')]
+ first intermediate problems: [(3, 4, ['D_1 >= H']), (5, 4, ['D_1 >= H']), (11, 5, ['D_1 >= H']), (13, 5, ['D_1 >= H'])]
+
+real	1m29.813s
+user	0m34.924s
+sys	0m0.565s

@@ -1,0 +1,2 @@
+p=7 select=lt:20000 part=None files=['../out7/u_a.txt', '../out7/u_b0.txt', '../out7/u_b1.txt']
+lines checked: 2260 (ell from 3 to 19997); layers checked: 31762; method counts (layers): {'gcd': 31762, 'shift': 0}; FAILED layers: 0; layers that needed a conjugate zeta: 0; shift form: layers where k=0 failed: 0, largest k: 0; disagreements between the two methods: 0; time 29s
