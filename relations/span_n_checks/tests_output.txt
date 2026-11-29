@@ -1,0 +1,32 @@
+$ python3 span_n_test.py 19 9 1 5 3000 800 8
+74 relations, T has 9 primes (smallest [37, 113, 151, 191, 227, 229, 379, 419]); gcd of step (c): 1
+expected: gcd 1 or a power of 3
+TEST PASSED
+$ python3 span_n_test.py 37 9 1 5 3000 800 8
+271 relations, T has 34 primes (smallest [31, 43, 73, 149, 179, 191, 223, 401]); gcd of step (c): 1
+expected: gcd 1 or a power of 3
+TEST PASSED
+$ python3 span_n_test.py 73 9 1 5 3000 800 8
+199 relations, T has 37 primes (smallest [83, 173, 197, 229, 241, 293, 439, 521]); gcd of step (c): 1
+expected: gcd 1 or a power of 3
+TEST PASSED
+$ python3 span_n_test.py 109 9 1 5 3000 800 8
+81 relations, T has 24 primes (smallest [173, 251, 263, 281, 373, 499, 653, 809]); gcd of step (c): 1
+expected: gcd 1 or a power of 3
+TEST PASSED
+$ python3 span_n_test.py 101 25 1 5 20000 400 8
+400 relations, T has 79 primes (smallest [293, 313, 607, 809, 919, 1009, 1213, 1303]); gcd of step (c): 1
+expected: gcd 1 or a power of 5
+TEST PASSED
+$ python3 span_n_test.py 151 25 1 5 20000 400 8
+400 relations, T has 78 primes (smallest [269, 421, 571, 787, 907, 1327, 1511, 1543]); gcd of step (c): 1
+expected: gcd 1 or a power of 5
+TEST PASSED
+$ python3 span_n_test.py 109 27 1 5 20000 400 8
+400 relations, T has 75 primes (smallest [251, 653, 839, 1091, 1123, 1307, 1493, 1559]); gcd of step (c): 1
+expected: gcd 1 or a power of 3
+TEST PASSED
+$ python3 span_n_test.py 1153 9 2 5 20000 400 64
+219 relations, T has 80 primes (smallest [43, 67, 109, 271, 439, 457, 641, 677]); gcd of step (c): 19
+expected: not 1 nor a power of 3 (class number 19)
+TEST PASSED

@@ -1,0 +1,10 @@
+$ python3 -O span_n.py span_n_checks/k3_4_cert.txt --rows 1000000,0
+relations verified (norms and prime ideal factorizations): 1614; split primes: 601
+(a) T: 601 primes (smallest 487, largest 648009559); rows: 1614
+(b) pivots: 481; remaining: 120 primes, 1121 rows
+(c) 3 sets of 120 rows that are independent modulo a prime above 81001
+(c) set 1 of 120 rows: Nm(det) has 1 digits (43 auxiliary primes); gcd so far = 1
+SPAN PASS  field k_{3^4}: the prime ideals above the 601 split primes of T are principal (assuming h(k_{3^j}) = 1 for j < 4).
+  T: smallest [487, 971, 1459, 2917, 3889, 4373], largest 648009559; 442 of them below 10^6
+UNDER GRH (Miller, Lemma 5.2): c=6.0: G(c) <= 0.5890546942, prime sum >= 1.4114739782, B >= 1.2576289, h < 1.9810; least possible class number > 1: 163
+VERDICT (under GRH): PASS  (h < 1.9810 < 163)

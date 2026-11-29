@@ -1,0 +1,10 @@
+$ python3 -O span_n.py span_n_checks/k5_2_cert.txt --rows 1000000,0
+relations verified (norms and prime ideal factorizations): 8659; split primes: 1612
+(a) T: 1612 primes (smallest 193, largest 302611807); rows: 8659
+(b) pivots: 1492; remaining: 120 primes, 6923 rows
+(c) 5 sets of 120 rows that are independent modulo a prime above 25301
+(c) set 1 of 120 rows: Nm(det) has 1 digits (4 auxiliary primes); gcd so far = 1
+SPAN PASS  field k_{5^2}: the prime ideals above the 1612 split primes of T are principal (assuming h(k_{5^j}) = 1 for j < 2).
+  T: smallest [193, 251, 307, 443, 499, 557], largest 302611807; 1319 of them below 10^6
+UNDER GRH (Miller, Lemma 5.2): c=5.5: G(c) <= 0.6640818527, prime sum >= 3.7891629629, B >= 4.1195934, h < 1.2539; least possible class number > 1: 101
+VERDICT (under GRH): PASS  (h < 1.2539 < 101)

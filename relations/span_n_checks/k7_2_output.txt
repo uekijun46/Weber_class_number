@@ -1,0 +1,10 @@
+$ python3 -O span_n.py span_n_checks/k7_2_cert.txt --rows 1000000,0
+relations verified (norms and prime ideal factorizations): 6746; split primes: 2724
+(a) T: 2724 primes (smallest 19, largest 789611707); rows: 6746
+(b) pivots: 2604; remaining: 120 primes, 4142 rows
+(c) 6 sets of 120 rows that are independent modulo a prime above 49393
+(c) set 1 of 120 rows: Nm(det) has 1 digits (89 auxiliary primes); gcd so far = 1
+SPAN PASS  field k_{7^2}: the prime ideals above the 2724 split primes of T are principal (assuming h(k_{7^j}) = 1 for j < 2).
+  T: smallest [19, 1373, 1697, 1733, 2039, 2383], largest 789611707; 1284 of them below 10^6
+UNDER GRH (Miller, Lemma 5.2): c=6.0: G(c) <= 0.5890546942, prime sum >= 3.4440193852, B >= 2.7468297, h < 1.4994; least possible class number > 1: 197
+VERDICT (under GRH): PASS  (h < 1.4994 < 197)
