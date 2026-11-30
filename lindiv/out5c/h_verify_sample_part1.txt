@@ -1,0 +1,2 @@
+p=5 select=rand:58608:20261130 part=(1, 2) files=['/tmp/view5.txt']
+lines checked: 29304 (ell from 1000249 to 9999883); layers checked: 261011; method counts (layers): {'gcd': 15963, 'shift': 245048}; FAILED layers: 0; layers that needed a conjugate zeta: 0; shift form: layers where k=0 failed: 0, largest k: 0; disagreements between the two methods: n/a; time 359s

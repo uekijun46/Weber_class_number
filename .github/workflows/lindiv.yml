@@ -1,0 +1,155 @@
+name: lindiv-certificates
+# Certificates for "ell does not divide h(k_{p^n}) for every n" (p = 5 or 7) for all odd primes ell != p in [lo, hi),
+# with the smaller threshold n_c(ell) of lindiv/README_cauchy.md.  Every job handles one interval of length `block`:
+#   cert_gen.py   writes one line per prime (unit certificate for n < n_c, configurations for n_c <= n < n_old);
+#   cert_check.py checks every line (parameters, primality proofs of R, every configuration from the definition, no prime
+#                 missing) and recomputes the unit condition for some random lines with the generator's implementation;
+#   audit_p7/h_verify.py (written by an independent audit, imports nothing of the generator) recomputes the unit condition
+#                 for `sample` random lines per job (lines with s <= 8 only; larger s takes too long here).
+# The last job checks that the intervals tile [lo, hi) and adds the counts.  A run is successful only if every job passes.
+# Manual start only.  Public repository: no cost.  Nothing is committed; certificates and summaries are artifacts.
+# The generation is deterministic: the same commit gives the same files (sha256 in the summaries).
+on:
+  workflow_dispatch:
+    inputs:
+      p: {description: 'p (5 or 7)', default: '5'}
+      lo: {description: 'lower end of the range of ell', default: '10000000'}
+      hi: {description: 'upper end of the range of ell (exclusive)', default: '100000000'}
+      block: {description: 'length of the interval of one job', default: '2000000'}
+      sample: {description: 'lines per job recomputed by the independent verifier', default: '2000'}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      idx: ${{ steps.m.outputs.idx }}
+    steps:
+      - id: m
+        env:
+          P: ${{ inputs.p }}
+          LO: ${{ inputs.lo }}
+          HI: ${{ inputs.hi }}
+          BLOCK: ${{ inputs.block }}
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import os, json, sys
+          p, lo, hi, b = (int(os.environ[k]) for k in ("P", "LO", "HI", "BLOCK"))
+          if p not in (5, 7) or not (3 <= lo < hi) or b < 1000:
+              sys.exit("bad input")
+          n = -(-(hi - lo) // b)
+          if n > 250:
+              sys.exit("more than 250 jobs: use a larger block")
+          print("idx=" + json.dumps(list(range(n))))
+          EOF
+  generate:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        i: ${{ fromJson(needs.plan.outputs.idx) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: lindiv
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install python-flint==0.9.0 gmpy2==2.3.2 sympy==1.14.0
+      - name: Generate
+        env:
+          P: ${{ inputs.p }}
+          LO: ${{ inputs.lo }}
+          HI: ${{ inputs.hi }}
+          BLOCK: ${{ inputs.block }}
+          I: ${{ matrix.i }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd lindiv; mkdir ci
+          a=$((LO + I * BLOCK)); b=$((a + BLOCK)); if [ "$b" -gt "$HI" ]; then b=$HI; fi
+          echo "A=$a" >> "$GITHUB_ENV"; echo "B=$b" >> "$GITHUB_ENV"
+          nc=$(nproc); step=$(( (b - a + nc - 1) / nc ))
+          pids=(); parts=()
+          for k in $(seq 0 $((nc - 1))); do
+            x=$((a + k * step)); y=$((x + step)); if [ "$y" -gt "$b" ]; then y=$b; fi
+            if [ "$x" -lt "$y" ]; then
+              python3 cert_gen.py "$P" "$x" "$y" > "ci/part_$k.txt" & pids+=($!); parts+=("ci/part_$k.txt")
+            fi
+          done
+          for pid in "${pids[@]}"; do wait "$pid"; done
+          cat "${parts[@]}" > "ci/c${P}_${a}_${b}.txt"
+          rm "${parts[@]}"
+      - name: Check every line
+        env:
+          P: ${{ inputs.p }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd lindiv
+          f="ci/c${P}_${A}_${B}.txt"
+          sha256sum "$f" | tee "ci/sha256_${A}.txt"
+          gzip -9 "$f"
+          python3 cert_check.py "$P" "$A" "$B" "$f.gz" --units 300 --view ci/view.txt --summary "ci/summary_${A}.txt" | tee "ci/check_${A}.txt"
+          tail -4 "ci/check_${A}.txt" >> "$GITHUB_STEP_SUMMARY"
+      - name: Independent verifier on a sample
+        env:
+          P: ${{ inputs.p }}
+          SAMPLE: ${{ inputs.sample }}
+          I: ${{ matrix.i }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd lindiv
+          awk '$2 <= 8' ci/view.txt > ci/view8.txt
+          (cd audit_p7 && python3 h_verify.py "$P" "rand:${SAMPLE}:$((20261130 + I))" ../ci/view8.txt) 2> /dev/null | tee "ci/verify_${A}.txt"
+          grep -q "FAILED layers: 0;" "ci/verify_${A}.txt"
+          tail -2 "ci/verify_${A}.txt" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cert-${{ inputs.p }}-${{ matrix.i }}
+          path: lindiv/ci/c*.txt.gz
+          if-no-files-found: warn
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: summary-${{ matrix.i }}
+          path: |
+            lindiv/ci/summary_*.txt
+            lindiv/ci/check_*.txt
+            lindiv/ci/verify_*.txt
+            lindiv/ci/sha256_*.txt
+          if-no-files-found: ignore
+  collect:
+    needs: generate
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: lindiv
+      - uses: actions/download-artifact@v4
+        with:
+          path: incoming
+          pattern: summary-*
+          merge-multiple: true
+      - name: Collect
+        env:
+          P: ${{ inputs.p }}
+          LO: ${{ inputs.lo }}
+          HI: ${{ inputs.hi }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          cat incoming/sha256_*.txt | sort -t_ -k2 -n > incoming/sha256_all.txt || true
+          cat incoming/verify_*.txt > incoming/verify_all.txt || true
+          python3 lindiv/cert_collect.py "$P" "$LO" "$HI" incoming/summary_*.txt | tee incoming/total.txt
+          cat incoming/total.txt >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lindiv-summary-${{ inputs.p }}-${{ inputs.lo }}-${{ inputs.hi }}
+          path: incoming/*.txt

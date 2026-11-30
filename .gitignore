@@ -11,3 +11,6 @@ rig_log_*.txt
 *.fdb_latexmk
 *.synctex.gz
 *.pkl
+lindiv/out5c/c_*.txt
+lindiv/out5c/*.log
+lindiv/ci/

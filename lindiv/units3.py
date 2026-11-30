@@ -179,9 +179,47 @@ def layer_ok_gcd(p, R, ell, s, n, z_top, e_top, dl):
     return nmod_poly(dv, ell).gcd(phi_poly(p, r, ell)).degree() == 0
 
 
-def certify(p, ell, maxR=80):
+class Dlog2:
+    """discrete logarithm in the subgroup of order ell of F_R^*: baby steps and giant steps with a table of about
+    sqrt(ell * ndlogs) entries (at most ell and at most CAP, to bound the memory: about 100 bytes per entry).
+    Same base w and same values as units2.Dlog; only the size of the table differs (units2.Dlog uses sqrt(ell)
+    entries unless ndlogs > 4 sqrt(ell), which is slow for s = 3, 4)."""
+    CAP = 1 << 23
+
+    def __init__(self, R, ell, ndlogs):
+        from math import isqrt
+        self.R = R; self.ell = ell
+        y = 2
+        while True:
+            w = powmod(y, (R - 1) // ell, R)
+            if w != 1:
+                break
+            y += 1
+        self.w = w
+        self.m = min(ell, isqrt(ell * max(ndlogs, 1)) + 1, self.CAP)
+        self.baby = {}
+        x = mpz(1)
+        for i in range(self.m):
+            self.baby[int(x)] = i
+            x = x * w % R
+        self.giant = invert(powmod(w, self.m, R), R)
+
+    def log(self, h):
+        x = h
+        for i in range(self.ell // self.m + 2):
+            j = self.baby.get(int(x))
+            if j is not None:
+                return (i * self.m + j) % self.ell
+            x = x * self.giant % self.R
+        raise RuntimeError("dlog failed")
+
+
+def certify(p, ell, maxR=80, top=None):
+    """top = None: layers n < bound(p, ell, s).  Otherwise layers n < top, with R = 1 mod 2*ell*p^top
+    (used by cert_gen.py with top = n_c(ell), README_cauchy.md)."""
     s, f = params(p, ell)
-    top = bound(p, ell, s)
+    if top is None:
+        top = bound(p, ell, s)
     use_gcd = s >= 3
     cof = None if use_gcd else {r: cofactors(p, r, ell) for r in range(1, min(s, top - 1) + 1)}
     todo = list(range(1, top))
@@ -206,8 +244,7 @@ def certify(p, ell, maxR=80):
             x += 1
         rest = []
         if use_gcd:
-            from units2 import Dlog
-            dl = Dlog(R, ell, sum(p ** min(n, s) for n in todo))
+            dl = Dlog2(R, ell, sum(p ** min(n, s) for n in todo))
         for n in todo:
             if (layer_ok_gcd(p, R, ell, s, n, z, top, dl) if use_gcd else layer_ok(p, R, ell, s, n, z, top, cof)):
                 used[n] = int(R)

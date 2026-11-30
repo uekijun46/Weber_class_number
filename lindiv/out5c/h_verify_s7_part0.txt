@@ -1,0 +1,2 @@
+p=5 select=s3:10000000:0 part=(0, 2) files=['/tmp/view5_s7.txt']
+lines checked: 18 (ell from 1093751 to 9264557); layers checked: 404; method counts (layers): {'gcd': 404, 'shift': 0}; FAILED layers: 0; layers that needed a conjugate zeta: 0; shift form: layers where k=0 failed: 0, largest k: 0; disagreements between the two methods: n/a; time 1122s
