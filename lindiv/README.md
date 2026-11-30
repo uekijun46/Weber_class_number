@@ -221,15 +221,15 @@ $$M<\Bigl(\frac{(p-1)\,|S^*|\,\ell}{2}\Bigr)^{\varphi(p-1)},\qquad |S^*|\le p^s$
 
 Horie–Horie (2009) の Theorem 1 は、どの類についても「有限個の $(n,\ell)$ を除いて成り立つ」という形の明示的な評価を与える（例：$p=3$、$\ell\equiv8,17 \pmod{27}$ では $\ell\nmid h_{18}$ または $\ell>34681575$ なら十分、Proposition 1）。$p=5$、$p=7$ でそれを実行しているのは、上の表の $(1,2)$（$p=7$ では $(1,3)$）の類だけ。
 
-**(3) 小さい $\ell$。** 既知なのは、$\ell=2$（Ichimura–Nakajima、$p\le509$）と $3\le\ell\le13$（Horie–Horie 2012、$p\le101$。$\ell=3$ は $p\le173$ まで）。Morisawa–Okazaki (2016) の Remark 1.7 は「小さい素数は扱わない」として、この 2 つを挙げている。系 A（$\ell<10^6$）に当たる主張は見つからなかった：MathSciNet で関連 5 論文を引用する 23 件の題名（2026-11-26）、Web 検索（2026-11-30）。Fukuda–Komatsu–Morisawa (2014) にはレビューがなく、$p=5$ を含むかは不明のまま。
+**(3) 小さい $\ell$。** 既知なのは、$\ell=2$（Ichimura–Nakajima、$p\le509$）と $3\le\ell\le13$（Horie–Horie 2012、$p\le101$。$\ell=3$ は $p\le173$ まで）。Morisawa–Okazaki (2016) の Remark 1.7 は「小さい素数は扱わない」として、この 2 つを挙げている。系 A（$\ell<10^6$）に当たる主張は見つからなかった：MathSciNet で関連 5 論文を引用する 23 件の題名（2026-11-26）、Web 検索（2026-11-30）。Fukuda–Komatsu–Morisawa (2014) は本文を読んだ（2026-11-30、Springer の HTML 版）：小さい $\ell$ の結果は $p=2,3$ の $\ell<10^9$（Theorem 3）だけで、$p\ge5$ は Theorem 4（大きい $\ell$）にしか現れない。Yoshizaki の概説（Springer PROMS 456, 2025）の文献表にも、$p\ge5$ の小さい $\ell$ を扱う論文は挙がっていない（本文は未読）。
 
-**(4) 方法の位置づけ。** 「明示的な閾値を証明し、閾値までの layer は円単数が $\ell$ 乗でないことを補助素数での還元で確かめる」という組み立ては、$p=2$ の Fukuda–Komatsu、$p=3$ の Morisawa と同じ型（Fukuda–Komatsu の閾値は $m=3c_\ell-1+2[\log_2(\ell-1)]-2\delta_\ell$。Aoki, Tokyo J. Math. 39 (2016) の引用による。原論文は未読）。Horie–Horie (2009) の序文にも、Fukuda–Komatsu の議論で Proposition 1〜3 を改良できるかもしれない、とある。ここでの結果は、この型の計算を $p=5$（と $p=7$）で実行したもの、という位置づけになる。方法の新しさは主張しない。
+**(4) 方法の位置づけ。** 「明示的な閾値を証明し、閾値までの layer は円単数が $\ell$ 乗でないことを補助素数での還元で確かめる」という組み立ては、$p=2$ の Fukuda–Komatsu、$p=3$ の Morisawa と同じ型（本文で確認、2026-11-30：Fukuda–Komatsu–Morisawa の Theorem 2 は（$p=2$ の部分は Fukuda–Komatsu III の Theorem 1.1 に当たり、そちらもほぼ同じ形の閾値）、$m(2,\ell)=2s+\lfloor\frac12\log_2(\ell-1)\rfloor-2$、$m(3,\ell)=2s+\lfloor\frac12\log_3(\ell-1)+\frac12\rfloor-1$ として「$\ell\nmid h(k_{p^{m}})$ なら全部の $n$ で割らない」。証明は鏡映定理と Sinnott–Washington の方法（$p=3$ を含む形では岩澤主予想も使う）。$m$ までの layer は計算機で確かめ、$\ell<10^9$ を得ている。それ以前の Fukuda–Komatsu の閾値は $3c_\ell-1+2[\log_2(\ell-1)]-2\delta_\ell$、Aoki, Tokyo J. Math. 39 (2016) の引用による）。Horie–Horie (2009) の序文にも、Fukuda–Komatsu の議論で Proposition 1〜3 を改良できるかもしれない、とある。ここでの結果は、この型の計算を $p=5$（と $p=7$）で実行したもの、という位置づけになる。方法の新しさは主張しない。
 
 **(5) Morisawa–Okazaki の Theorem A の式。** PDF の文字情報で式を読み直し、§4.3 の導出とも照合した（§1 の注意）。Theorem A の証明は、$p=5$ では $h_1=h_2=1$（$h_2$ は Miller）を使って $n\ge3$ に限っている。
 
 ### 8.2 未確認
 
-- Horie (2005)、Fukuda–Komatsu の原論文、Fukuda–Komatsu–Morisawa (2014) の本文。
+- Horie (2005) の本文（Project Euclid が bot 確認の画面を出すので読めていない。内容は Horie–Horie 2009 と Morisawa–Okazaki 2016 の引用で分かっている）。Fukuda–Komatsu の 2009 年、2010 年の論文と Morisawa の $p=3$ の 2 論文（どれも題名と要旨では $p=2$ または $p=3$ だけ）。
 - 系 A と、系 B の (2) の 3 個の類が本当に文献にないか。専門家（Horie–Horie の方法、Fukuda–Komatsu の計算を知る人）に尋ねるのが確実。
 
 ## 9. 結果（2026-11-26）
