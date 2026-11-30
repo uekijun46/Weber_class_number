@@ -208,7 +208,7 @@ $$M<\Bigl(\frac{(p-1)\,|S^*|\,\ell}{2}\Bigr)^{\varphi(p-1)},\qquad |S^*|\le p^s$
 
 | $(s,f)$ | $\ell \bmod 25$ | 密度 | 出典 |
 |---|---|---|---|
-| $(1,4)$ | $2,3,8,12,13,17,22,23$（原始根） | 40 % | Horie, Proc. Japan Acad. 81 (2005)（Horie–Horie 2009 の引用による。本文は未読） |
+| $(1,4)$ | $2,3,8,12,13,17,22,23$（原始根） | 40 % | Horie, Proc. Japan Acad. Ser. A 81 (2005), 40–43 の Proposition 1（利用者の PDF で本文を確認、2026-11-30。$5^n>M=8\ell^2-8\ell+4$ なら $\ell\nmid h_n/h_{n-1}$ で、残る $(n,\ell)$ は 8 個） |
 | $(1,2)$ | $4,9,14,19$ | 20 % | Horie–Horie (2009) の Theorem 2 |
 
 系 B のうち、これに加わる部分（文献には見つからなかったもの）：
@@ -229,7 +229,7 @@ Horie–Horie (2009) の Theorem 1 は、どの類についても「有限個の
 
 ### 8.2 未確認
 
-- Horie (2005) の本文（Project Euclid が bot 確認の画面を出すので読めていない。内容は Horie–Horie 2009 と Morisawa–Okazaki 2016 の引用で分かっている）。Fukuda–Komatsu の 2009 年、2010 年の論文と Morisawa の $p=3$ の 2 論文（どれも題名と要旨では $p=2$ または $p=3$ だけ）。
+- Fukuda–Komatsu の 2009 年、2010 年の論文と Morisawa の $p=3$ の 2 論文（どれも題名と要旨では $p=2$ または $p=3$ だけ）。
 - 系 A と、系 B の (2) の 3 個の類が本当に文献にないか。専門家（Horie–Horie の方法、Fukuda–Komatsu の計算を知る人）に尋ねるのが確実。
 
 ## 9. 結果（2026-11-26）
