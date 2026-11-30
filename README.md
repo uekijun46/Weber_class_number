@@ -102,17 +102,17 @@ $m=6,10,12,14,15,18,20,21,22,24,26,28,36$ で、`composite/` の検証器が $h(
 
 ## 4. 全 layer での $\ell$ 非可除性（$p=5$、$p=7$）
 
-類数 1 の表とは別の方向の結果（2026-11-26、未査読）。詳しくは `lindiv/README.md`（$p=5$）と `lindiv/README_p7.md`（$p=7$）、独立監査は `docs/audit_lindiv.md`、`docs/audit_lindiv_p7.md`（どちらも主張を壊す誤りなし）。
+類数 1 の表とは別の方向の結果（2026-11-26、2026-11-30 に追加、未査読）。詳しくは `lindiv/README.md`（$p=5$）と `lindiv/README_p7.md`（$p=7$）、独立監査は `docs/audit_lindiv.md`、`docs/audit_lindiv_p7.md`（どちらも主張を壊す誤りなし）。
 
 - **$p=5$、系 A.** $10^6$ 未満の素数は、どの $n$ でも $h(k_{5^n})$ を割らない。
 - **$p=5$、系 B.** $\ell\not\equiv1 \pmod{25}$ かつ $\ell^4\not\equiv1 \pmod{125}$ なら、$\ell$ はどの $n$ でも $h(k_{5^n})$ を割らない（素数の 92 %）。
 - **$p=7$、系 A7.** $10^6$ 未満の素数は、どの $n$ でも $h(k_{7^n})$ を割らない。
-- **$p=7$、系 B7.** $\ell^6\not\equiv1 \pmod{49}$ なら、$\ell$ はどの $n$ でも $h(k_{7^n})$ を割らない（素数の $6/7$）。
+- **$p=7$、系 B7.** $\ell^6\not\equiv1 \pmod{49}$ なら、$\ell$ はどの $n$ でも $h(k_{7^n})$ を割らない（素数の $6/7$）。$\ell \bmod 49\in\{19,31\}$ かつ $\ell^6\not\equiv1 \pmod{343}$ でも同じ（2026-11-30、合わせて素数の $44/49\approx89.8$ %。この部分は独立監査がまだ）。
 - $\ell=2$ は Ichimura–Nakajima、$\ell=p$ は岩澤、系 B と系 B7 の大きい $\ell$ は Morisawa–Okazaki (2016) の Theorem A による。
 - 方法：大きい $n$ は、鏡映定理と Stickelberger の定理で一般 Bernoulli 数の非消滅に帰着し、$\mathbb{Z}[\sqrt{-1}]$（$p=5$）、$\mathbb{Z}[\zeta_3]$（$p=7$）のイデアルの格子の被覆半径の評価で示す。小さい $n$ は、円単数が $\ell$ 乗でないことを補助素数での還元で示す（$\ell$ ごとに 1 行の証明書）。
-- 既知かどうかは未確認。Horie–Horie, J. Math. Soc. Japan 64 (2012), 1071–1089 の本文を読めていない（`lindiv/README.md` の §8）。
+- 既知の結果との関係（2026-11-30、`lindiv/README.md` の §8.1）：大きい $n$ の定理に当たる評価は Horie–Horie (2009) の Lemma 3 として既知（$p=7$ ではそちらの方がよい）。合同条件のうち $s=1$ で $f\in\{p-1,(p-1)/2\}$ の類（$p=5$ で 60 %、$p=7$ で $4/7$）は Horie、Horie–Horie (2009) で既知。文献に見つからなかったのは、系 A、系 A7（$10^6$ 未満の全部）と、$p=5$ の $(s,f)=(1,1),(2,4),(2,2)$、$p=7$ の $(1,1),(1,2),(2,6)$ の類。方法は $p=2$ の Fukuda–Komatsu、$p=3$ の Morisawa と同じ型で、新しさは主張しない。
 
-再検証：`cd lindiv && python3 check_complete.py 1000000 out/u_0.txt out/u_1.txt --recheck 400`（$p=5$、約 15 秒）、`python3 check_complete3.py 7 3 1000000 out7/u_a.txt out7/u_b0.txt out7/u_b1.txt --recheck 300`（$p=7$）。
+再検証：`cd lindiv && python3 check_complete.py 1000000 out/u_0.txt out/u_1.txt --recheck 400`（$p=5$、約 15 秒）、`python3 check_complete3.py 7 3 1000000 out7/u_a.txt out7/u_b0.txt out7/u_b1.txt --recheck 300`（$p=7$）、`python3 check_complete3.py 7 1000000 100000000 class26 out7/c26_0.txt.gz out7/c26_1.txt.gz --recheck 600`（$p=7$ の $(2,6)$ の類、約 1.5 分）。
 
 ## 構成
 

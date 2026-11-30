@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Completeness and consistency of certificate files written by units3.py (general p).
 
-usage: check_complete3.py p lo hi [class24] file... [--recheck K]
-Expected set: odd primes ell != p in [lo, hi)   (with class24, p = 5: ell = 24 mod 25, ell != 124 mod 125).
+usage: check_complete3.py p lo hi [class24|class26] file... [--recheck K]
+Expected set: odd primes ell != p in [lo, hi)   (with class24, p = 5: ell = 24 mod 25, ell != 124 mod 125;
+with class26, p = 7: ell = 19, 31 mod 49, ell^6 != 1 mod 343; the expected set is formed here independently).
 Checks: each expected prime exactly once and nothing else; s, f and the bound (n0 for p = 5, n1 for p = 7)
 agree with the definitions; every R and R' is = 1 mod 2*ell*p^bound and proved prime (Pocklington);
 exceptional layers lie in [1, bound).  --recheck K recomputes the test of units3.py for K random lines.
@@ -16,7 +17,7 @@ K = 0
 if "--recheck" in args:
     i = args.index("--recheck"); K = int(args[i + 1]); del args[i:i + 2]
 p, lo, hi = int(args[0]), int(args[1]), int(args[2])
-cls = args[3] == "class24"
+cls = args[3] if args[3] in ("class24", "class26") else ""
 files = args[4:] if cls else args[3:]
 seen = {}
 bad = []
@@ -40,9 +41,12 @@ for fn in files:
                 bad.append(("R", ell, Rr))
         if any(not (1 <= n < top) for n in exc):
             bad.append(("exception layer", ell))
-if cls:
+if cls == "class24":
     start = lo + ((24 - lo) % 25)
     want = [q for q in range(start, hi, 25) if q % 125 != 124 and is_prime(q)]
+elif cls == "class26":
+    from sympy import primerange
+    want = [q for q in primerange(max(lo, 3), hi) if q % 49 in (19, 31) and (q ** 6 - 1) % 343 != 0]
 else:
     from sympy import primerange
     want = [q for q in primerange(max(lo, 3), hi) if q != p]

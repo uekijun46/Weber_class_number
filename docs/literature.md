@@ -229,3 +229,19 @@ VPN 経由。対象は「GRH 下で $h(k_{37})=h(k_{41})=h(k_{43})=1$」と、�
 - 読めていないもの：Horie–Horie, J. Math. Soc. Japan 64 (2012), 1071–1089（MR2998917）の本文（Project Euclid は CAPTCHA、J-STAGE は購読者限定）。レビューによれば、$\ell$ を固定して $p$ を動かし、Leopoldt の鏡映定理と類数公式の代数的な考察を使う。`lindiv/` の方法と重なる可能性が高い。
 - なぜ $p\ge5$ が難しいか：$p=2,3$ では $k_{p^n}$ は実円分体で $\Delta=\{\pm1\}$。$p\ge5$ では $\Delta=\mu_{p-1}$ の元の $p$ 進展開の桁が入る（Washington の定理の証明で使われる部分）。$p=5$ では $\mathbb{Z}[\sqrt{-1}]$ の正方格子の問題になり、明示的に扱える（`lindiv/README.md`）。
 - 追記（同日、深夜）：Morisawa–Okazaki 2016 の Theorem A の式を、PDF の p. 813 を 200 % に拡大して読み直した。$p=5$ は $2\sqrt\pi/\bigl(5^{3/8}\log((5^{31/125}+\sqrt{5^{62/125}+4})/2)\bigr)$、$7\le p\le19$ は $\sqrt\pi(p-1)\sqrt{p+1}/\bigl(2\sqrt6\,p^{(p-2)/2(p-1)}\log((p^{(p+1)/p^2}+\sqrt{p^{2(p+1)/p^2}+4})/2)\bigr)$ を $c$ 乗して $\frac{c+2}{2}!$ を掛け、全体を $1/f$ 乗する。$G(5,2,2)=195446486.13\ldots$、$G(7,1,1)\approx141702$、$G(7,2,6)\approx8.09\cdot10^7$。
+
+## 追記（2026-11-30）：Horie–Horie の 2 論文と Morisawa–Okazaki (2016) の本文
+
+読んだもの：Horie–Horie, Tohoku Math. J. 61 (2009), 551–570（J-STAGE の PDF、全ページ）、Horie–Horie, J. Math. Soc. Japan 64 (2012), 1071–1089（利用者の PDF、全ページ）、Morisawa–Okazaki, J. Théor. Nombres Bordeaux 28 (2016), 811–828（利用者の PDF、全文の文字情報）。上の 2026-11-26 の追記のうち「読めていないもの」は解消した。詳しい対応は `lindiv/README.md` の §8.1。
+
+- **Horie–Horie (2009).** $\nu$ は `lindiv/` の $s$ と同じ。
+  - Lemma 3：$\ell\mid h_n/h_{n-1}$ かつ $n\ge2\nu-1$ なら $p^{n+1-\nu}\le M$（$p$ 奇素数の場合）。Theorem 1 の証明で $M<((p-1)|S^*|\ell/2)^{\varphi(p-1)}$、$|S^*|\le p^\nu$。これは `lindiv/` の定理 1、定理 3 と同じ型の閾値で、$p=7$ では `lindiv/` のものより約 40 倍よい。
+  - Lemma 1：$n\ge\nu$ かつ $\ell\mid h_n/h_{n-1}$ なら $\ell<\Theta\cdot(\tfrac{p-1}{2}\log(\tfrac{p^{n+1}}{\pi}\sin\tfrac{\pi}{p}+\cos\tfrac{\pi}{p}))^{[F:\mathbb{Q}]}$。Theorem 1 は両方を合わせて、類ごとに有限個の $(n,\ell)$ に帰着する。
+  - Theorem 2（$p=5$）：$\ell \bmod 25\in\{2,3,4,8,9,12,13,14,17,19,22,23\}$ なら $k_{5^\infty}$ の $\ell$ 類群は自明。原始根の 8 個は Horie (2005) で既知、新しいのは $4,9,14,19$（$(s,f)=(1,2)$）。有限個の $(n,\ell)$（$n\le14$、$\ell\le26959$）を Mathematica で確かめている。
+  - Theorem 3（$p=7$）：$\ell \bmod 49$ が位数 42 または 21 の 24 個の類なら自明。位数 42 の 12 個は Horie (2005)、新しいのは位数 21 の $2,4,9,11,16,23,25,32,37,39,44,46$（$(s,f)=(1,3)$、$n\le13$、$\ell\le44543$ を確認）。
+  - Proposition 1〜3（$p=3$ の $\ell\equiv8,17 \pmod{27}$、$p=2$ の $\ell\equiv9,7 \pmod{16}$）は「$\ell\nmid h_{n_0}$ または $\ell$ が大きい」という条件つき。序文に、Fukuda–Komatsu の方法で改良できるかもしれない、とある。
+- **Horie–Horie (2012).** $\ell$ を固定して $p$ を動かす。Lemma 2 が Leopoldt の鏡映定理、Lemma 1 が相対類数の類数公式。Theorem 1（$n\ge2\nu-1$）と Theorem 3（任意の $n$）は「ある指数和が $\ell$ と素なら $\ell\nmid h_n/h_{n-1}$」という判定法で、閾値は 2009 年の Lemma 3 を引く。計算：$\ell=3$ で $p\le173$、$\ell=5$ で $p\le137$、$\ell=7$ で $p\le131$、$\ell=11$ で $p\le109$、$\ell=13$ で $p\le101$。$(\ell,p)=(7,3)$、$(11,5)$ では $n=1$ で判定法が使えず、既知の $h_1=1$ を使う（Remarks 3, 4）。
+- **Morisawa–Okazaki (2016).** Theorem A の式は、文字情報でも 2026-11-26 に画面で読んだものと同じ。§4.3 の導出：$\ell\le\bigl(K^d\,\frac{d+2}{2}!\bigr)^{1/f}$、$K=\sqrt\pi(p-1)\sqrt{p+1}/\bigl(2\sqrt6\,p^{(p-2)/2(p-1)}\log((p^{e}+\sqrt{p^{2e}+4})/2)\bigr)$、$e=(p^n-1)/(p^n(p-1))$。$p=5$ は $n\ge3$（$h_1=h_2=1$ を使う）で $e=31/125$、$7\le p\le19$ は $n\ge2$ で $e=(p+1)/p^2$。Remark 1.7：小さい素数は扱わない、として Ichimura–Nakajima と Horie–Horie (2012) を挙げる。Theorem 1.2 (3) は「$3\le p\le23$ で $\ell$ が $\bmod p^2$ の原始根」だけを挙げ、Horie–Horie (2009) の Theorem 2、3 の残りの類には触れていない。
+- **$p=5$、$p=7$ の現状（文献の範囲）。** どの $n$ でも $\ell\nmid h(k_{p^n})$ と分かっているのは、$s=1$ で $f\in\{p-1,(p-1)/2\}$ の類（密度は $p=5$ で 60 %、$p=7$ で $4/7$）、$\ell>G(p,s,f)$、$\ell\le13$。`lindiv/` が加えるのは、$10^6$ 未満の全部、$p=5$ の $(s,f)=(1,1),(2,4),(2,2)$、$p=7$ の $(1,1),(1,2),(2,6)$ の類。
+- Web 検索（2026-11-30）：$p\ge5$ の小さい $\ell$ を扱う結果は見つからなかった。Aoki の学位論文（早稲田、2020）の序文は、小さい $\ell$ の結果として $p=2$（Fukuda–Komatsu、$\ell<10^9$）と $p=3$（Morisawa、$\ell<10^9$）だけを挙げている（検索結果の抜粋による）。
+- 読めていないもの：Horie, Proc. Japan Acad. Ser. A 81 (2005), 40–43。Fukuda–Komatsu の原論文、Fukuda–Komatsu–Morisawa (2014)。

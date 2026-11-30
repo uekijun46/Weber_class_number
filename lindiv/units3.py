@@ -14,9 +14,10 @@ condition accepts, in which case the next prime R is tried for that layer.)
 
 zeta rule (as in units2.py): x = 2,3,... first with z = x^((R-1)/p^n0) of exact order p^n0; zeta = z^(p^(n0-n-1)).
 
-usage: units3.py p lo hi residue modulus [class24]
+usage: units3.py p lo hi residue modulus [class24|class26]
   p = 5: layers n < n0(ell) (README section 1);   p = 7: layers n < n1(ell) (README_p7.md).
   class24 (p = 5 only): only primes ell = 24 mod 25 with s = 2.
+  class26 (p = 7 only): only primes ell = 19, 31 mod 49 (order 6 mod 49) with s = 2, i.e. ell^6 != 1 mod 343.
 """
 import sys
 from math import gcd
@@ -216,6 +217,17 @@ def certify(p, ell, maxR=80):
     return s, f, top, used
 
 
+def class26(lo, hi):
+    """primes ell in [lo, hi) with ell = 19 or 31 mod 49 and ell^6 != 1 mod 343, in increasing order"""
+    q = lo - lo % 49
+    while q < hi:
+        for a in (19, 31):
+            x = q + a
+            if lo <= x < hi and pow(x, 6, 343) != 1 and is_prime(x):
+                yield x
+        q += 49
+
+
 def line(ell, s, f, top, used):
     from collections import Counter
     R0 = Counter(used.values()).most_common(1)[0][0]
@@ -232,6 +244,10 @@ if __name__ == "__main__":
             raise SystemExit("class24 is for p = 5")
         start = lo + ((24 - lo) % 25)
         cands = (q for q in range(start, hi, 25) if q % 125 != 124 and is_prime(q))
+    elif cls == "class26":
+        if p != 7:
+            raise SystemExit("class26 is for p = 7")
+        cands = class26(lo, hi)
     else:
         cands = primerange(max(lo, 3), hi)
     for idx, ell in enumerate(cands):
