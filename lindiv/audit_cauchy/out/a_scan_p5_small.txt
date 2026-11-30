@@ -1,0 +1,3 @@
+p=5 ell=11 s=1 f=1 n=1 (n>=2s: False): S-zeros 2 (orbits 2.0), Psi-zero degree 10 (orbits 2.0) 
+p=5 ell=251 s=3 f=1 n=5 (n>=2s: False): S-zeros 0 (orbits 0.0), Psi-zero degree 125 (orbits 1.0) 
+p=5 ell in [3,3000) Fmax=4000000: cases 1361 (s>=2: 108), cases with a zero 2, counterexamples 0, s=1 mismatches 0; 30s

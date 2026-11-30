@@ -1,0 +1,1 @@
+p=7: lines 51, configurations checked 383, failures 0 []; max ell 450943; by digits of ell [(1, 8), (2, 117), (3, 41), (4, 8), (5, 30), (6, 179)]; by s [(1, 42), (2, 8), (3, 1)]; K values [(2, 361), (4, 9), (6, 5), (8, 3), (12, 2), (14, 1), (24, 2)]...max K 24; 42s

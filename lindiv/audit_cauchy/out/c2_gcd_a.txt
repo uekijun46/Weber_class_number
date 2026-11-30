@@ -1,0 +1,5 @@
+p=5 ell in [100,3000) step 1, M <= 80000: lines 405; claimed layers with gcd computed 404, violations []; unclaimed layers (2s<=n<nc) computed 1418; layers where Psi has a zero: []; max M 78125; 172s
+p=7 ell in [3,2000) step 1, M <= 120000: lines 301; claimed layers with gcd computed 128, violations []; unclaimed layers (2s<=n<nc) computed 992; layers where Psi has a zero: []; max M 117649; 218s
+p=5 ell in [3,300) step 1, M <= 20000: lines 60; claimed layers with gcd computed 61, violations []; unclaimed layers (2s<=n<nc) computed 149; layers where Psi has a zero: []; max M 15625; 2s
+p=7 ell in [3,300) step 1, M <= 20000: lines 60; claimed layers with gcd computed 23, violations []; unclaimed layers (2s<=n<nc) computed 138; layers where Psi has a zero: []; max M 16807; 3s
+p=5 ell in [3,100) step 1, M <= 400000: lines 23; claimed layers with gcd computed 64, violations []; unclaimed layers (2s<=n<nc) computed 52; layers where Psi has a zero: []; max M 390625; 36s

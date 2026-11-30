@@ -1,0 +1,1 @@
+p=5 ell=4201 s=2 f=1 n=3 (n>=2s: False): S-zeros 0 (orbits 0.0), Psi-zero degree 25 (orbits 1.0) 

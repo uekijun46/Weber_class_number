@@ -1,0 +1,6 @@
+p=5 X=412592 lines 34815
+p=5: primes expected 34815, lines 34815, missing 0, unexpected 0, problems 0; configurations checked 335363; layers below the old bound 592377, below n_c 257014; max n_c 20
+real	0m19.736s
+p=7 X=462864 lines 38666
+p=7: primes expected 38666, lines 38666, missing 0, unexpected 0, problems 0; configurations checked 402265; layers below the old bound 670608, below n_c 268343; max n_c 18
+real	0m31.765s

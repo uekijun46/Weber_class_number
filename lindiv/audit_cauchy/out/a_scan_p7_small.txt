@@ -1,0 +1,1 @@
+p=7 ell in [3,1500) Fmax=6000000: cases 734 (s>=2: 38), cases with a zero 0, counterexamples 0, s=1 mismatches 0; 36s

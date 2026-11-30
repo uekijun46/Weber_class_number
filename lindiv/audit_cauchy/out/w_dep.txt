@@ -1,0 +1,2 @@
+p=5: 1271 triples of the file; (valid, invalid) with w = w0^k: {1: (1271, 0), 3: (932, 339)}
+p=7: 961 triples of the file; (valid, invalid) with w = w0^k: {1: (961, 0), 5: (794, 167)}

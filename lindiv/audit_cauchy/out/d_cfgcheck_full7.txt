@@ -1,0 +1,2 @@
+p=7: primes expected 78496, lines 78496, missing 0, unexpected 0, problems 0; configurations checked 860528; layers below the old bound 1422038, below n_c 561510; max n_c 19
+real	0m49.313s

@@ -1,0 +1,8 @@
+p=5 lines 52487 last ell 645581
+generated lines within prefix: 16, identical in file: 16
+p=5: primes expected 52487, lines 52487, missing 0, unexpected 0, problems 0; configurations checked 523300; layers below the old bound 919311, below n_c 396011; max n_c 20
+real	0m40.123s
+p=7 lines 71379 last ell 901429
+generated lines within prefix: 45, identical in file: 45
+p=7: primes expected 71379, lines 71379, missing 0, unexpected 0, problems 0; configurations checked 774416; layers below the old bound 1283332, below n_c 508916; max n_c 19
+real	1m19.898s

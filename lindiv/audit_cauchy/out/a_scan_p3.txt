@@ -1,0 +1,4 @@
+p=3 ell=7 s=1 f=1 n=1 (n>=2s: False): S-zeros 1 (orbits 1.0), Psi-zero degree 3 (orbits 1.0) 
+p=3 ell=73 s=2 f=1 n=3 (n>=2s: False): S-zeros 0 (orbits 0.0), Psi-zero degree 9 (orbits 1.0) 
+p=3 ell=829 s=2 f=1 n=3 (n>=2s: False): S-zeros 0 (orbits 0.0), Psi-zero degree 9 (orbits 1.0) 
+p=3 ell in [5,3000) Fmax=400000: cases 1341 (s>=2: 200), cases with a zero 3, counterexamples 0, s=1 mismatches 0; 4s
