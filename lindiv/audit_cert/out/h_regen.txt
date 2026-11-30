@@ -1,0 +1,13 @@
+[1067301,1067701): 30 lines, identical
+[2600502,2600902): 23 lines, identical
+[6302659,6303059): 29 lines, identical
+[6371989,6372389): 24 lines, identical
+[9397267,9397667): 25 lines, identical
+[9474120,9474520): 21 lines, identical
+[1070000,1070030): 3 lines, identical
+[1213940,1213960): 2 lines, identical
+[9940740,9940760): 5 lines, identical
+[3581240,3581260): 2 lines, identical
+[1999900,2000100): 10 lines, identical
+two pieces [1999900,2000000) + [2000000,2000100): identical to one run
+lines regenerated: 174; intervals that differ: 0

@@ -1,0 +1,8 @@
+triples tested 105248; accepted by cfg_check.check_cfg 51545; disagreements 0; of these triples 150 also by brute force
+own verdicts (accepted by the author's checker?, own reason):
+   (True, None) 51545
+   (False, 'condition 1 (K, d)') 18813
+   (False, 'condition 1 (rows)') 13137
+   (False, 'K < 2c') 7758
+   (False, 'condition 2') 7557
+   (False, 'no column') 6438

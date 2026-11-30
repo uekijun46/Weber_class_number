@@ -1,0 +1,1 @@
+mode resid file tmp/s12.txt part 1/2: lines 281324, layers 2448256 (of them exceptional n:R' 1), FAILED 0, disagreements between the methods used 0, lines by s [(1, 234553), (2, 46771)], resid: factors that needed m > 0: 1, time 597 s

@@ -14,3 +14,4 @@ rig_log_*.txt
 lindiv/out5c/c_*.txt
 lindiv/out5c/*.log
 lindiv/ci/
+lindiv/audit_cert/tmp/

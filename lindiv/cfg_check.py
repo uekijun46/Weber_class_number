@@ -35,12 +35,14 @@ def families(p, ell, n, s):
     g = 2 if p == 5 else 3                      # a primitive root mod p; w = Teichmueller lift mod M
     w = pow(g, p ** n, M)
     etas = [pow(w, k, M) for k in range((p - 1) // 2)]
-    assert len({min(e, M - e) for e in etas}) == len(etas) and all(pow(e, p - 1, M) == 1 for e in etas)
+    if len({min(e, M - e) for e in etas}) != len(etas) or any(pow(e, p - 1, M) != 1 for e in etas):
+        raise RuntimeError("representatives of Delta/+-1")
     fams = []
     for eta in etas:
         b0 = pow(eta, -1, ps)
         kap = (eta * b0 - 1) // ps
-        assert (eta * b0 - 1) % ps == 0
+        if (eta * b0 - 1) % ps:
+            raise RuntimeError("b0")
         others = [e for e in etas if e != eta]
         for k in range(len(others) + 1):
             for sub in combinations(others, k):

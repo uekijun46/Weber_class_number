@@ -1,0 +1,1 @@
+brute force over all i < ell: 36 configurations (12 of them with K > 2; largest K 40), seed 16180339, pool 805832 configurations of ['../out5c/c_1000000_2000000.txt']; failures 0

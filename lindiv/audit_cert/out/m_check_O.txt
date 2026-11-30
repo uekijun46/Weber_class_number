@@ -1,0 +1,5 @@
+python3 -O cert_check.py 5 1000000 2000000 out5c/c_1000000_2000000.txt --summary ...: exit 0; output and summary line identical to the run without -O:
+p=5, [1000000,2000000): primes expected 70435, lines 70435, missing 0, unexpected 0, problems 0
+layers below the old bound 1405154; layers with a unit certificate (n < n_c) 599322; configurations checked 805832; exceptional entries 4; max n_c 23; max bits of R 81
+PASS
+5 1000000 2000000 70435 1405154 599322 805832 4 23 81 PASS

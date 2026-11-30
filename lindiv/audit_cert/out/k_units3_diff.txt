@@ -1,0 +1,4 @@
+(1) Dlog2 against units2.Dlog and against the known exponent: 800 logarithms, differences 0
+(2) certify(5, ell) for 25 primes with s = 3, 4 below 10^6: lines different from out/u_*.txt: 0
+    certify(5, ell) for 40 primes of out/c24_0.txt.gz (s = 2): lines different: 0
+(3) top = bound(5, ell, s) against top = None: differences 0

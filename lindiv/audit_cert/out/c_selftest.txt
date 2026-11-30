@@ -1,0 +1,1 @@
+synthetic cases 780, of them with gcd != 1: 532; wrong verdicts or wrong logarithms: 0

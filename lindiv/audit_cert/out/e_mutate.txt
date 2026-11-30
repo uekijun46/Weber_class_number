@@ -1,0 +1,65 @@
+base: 74 lines, [1070000,1071000); ordinary line ell = 1070063 (s=1, nc=9, nold=20); line with an exceptional layer ell = 1070011
+mutation                                       expected         python3                python3 -O             same output
+00_base                                        PASS             PASS / exit 0          PASS / exit 0          True
+01_line_missing                                FAIL             FAIL / exit 1          FAIL / exit 1          True
+02_line_duplicated                             FAIL             FAIL / exit 1          FAIL / exit 1          True
+03_same_file_twice                             FAIL             FAIL / exit 1          FAIL / exit 1          True
+04_empty_file                                  FAIL             FAIL / exit 1          FAIL / exit 1          True
+05_only_blank_lines                            FAIL             FAIL / exit 1          FAIL / exit 1          True
+06_range_wider_than_file                       FAIL             FAIL / exit 1          FAIL / exit 1          True
+07_range_narrower_than_file                    FAIL             FAIL / exit 1          FAIL / exit 1          True
+08_nc_minus_1                                  FAIL             FAIL / exit 1          FAIL / exit 1          True
+09_nc_plus_1                                   FAIL             FAIL / exit 1          FAIL / exit 1          True
+10_nc_plus_1_first_cfg_dropped                 FAIL             FAIL / exit 1          FAIL / exit 1          True
+11_nc_minus_1_first_cfg_repeated               FAIL or PASS (a  FAIL / exit 1          FAIL / exit 1          True
+12_nc_below_2s                                 FAIL             FAIL / exit 1          FAIL / exit 1          True
+13_nc_equal_nold_no_cfg_R_unchanged            FAIL             FAIL / exit 1          FAIL / exit 1          True
+14_nold_plus_1                                 FAIL             FAIL / exit 1          FAIL / exit 1          True
+15_nold_minus_1                                FAIL             FAIL / exit 1          FAIL / exit 1          True
+16_s_changed                                   FAIL             FAIL / exit 1          FAIL / exit 1          True
+17_f_changed                                   FAIL             FAIL / exit 1          FAIL / exit 1          True
+18_R_plus_1                                    FAIL             FAIL / exit 1          FAIL / exit 1          True
+19_R_plus_modulus_composite                    FAIL             FAIL / exit 1          FAIL / exit 1          True
+20_R_next_prime_of_the_form                    PASS* (unit cond PASS / exit 0          PASS / exit 0          True
+21_R_is_1                                      FAIL             FAIL / exit 1          FAIL / exit 1          True
+22_R_prime_but_cofactor_too_large              FAIL             FAIL / exit 1          FAIL / exit 1          True
+23_cfg_d_plus_1                                FAIL or PASS (if FAIL / exit 1          FAIL / exit 1          True
+24_cfg_rho0_plus_1                             FAIL or PASS (if FAIL / exit 1          FAIL / exit 1          True
+25_cfg_K_minus_1                               FAIL             FAIL / exit 1          FAIL / exit 1          True
+26_cfg_K_zero                                  FAIL             FAIL / exit 1          FAIL / exit 1          True
+27_cfg_two_swapped                             FAIL or PASS (if FAIL / exit 1          FAIL / exit 1          True
+28_cfg_all_reversed                            FAIL             FAIL / exit 1          FAIL / exit 1          True
+29_cfg_one_missing                             FAIL             FAIL / exit 1          FAIL / exit 1          True
+30_cfg_one_extra                               FAIL             FAIL / exit 1          FAIL / exit 1          True
+31_cfg_four_numbers                            FAIL             FAIL / exit 1          FAIL / exit 1          True
+32_bar_missing                                 FAIL             FAIL / exit 1          FAIL / exit 1          True
+33_bar_before_R                                FAIL             FAIL / exit 1          FAIL / exit 1          True
+34_bar_after_first_cfg                         FAIL             FAIL / exit 1          FAIL / exit 1          True
+35_bar_twice                                   FAIL             FAIL / exit 1          FAIL / exit 1          True
+36_bar_at_the_end                              FAIL             FAIL / exit 1          FAIL / exit 1          True
+37_extra_line_FAIL                             FAIL             FAIL / exit 1          FAIL / exit 1          True
+38_extra_line_garbage                          FAIL             FAIL / exit 1          FAIL / exit 1          True
+39_extra_line_prime_outside                    FAIL             FAIL / exit 1          FAIL / exit 1          True
+40_extra_line_composite_ell                    FAIL             FAIL / exit 1          FAIL / exit 1          True
+41_extra_line_ell_5                            FAIL             FAIL / exit 1          FAIL / exit 1          True
+42_ell_replaced_by_composite                   FAIL             FAIL / exit 1          FAIL / exit 1          True
+43_exc_removed                                 PASS* (unit cond PASS / exit 0          PASS / exit 0          True
+44_exc_layer_0                                 FAIL             FAIL / exit 1          FAIL / exit 1          True
+45_exc_layer_nc                                FAIL             FAIL / exit 1          FAIL / exit 1          True
+46_exc_layer_repeated                          FAIL             FAIL / exit 1          FAIL / exit 1          True
+47_exc_Rprime_plus_1                           FAIL             FAIL / exit 1          FAIL / exit 1          True
+48_exc_other_layer                             PASS* (unit cond PASS / exit 0          PASS / exit 0          True
+49_exc_after_bar                               FAIL             FAIL / exit 1          FAIL / exit 1          True
+50_exc_added_to_ordinary_line                  PASS* (unit cond PASS / exit 0          PASS / exit 0          True
+51_numbers_with_plus_sign_and_underscore       FAIL (shape) --  PASS / exit 0          PASS / exit 0          True
+52_negative_rho0                               FAIL             FAIL / exit 1          FAIL / exit 1          True
+53_line_truncated_in_the_middle                FAIL             FAIL / exit 1          FAIL / exit 1          True
+54_last_line_truncated_after_a_cfg             FAIL             FAIL / exit 1          FAIL / exit 1          True
+55_two_lines_joined                            FAIL             FAIL / exit 1          FAIL / exit 1          True
+--units 1000 (all 74 lines) on 00_base: PASS / exit 0; unit condition recomputed (generator's implementation) for 74 random lines, 624 layers: failures 0
+--units 1000 (all 74 lines) on 20_R_next_prime_of_the_form: PASS / exit 0; unit condition recomputed (generator's implementation) for 74 random lines, 624 layers: failures 0
+--units 1000 (all 74 lines) on 43_exc_removed: FAIL / exit 1; unit condition recomputed (generator's implementation) for 74 random lines, 624 layers: failures 1
+--units 1000 (all 74 lines) on 48_exc_other_layer: FAIL / exit 1; unit condition recomputed (generator's implementation) for 74 random lines, 624 layers: failures 1
+--units 1000 (all 74 lines) on 50_exc_added_to_ordinary_line: PASS / exit 0; unit condition recomputed (generator's implementation) for 74 random lines, 624 layers: failures 0
+gzip input of the base: PASS / exit 0
+mutations with an unexpected outcome: []

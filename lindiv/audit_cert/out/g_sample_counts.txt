@@ -1,0 +1,5 @@
+rand:58608:20261130 part 0/2: lines 29304 (ell from 1000037 to 9999761), layers 260597, of them by the gcd method 15651, by the shift form 244946
+rand:58608:20261130 part 1/2: lines 29304 (ell from 1000249 to 9999883), layers 261011, of them by the gcd method 15963, by the shift form 245048
+s of the chosen lines: [(1, 46826), (2, 9447), (3, 1860), (4, 376), (5, 80), (6, 14), (7, 4), (8, 1)]
+s >= 7, part 0/2: lines 18 (ell from 1093751 to 9264557), layers 404
+s >= 7, part 1/2: lines 18 (ell from 1139557 to 9375001), layers 410

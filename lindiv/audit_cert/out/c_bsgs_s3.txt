@@ -1,0 +1,1 @@
+mode bsgs file tmp/sel_s3.txt part 0/1: lines 1500, layers 19405 (of them exceptional n:R' 0), FAILED 0, disagreements between the methods used 0, lines by s [(3, 1500)], resid: factors that needed m > 0: 0, time 104 s

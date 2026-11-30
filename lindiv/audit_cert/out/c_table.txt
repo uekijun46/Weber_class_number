@@ -1,0 +1,1 @@
+mode table+resid file tmp/sel_table.txt part 0/1: lines 40, layers 336 (of them exceptional n:R' 0), FAILED 0, disagreements between the methods used 0, lines by s [(1, 31), (2, 9)], resid: factors that needed m > 0: 0, time 47 s

@@ -1,0 +1,4 @@
+p=5, [2000000,3000000): primes expected 67883, lines 67883, missing 0, unexpected 0, problems 0
+layers below the old bound 1391532; layers with a unit certificate (n < n_c) 583332; configurations checked 808200; exceptional entries 1; max n_c 23; max bits of R 81
+PASS
+exit 0 time 54 s

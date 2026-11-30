@@ -1,0 +1,26 @@
+== base
+p=5, [1000000,10000000): intervals 9, primes 586081, layers below the old bound 12535856, layers with a unit certificate 5214045, configurations 7321811, exceptional entries 11, max n_c 28, max bits of R 93 PASS exit 0
+== -O
+PASS
+== one interval missing
+p=5, [1000000,10000000): intervals 8, primes 520714, layers below the old bound 11130405, layers with a unit certificate 4640895, configurations 6489510, exceptional entries 10, max n_c 28, max bits of R 93 FAIL exit 1
+== one interval twice
+p=5, [1000000,10000000): intervals 10, primes 651448, layers below the old bound 13941307, layers with a unit certificate 5787195, configurations 8154112, exceptional entries 12, max n_c 28, max bits of R 93 FAIL exit 1
+== one FAIL
+p=5, [1000000,10000000): intervals 9, primes 586081, layers below the old bound 12535856, layers with a unit certificate 5214045, configurations 7321811, exceptional entries 11, max n_c 28, max bits of R 93 FAIL exit 1
+== wrong p in one row
+p=5, [1000000,10000000): intervals 9, primes 586081, layers below the old bound 12535856, layers with a unit certificate 5214045, configurations 7321811, exceptional entries 11, max n_c 28, max bits of R 93 FAIL exit 1
+== wrong hi
+p=5, [1000000,11000000): intervals 9, primes 586081, layers below the old bound 12535856, layers with a unit certificate 5214045, configurations 7321811, exceptional entries 11, max n_c 28, max bits of R 93 FAIL exit 1
+== wrong lo
+p=5, [500000,10000000): intervals 9, primes 586081, layers below the old bound 12535856, layers with a unit certificate 5214045, configurations 7321811, exceptional entries 11, max n_c 28, max bits of R 93 FAIL exit 1
+== no file
+p=5, [1000000,10000000): intervals 0, primes 0, layers below the old bound 0, layers with a unit certificate 0, configurations 0, exceptional entries 0, max n_c 0, max bits of R 0 FAIL exit 1
+== truncated row
+p=5, [1000000,10000000): intervals 8, primes 520714, layers below the old bound 11130405, layers with a unit certificate 4640895, configurations 6489510, exceptional entries 10, max n_c 28, max bits of R 93 FAIL exit 1
+== garbage number
+exit 1 ; last line: ValueError: invalid literal for int() with base 10: 'x'
+== counts edited (primes 65367 -> 1), intervals unchanged
+p=5, [1000000,10000000): intervals 9, primes 520715, layers below the old bound 12535856, layers with a unit certificate 5214045, configurations 7321811, exceptional entries 11, max n_c 28, max bits of R 93 PASS exit 0
+== overlapping rows hidden by a backward row
+p=5, [1000000,10000000): intervals 3, primes 3, layers below the old bound 3, layers with a unit certificate 3, configurations 3, exceptional entries 0, max n_c 9, max bits of R 60 FAIL exit 1

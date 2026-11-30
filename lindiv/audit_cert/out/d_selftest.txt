@@ -1,0 +1,11 @@
+ell=3 s=1 f=4: Theorem 1' test: (True, 1)
+ell=7 s=2 f=4: Theorem 1' test: (True, 1)
+ell=11 s=1 f=1: Theorem 1' test: (True, 6)
+ell=13 s=1 f=4: Theorem 1' test: (True, 1)
+ell=19 s=1 f=2: Theorem 1' test: (True, 1)
+ell=31 s=1 f=1: Theorem 1' test: (True, 3)
+ell=43 s=2 f=4: Theorem 1' test: (True, 1)
+ell=101 s=2 f=1: Theorem 1' test: (True, 3)
+ell=251 s=3 f=1: Theorem 1' test: (True, 8)
+ell=443 s=4 f=4: Theorem 1' test: (True, 1)
+selftest: 399 comparisons with the definition / Lemma D / V = 2W, mismatches 0

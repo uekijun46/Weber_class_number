@@ -1,0 +1,2 @@
+mode resid+plain file tmp/head400.txt part 0/1: lines 400, layers 3334 (of them exceptional n:R' 0), FAILED 0, disagreements between the methods used 0, lines by s [(1, 324), (2, 62), (3, 13), (4, 1)], resid: factors that needed m > 0: 0, time 3 s
+mode resid+bsgs file tmp/head400.txt part 0/1: lines 400, layers 3334 (of them exceptional n:R' 0), FAILED 0, disagreements between the methods used 0, lines by s [(1, 324), (2, 62), (3, 13), (4, 1)], resid: factors that needed m > 0: 0, time 4 s

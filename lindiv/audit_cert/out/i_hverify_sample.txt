@@ -1,0 +1,2 @@
+p=5 select=rand:6000:31415926 part=None files=['../audit_cert/tmp/view_s6.txt']
+lines checked: 6000 (ell from 1000691 to 9998903); layers checked: 53160; method counts (layers): {'gcd': 2942, 'shift': 50218}; FAILED layers: 0; layers that needed a conjugate zeta: 0; shift form: layers where k=0 failed: 0, largest k: 0; disagreements between the two methods: n/a; time 56s

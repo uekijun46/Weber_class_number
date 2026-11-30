@@ -1,12 +1,16 @@
 name: lindiv-certificates
 # Certificates for "ell does not divide h(k_{p^n}) for every n" (p = 5 or 7) for all odd primes ell != p in [lo, hi),
-# with the smaller threshold n_c(ell) of lindiv/README_cauchy.md.  Every job handles one interval of length `block`:
-#   cert_gen.py   writes one line per prime (unit certificate for n < n_c, configurations for n_c <= n < n_old);
-#   cert_check.py checks every line (parameters, primality proofs of R, every configuration from the definition, no prime
-#                 missing) and recomputes the unit condition for some random lines with the generator's implementation;
-#   audit_p7/h_verify.py (written by an independent audit, imports nothing of the generator) recomputes the unit condition
-#                 for `sample` random lines per job (lines with s <= 8 only; larger s takes too long here).
-# The last job checks that the intervals tile [lo, hi) and adds the counts.  A run is successful only if every job passes.
+# with the smaller threshold n_c(ell) of lindiv/README_cauchy.md (section 7).  Every job handles one interval:
+#   cert_gen.py    one line per prime (unit certificate for n < n_c, configurations for n_c <= n < n_old);
+#   p = 5 only:    the hypothesis of Theorem 1 (ell - 1 > 5^s (5^s - 1)) fails for some primes; for these Theorem 1' is
+#                  checked by small_ell.py and, independently, by audit_cert/d_thm1p.py; the two lists must agree;
+#   cert_check.py  every line: parameters, primality proofs of R, every configuration from the definition, no prime
+#                  missing, Theorem 1' confirmed where needed.  It does NOT recompute the unit condition;
+#   audit_p7/h_verify.py (written by an independent audit, imports nothing of the generator) recomputes the unit
+#                  condition for EVERY line with p^s <= dmax, with the same zeta as the generator.  The lines with
+#                  p^s > dmax are listed in unverified_*.txt and are not recomputed here.
+# The summary of an interval is written only after all of this has passed.  The last job checks that the summaries
+# tile [lo, hi), adds the counts, and fails if any job failed.
 # Manual start only.  Public repository: no cost.  Nothing is committed; certificates and summaries are artifacts.
 # The generation is deterministic: the same commit gives the same files (sha256 in the summaries).
 on:
@@ -16,7 +20,7 @@ on:
       lo: {description: 'lower end of the range of ell', default: '10000000'}
       hi: {description: 'upper end of the range of ell (exclusive)', default: '100000000'}
       block: {description: 'length of the interval of one job', default: '2000000'}
-      sample: {description: 'lines per job recomputed by the independent verifier', default: '2000'}
+      dmax: {description: 'lines with p^s <= dmax are recomputed by the independent verifier', default: '400000'}
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -55,7 +59,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install python-flint==0.9.0 gmpy2==2.3.2 sympy==1.14.0
+      - run: pip install python-flint==0.9.0 gmpy2==2.3.2 sympy==1.14.0 numpy
       - name: Generate
         env:
           P: ${{ inputs.p }}
@@ -80,6 +84,27 @@ jobs:
           for pid in "${pids[@]}"; do wait "$pid"; done
           cat "${parts[@]}" > "ci/c${P}_${a}_${b}.txt"
           rm "${parts[@]}"
+          sha256sum "ci/c${P}_${a}_${b}.txt" | tee "ci/sha256_${a}.txt"
+      - name: Theorem 1' (p = 5 only), two implementations
+        env:
+          P: ${{ inputs.p }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd lindiv
+          : > "ci/small_${A}.txt"
+          if [ "$P" = 5 ]; then
+            python3 small_ell.py "$A" "$B" > "ci/small_${A}.txt" &
+            p1=$!
+            (cd audit_cert && python3 d_thm1p.py run 0 1 "../ci/c${P}_${A}_${B}.txt") > "ci/thm1p_${A}.txt" &
+            p2=$!
+            wait "$p1"; wait "$p2"
+            grep -v '^#' "ci/small_${A}.txt" | awk '{print $1, $2, $3, $4}' | sort -n > ci/t1.txt || true
+            grep -v '^#' "ci/thm1p_${A}.txt" | awk '{print $1, $2, $3, $4}' | sort -n > ci/t2.txt || true
+            cmp ci/t1.txt ci/t2.txt
+            if grep -v '^#' "ci/small_${A}.txt" | grep -qv ' ok '; then echo "Theorem 1' fails for some prime"; exit 1; fi
+            echo "Theorem 1': $(wc -l < ci/t1.txt) primes, both implementations agree, all ok" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Check every line
         env:
           P: ${{ inputs.p }}
@@ -88,23 +113,43 @@ jobs:
           set -euo pipefail
           cd lindiv
           f="ci/c${P}_${A}_${B}.txt"
-          sha256sum "$f" | tee "ci/sha256_${A}.txt"
           gzip -9 "$f"
-          python3 cert_check.py "$P" "$A" "$B" "$f.gz" --units 300 --view ci/view.txt --summary "ci/summary_${A}.txt" | tee "ci/check_${A}.txt"
+          python3 cert_check.py "$P" "$A" "$B" "$f.gz" --small "ci/small_${A}.txt" --view ci/view.txt --summary ci/pre_summary.txt | tee "ci/check_${A}.txt"
           tail -4 "ci/check_${A}.txt" >> "$GITHUB_STEP_SUMMARY"
-      - name: Independent verifier on a sample
+      - name: Independent verifier (unit condition, every line with p^s <= dmax)
         env:
           P: ${{ inputs.p }}
-          SAMPLE: ${{ inputs.sample }}
-          I: ${{ matrix.i }}
+          DMAX: ${{ inputs.dmax }}
         shell: bash
         run: |
           set -euo pipefail
           cd lindiv
-          awk '$2 <= 8' ci/view.txt > ci/view8.txt
-          (cd audit_p7 && python3 h_verify.py "$P" "rand:${SAMPLE}:$((20261130 + I))" ../ci/view8.txt) 2> /dev/null | tee "ci/verify_${A}.txt"
-          grep -q "FAILED layers: 0;" "ci/verify_${A}.txt"
-          tail -2 "ci/verify_${A}.txt" >> "$GITHUB_STEP_SUMMARY"
+          awk -v p="$P" -v m="$DMAX" 'p^$2 <= m' ci/view.txt > ci/view_v.txt
+          awk -v p="$P" -v m="$DMAX" 'p^$2 > m {print $1, $2, $3, $4}' ci/view.txt > "ci/unverified_${A}.txt"
+          n=$(wc -l < ci/view_v.txt)
+          nc=$(nproc); pids=()
+          if [ "$n" -gt 0 ]; then
+            for k in $(seq 0 $((nc - 1))); do
+              (cd audit_p7 && python3 h_verify.py "$P" "lt:$B" ../ci/view_v.txt "part:$k:$nc") > "ci/verify_part_$k.txt" 2> "ci/verify_err_$k.txt" & pids+=($!)
+            done
+            for pid in "${pids[@]}"; do wait "$pid"; done
+            cat ci/verify_part_*.txt > "ci/verify_${A}.txt"
+          else
+            : > "ci/verify_${A}.txt"
+          fi
+          N="$n" python3 - "ci/verify_${A}.txt" <<'EOF' | tee -a "$GITHUB_STEP_SUMMARY"
+          import os, re, sys
+          want = int(os.environ["N"]); lines = layers = 0; bad = 0
+          for ln in open(sys.argv[1]):
+              m = re.search(r"lines checked: (\d+) .*layers checked: (\d+);.*FAILED layers: (\d+); layers that needed a conjugate zeta: (\d+);", ln)
+              if m:
+                  lines += int(m.group(1)); layers += int(m.group(2)); bad += int(m.group(3)) + int(m.group(4))
+          print(f"independent verifier: lines {lines} of {want}, layers {layers}, failed or needing another zeta: {bad}")
+          if lines != want or bad:
+              sys.exit(1)
+          EOF
+          echo "lines not recomputed (p^s > dmax): $(wc -l < "ci/unverified_${A}.txt")" | tee -a "$GITHUB_STEP_SUMMARY"
+          mv ci/pre_summary.txt "ci/summary_${A}.txt"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -121,6 +166,9 @@ jobs:
             lindiv/ci/check_*.txt
             lindiv/ci/verify_*.txt
             lindiv/ci/sha256_*.txt
+            lindiv/ci/small_*.txt
+            lindiv/ci/thm1p_*.txt
+            lindiv/ci/unverified_*.txt
           if-no-files-found: ignore
   collect:
     needs: generate
@@ -140,14 +188,21 @@ jobs:
           P: ${{ inputs.p }}
           LO: ${{ inputs.lo }}
           HI: ${{ inputs.hi }}
+          RESULT: ${{ needs.generate.result }}
         shell: bash
         run: |
           set -euo pipefail
-          shopt -s nullglob
-          cat incoming/sha256_*.txt | sort -t_ -k2 -n > incoming/sha256_all.txt || true
-          cat incoming/verify_*.txt > incoming/verify_all.txt || true
-          python3 lindiv/cert_collect.py "$P" "$LO" "$HI" incoming/summary_*.txt | tee incoming/total.txt
+          mkdir -p incoming
+          find incoming -name 'sha256_*.txt' -exec cat {} + | sort -t_ -k2 -n > incoming/all_sha256.txt
+          find incoming -name 'unverified_*.txt' -exec cat {} + | sort -n > incoming/all_unverified.txt
+          find incoming -name 'small_*.txt' -exec cat {} + | grep -v '^#' | sort -n > incoming/all_small.txt || true
+          st=0
+          python3 lindiv/cert_collect.py "$P" "$LO" "$HI" $(find incoming -name 'summary_*.txt' | sort) | tee incoming/total.txt || st=1
+          echo "lines whose unit condition was not recomputed by the independent verifier: $(wc -l < incoming/all_unverified.txt)" | tee -a incoming/total.txt
+          echo "result of the jobs: $RESULT" | tee -a incoming/total.txt
+          if [ "$RESULT" != success ] || [ "$st" != 0 ]; then echo "RUN FAILED" | tee -a incoming/total.txt; st=1; else echo "RUN PASSED" | tee -a incoming/total.txt; fi
           cat incoming/total.txt >> "$GITHUB_STEP_SUMMARY"
+          exit "$st"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

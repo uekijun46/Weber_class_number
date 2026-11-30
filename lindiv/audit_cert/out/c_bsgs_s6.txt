@@ -1,0 +1,1 @@
+mode bsgs file tmp/sel_s6.txt part 0/1: lines 20, layers 400 (of them exceptional n:R' 0), FAILED 0, disagreements between the methods used 0, lines by s [(6, 20)], resid: factors that needed m > 0: 0, time 226 s
