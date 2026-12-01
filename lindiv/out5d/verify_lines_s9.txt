@@ -1,0 +1,12 @@
+ell = 10045807: lines 1, layers 27, failed or needing another zeta: 0
+ell = 23437499: lines 1, layers 29, failed or needing another zeta: 0
+ell = 35156249: lines 1, layers 28, failed or needing another zeta: 0
+ell = 49108307: lines 1, layers 28, failed or needing another zeta: 0
+ell = 50781251: lines 1, layers 28, failed or needing another zeta: 0
+ell = 54687499: lines 1, layers 28, failed or needing another zeta: 0
+ell = 62500001: lines 1, layers 28, failed or needing another zeta: 0
+ell = 72545807: lines 1, layers 28, failed or needing another zeta: 0
+ell = 74218751: lines 1, layers 28, failed or needing another zeta: 0
+ell = 78124999: lines 1, layers 30, failed or needing another zeta: 0
+ell = 80358307: lines 1, layers 28, failed or needing another zeta: 0
+ell = 89843749: lines 1, layers 28, failed or needing another zeta: 0
