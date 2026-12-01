@@ -22,7 +22,7 @@ on:
       lo: {description: 'lower end of the range of ell', default: '10000000'}
       hi: {description: 'upper end of the range of ell (exclusive)', default: '100000000'}
       block: {description: 'length of the interval of one job', default: '2000000'}
-      dmax: {description: 'lines with p^s <= dmax are recomputed by the independent verifier', default: '400000'}
+      dmax: {description: 'lines with p^s <= dmax are recomputed by the independent verifier', default: '1000000'}
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -76,6 +76,7 @@ jobs:
           a=$((LO + I * BLOCK)); b=$((a + BLOCK)); if [ "$b" -gt "$HI" ]; then b=$HI; fi
           echo "A=$a" >> "$GITHUB_ENV"; echo "B=$b" >> "$GITHUB_ENV"
           nc=$(nproc); step=$(( (b - a + nc - 1) / nc ))
+          export LINDIV_PROCS=$nc      # layers with very many conjugates are computed by this many processes (units_big.py)
           pids=(); parts=()
           for k in $(seq 0 $((nc - 1))); do
             x=$((a + k * step)); y=$((x + step)); if [ "$y" -gt "$b" ]; then y=$b; fi

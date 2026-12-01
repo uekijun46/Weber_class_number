@@ -121,6 +121,74 @@ def test(ell, pu, ps, ks, steps, d, rho0):
     return K if 1 in seen.values() else 0
 
 
+def test_exact(ell, pu, ps, pN, ks, d, rho0):
+    """conditions 1-4 of Proposition C for (d, rho0, K = 2 * columns), from the rows themselves; returns K or 0.
+    Unlike test(), nothing is asked of a kind that has no term in the rows."""
+    if d % ell == 0:
+        return 0
+    flat = []
+    for eta, einv, b0, offs in ks:
+        st = einv * d % pN
+        if st > pN // 2:
+            st -= pN
+        for off in offs:
+            flat.append((eta, einv, b0, off, st))
+
+    def row(t):
+        rho = rho0 + t * d
+        out = []
+        for eta, einv, b0, off, st in flat:
+            L = []
+            i = einv * (rho - off) % pu
+            while i < ell:
+                L.append((i - t * st, ((off + eta * i) % pN // pu) % ps))
+                i += pu
+            out.append(L)
+        return out
+
+    if not 0 <= rho0 < pu:
+        return 0
+    base = row(0)
+    cols = sum(len(L) for L in base)
+    K = 2 * cols
+    if cols < 1 or K > ell or rho0 + (K - 1) * d >= pu:
+        return 0
+    seen = {}
+    for (eta, einv, b0, off, st), L in zip(flat, base):
+        if L and st % ell == 0:
+            return 0
+        for i, m in L:
+            y = -(b0 + ps * i) * pow(ps * st, -1, ell) % ell
+            seen[y] = seen.get(y, 0) + 1
+    if 1 not in seen.values():
+        return 0
+    for t in range(1, K):
+        if row(t) != base:
+            return 0
+    return K
+
+
+SEARCH = 2      # 1: the search of the first version (certificates for ell < 10^8 were made with it); 2: also find_sparse
+
+
+def find_sparse(ell, pu, ps, pN, ks, x, tries=40):
+    """rows rho0, rho0 + 1, ... (d = 1) through a term of a kind with eta = 1, when p^u > ell.  Then most rows have at
+    most one term, and a row with exactly one term gives a configuration with K = 2 if the next row has the shifted
+    term and nothing else (audit_cert_p7, B3).  Tested with test_exact."""
+    if pu <= ell or ell < 8:
+        return None
+    eta, einv, b0, offs = ks[0]
+    if eta != 1:
+        raise RuntimeError("the first representative must be 1")
+    for it in range(tries):
+        x = (x * 6364136223846793005 + 1442695040888963407) & MASK
+        rho0 = (offs[it % len(offs)] + (x >> 20) % (ell - 4)) % pu
+        K = test_exact(ell, pu, ps, pN, ks, 1, rho0)
+        if K:
+            return (1, rho0, K)
+    return None
+
+
 def find(p, ell, n, s, tries=24):
     u = n + 1 - 2 * s
     if u < 1:
@@ -153,6 +221,8 @@ def find(p, ell, n, s, tries=24):
             K = test(ell, pu, ps, ks, steps, d, rho0)
             if K:
                 return (d, rho0, K)
+    if SEARCH >= 2:
+        return find_sparse(ell, pu, ps, pN, ks, x)
     return None
 
 

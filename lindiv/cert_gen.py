@@ -11,15 +11,26 @@
          R is a prime = 1 mod 2*ell*p^nc for which the test of units3.py holds for all these layers, except the
          layers listed as n:R', for which it holds with the prime R'.
 Both searches are deterministic, so a file can be regenerated bit for bit.  Check with cert_check.py.
-usage: cert_gen.py p lo hi [residue modulus]
+The configurations depend on the version of the search in cfg_find.py: "--search 1" gives the search with which the
+files for ell < 10^8 were made (their SHA-256 values are recorded for that version); the default is version 2,
+which finds more configurations when p^s > ell (and can give a smaller nc for a few other primes).
+Layers with at least units3.BIG_D conjugates are computed by units_big.py, with LINDIV_PROCS processes; this does
+not change the output.
+usage: cert_gen.py p lo hi [residue modulus] [--search 1|2]
 """
 import sys
 from sympy import primerange
 from cfg_find import configurations
 from units3 import certify, line
 
-p, lo, hi = (int(x) for x in sys.argv[1:4])
-res, mod = (int(sys.argv[4]), int(sys.argv[5])) if len(sys.argv) > 5 else (0, 1)
+import cfg_find
+argv = sys.argv[1:]
+if "--search" in argv:
+    i = argv.index("--search"); cfg_find.SEARCH = int(argv[i + 1]); del argv[i:i + 2]
+    if cfg_find.SEARCH not in (1, 2):
+        raise SystemExit("--search 1 or 2")
+p, lo, hi = (int(x) for x in argv[0:3])
+res, mod = (int(argv[3]), int(argv[4])) if len(argv) > 4 else (0, 1)
 if p not in (5, 7):
     raise SystemExit("p must be 5 or 7")
 for idx, ell in enumerate(primerange(max(lo, 3), hi)):

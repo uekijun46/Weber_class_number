@@ -179,6 +179,9 @@ def layer_ok_gcd(p, R, ell, s, n, z_top, e_top, dl):
     return nmod_poly(dv, ell).gcd(phi_poly(p, r, ell)).degree() == 0
 
 
+BIG_D = 50000        # layers with at least this many conjugates are computed by units_big.py (same decision)
+
+
 class Dlog2:
     """discrete logarithm in the subgroup of order ell of F_R^*: baby steps and giant steps with a table of about
     sqrt(ell * ndlogs) entries (at most ell and at most CAP, to bound the memory: about 100 bytes per entry).
@@ -224,6 +227,7 @@ def certify(p, ell, maxR=80, top=None):
     cof = None if use_gcd else {r: cofactors(p, r, ell) for r in range(1, min(s, top - 1) + 1)}
     todo = list(range(1, top))
     used = {}
+    big_field = None
     step = 2 * ell * p ** top
     k = 0; tried = 0
     while todo:
@@ -246,7 +250,17 @@ def certify(p, ell, maxR=80, top=None):
         if use_gcd:
             dl = Dlog2(R, ell, sum(p ** min(n, s) for n in todo))
         for n in todo:
-            if (layer_ok_gcd(p, R, ell, s, n, z, top, dl) if use_gcd else layer_ok(p, R, ell, s, n, z, top, cof)):
+            if use_gcd and p ** min(n, s) >= BIG_D:
+                # same decision as layer_ok_gcd, computed faster (units_big.py)
+                import units_big
+                if big_field is None:
+                    big_field = units_big.Field(p, ell)
+                ok = units_big.layer_ok_big(p, R, ell, s, n, z, top, dl, big_field)
+            elif use_gcd:
+                ok = layer_ok_gcd(p, R, ell, s, n, z, top, dl)
+            else:
+                ok = layer_ok(p, R, ell, s, n, z, top, cof)
+            if ok:
                 used[n] = int(R)
             else:
                 rest.append(n)
