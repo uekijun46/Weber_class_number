@@ -1,0 +1,2 @@
+p=7 select=lt:10000000 part=None files=['/tmp/view7_one.txt']
+lines checked: 1 (ell from 3294173 to 3294173); layers checked: 21; method counts (layers): {'gcd': 21, 'shift': 0}; FAILED layers: 0; layers that needed a conjugate zeta: 0; shift form: layers where k=0 failed: 0, largest k: 0; disagreements between the two methods: n/a; time 538s

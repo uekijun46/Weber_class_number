@@ -15,3 +15,7 @@ lindiv/out5c/c_*.txt
 lindiv/out5c/*.log
 lindiv/ci/
 lindiv/audit_cert/tmp/
+lindiv/out7c/c_*.txt
+lindiv/out7c/part_*.txt
+lindiv/out7c/*.log
+lindiv/audit_cert_p7/tmp/

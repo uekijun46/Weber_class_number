@@ -1,0 +1,1 @@
+part 2: 490 synthetic vectors, disagreements 0, planted common factor 163, of them rejected 163, rejected in all 188

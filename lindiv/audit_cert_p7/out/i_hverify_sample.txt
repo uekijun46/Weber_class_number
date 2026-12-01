@@ -1,0 +1,3 @@
+p=7 select=lt:10000000 part=None files=['../audit_cert_p7/tmp/view_sample.txt']
+lines checked: 900 (ell from 1001797 to 9998203); layers checked: 7348; method counts (layers): {'gcd': 216, 'shift': 7132}; FAILED layers: 0; layers that needed a conjugate zeta: 0; shift form: layers where k=0 failed: 0, largest k: 0; disagreements between the two methods: n/a; time 12s
+mode auto file tmp/orig_sample.txt part 0/1 s in [1,99]: lines 900, layers 7348 (of them exceptional n:R' 0), FAILED 0, disagreements (between methods, or fast vs plain) 0, lines by s [(1, 775), (2, 108), (3, 13), (4, 4)], layers by s [(1, 6055), (2, 1077), (3, 157), (4, 59)], resid: factors that needed m > 0: 0, time 7 s

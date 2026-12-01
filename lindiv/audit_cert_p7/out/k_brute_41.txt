@@ -1,0 +1,1 @@
+brute 3376853 41 8 1 563564 2 -> None ; fast -> None

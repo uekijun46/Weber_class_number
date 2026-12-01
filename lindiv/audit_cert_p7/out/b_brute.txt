@@ -1,0 +1,15 @@
+brute 1000313 8 1 1265 673361 26 -> None ; fast -> None
+brute 1000609 18 1 5 54454899091237 2 -> None ; fast -> None
+brute 1003879 16 1 3 364848010477 2 -> None ; fast -> None
+brute 1005827 15 1 5 803506 2 -> None ; fast -> None
+brute 1006361 22 3 1272 51925989768743 2 -> None ; fast -> None
+brute 1008419 19 5 78682 314994 2 -> None ; fast -> None
+brute 1009993 18 1 5 945510 2 -> None ; fast -> None
+brute 1013503 13 1 5 4003263655 2 -> None ; fast -> None
+brute 1015549 10 1 2 544512 2 -> None ; fast -> None
+brute 1015753 15 1 5 23334 2 -> None ; fast -> None
+brute 1016599 14 1 5 446352 2 -> None ; fast -> None
+brute 1019927 10 1 27 7665612 2 -> None ; fast -> None
+brute 3294173 22 7 661791 1895800 2 -> None ; fast -> None
+brute 3294173 38 7 308243936494560638027 533831720535225885414 2 -> None ; fast -> None
+brute 3955429 8 1 1265 148824 120 -> None ; fast -> None

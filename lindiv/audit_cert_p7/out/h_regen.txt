@@ -1,0 +1,18 @@
+[1067301,1067601): exit 0, lines 24, max s 2, identical
+[1250945,1251245): exit 0, lines 18, max s 2, identical
+[2600502,2600802): exit 0, lines 17, max s 3, identical
+[3212918,3213218): exit 0, lines 20, max s 2, identical
+[6302659,6302959): exit 0, lines 21, max s 2, identical
+[6371989,6372289): exit 0, lines 16, max s 4, identical
+[9397267,9397567): exit 0, lines 22, max s 4, identical
+[9474120,9474420): exit 0, lines 16, max s 4, identical
+[1474600,1474700): exit 0, lines 4, max s 2, identical
+[1990900,1990960): exit 0, lines 5, max s 1, identical
+[1189200,1189260): exit 0, lines 3, max s 2, identical
+[3523560,3523600): exit 0, lines 3, max s 2, identical
+[8336340,8336380): exit 0, lines 2, max s 1, identical
+[1999900,2000000): exit 0, lines 4, max s 1, identical
+[2000000,2000100): exit 0, lines 6, max s 2, identical
+[1999900,2000100): exit 0, lines 10, max s 2, identical
+two halves joined = one run: identical
+lines regenerated 191 (the last three intervals overlap), intervals that differ 0

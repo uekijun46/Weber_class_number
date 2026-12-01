@@ -11,6 +11,8 @@ name: lindiv-certificates
 #                  p^s > dmax are listed in unverified_*.txt and are not recomputed here.
 # The summary of an interval is written only after all of this has passed.  The last job checks that the summaries
 # tile [lo, hi), adds the counts, and fails if any job failed.
+# A passing run therefore does NOT mean that the unit condition of every line was recomputed: see all_unverified.txt
+# (lindiv_lines.yml recomputes single lines of a finished run).
 # Manual start only.  Public repository: no cost.  Nothing is committed; certificates and summaries are artifacts.
 # The generation is deterministic: the same commit gives the same files (sha256 in the summaries).
 on:
@@ -200,7 +202,7 @@ jobs:
           python3 lindiv/cert_collect.py "$P" "$LO" "$HI" $(find incoming -name 'summary_*.txt' | sort) | tee incoming/total.txt || st=1
           echo "lines whose unit condition was not recomputed by the independent verifier: $(wc -l < incoming/all_unverified.txt)" | tee -a incoming/total.txt
           echo "result of the jobs: $RESULT" | tee -a incoming/total.txt
-          if [ "$RESULT" != success ] || [ "$st" != 0 ]; then echo "RUN FAILED" | tee -a incoming/total.txt; st=1; else echo "RUN PASSED" | tee -a incoming/total.txt; fi
+          if [ "$RESULT" != success ] || [ "$st" != 0 ]; then echo "RUN FAILED" | tee -a incoming/total.txt; st=1; else echo "RUN PASSED (unit condition not recomputed for $(wc -l < incoming/all_unverified.txt) lines, listed in all_unverified.txt)" | tee -a incoming/total.txt; fi
           cat incoming/total.txt >> "$GITHUB_STEP_SUMMARY"
           exit "$st"
       - uses: actions/upload-artifact@v4

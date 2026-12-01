@@ -1,0 +1,2 @@
+250 lines of ../out7c/c_4000000_5000000.txt: 64281 triples, accepted by both 38305, rejected 25976, disagreements 0
+reasons (b_propc): [('1: K or d', 8944), ('1: rows', 1299), ('2: rows differ', 5339), ('3: K < 2c', 10394)]

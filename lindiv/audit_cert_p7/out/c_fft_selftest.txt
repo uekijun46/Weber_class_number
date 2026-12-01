@@ -1,0 +1,1 @@
+c_fft7 self-test: 236 vectors, problems 0, planted common factor 118, of them rejected 118 (number of zeros = degree of the FLINT gcd in every case)

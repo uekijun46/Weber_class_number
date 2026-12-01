@@ -1,0 +1,20 @@
+# ell s f nold: 3376853 8 3 42
+# n d rho0 K : b_propc.check / cfg_check.check_cfg (None = all conditions hold)
+41 1 563564 2 : None / None
+40 1 2387414 2 : None / None
+39 1 3364943 2 : None / None
+38 1 3203502 2 : None / None
+37 1 264689 2 : None / None
+36 1 1069837 2 : None / None
+35 1 494586 2 : None / None
+34 1 2078005 2 : None / None
+33 1 3191707 2 : None / None
+32 1 1885302 2 : None / None
+31 1 1980740 2 : None / None
+30 1 2732979 2 : None / None
+29 1 1592221 2 : None / None
+28 1 3308145 2 : None / None
+27 1 880614 2 : None / None
+26 1 393675 2 : None / None
+25 1 118897 2 : None / None
+24 1 1815156 2 : None / None

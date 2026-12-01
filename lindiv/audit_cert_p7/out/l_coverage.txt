@@ -1,0 +1,12 @@
+result files read: 28; FAILED layers 0; disagreements 0; exceptional layers n:R' among the layers 21; residue form: factors that needed m > 0: 2
+s | lines in the certificates | unit layers | lines recomputed | layers recomputed
+1 | 502405 | 3926656 | 502405 | 3926656
+2 | 71697 | 715205 | 71697 | 715205
+3 | 10284 | 127218 | 10284 | 127218
+4 | 1472 | 21693 | 1472 | 21693
+5 | 182 | 3073 | 182 | 3073
+6 | 32 | 611 | 32 | 611
+7 | 8 | 173 | 8 | 173
+8 | 1 | 41 | 0 | 0
+total | 586081 | 4794670 | 586080 | 4794629
+s = 8 (ell = 3376853), run stopped by the auditor: layers with verdict True: n = 1..23 (23 layers), verdict False: 0

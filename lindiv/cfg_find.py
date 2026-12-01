@@ -9,7 +9,10 @@ Here the rigidity of the rows (condition 2) is tested in closed form, one compar
   and ends on the other side, i.e. (st > 0)  i0 < p^u - W and (i0 - ell) mod p^u < p^u - W,
                                (st < 0)  i0 >= W      and (i0 - ell) mod p^u >= W.
 (The powers of theta' do not change along the rows: e moves by d and rho0 + t d < p^u.)
-This test is sufficient for condition 2 (it is slightly stronger when |st| > ell).  Nothing is trusted from here:
+This test is sufficient for condition 2, and it is stronger than condition 2: find() asks (K-1)|st| < p^u for
+every kind, also for the kinds without a term in the rows.  When p^s > ell this excludes configurations that exist
+(audit_cert_p7: for p = 7, ell = 3376853, s = 8 the search finds nothing, but (d, rho0, K) = (1, rho0, 2) works for
+n = 24, ..., 41).  So "no configuration found" only means that n_c is larger than necessary.  Nothing is trusted from here:
 every configuration written is checked again from the definition by cfg_check.py / cert_check.py.
 
 The search is deterministic (own linear congruential generator, seed from (p, ell, n)), so that a file can be

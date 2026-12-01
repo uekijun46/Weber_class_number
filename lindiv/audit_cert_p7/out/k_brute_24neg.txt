@@ -1,0 +1,1 @@
+brute 3376853 24 8 1 1815157 2 -> 2 ; fast -> 2: rows differ

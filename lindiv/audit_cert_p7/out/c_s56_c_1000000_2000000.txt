@@ -1,0 +1,1 @@
+mode auto file ../out7c/c_1000000_2000000.txt part 0/1 s in [5,6]: lines 39, layers 648 (of them exceptional n:R' 2), FAILED 0, disagreements (between methods, or fast vs plain) 0, lines by s [(5, 36), (6, 3)], layers by s [(5, 591), (6, 57)], resid: factors that needed m > 0: 0, time 163 s
