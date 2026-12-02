@@ -1,0 +1,1 @@
+part 0/2: lines 173323, configurations 2369873, FAILED 0, sum of K 18768884, largest s with a configuration 7, largest n 41, configurations by s [(1, 2018546), (2, 299484), (3, 43738), (4, 6920), (5, 1097), (6, 52), (7, 36)], time 312 s

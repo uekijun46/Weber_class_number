@@ -43,6 +43,8 @@ class Field:
             if any(len(c) != f + 1 for c in fac):
                 raise RuntimeError("factors of Phi_p")
             self.g = fac[0]                       # monic, degree f
+            if self.g[f] != 1:
+                raise RuntimeError("the factor is not monic")
             # y^(f+k) mod g, k = 0..f-2
             red = []
             cur = [(-c) % ell for c in self.g[:f]]
@@ -51,6 +53,10 @@ class Field:
                 top = cur[f - 1]
                 cur = [((cur[i - 1] if i else 0) - top * self.g[i]) % ell for i in range(f)]
             self.red = red
+            # g divides Phi_p: in F_ell[y]/(g) the class of y satisfies y^p = 1 and y != 1 (p is prime)
+            y = [0, 1] + [0] * (f - 2)
+            if self.spow(y, p) != [1] + [0] * (f - 1):
+                raise RuntimeError("g does not divide Phi_p")
 
     # scalars as python lists (for setting up)
     def smul(self, a, b):
@@ -92,7 +98,11 @@ class Field:
             a = [c] if f == 1 else [c, 1] + [0] * (f - 2)
             b = self.spow(a, q)
             if self.spow(b, p ** (s - 1)) != one:
-                return self.spow(b, p ** (s - r))
+                w = self.spow(b, p ** (s - r))
+                # w has order exactly p^r
+                if self.spow(w, p ** r) != one or (r >= 1 and self.spow(w, p ** (r - 1)) == one):
+                    raise RuntimeError("order of the root of unity")
+                return w
             c += 1
 
     # arrays
@@ -135,6 +145,8 @@ def coprime_to_phi(dv, p, r, ell, F=None):
     d = np.asarray(dv, dtype=np.int64)
     if d.shape != (D,):
         raise ValueError("length of dv")
+    if D and (int(d.min()) < 0 or int(d.max()) >= ell):
+        raise ValueError("entries of dv must be in [0, ell)")
     omega = F.root(r)
     # two-level table of the powers of omega
     H = p ** ((r + 1) // 2)

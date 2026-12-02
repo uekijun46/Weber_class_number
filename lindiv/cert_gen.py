@@ -11,9 +11,10 @@
          R is a prime = 1 mod 2*ell*p^nc for which the test of units3.py holds for all these layers, except the
          layers listed as n:R', for which it holds with the prime R'.
 Both searches are deterministic, so a file can be regenerated bit for bit.  Check with cert_check.py.
-The configurations depend on the version of the search in cfg_find.py: "--search 1" gives the search with which the
-files for ell < 10^8 were made (their SHA-256 values are recorded for that version); the default is version 2,
-which finds more configurations when p^s > ell (and can give a smaller nc for a few other primes).
+The configurations depend on the version of the search in cfg_find.py.  "--search 1" gives the search with which the
+files of out5c, out5d (p = 5, 10^6 <= ell < 10^8) and out7c (p = 7, 10^6 <= ell < 10^7) were made; their SHA-256
+values are recorded for that version.  The default is version 2, which finds more configurations when p^s > ell
+(and gives a smaller nc for a few other primes); the files of out7d (p = 7, 10^7 <= ell < 10^8) were made with it.
 Layers with at least units3.BIG_D conjugates are computed by units_big.py, with LINDIV_PROCS processes; this does
 not change the output.
 usage: cert_gen.py p lo hi [residue modulus] [--search 1|2]

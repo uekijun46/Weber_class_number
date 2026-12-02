@@ -62,6 +62,8 @@ jobs:
           set -euo pipefail
           mkdir out
           for f in certs/c*.txt.gz; do zcat "$f" | awk -v l="$ELL" '$1 == l'; done > "out/line_${ELL}.txt"
+          # SHA-256 of the file that contains the line (to compare with the value recorded for the run)
+          for f in certs/c*.txt.gz; do if zcat "$f" | awk -v l="$ELL" '$1 == l {found = 1} END {exit !found}'; then echo "$(zcat "$f" | sha256sum | cut -d' ' -f1)  $(basename "$f" .gz)" | tee "out/file_sha256_${ELL}.txt"; fi; done
           if [ "$(wc -l < "out/line_${ELL}.txt")" != 1 ]; then echo "the prime does not occur exactly once in the certificates"; exit 1; fi
           sha256sum "out/line_${ELL}.txt"
           awk '{printf "%s %s %s %s", $1, $2, $3, $5; for (i = 6; i <= NF && $i != "|"; i++) printf " %s", $i; print ""}' "out/line_${ELL}.txt" > out/view.txt

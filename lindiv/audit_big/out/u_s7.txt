@@ -1,0 +1,1 @@
+file tmp/all.txt s in [7,7] part 0/1 layers 0 mod 1: lines 3, layers 66 (exceptional n:R' 0), FAILED 0, disagreements between FLINT gcd and values at the roots 0, decided by FLINT gcd 15, by values at the roots 54, lines by s [(7, 3)], layers by s [(7, 66)], time 692 s

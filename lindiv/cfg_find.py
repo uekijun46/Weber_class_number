@@ -168,7 +168,9 @@ def test_exact(ell, pu, ps, pN, ks, d, rho0):
     return K
 
 
-SEARCH = 2      # 1: the search of the first version (certificates for ell < 10^8 were made with it); 2: also find_sparse
+SEARCH = 2      # 1: the search of the first version; 2: also find_sparse.
+# Made with version 1: the certificates of out5c (p = 5, 10^6..10^7), out5d (p = 5, 10^7..10^8), out7c (p = 7, 10^6..10^7).
+# Made with version 2: out7d (p = 7, 10^7..10^8).
 
 
 def find_sparse(ell, pu, ps, pN, ks, x, tries=40):

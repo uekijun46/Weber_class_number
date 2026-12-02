@@ -1,0 +1,25 @@
+  ell=98669429 n=9 s=1 cfg=(5777,3273594,412): brute_np None, my_check None, check_cfg None
+  ell=98669429 n=9 s=1 cfg=(5777,3273595,412): brute_np 2, my_check 2, check_cfg rows not rigid
+  ell=98669429 n=9 s=1 cfg=(5777,3273594,414): brute_np None, my_check None, check_cfg None
+  ell=98669429 n=9 s=1 cfg=(5778,3273594,412): brute_np 2, my_check 2, check_cfg rows not rigid
+  ell=99037717 n=12 s=1 cfg=(3,72433208,4): brute_np None, my_check None, check_cfg None
+  ell=99037717 n=12 s=1 cfg=(3,72433209,4): brute_np None, my_check None, check_cfg None
+  ell=99037717 n=12 s=1 cfg=(3,72433208,6): brute_np None, my_check None, check_cfg None
+  ell=99037717 n=12 s=1 cfg=(4,72433208,4): brute_np None, my_check None, check_cfg None
+  ell=98663689 n=11 s=1 cfg=(268,69385936,10): brute_np None, my_check None, check_cfg None
+  ell=98663689 n=11 s=1 cfg=(268,69385937,10): brute_np None, my_check None, check_cfg None
+  ell=98663689 n=11 s=1 cfg=(268,69385936,12): brute_np None, my_check None, check_cfg None
+  ell=98663689 n=11 s=1 cfg=(269,69385936,10): brute_np 2, my_check 2, check_cfg rows not rigid
+  ell=98580551 n=12 s=2 cfg=(268,14891150,60): brute_np None, my_check None, check_cfg None
+  ell=98580551 n=12 s=2 cfg=(268,14891151,60): brute_np None, my_check None, check_cfg None
+  ell=98580551 n=12 s=2 cfg=(268,14891150,62): brute_np None, my_check None, check_cfg None
+  ell=98580551 n=12 s=2 cfg=(269,14891150,60): brute_np 2, my_check 2, check_cfg rows not rigid
+  ell=99443297 n=10 s=1 cfg=(268,34232161,54): brute_np None, my_check None, check_cfg None
+  ell=99443297 n=10 s=1 cfg=(268,34232162,54): brute_np 2, my_check 2, check_cfg K < 2 * columns
+  ell=99443297 n=10 s=1 cfg=(268,34232161,56): brute_np None, my_check None, check_cfg None
+  ell=99443297 n=10 s=1 cfg=(269,34232161,54): brute_np 2, my_check 2, check_cfg rows not rigid
+  ell=36132197 n=9 s=1 cfg=(1026,1717656,146): brute_np None, my_check None, check_cfg None
+  ell=36132197 n=9 s=1 cfg=(1026,1717657,146): brute_np 2, my_check 2, check_cfg K < 2 * columns
+  ell=36132197 n=9 s=1 cfg=(1026,1717656,148): brute_np 2, my_check 2, check_cfg rows not rigid
+  ell=36132197 n=9 s=1 cfg=(1027,1717656,146): brute_np 2, my_check 2, check_cfg rows not rigid
+  ell=99890873 n=10 s=1 cfg=(268,4029847,60): brute_np None, my_check None, check_cfg None

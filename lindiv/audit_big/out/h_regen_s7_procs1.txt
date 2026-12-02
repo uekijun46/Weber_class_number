@@ -1,0 +1,2 @@
+LINDIV_PROCS=1 [10623370,10623380): 1 lines, exit 0, identical, s values: 7:1 , 93 s
+LINDIV_PROCS=1: lines 1, intervals that differ: 0

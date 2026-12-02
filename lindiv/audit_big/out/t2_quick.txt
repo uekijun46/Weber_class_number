@@ -1,0 +1,14 @@
+  p=7 ell=19 s=3 f=6 top=9: layers 48, comparisons of d_j 240, layers failing the gcd condition 0, 3 s
+  p=7 ell=1373 s=3 f=1 top=9: layers 48, comparisons of d_j 240, layers failing the gcd condition 9, 4 s
+  p=7 ell=6173 s=3 f=2 top=9: layers 16, comparisons of d_j 80, layers failing the gcd condition 0, 5 s
+  p=7 ell=1733 s=3 f=3 top=9: layers 48, comparisons of d_j 240, layers failing the gcd condition 0, 8 s
+  p=7 ell=4801 s=4 f=2 top=11: layers 60, comparisons of d_j 300, layers failing the gcd condition 0, 14 s
+  p=7 ell=5849 s=4 f=3 top=11: layers 20, comparisons of d_j 100, layers failing the gcd condition 0, 16 s
+  p=7 ell=32261 s=5 f=6 top=13: layers 24, comparisons of d_j 120, layers failing the gcd condition 0, 32 s
+  p=5 ell=251 s=3 f=1 top=9: layers 48, comparisons of d_j 192, layers failing the gcd condition 13, 33 s
+  p=5 ell=499 s=3 f=2 top=9: layers 48, comparisons of d_j 192, layers failing the gcd condition 0, 34 s
+  p=5 ell=193 s=3 f=4 top=9: layers 48, comparisons of d_j 192, layers failing the gcd condition 0, 36 s
+  p=5 ell=443 s=4 f=4 top=11: layers 60, comparisons of d_j 240, layers failing the gcd condition 0, 39 s
+  p=5 ell=1249 s=4 f=2 top=11: layers 60, comparisons of d_j 240, layers failing the gcd condition 0, 42 s
+  p=5 ell=14557 s=6 f=4 top=15: layers 28, comparisons of d_j 112, layers failing the gcd condition 0, 55 s
+mode quick: layers 556, comparisons of the lists d_j 2488, layers failing the gcd condition (all implementations agree) 22, MISMATCHES 0, time 55 s

@@ -1,0 +1,3 @@
+(a) coprime_to_phi against gcd: 824 cases, mismatches so far 0
+(b) layers compared with units3: 72, mismatches so far 0
+OK

@@ -1,0 +1,1 @@
+mode auto file ../audit_big/tmp/all.txt part 0/2 s in [3,4]: lines 3493, layers 46636 (of them exceptional n:R' 0), FAILED 0, disagreements (between methods, or fast vs plain) 0, lines by s [(3, 3047), (4, 446)], layers by s [(3, 39781), (4, 6855)], resid: factors that needed m > 0: 0, time 1701 s

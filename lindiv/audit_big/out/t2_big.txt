@@ -1,0 +1,2 @@
+  p=7 ell=10623377 s=7 f=3 top=22: layers 4, comparisons of d_j 16, layers failing the gcd condition 0, 162 s
+mode big: layers 4, comparisons of the lists d_j 16, layers failing the gcd condition (all implementations agree) 0, MISMATCHES 0, time 162 s

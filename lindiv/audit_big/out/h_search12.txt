@@ -1,0 +1,2 @@
+SEARCH 1 ell=10623377: nc 23 first configuration (2758181, 190181334, 2)
+SEARCH 2 ell=10623377: nc 22 first configuration (1, 22877058, 2)

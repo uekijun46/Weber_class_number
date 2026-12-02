@@ -1,0 +1,27 @@
+MISMATCH decision 7 3 1 6 1 all but one class units_big True audit True flint True expected False
+MISMATCH decision 7 5 1 6 1 all but one class units_big True audit True flint True expected False
+MISMATCH decision 7 30000001 1 6 1 all but one class units_big True audit True flint True expected False
+MISMATCH decision 7 31 2 6 1 all but one class units_big True audit True flint True expected False
+MISMATCH decision 7 227 2 6 1 all but one class units_big True audit True flint True expected False
+MISMATCH decision 7 30000367 2 6 1 all but one class units_big True audit True flint True expected False
+MISMATCH decision 7 19 3 6 1 all but one class units_big True audit True flint True expected False
+MISMATCH decision 7 1697 3 6 1 all but one class units_big True audit True flint True expected False
+MISMATCH decision 7 30005279 3 6 1 all but one class units_big True audit True flint True expected False
+MISMATCH decision 7 3449 4 6 1 all but one class units_big True audit True flint True expected False
+MISMATCH decision 7 22963 4 6 1 all but one class units_big True audit True flint True expected False
+MISMATCH decision 7 30011147 4 6 1 all but one class units_big True audit True flint True expected False
+  p=7 done, 284 s
+MISMATCH decision 5 3 1 4 1 all but one class units_big True audit True flint True expected False
+MISMATCH decision 5 13 1 4 1 all but one class units_big True audit True flint True expected False
+MISMATCH decision 5 30000023 1 4 1 all but one class units_big True audit True flint True expected False
+MISMATCH decision 5 7 2 4 1 all but one class units_big True audit True flint True expected False
+MISMATCH decision 5 43 2 4 1 all but one class units_big True audit True flint True expected False
+MISMATCH decision 5 30000293 2 4 1 all but one class units_big True audit True flint True expected False
+MISMATCH decision 5 193 3 4 1 all but one class units_big True audit True flint True expected False
+MISMATCH decision 5 307 3 4 1 all but one class units_big True audit True flint True expected False
+MISMATCH decision 5 30000193 3 4 1 all but one class units_big True audit True flint True expected False
+MISMATCH decision 5 443 4 4 1 all but one class units_big True audit True flint True expected False
+MISMATCH decision 5 1693 4 4 1 all but one class units_big True audit True flint True expected False
+MISMATCH decision 5 30001693 4 4 1 all but one class units_big True audit True flint True expected False
+  p=5 done, 301 s
+mode small: primes 93, polynomials 9144, of them rejected by units_big 7815, field checks (orders of roots) 236, MISMATCHES 24, time 306 s

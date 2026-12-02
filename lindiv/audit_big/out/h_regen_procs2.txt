@@ -1,0 +1,13 @@
+LINDIV_PROCS=2 [11606289,11606689): 24 lines, exit 0, identical, s values: 1:22 2:2 , 1 s
+LINDIV_PROCS=2 [10894510,10894910): 27 lines, exit 0, identical, s values: 1:22 2:4 3:1 , 1 s
+LINDIV_PROCS=2 [10806118,10806518): 32 lines, exit 0, identical, s values: 1:28 2:3 3:1 , 2 s
+LINDIV_PROCS=2 [36779859,36780259): 26 lines, exit 0, identical, s values: 1:22 2:4 , 1 s
+LINDIV_PROCS=2 [36529107,36529507): 21 lines, exit 0, identical, s values: 1:17 2:4 , 1 s
+LINDIV_PROCS=2 [36946300,36946700): 27 lines, exit 0, identical, s values: 1:21 2:6 , 1 s
+LINDIV_PROCS=2 [98048297,98048697): 22 lines, exit 0, identical, s values: 1:21 2:1 , 2 s
+LINDIV_PROCS=2 [98496156,98496556): 18 lines, exit 0, identical, s values: 1:17 2:1 , 1 s
+LINDIV_PROCS=2 [98850084,98850484): 17 lines, exit 0, identical, s values: 1:13 2:4 , 1 s
+LINDIV_PROCS=2 [37529600,37529800): 10 lines, exit 0, identical, s values: 1:8 3:2 , 2 s
+LINDIV_PROCS=2 [10051900,10052000): 9 lines, exit 0, identical, s values: 1:7 3:1 5:1 , 8 s
+LINDIV_PROCS=2 [10588400,10588420): 1 lines, exit 0, identical, s values: 6:1 , 30 s
+LINDIV_PROCS=2: lines 234, intervals that differ: 0

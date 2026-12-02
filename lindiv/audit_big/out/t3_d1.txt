@@ -1,0 +1,4 @@
+configurations with d = 1: 118465 (by s: [(1, 118464), (7, 1)]); all satisfy 1-4 by my_check and check_cfg, test_exact returns the same K: True
+given by the search of version 1 as well: 118464; version 1 gives another configuration: 0; version 1 finds nothing (from find_sparse): 1
+  from find_sparse (ell, s, f, n, nold, nc, cfg): (10623377, 7, 3, 22, 40, 22, (1, 22877058, 2))
+mode d1: MISMATCHES 0, time 38 s

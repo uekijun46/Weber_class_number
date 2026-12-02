@@ -1,0 +1,5 @@
+ell=37529689 s=3 f=1 nc=14: first prime of the form is the R of the line: True; exceptional layers [11]
+  n=11 first R: degree of the gcd 1, residue form False, values at the roots False (zeros 1 of 294)
+  n=11 R' of the line: degree of the gcd 0, residue form True, values at the roots True (zeros 0 of 294)
+sample of lines with s <= 2: 150 lines, 1311 layers; residue form = FLINT gcd = values at the roots = True, and the product formula of c_units7 = the displayed product, in all of them: True
+PROBLEMS 0

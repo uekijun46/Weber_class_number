@@ -1,0 +1,2 @@
+lines used 543 (time limit 150 s); candidates 107857: accepted by test_exact 22189 (all confirmed by my_check, check_cfg, b_propc.check), rejected 85668 (reasons by my_check: [('1 rows', 4714), ('1', 9014), ('2', 60471), ('no column / K > ell / row outside', 11469)])
+mode diff: MISMATCHES 0, time 21 s

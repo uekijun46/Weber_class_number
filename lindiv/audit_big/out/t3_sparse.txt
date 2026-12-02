@@ -1,0 +1,3 @@
+find_sparse: calls 208072, configurations returned 192643 (by s: [(3, 162142), (4, 26017), (5, 3845), (6, 463), (7, 104), (8, 72)]; by K: [(2, 190278), (4, 1830), (6, 535)]), of them failing conditions 1-4 in some referee: 0
+layers n < nc of the files where find_sparse with another seed finds a configuration (no contradiction; nc could be smaller): 18; first: [(3376853, 8, 24, 42), (3376853, 8, 25, 42), (3376853, 8, 26, 42), (3376853, 8, 27, 42), (3376853, 8, 28, 42)]
+mode sparse: MISMATCHES 0, time 38 s

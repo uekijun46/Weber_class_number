@@ -1,0 +1,6 @@
+  ell=10623377 n=22 s=7 cfg=(1,22877058,2): brute_np None, my_check None, check_cfg None
+  ell=10623377 n=22 s=7 cfg=(1,22877059,2): brute_np 2, my_check 2, check_cfg rows not rigid
+  ell=10623377 n=22 s=7 cfg=(1,22877058,4): brute_np 2, my_check 2, check_cfg rows not rigid
+  ell=10623377 n=22 s=7 cfg=(2,22877058,2): brute_np 2, my_check 2, check_cfg rows not rigid
+brute_np: 4 triples compared
+mode brute: MISMATCHES 0, time 14 s

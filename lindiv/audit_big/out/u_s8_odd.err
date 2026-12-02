@@ -1,0 +1,12 @@
+  ell=37965659 n=1 r=1 verdicts=[True] d_j 0 s, decision 0 s, total 3 s
+  ell=37965659 n=3 r=3 verdicts=[True] d_j 0 s, decision 0 s, total 3 s
+  ell=37965659 n=5 r=5 verdicts=[True, True] d_j 0 s, decision 0 s, total 4 s
+  ell=37965659 n=7 r=7 verdicts=[True] d_j 9 s, decision 1 s, total 13 s
+  ell=37965659 n=9 r=8 verdicts=[True] d_j 42 s, decision 9 s, total 64 s
+  ell=37965659 n=11 r=8 verdicts=[True] d_j 41 s, decision 9 s, total 115 s
+  ell=37965659 n=13 r=8 verdicts=[True] d_j 38 s, decision 9 s, total 162 s
+  ell=37965659 n=15 r=8 verdicts=[True] d_j 39 s, decision 8 s, total 209 s
+  ell=37965659 n=17 r=8 verdicts=[True] d_j 39 s, decision 9 s, total 257 s
+  ell=37965659 n=19 r=8 verdicts=[True] d_j 39 s, decision 7 s, total 303 s
+  ell=37965659 n=21 r=8 verdicts=[True] d_j 39 s, decision 9 s, total 352 s
+  ell=37965659 n=23 r=8 verdicts=[True] d_j 39 s, decision 9 s, total 400 s
