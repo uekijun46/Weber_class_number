@@ -4,7 +4,7 @@
 usage: check_complete3.py p lo hi [class24|class26] file... [--recheck K]
 Expected set: odd primes ell != p in [lo, hi)   (with class24, p = 5: ell = 24 mod 25, ell != 124 mod 125;
 with class26, p = 7: ell = 19, 31 mod 49, ell^6 != 1 mod 343; the expected set is formed here independently).
-Checks: each expected prime exactly once and nothing else; s, f and the bound (n0 for p = 5, n1 for p = 7)
+Checks: each expected prime exactly once and nothing else; s, f and the bound (n0 for p = 5, n1 for p = 7, 11)
 agree with the definitions; every R and R' is = 1 mod 2*ell*p^bound and proved prime (Pocklington);
 exceptional layers lie in [1, bound).  --recheck K recomputes the test of units3.py for K random lines.
 """
@@ -83,6 +83,10 @@ if K:
                 dl = Dlog(Rm, ell, sum(p ** min(n, s) for n in ns))
             for n in ns:
                 ok = layer_ok_gcd(p, Rm, ell, s, n, z, top, dl) if use_gcd else layer_ok(p, Rm, ell, s, n, z, top, cof)
+                if not ok and not use_gcd and p >= 11:
+                    # as in units3.py for p >= 11: the gcd condition itself, same R and zeta
+                    from units2 import Dlog
+                    ok = layer_ok_gcd(p, Rm, ell, s, n, z, top, Dlog(Rm, ell, sum(p ** min(m, s) for m in ns)))
                 if not ok:
                     fails += 1
     print(f"recheck of {len(sample)} random lines: failures = {fails}")

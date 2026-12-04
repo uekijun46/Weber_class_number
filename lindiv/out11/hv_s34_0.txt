@@ -1,0 +1,2 @@
+p=11 select=lt:1000000 part=(0, 2) files=['../out11/s34_lines.txt']
+lines checked: 320 (ell from 2663 to 998411); layers checked: 12751; method counts (layers): {'gcd': 12751, 'shift': 0}; FAILED layers: 0; layers that needed a conjugate zeta: 0; shift form: layers where k=0 failed: 0, largest k: 0; disagreements between the two methods: n/a; time 3867s
