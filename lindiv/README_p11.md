@@ -18,7 +18,7 @@ $p=7$ の定理 3 と同じく、$\ell$ の大きさの条件も、小さい $\e
 
 奇素数 $\ell\ne11$ がここでの結果。$\ell=11$ は岩澤の定理。$\ell=2$ は Ichimura–Nakajima（$p\le509$ で $h(\mathbb{Q}(\zeta_{p^{n+1}}))/h(\mathbb{Q}(\zeta_p))$ は奇数。要旨による）と、$h(\mathbb{Q}(\zeta_{11}))=1$、$h(k_{11^n})\mid h(\mathbb{Q}(\zeta_{11^{n+1}}))$（$11$ の上で完全分岐するので類群のノルム写像は全射）による。
 
-**系 B11（Morisawa–Okazaki の Theorem A に依存）.** 素数 $\ell$ が $\ell\not\equiv1 \pmod{11}$ かつ $\ell^{10}\not\equiv1 \pmod{121}$ を満たすなら（$s=1$ かつ $f\in\{2,5,10\}$、密度 $9/11\approx81.8$ %）、$\ell$ はどの $n$ でも $h(k_{11^n})$ を割らない。
+**系 B11（Morisawa–Okazaki の Theorem A に依存）.** 素数 $\ell$ が $\ell\not\equiv1 \pmod{11}$ かつ $\ell^{10}\not\equiv1 \pmod{121}$ を満たすなら（奇素数 $\ell\ne11$ では $s=1$ かつ $f\in\{2,5,10\}$ と同値、密度 $9/11\approx81.8$ %。$\ell=2$ と $\ell=11$ もこの条件を満たすが、そちらは Ichimura–Nakajima と岩澤の定理による。$p=13$ の監査の指摘 C5）、$\ell$ はどの $n$ でも $h(k_{11^n})$ を割らない。
 
 系 B11 の証明：Morisawa–Okazaki (2016) の Theorem A（$7\le p\le19$）により、$\ell>G(11,s,f)$ なら結論が成り立つ。式は `README_p7.md` の系 B7 の証明に書いた $G(p,s,f)$、$K_p$ で、$K_{11}=7.12464\ldots$、$c=10\cdot11^{s-1}$。$G(11,1,2)\approx492587.8$、$G(11,1,5)\approx189.2$、$G(11,1,10)\approx13.8$（同じ式の $p=7$ の値 $141701.75$、$80937989$ は `README_p7.md` の値と一致する）。残りは系 A11。
 

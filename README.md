@@ -100,7 +100,7 @@ $m=6,10,12,14,15,18,20,21,22,24,26,28,36$ で、`composite/` の検証器が $h(
 
 再検証（約 2 分）：`cd composite && sh rig_run_all.sh`。
 
-## 4. 全 layer での $\ell$ 非可除性（$p=5$、$p=7$、$p=11$）
+## 4. 全 layer での $\ell$ 非可除性（$p=5$、$p=7$、$p=11$、$p=13$）
 
 類数 1 の表とは別の方向の結果（2026-11-26、2026-11-30 に追加、未査読）。詳しくは `lindiv/README.md`（$p=5$）と `lindiv/README_p7.md`（$p=7$）、独立監査は `docs/audit_lindiv.md`、`docs/audit_lindiv_p7.md`（どちらも主張を壊す誤りなし）。
 
@@ -108,14 +108,15 @@ $m=6,10,12,14,15,18,20,21,22,24,26,28,36$ で、`composite/` の検証器が $h(
 - **$p=5$、系 B.** $\ell\not\equiv1 \pmod{25}$ かつ $\ell^4\not\equiv1 \pmod{125}$ なら、$\ell$ はどの $n$ でも $h(k_{5^n})$ を割らない（素数の 92 %）。
 - **$p=7$、系 A7.** $10^6$ 未満の素数は、どの $n$ でも $h(k_{7^n})$ を割らない。
 - **$p=7$、系 B7.** $\ell^6\not\equiv1 \pmod{49}$ なら、$\ell$ はどの $n$ でも $h(k_{7^n})$ を割らない（素数の $6/7$）。$\ell \bmod 49\in\{19,31\}$ かつ $\ell^6\not\equiv1 \pmod{343}$ でも同じ（2026-11-30、合わせて素数の $44/49\approx89.8$ %。この部分は独立監査がまだ）。
-- **$p=11$、系 A11（2026-12-05、`lindiv/README_p11.md`、独立監査はまだ）.** $10^6$ 未満の素数は、どの $n$ でも $h(k_{11^n})$ を割らない。大きい $n$ の定理（定理 5）は $\mathbb{Z}[\zeta_5]$ のイデアルの格子（階数 4、$A_4$ 格子）で示した。系 B11（$\ell\not\equiv1 \pmod{11}$ かつ $\ell^{10}\not\equiv1 \pmod{121}$ なら割らない、素数の $9/11$）は Morisawa–Okazaki の Theorem A の式を $p=11$ で原論文と照合していない。
+- **$p=11$、系 A11（2026-12-05、`lindiv/README_p11.md`、独立監査 `docs/audit_lindiv_p11.md`：(A)、(B) なし）.** $10^6$ 未満の素数は、どの $n$ でも $h(k_{11^n})$ を割らない。大きい $n$ の定理（定理 5）は $\mathbb{Z}[\zeta_5]$ のイデアルの格子（階数 4、$A_4$ 格子）で示した。系 B11（$\ell\not\equiv1 \pmod{11}$ かつ $\ell^{10}\not\equiv1 \pmod{121}$ なら割らない、素数の $9/11$）は Morisawa–Okazaki の Theorem A の式を $p=11$ で人の目で照合していない。
+- **$p=13$、系 A13（2026-12-05、`lindiv/README_p13.md`、独立監査 `docs/audit_lindiv_p13.md`：(A)、(B) なし）.** $10^6$ 未満の素数は、どの $n$ でも $h(k_{13^n})$ を割らない。大きい $n$ の定理（定理 7）は $\mathbb{Z}[\zeta_{12}]$ の格子（$A_2\oplus A_2$）で示した。系 B13（$s=1$ かつ $f\in\{3,4,6,12\}$、素数の $10/13$）は系 B11 と同じ注意つき。
 - $\ell=2$ は Ichimura–Nakajima、$\ell=p$ は岩澤、系 B と系 B7 の大きい $\ell$ は Morisawa–Okazaki (2016) の Theorem A による。
 - 方法：大きい $n$ は、鏡映定理と Stickelberger の定理で一般 Bernoulli 数の非消滅に帰着し、$\mathbb{Z}[\sqrt{-1}]$（$p=5$）、$\mathbb{Z}[\zeta_3]$（$p=7$）のイデアルの格子の被覆半径の評価で示す。小さい $n$ は、円単数が $\ell$ 乗でないことを補助素数での還元で示す（$\ell$ ごとに 1 行の証明書）。
 - 既知の結果との関係（2026-11-30、`lindiv/README.md` の §8.1）：大きい $n$ の定理に当たる評価は Horie–Horie (2009) の Lemma 3 として既知（$p=7$ ではそちらの方がよい）。合同条件のうち $s=1$ で $f\in\{p-1,(p-1)/2\}$ の類（$p=5$ で 60 %、$p=7$ で $4/7$）は Horie、Horie–Horie (2009) で既知。文献に見つからなかったのは、系 A、系 A7（$10^6$ 未満の全部）と、$p=5$ の $(s,f)=(1,1),(2,4),(2,2)$、$p=7$ の $(1,1),(1,2),(2,6)$ の類。方法は $p=2$ の Fukuda–Komatsu、$p=3$ の Morisawa と同じ型で、新しさは主張しない。
 
 - 閾値の改良（2026-11-30、`lindiv/README_cauchy.md`、独立監査 `docs/audit_cauchy.md`：主張を壊す誤りなし）：Fukuda–Komatsu、Morisawa が $p=2,3$ で使った議論（Sinnott–Washington の短い式と Cauchy 型の行列）を $p=5,7$ に移し、$n_c(\ell)\le n<$（今の閾値）の layer を、$(\ell,n)$ ごとの配置の証明書（`lindiv/cfg/`、検査 `cfg_check.py`）で扱う。$\ell<10^6$ では、円単数で確かめる layer が $p=5$ で 43 %、$p=7$ で 40 % に減る。上の 4 つの主張は今の証明書だけで成り立っており、これには依存しない。上限を上げる計算（`lindiv/README_cauchy.md` の §7、2026-11-30 夜〜12-01、独立監査 `docs/audit_cert.md`）：$p=5$、$10^6\le\ell<10^7$ の 586,081 個の素数について、$n<n_c(\ell)$ の円単数の証明書と $n_c\le n<$（今の閾値）の配置を作り（`cert_gen.py`）、検査 `cert_check.py` が全部合格。監査で、定理 1 の仮定 $\ell-1>5^s(5^s-1)$ を満たさない 926 個の素数に定理 1′ の確認が要ることを指摘され、行って全部成立（`lindiv/out5c/small_*.txt`、監査側の実装と一致）。円単数の条件は、監査側の実装で $s\le6$ の全部の行が計算し直されている（$s\ge7$ の 36 行は著者が別の検証器で）。これで、**$10^7$ 未満の素数はどの $n$ でも $h(k_{5^n})$ を割らない**（系 A の上限が $10^6$ から $10^7$ に上がる。未査読、人による確認はまだ）。証明書（118 MB）はリポジトリに置かず、要約と SHA-256 を `lindiv/out5c/` に置いた。GitHub Actions での作り直し（`.github/workflows/lindiv.yml`）でも同じ SHA-256。$p=7$ の同じ範囲も計算と独立監査（`docs/audit_cert_p7.md`、主張を壊す点なし）が済んだ：**$10^7$ 未満の素数はどの $n$ でも $h(k_{7^n})$ を割らない**（系 A7 の上限が $10^7$ に上がる。`lindiv/out7c/`）。$p=5$ の $10^7\le\ell<10^8$（5,096,876 個の素数）も Actions で計算して全行の検査に合格し、$s\le8$ の全部の行の円単数の条件を別の実装で計算し直して失敗なし（`lindiv/out5d/`）。残りの $s\ge9$ の 12 個の素数も別のワークフローで計算し直して失敗なし。これで **$p=5$ では $10^8$ 未満の素数はどの $n$ でも $h(k_{5^n})$ を割らない**（$10^7$ 以上の範囲の計算は、独立監査を別には受けていない）。 $p=7$ の $10^7\le\ell<10^8$（5,096,876 個の素数）も Actions で計算して全行の検査に合格し、$s\le7$ の全部の行の円単数の条件を別の実装で計算し直して失敗なし（`lindiv/out7d/`、2026-12-03）。残りの $s=8$ の 4 行も別のワークフローで計算し直して失敗なし。この計算で使った新しいプログラム（`lindiv/README_cauchy.md` の §8）の独立監査（`docs/audit_big.md`、主張を壊す点なし）も済んだ：**$p=7$ でも $10^8$ 未満の素数はどの $n$ でも $h(k_{7^n})$ を割らない**（監査側が自前の実装で全行を計算し直したのは 45 個の区間のうち 3 個で、残りは Actions での検査器と検証器の合格の記録による）。
 
-再検証：`cd lindiv && python3 check_complete.py 1000000 out/u_0.txt out/u_1.txt --recheck 400`（$p=5$、約 15 秒）、`python3 check_complete3.py 7 3 1000000 out7/u_a.txt out7/u_b0.txt out7/u_b1.txt --recheck 300`（$p=7$）、`python3 check_complete3.py 7 1000000 100000000 class26 out7/c26_0.txt.gz out7/c26_1.txt.gz --recheck 600`（$p=7$ の $(2,6)$ の類、約 1.5 分）。`python3 check_complete3.py 11 3 1000000 out11/u_0.txt out11/u_1.txt --recheck 300`（$p=11$、約 20 秒）。
+再検証：`cd lindiv && python3 check_complete.py 1000000 out/u_0.txt out/u_1.txt --recheck 400`（$p=5$、約 15 秒）、`python3 check_complete3.py 7 3 1000000 out7/u_a.txt out7/u_b0.txt out7/u_b1.txt --recheck 300`（$p=7$）、`python3 check_complete3.py 7 1000000 100000000 class26 out7/c26_0.txt.gz out7/c26_1.txt.gz --recheck 600`（$p=7$ の $(2,6)$ の類、約 1.5 分）。`python3 check_complete3.py 11 3 1000000 out11/u_0.txt out11/u_1.txt --recheck 300`（$p=11$、約 20 秒）、`python3 check_complete3.py 13 3 1000000 out13/u_0.txt out13/u_1.txt --recheck 300`（$p=13$、約 25 秒）。
 
 ## 構成
 
@@ -127,7 +128,7 @@ $m=6,10,12,14,15,18,20,21,22,24,26,28,36$ で、`composite/` の検証器が $h(
 | `audit/` | 監査と独立確認のスクリプト |
 | `relations/` | 小さい元の関係式による単項性の証明。$k_{7^2}$ の 2 つ目の証明書、$k_{3^4}$ の途中経過 |
 | `composite/` | 合成数次の検証器と証明書 |
-| `lindiv/` | $p=5$、$p=7$、$p=11$ の全 layer での $\ell$ 非可除性：ノート `README.md`、`README_p7.md`、`README_p11.md`、証明書 `out/`、`out7/`、`out11/`、生成 `units2.py`、`units3.py`、検査 `check_complete.py`、`check_complete3.py`、監査側のスクリプト `audit/`、`audit_p7/` |
+| `lindiv/` | $p=5$、$p=7$、$p=11$、$p=13$ の全 layer での $\ell$ 非可除性：ノート `README.md`、`README_p7.md`、`README_p11.md`、`README_p13.md`、証明書 `out/`、`out7/`、`out11/`、`out13/`、生成 `units2.py`、`units3.py`、検査 `check_complete.py`、`check_complete3.py`、監査側のスクリプト `audit/`、`audit_p7/` |
 | `explore/` | 探索用スクリプト（浮動小数、非厳密） |
 | `.github/workflows/` | 合成数次の再検証（push 時）、$k_{7^2}$ の証明書生成（手動起動） |
 

@@ -1,0 +1,12 @@
+285611 layer 8 R=exc ok=True 7s
+285611 layer 9 R=exc ok=True 13s
+285611 layer 25 R=exc ok=True 23s
+285611 layer 34 R=exc ok=True 37s
+285611 layer 37 R=exc ok=True 51s
+285611 layer 40 R=exc ok=True 66s
+342733 layer 17 R=exc ok=True 7s
+342733 layer 23 R=exc ok=True 14s
+342733 layer 26 R=exc ok=True 23s
+856831 layer 7 R=exc ok=True 5s
+856831 layer 9 R=exc ok=True 11s
+856831 layer 41 R=exc ok=True 29s

@@ -1,0 +1,2 @@
+p=13 select=rand:3000:20261205:0:1000000 part=None files=['../out13/u_0.txt']
+lines checked: 3000 (ell from 3 to 999683); layers checked: 83966; method counts (layers): {'gcd': 34409, 'shift': 49557}; FAILED layers: 0; layers that needed a conjugate zeta: 0; shift form: layers where k=0 failed: 1, largest k: 1; disagreements between the two methods: n/a; time 529s

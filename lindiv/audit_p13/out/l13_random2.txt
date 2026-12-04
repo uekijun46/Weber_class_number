@@ -1,0 +1,6 @@
+s=1: 200 ells done (omega = 2 and 7 mod 13)
+s=2: 200 ells done (omega = 2 and 7 mod 13)
+s=3: 200 ells done (omega = 2 and 7 mod 13)
+s=4: 30 ells done (omega = 2 and 7 mod 13)
+s=5: 1 ells done (omega = 2 and 7 mod 13)
+random: 1262/1262 constructions OK, worst sup error / kappa 0.533
