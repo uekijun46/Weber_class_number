@@ -16,8 +16,10 @@
 \newtheorem{question}[theorem]{Question}
 
 \title[Class numbers of some layers of cyclotomic $\mathbb{Z}_p$-extensions]{On the class numbers of some layers of cyclotomic $\mathbb{Z}_p$-extensions of $\mathbb{Q}$}
-% \author{}   % to be filled in
-\date{November 26, 2026 (fourth draft)}
+\author{Jun Ueki}
+% \address{}  % TODO
+% \email{}    % TODO
+\date{December 4, 2026 (fifth draft)}
 
 \emergencystretch=1.5em
 
@@ -27,8 +29,8 @@
 We prove that the following three fields have class number $1$: the maximal real subfield of the cyclotomic field of conductor $243$, the second layer of the cyclotomic $\mathbb{Z}_7$-extension of $\mathbb{Q}$, and the first layer of the cyclotomic $\mathbb{Z}_{29}$-extension of $\mathbb{Q}$.
 These proofs do not assume the generalized Riemann hypothesis.
 We also prove that the first layers of the cyclotomic $\mathbb{Z}_p$-extensions of $\mathbb{Q}$ for $p = 37$, $41$, $43$, and $47$ have class number $1$ if the generalized Riemann hypothesis holds for their Hilbert class fields.
-The methods are known: we combine the upper bounds for class numbers due to Miller with lists of elements of small height whose norms are factored, as in the algorithms that compute class groups from relations.
-Neither generators of prime ideals nor units are computed.
+The methods are known: we combine the upper bounds for class numbers due to Miller with lists of elements with small coefficients whose norms are factored, as in the algorithms that compute class groups from relations.
+Units are not computed, and generators of prime ideals are computed only for the split prime numbers below $10^5$ of one of the fields.
 \end{abstract}
 
 \maketitle
@@ -53,7 +55,8 @@ p^n \in \{2^7,\ 3^4,\ 23,\ 29,\ 31\};
 \]
 these results are due to Weber, Cohn, Bauer, Masley, van der Linden, Coates, Liang, Mih\u{a}ilescu, and Miller; see \cite[Table 1, Theorem 7, and Table 2]{Mi15b} and \cite{Co60, Ba69, Ma78, vdL82, Co12, Mi14, Mi14b}.
 For a fixed prime number $\ell$, the question whether $\ell$ divides $h(k_{p^n})$ for some $n$ has been studied by Horie and Horie \cite{HH09}, Fukuda and Komatsu \cite{FK11}, Morisawa and Okazaki \cite{MO13}, and Fukuda, Komatsu, and Morisawa \cite{FKM14}, among others.
-An unconditional proof of $h(k_{23}) = 1$ is claimed in \cite{Ch26}; to our knowledge, it has not yet appeared in a refereed publication.
+Recently, an unconditional proof of $h(k_{2^7}) = 1$ was reported by Grantham and Smith in a preprint \cite{GS26}.
+An unconditional proof of $h(k_{23}) = 1$ is reported in the software repository \cite{Ch26}, and we confirmed this equality independently by the method of the present note; see \cref{rem:23}.
 
 The field $k_{3^n}$ is the maximal real subfield $\mathbb{Q}(e^{2\pi i/3^{n+1}})^+$ of the cyclotomic field of conductor $3^{n+1}$.
 In this note we determine the class numbers of seven further fields: of three fields without any hypothesis, and of four fields under the generalized Riemann hypothesis.
@@ -75,6 +78,8 @@ If every nontrivial zero of the Dedekind zeta function of the Hilbert class fiel
 \end{theorem}
 
 To our knowledge, the class numbers of these four fields were not known even under the generalized Riemann hypothesis.
+The Hilbert class field of $k_p$ is totally real.
+Proofs of the Riemann hypothesis for the Dedekind zeta functions of totally real fields have recently been announced \cite{Ax26, Li26}; we do not use them, and the proof of \cref{thm:main} does not depend on them.
 
 The methods of this note are known.
 Both theorems are proved by the method of Miller \cite{Mi14, Mi15b}, which has three steps.
@@ -85,7 +90,7 @@ Second, a result on the action of the Galois group on the class group shows that
 Third, one proves that the prime ideals above sufficiently many prime numbers are principal, so that the upper bound of the first step is smaller than $t$.
 
 In \cite{Mi15b}, the third step is carried out by computing a generator of each prime ideal.
-Here we do not compute generators.
+Here we do not compute generators, except for the $327$ split prime numbers of $k_{29}$ below $10^5$ (see the proof of \cref{prop:data29}).
 We use elements $\alpha$ of the form $c + \sum_i a_i \eta_i$, where the $\eta_i$ are Gaussian periods and $c$ and the $a_i$ are small integers, and we factor their norms.
 The factorization of the ideal $\alpha O_K$ is a relation between the classes of prime ideals, and sufficiently many relations show that these classes are trivial.
 This is the principle of the algorithms that compute class groups from relations; see Hafner and McCurley \cite{HM89} and Buchmann \cite{Bu90}.
@@ -98,8 +103,8 @@ For each prime number $q$, such an element is found by lattice reduction.
 Relations of this form are also used in \cite{Ch26} for the field $k_{23}$; there, the elements are found by an exhaustive search over the elements with coefficients in $\{-1, 0, 1\}$.
 
 For \cref{thm:grh}, the inequality requires only a few prime numbers.
-However, the norms of the elements of small height are large in these fields, and we could not compute relations that can be used one at a time.
-Instead, we regard the factorizations of several thousand elements as vectors over the ring $\mathbb{Z}[e^{2\pi i/p}]$, and we show by linear algebra that these vectors generate a free module.
+However, the norms of the elements with small coefficients are large in these fields, and we could not compute relations that can be used one at a time.
+Instead, we regard the factorizations of several thousand elements as vectors over the ring $\mathbb{Z}[e^{2\pi i/p}]$, and we show by linear algebra that these vectors generate the whole free module in which they lie.
 This shows, without any hypothesis, that the prime ideals above $3832$, $4434$, $3528$, and $9154$ prime numbers are principal in $k_{37}$, $k_{41}$, $k_{43}$, and $k_{47}$, respectively.
 
 Every assertion on the lists of elements is verified by a program with exact integer arithmetic, and every list was verified a second time with an independent program.
@@ -437,7 +442,7 @@ Hence $q$ is settled by \cref{lem:relation}, a contradiction.
 In \cref{prop:range}, the condition on $q$ does not refer to the other relations.
 Hence it can be verified separately for disjoint intervals of prime numbers $q$.
 
-In $k_{7^2}$, the least prime number that splits completely is $19$, and it divides the norms of most elements of small height.
+In $k_{7^2}$, the least prime number that splits completely is $19$, and it divides the norms of most elements with small coefficients.
 For this prime number we use the following lemma.
 
 \begin{lemma} \label{lem:block}
@@ -591,7 +596,7 @@ This takes about $20$ to $35$ milliseconds per prime number on one core.
 For $k_{7^2}$, the whole search took about $20$ minutes on two cores, and the verification takes less than $15$ seconds.
 For $k_{3^4}$, the interval from $10^7$ to $3 \cdot 10^{10}$ was divided into $82$ intervals, and the search and the verification took between $16$ and $41$ minutes per interval on machines with four cores.
 For $k_{29}$, the interval from $5 \cdot 10^5$ to $4 \cdot 10^9$ was divided into $80$ intervals, and the search and the verification took between $2$ and $7$ minutes per interval.
-The norms of the elements of small height depend on the field.
+The norms of the elements with small coefficients depend on the field.
 In our samples of elements with $|c| \le 2$ and at most five nonzero coefficients $a_i \in \{\pm 1\}$, typical norms were of the order of $10^{12}$ in $k_{3^4}$, $10^{18}$ in $k_{7^2}$, and $10^{20}$ in $k_{29}$; these figures depend on the sample and are only an indication.
 \end{remark}
 
@@ -737,7 +742,7 @@ The proof of \cref{thm:main} does not use this result.
 \end{remark}
 
 \begin{remark} \label{rem:23}
-The equality $h(k_{23}) = 1$ is claimed in \cite{Ch26}.
+The equality $h(k_{23}) = 1$ is reported in \cite{Ch26}.
 There, relations for $99167$ of the split primes of $k_{23}$ below $5 \cdot 10^7$ and for $55$ larger split primes are obtained from an exhaustive search over the elements with coefficients in $\{-1, 0, 1\}$, and \cref{prop:miller} with $c = 50$ gives $h(k_{23}) < 37.72$; according to \cite{Ch26}, the search took about $25$ core-hours.
 We confirmed this equality with the method of the present note.
 For $p^n = 23$, we have $M = 529$, the group $H$ has order $22$, and we take $g = 5$.
@@ -761,8 +766,8 @@ The only proper subfield of $K$ is $\mathbb{Q}$, so that the assumption of \cref
 By \cref{lem:nonsplit}, every prime number $r \ne p$ that is not a split prime of $K$ is settled; such a prime number generates a prime ideal of $K$.
 
 In \cref{sec:relations}, the relations are used one after another, and the first relations must be elements whose norms contain no split prime that is not yet settled.
-For the fields of this section we could not compute such elements, because the norms of the elements of small height are large; see \cref{rem:searchgrh}.
-Instead, we use many elements at the same time: the factorizations of the ideals that they generate are regarded as vectors over a cyclotomic ring, and we show by linear algebra that these vectors generate a free module.
+For the fields of this section we could not compute such elements, because the norms of the elements with small coefficients are large; see \cref{rem:searchgrh}.
+Instead, we use many elements at the same time: the factorizations of the ideals that they generate are regarded as vectors over a cyclotomic ring, and we show by linear algebra that these vectors generate the whole free module in which they lie.
 
 Put $s = \sigma^{-1}$ and
 \[
@@ -970,7 +975,8 @@ For $p = 41$, the intermediate value $83$ is the least prime number $\ell$ with 
 The integer $\operatorname{Nm}(\det C)$ is computed as follows.
 Let $l < 2^{62}$ be a prime number with $l \equiv 1 \pmod{p}$, and let $\theta \in \mathbb{F}_l$ be an element of order $p$.
 The residue of $\operatorname{Nm}(\det C)$ modulo $l$ is $\prod_{k=1}^{p-1} \det C(\theta^k)$, where $C(\theta^k)$ denotes the matrix over $\mathbb{F}_l$ obtained from $C$ by the substitution $x \mapsto \theta^k$.
-The program uses such prime numbers $l$ until their product exceeds twice the bound of \cref{lem:hadamard}.
+By \cref{lem:hadamard}, we have $|\operatorname{Nm}(\det C)| \le B_C$, where $B_C = \prod_{i} (t_i/(p-1))^{(p-1)/2}$.
+The program uses such prime numbers $l$ until their product exceeds $2 B_C$.
 \end{proof}
 
 \subsection{The upper bound}
@@ -1065,7 +1071,17 @@ For $p = 37$, the function \texttt{bnfinit} of PARI/GP did not finish within $35
 For $p = 53$, the same search over about $1.2 \cdot 10^{10}$ elements with at most $8$ nonzero coefficients gave only $1408$ elements, which is far too few; in this field the least split primes are $521$, $1009$, and $1153$, and the norms are larger.
 \end{remark}
 
+\section*{Verification and the use of AI}
+% TODO: state who checked what.
+%  - J.U.: ...
+%  - independent audits by separate Claude sessions: docs/audit_*.md
+The programs, the independent audits of the programs and of the data, and the first drafts of this note were produced with the assistance of Claude (Anthropic).
+The author is responsible for the content.
+% TODO: the data are cited by a fixed commit (and a Zenodo DOI, if made).
+
 \begin{thebibliography}{99}
+
+\bibitem{Ax26} Axiom Math, The extended Riemann hypothesis for Dedekind zeta functions of totally real fields, Hexagon preprint hexagon:2611.01389, 2026.
 
 \bibitem{Ba69} H.~Bauer, Numerische Bestimmung von Klassenzahlen reeller zyklischer Zahlk\"orper, J. Number Theory \textbf{1} (1969), 161--162.
 
@@ -1083,6 +1099,8 @@ For $p = 53$, the same search over about $1.2 \cdot 10^{10}$ elements with at mo
 
 \bibitem{FLINT} The FLINT team, FLINT: Fast Library for Number Theory, \url{https://flintlib.org}.
 
+\bibitem{GS26} J.~Grantham and M.~J.~Smith, The class number of $\mathbb{Q}(\zeta_{512})^+$, preprint, arXiv:2612.04342, 2026.
+
 \bibitem{HM89} J.~L.~Hafner and K.~S.~McCurley, A rigorous subexponential algorithm for computation of class groups, J. Amer. Math. Soc. \textbf{2} (1989), 837--850.
 
 \bibitem{HH09} K.~Horie and M.~Horie, The ideal class group of the $\mathbb{Z}_p$-extension over the rationals, Tohoku Math. J. \textbf{61} (2009), 551--570.
@@ -1092,6 +1110,8 @@ For $p = 53$, the same search over about $1.2 \cdot 10^{10}$ elements with at mo
 \bibitem{Jo17} F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, IEEE Trans. Comput. \textbf{66} (2017), 1281--1292.
 
 \bibitem{Jo18} F.~Johansson, Numerical integration in arbitrary-precision ball arithmetic, in: Mathematical Software -- ICMS 2018, Lecture Notes in Comput. Sci. \textbf{10931}, Springer, Cham, 2018, pp.~255--263.
+
+\bibitem{Li26} B.~Liu, On the generalized Riemann hypothesis for totally real and CM fields, preprint, arXiv:2612.00545, 2026.
 
 \bibitem{Ma78} J.~M.~Masley, Class numbers of real cyclic number fields with small conductor, Compositio Math. \textbf{37} (1978), 297--319.
 
