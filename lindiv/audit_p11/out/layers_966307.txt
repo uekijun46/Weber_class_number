@@ -1,0 +1,6 @@
+966307 layer 27 R=exc ok=True 55s
+966307 layer 30 R=exc ok=True 115s
+966307 layer 40 R=exc ok=True 194s
+966307 layer 49 R=exc ok=True 287s
+966307 layer 51 R=exc ok=True 380s
+966307 layer 17 R=exc ok=True 421s

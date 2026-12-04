@@ -1,6 +1,6 @@
 # 全 layer での $\ell$ 非可除性：$p=11$（2026-12-05）
 
-未査読。議論と計算は Claude による。独立監査（別の Claude による読み直し）も人による確認もまだ受けていない。証明書の行の約 8.7 %（layer の数で）は、以前の監査者が書いた検証器で計算し直してある（§8）。$p=5$ の場合は `README.md`、$p=7$ の場合は `README_p7.md`。記号と補題の番号はそちらに合わせる。
+未査読。議論と計算は Claude による。独立監査（別の Claude による読み直し、`docs/audit_lindiv_p11.md`、2026-12-05）：主張を壊す誤り (A) も直しが要る点 (B) もなく、軽い注意 (C) 6 件はこの版で反映した。監査側は自前の実装で、証明書の全行の構造と、layer の 90.2 % の円単数の条件を計算し直した（§8）。人による確認はまだ受けていない。$p=5$ の場合は `README.md`、$p=7$ の場合は `README_p7.md`。記号と補題の番号はそちらに合わせる。
 
 以下 $p=11$、$h_n=h(k_{11^n})$、$h_0=1$。$\ell$ は $11$ と異なる奇素数。$f$ は $\ell$ の $\bmod 11$ での位数、$s$ は $11^s\,\|\,\ell^f-1$ で決まる整数を表す。$g=12$、$M=11^{n+1}$、$N=n-s+1$、$H=11^N/2$、$\Delta=\mu_{10}\subset(\mathbb{Z}/M)^\times$。$\omega\in\Delta$ は位数 $5$ の元を 1 個固定したもの（プログラムでは $\omega\equiv4 \pmod{11}$）。$\Delta/\pm1$ の代表は $\omega^i$（$0\le i\le4$）。
 
@@ -18,11 +18,12 @@ $p=7$ の定理 3 と同じく、$\ell$ の大きさの条件も、小さい $\e
 
 奇素数 $\ell\ne11$ がここでの結果。$\ell=11$ は岩澤の定理。$\ell=2$ は Ichimura–Nakajima（$p\le509$ で $h(\mathbb{Q}(\zeta_{p^{n+1}}))/h(\mathbb{Q}(\zeta_p))$ は奇数。要旨による）と、$h(\mathbb{Q}(\zeta_{11}))=1$、$h(k_{11^n})\mid h(\mathbb{Q}(\zeta_{11^{n+1}}))$（$11$ の上で完全分岐するので類群のノルム写像は全射）による。
 
-**系 B11（Morisawa–Okazaki の Theorem A の式に依存）.** 素数 $\ell$ が $\ell\not\equiv1 \pmod{11}$ かつ $\ell^{10}\not\equiv1 \pmod{121}$ を満たすなら（$s=1$ かつ $f\in\{2,5,10\}$、密度 $9/11\approx81.8$ %）、$\ell$ はどの $n$ でも $h(k_{11^n})$ を割らない。
+**系 B11（Morisawa–Okazaki の Theorem A に依存）.** 素数 $\ell$ が $\ell\not\equiv1 \pmod{11}$ かつ $\ell^{10}\not\equiv1 \pmod{121}$ を満たすなら（$s=1$ かつ $f\in\{2,5,10\}$、密度 $9/11\approx81.8$ %）、$\ell$ はどの $n$ でも $h(k_{11^n})$ を割らない。
 
 系 B11 の証明：Morisawa–Okazaki (2016) の Theorem A（$7\le p\le19$）により、$\ell>G(11,s,f)$ なら結論が成り立つ。式は `README_p7.md` の系 B7 の証明に書いた $G(p,s,f)$、$K_p$ で、$K_{11}=7.12464\ldots$、$c=10\cdot11^{s-1}$。$G(11,1,2)\approx492587.8$、$G(11,1,5)\approx189.2$、$G(11,1,10)\approx13.8$（同じ式の $p=7$ の値 $141701.75$、$80937989$ は `README_p7.md` の値と一致する）。残りは系 A11。
 
-- 注意：$G(11,1,2)$ は $10^6$ の約半分で、余裕は 2 倍。系 B7 と同じく、Theorem A の式を $p=11$ について原論文で読み直すこと（$p=11$ で指数 $(p+1)/p^2$ を使うには $h(k_{11})=1$ が要る。これは既知）。
+- 注意：$G(11,1,2)$ は $10^6$ の約半分で、余裕は 2 倍。
+- Theorem A の式の確認（2026-12-05）：numdam の PDF（https://www.numdam.org/item/10.5802/jtnb.965.pdf）の文字情報を Web 取得の要約で読んだ。$7\le p\le19$ の場合の式は、`README_p7.md` に書いた式（$p=7$ で画面と文字情報の両方で確かめたもの）と同じ形で、$p$ を変数として書かれている。§4.3 の指数 $(p^n-1)/(p^n(p-1))$ を $(p+1)/p^2$ で下から押さえるのは $n\ge2$ のときで、$n=1$ は既知の $h(k_p)=1$ の一覧（$p=7,11,13,17,19$ を含む）で除いている。ただし取得は要約を通したもので、文字の並びを自分で見たわけではない。また要約によれば、本文のその箇所の $p$ の範囲は「$7\le p\le17$」と書かれていた（定理の文面は $7\le p\le19$）。$p=11$ はどちらにも入る。人の目で p. 813 と §4.3 を確かめるのが確実。
 - $s=1$、$f=1$ の類（$\ell\equiv1 \pmod{11}$、$\ell\not\equiv1 \pmod{121}$、密度 $1/11$）は $G(11,1,1)\approx2.4\cdot10^{11}$ で、届かない。$s\ge2$ の類も届かない（$G(11,2,10)\approx7.3\cdot10^{16}$ が最小）。
 - 系 B11 のうち既知の部分があるかは未確認（$p=5,7$ では $s=1$ の一部の類が Horie (2005)、Horie–Horie (2009) で既知だった。`README.md` の §8.1）。
 
@@ -60,10 +61,12 @@ $$\max_i|x_i-x^*_i-t_i|\le\kappa_0\,c$$
 3. *指数.* $\mathbb{Z}^5_0\to\mathbb{Z}^4$、$D\mapsto(D_0,\dots,D_3)$ は同型。$\omega\not\equiv1 \pmod{11}$ より $\omega-1$ は $\bmod M$ の単元で、$1+\omega+\dots+\omega^4\equiv0 \pmod M$。よって $D_i\equiv\omega^iD_0$（$i=1,2,3$）から $D_4=-\sum_{i<4}D_i\equiv\omega^4D_0$ が従い、$\{D\in\mathbb{Z}^5_0: D_i\equiv\omega^iD_0\}$ の指数は $M^3$。条件 $11^s\mid D_0$ で $11^s$ 倍、条件 $\ell\mid D_0,\dots,D_3$ で $\ell^4$ 倍（$D_0 \bmod 11^s\ell$ と、$M$ の倍数を足して $D_1,D_2,D_3 \bmod \ell$ が自由に取れる。$D_4\equiv0 \pmod \ell$ は和から従う）。よって $|N(\beta)|=[\mathcal{O}:\mathfrak{a}]=[\mathbb{Z}^5_0:\Lambda]=M^3\cdot11^s\cdot\ell^4=c^4$。
 4. *幾何.* $\mathbb{R}^5_0=\mathbb{Z}^5_0\otimes\mathbb{R}$ を標準的な内積で見る。$\sigma$ は直交変換で、$\mathbb{R}^5_0$ は $\sigma$ が角度 $\pm2\pi/5$ の回転として働く 2 次元の部分空間 $W_1$ と、$\pm4\pi/5$ の $W_2$ の直交和。$z\in\mathcal{O}$ の掛け算は $W_k$ の上で $|\sigma_k(z)|$ 倍の相似（$\sigma_1,\sigma_2$ は $\zeta\mapsto e^{2\pi i/5},e^{4\pi i/5}$ の埋め込み）。したがって $\beta$ 倍の作用素ノルムは $\max(|\sigma_1\beta|,|\sigma_2\beta|)$。
 5. *単数で釣り合わせる.* $\phi=1+\zeta+\zeta^4\in\mathcal{O}^\times$ は $|\sigma_1\phi|=\varphi$、$|\sigma_2\phi|=\varphi^{-1}$。$\beta$ を $\beta\phi^m$ に替えても $\mathfrak{a}$ は変わらず、比 $|\sigma_1\beta|/|\sigma_2\beta|$ は $\varphi^{2m}$ 倍になるので、比が $[\varphi^{-1},\varphi]$ に入るように取れる。すると $\max(|\sigma_1\beta|,|\sigma_2\beta|)\le\sqrt\varphi\,(|\sigma_1\beta||\sigma_2\beta|)^{1/2}=\sqrt\varphi\,|N(\beta)|^{1/4}=\sqrt\varphi\,c$。
-6. *被覆.* $\mathbb{Z}^5_0$ は $A_4$ 格子で、被覆半径は $\sqrt{6/5}$（Conway–Sloane, *Sphere Packings, Lattices and Groups*, Chap. 4 §6.6：$A_n$ の被覆半径は $\sqrt{a(n+1-a)/(n+1)}$、$a=\lfloor(n+1)/2\rfloor$）。$t\in\mathbb{R}^5_0$ に対し $a\in\mathbb{Z}^5_0$ を $\|a-\beta^{-1}t\|\le\sqrt{6/5}$ に取ると、$\beta a\in\Lambda$ で $\|\beta a-t\|\le\sqrt\varphi\sqrt{6/5}\,c$。
+6. *被覆.* $\mathbb{Z}^5_0$（$A_4$ 格子）の被覆半径は $\sqrt{6/5}$ 以下（Conway–Sloane, *Sphere Packings, Lattices and Groups*, Chap. 4 の $A_n$ の被覆半径 $\sqrt{a(n+1-a)/(n+1)}$、$a=\lfloor(n+1)/2\rfloor$ と同じ値。引用に頼らない証明は証明の後の段落）。$t\in\mathbb{R}^5_0$ に対し $a\in\mathbb{Z}^5_0$ を $\|a-\beta^{-1}t\|\le\sqrt{6/5}$ に取ると、$\beta a\in\Lambda$ で $\|\beta a-t\|\le\sqrt\varphi\sqrt{6/5}\,c$。
 7. *最大値ノルム.* $x\in\mathbb{R}^5_0$ なら $x_i=-\sum_{j\ne i}x_j$ から $x_i^2\le4(\|x\|^2-x_i^2)$、すなわち $|x_i|\le(2/\sqrt5)\|x\|$。$(2/\sqrt5)\sqrt\varphi\sqrt{6/5}=\sqrt{24\varphi/25}=\kappa_0$。剰余類 $x^*+\Lambda$ には $t$ の代わりに $u-x^*$ を使う。∎
 
-被覆半径の値を引用に頼らない場合：基底 $v,\sigma v,\sigma^2v,\sigma^3v$ の Gram–Schmidt のノルムの 2 乗は $2,3/2,4/3,5/4$ で、Babai の最近平面の方法から被覆半径は $\frac12\sqrt{2+3/2+4/3+5/4}=1.2332\ldots$ 以下。これを使うと $\kappa_0$ は $1.4031\ldots$、下の $16.21$ は $18.24$ になる（$n_1$ が最大 1 増える。今の証明書はこの場合を覆わない）。
+被覆半径 $\le\sqrt{6/5}$ の証明（監査の指摘 C1 による）：$t\in\mathbb{R}^5_0$ を $t_i=m_i+r_i$（$m_i\in\mathbb{Z}$、$0\le r_i<1$）と書くと、$k=\sum_ir_i=-\sum_im_i$ は $0\le k\le4$ の整数。$r_i$ の大きい方から $k$ 個の座標で $m_i+1$、残りで $m_i$ を取った点は $\mathbb{Z}^5_0$ に入り、$r$ を降順に並べると誤差の 2 乗は $F(r)=\sum_{i\le k}(1-r_i)^2+\sum_{i>k}r_i^2$。$F$ は凸なので、多面体 $\{1\ge r_1\ge\dots\ge r_5\ge0,\ \sum_ir_i=k\}$ の頂点で最大になる。この多面体は、頂点 $(1^j,0^{5-j})$ の単体と超平面の交わりなので、頂点は $(1^k,0^{5-k})$ と $(1^a,\mu^{b-a},0^{5-b})$（$a<k<b$、$\mu=(k-a)/(b-a)$）の形。これらを全部計算すると最大値は $k=2,3$、$r=(k/5,\dots,k/5)$ での $k(5-k)/5=6/5$（監査側が有理数で全部の頂点を計算した。`audit_p11/lattice_k.py`）。
+
+（以前の版では、引用を避ける代わりに Babai の最近平面の評価 $1.2332\ldots$ を挙げていた。上の証明でこれは要らない。）
 
 ## 4. 2 点の補題
 
@@ -89,7 +92,7 @@ $$\frac H2-\frac{D_0}8-\kappa-|D_i|\ \ge\ \frac H2-\frac{T+\kappa}8-\kappa-\frac
 （$T=3\kappa+\theta$、$\theta=(H-6.5\kappa)/2$ を代入）。よって $\tilde x_i$ と $\tilde x_i+D_i$ はどちらも $I_i\subset(0,M)$ に入る（$j_i\le2\cdot11^s-1$）。
 - $\tilde x\in\mathcal{C}$ と上の位置から、$\tilde x_i=\omega^i\tilde\alpha \bmod M$（$0<\tilde x_i<M$ で合同）。$D\in\Lambda$ より $\tilde x_i+D_i\equiv\omega^i\tilde\alpha' \pmod M$ で、$0<\tilde x_i+D_i<M$ なので $\omega^i\tilde\alpha' \bmod M=\tilde x_i+D_i$（$i\ge1$）。
 
-*仮定の確認.* 区間 $(jH,(j+1)H)$ の上で $E$ と $h$ は一定（$11^N$ は奇数なので、端は $H\mathbb{Z}$ の点で、整数 $x$ は端に乗らない、または乗る点は除かれている）。よって $\delta=\omega^i$（$i\ge1$）で $E_\delta=E'_\delta$、$h_\delta=h'_\delta$。$\delta=1$ では $E_1=E'_1=0$、$h_1=1$、$h'_1=0$。$\tilde x'_\delta-\tilde x_\delta=D_\delta\equiv0 \pmod{11^s\ell}$ と $E_\delta=E'_\delta$ から $x'_\delta-x_\delta=D_\delta$ で、$y_\delta=y'_\delta$、$e_\delta=e'_\delta$（$\delta=1$ も同じ）。$y_1=\tilde\alpha \bmod \ell=0\ne\Pi/2$。$\tilde\alpha\equiv1 \pmod{11^s}$、$11^s\mid D_0$ なので $\tilde\alpha\equiv\tilde\alpha'\equiv1 \pmod{11}$。$-\delta$ については $\tilde x_{-\delta}=M-\tilde x_\delta$ から同じ性質が従う。∎
+*仮定の確認.* 区間 $(jH,(j+1)H)$ の上で $E$ と $h$ は一定（端は $H\mathbb{Z}$ の点。$11^N$ は奇数なので奇数番目の端は整数でないが、偶数番目の端は整数。上の位置の議論で、どの点も開区間の内部に厳密に入っている）。よって $\delta=\omega^i$（$i\ge1$）で $E_\delta=E'_\delta$、$h_\delta=h'_\delta$。$\delta=1$ では $E_1=E'_1=0$、$h_1=1$、$h'_1=0$。$\tilde x'_\delta-\tilde x_\delta=D_\delta\equiv0 \pmod{11^s\ell}$ と $E_\delta=E'_\delta$ から $x'_\delta-x_\delta=D_\delta$ で、$y_\delta=y'_\delta$、$e_\delta=e'_\delta$（$\delta=1$ も同じ）。$y_1=\tilde\alpha \bmod \ell=0\ne\Pi/2$。$\tilde\alpha\equiv1 \pmod{11^s}$、$11^s\mid D_0$ なので $\tilde\alpha\equiv\tilde\alpha'\equiv1 \pmod{11}$。$-\delta$ については $\tilde x_{-\delta}=M-\tilde x_\delta$ から同じ性質が従う（区間は $M-I_i=((2\cdot11^s-1-j_i)H,(2\cdot11^s-j_i)H)$）。∎
 
 $11^N\ge16.21\,c$ は $11^{n+1-s}\ge16.21\,\ell\cdot11^{(3n+3+s)/4}$、すなわち $11^{(n+1-5s)/4}\ge16.21\,\ell$、すなわち $10^8\cdot11^{n+1-5s}\ge1621^4\ell^4$ と同値で、$n_1$ の定義の不等式。左辺は $n$ について増加。不等式から $n+1-5s\ge4\log_{11}(16.21\cdot3)>6$ なので $n\ge5s+6>2s-1$（$n_1$ の定義の「$n\ge5s-1$」は $11^{n+1-5s}$ を整数にするためのもの）。補題は十分条件で、$n_1$ は最小とは限らない。
 
@@ -97,7 +100,9 @@ $11^N\ge16.21\,c$ は $11^{n+1-s}\ge16.21\,\ell\cdot11^{(3n+3+s)/4}$、すなわ
 
 $n\ge n_1(\ell)$ とする。$n\ge2s-1$ なので命題 F が使える。補題 L11 の $\tilde\alpha,\tilde\alpha'$ に補題 D を使うと、$\tilde S(\tilde\alpha)-\tilde S(\tilde\alpha')$ は $\mathcal{A}$ の単元。よって $\Phi_{11^s}$ のどの既約因子 $P_i$ についても、$\tilde S(\tilde\alpha)$、$\tilde S(\tilde\alpha')$ の少なくとも一方は $P_i$ を法として $0$ でなく、ある $k$ で $S_k\not\equiv0 \pmod{P_i}$。`README_p7.md` の §2 の同値と補題 R により $\ell\nmid h_n/h_{n-1}$。∎
 
-**注意（$p=13$ について）.** $\Delta/\pm1$ は位数 6 の巡回群で、$\sigma$ に当たる掛け算 $\omega$（$\Delta$ の生成元）は座標を「$x_{i+6}=M-x_i$」の符号つきで回す。格子は $\mathbb{Z}[\zeta_{12}]$ のイデアル（階数 4。$\mathbb{Q}(\zeta_{12})$ の類数は 1）になるはずで、同じ組み立てが使えると見込んでいる。$\mathbb{Z}^5_0$ と $A_4$ に当たる格子、その被覆半径、釣り合わせに使う単数を確かめる必要がある。未着手。
+**注意（補題 R の判定が自動的に消える場合）.** `README.md` の §7 の注意のとおり、$\chi(2)=1$ なら $S(\chi)$ は自動的に $0$ になる。$p=11$ では $2^{10}\not\equiv1 \pmod{121}$ なので、位数 $11^n$（$n\ge1$）の $\chi$ で $\chi(2)=1$ となるものはなく、この場合は起きない（監査の指摘 C6）。
+
+**注意（$p=13$ について）.** $\Delta/\pm1$ は位数 6 の巡回群で、$\sigma$ に当たる掛け算 $\omega$（$\Delta$ の生成元）は座標を「$x_{i+6}=M-x_i$」の符号つきで回す。同じ組み立てが使える（`README_p13.md`：格子は $A_2\oplus A_2$、単数は $1+\zeta_{12}$）。
 
 ## 6. プログラムと検算
 
@@ -113,15 +118,15 @@ $n\ge n_1(\ell)$ とする。$n\ge2s-1$ なので命題 F が使える。補題 
 - 命題 F：`refl_p.py 11`。$(\ell,n)=(3,3),(3,4),(5,2),(5,3),(7,2),(13,4),(23,2),(23,3),(43,2),(43,3),(233,3),(241,3),(727,3)$ で、すべて（または無作為な 300 個）の $\tilde\alpha$ について、定義どおりの計算と $\mathcal{A}$ の元として一致。$(s,f)$ は $(1,1),(1,2),(1,5),(1,10),(2,1),(2,2),(2,5),(2,10)$。
 - 補題 L11 と補題 D：`twopoint11.py`。$\ell=3,5,7,23,43,233,241,727,2663,45989,99991$（$s\le4$）で $n=n_1,n_1+1$ のとき、証明の手順で $D$ と基点が取れ（実際の最大値ノルムの差は $\kappa$ の $0.19$〜$0.51$ 倍）、補題 D の仮定が成り立ち、閉じた式で計算した差が補題 D の右辺に一致。
 - `units3.py` の変更（$p\ge11$ だけの再判定）が $p=5,7$ に影響しないこと：`units3.py 7 3 5000 0 1` の 667 行は `out7/u_a.txt` の該当行と同じ、`units3.py 5 1000000 1100000 0 1 class24` の 286 行は `out/c24_*.txt.gz` の該当行と同じ。
-- 補題 D を定義どおりの計算で確かめる例は作っていない（2 点が取れる $n$ では $M=11^{n+1}$ が大きすぎる）。補題 D の証明は $p$ によらず、$p=7$ では定義どおりの計算で確かめてある（`twopoint7_brute.py`）。
+- 補題 D と定理 5 の結論を定義から：作業側では作っていない。監査の指摘 C2 のとおり、1 個の $\tilde\alpha$ の $\tilde S(\tilde\alpha)$ は $c_j$ の定義の $a$ のうち $a\equiv\delta\tilde\alpha\gamma^m \pmod M$（$\gamma=g^{11^{n-s}}$、$m<11^s$）を直接足せば $10\cdot11^s\ell/2$ 項で求まり、手間は $M$ によらない。監査側はこれで 12 個の $\ell$（$s=3$ の $2663$ を含む）について $n=n_1,n_1+1$ で、差が補題 D の右辺に一致し $\gcd(\tilde S,\tilde S',\Phi_{11^s})=1$ となることを確かめた（`docs/audit_lindiv_p11.md` の §3.3）。
 
 ## 7. 依存しているもの、未確認のこと
 
 - `README.md` の §8 の依存（類数公式、鏡映定理、Stickelberger の定理、Ichimura–Nakajima）。
 - $\mathbb{Q}(\zeta_5)$ の類数が 1 であること、$\mathbb{Q}(\zeta_{11})$ の類数が 1 であること（系 A11 の $\ell=2$）。
 - $A_4$ の被覆半径 $\sqrt{6/5}$（Conway–Sloane）。引用を避ける場合は §3 の最後。
-- 系 B11：Morisawa–Okazaki (2016) の Theorem A の式を $p=11$ について原論文で確かめていない（$p=5,7$ で確かめた式に $p=11$ を入れただけ）。
-- 独立監査、人による確認はまだ。
+- 系 B11：Morisawa–Okazaki (2016) の Theorem A の式。$p=11$ では Web 取得の要約で読んだだけ（§1）。
+- 独立監査は済み（`docs/audit_lindiv_p11.md`）。人による確認はまだ。
 
 ## 8. 結果（2026-12-05）
 
@@ -138,13 +143,13 @@ $n\ge n_1(\ell)$ とする。$n\ge2s-1$ なので命題 F が使える。補題 
   - $s=5$ の 6 行（`out11/s5_lines.txt`）：同じく 2 個に分けて 3 行ずつ、150 個と 150 個の layer、失敗 0（各約 70 分）。
   - 合わせて、$s\ge3$ の全部の行（645 行）と、$s\le2$ の無作為な 6,000 行（全体の約 7.6 %）、計 6,645 行、204,654 個の layer（全体の約 8.7 %）を別の実装で計算し直して失敗 0。
   - どの行も、証明書の $\zeta$ の規則のままで通った（共役の $\zeta$ は要らなかった）。
+- 独立監査の側の自前の実装（`audit_p11/`）での計算し直し：全行の構造（素数の照合、$s,f,n_1$、$R$ の合同と Pocklington の判定）と、$s=1$ の全 71,363 行、$s=2$ の 471 行、$s=3$ の 75 行、$s=4$ の 7 行、$s=5$ の 14 個の layer、例外の項 70 個の全部。layer の数で 90.2 %、失敗 0。
 - $s$ ごとの素数の個数：$s=1$ が 71,363、$s=2$ が 6,488、$s=3$ が 587、$s=4$ が 52、$s=5$ が 6（$\ell=275393,359209,587603,607097,681311,966307$）。$f$ ごとでは $f=1,2,5,10$ が $s=1$ で 7,158、7,114、28,510、28,581。
 
 したがって系 A11 が成り立ち、系 B11 も（Theorem A の式の読みが正しければ）成り立つ。
 
 ## 9. 次にできること
 
-- 独立監査（特に §3 の補題 K と §4 の補題 L11）。
 - 閾値を Horie–Horie (2009) の Lemma 3 のもの（$11^{n+1-5s}\ge(5\ell)^4$）にすれば証明書は約 2 layer 短くなる（結論は変わらない）。
 - 閾値の改良（`README_cauchy.md` の定理 S、命題 C）は $p=11$ では配置の探し方を作り直す必要がある（引き継ぎ `claude/lindiv_handoff.md` の §5）。
 - $p=13$（§5 の注意）。
