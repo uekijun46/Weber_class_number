@@ -88,6 +88,10 @@ PARI の類群計算を使わず、小さい元 $c+\sum a_i\eta_i$（$\eta_i$ �
 - 4 個とも独立監査が済んだ（`docs/audit_k37.md`、`docs/audit_k41_k43.md`、`docs/audit_k47.md`：証明を壊す誤りなし）。文献は MathSciNet で確認した（`docs/literature.md` の追記：GRH 下の既知の第 1 layer は $k_{31}$ まで）。ノート `paper/k49_k81.tex` の第 7 節にまとめてある。
 - $k_{53}$ は同じ探索では届かなかった（`docs/grh.md` の §10）。
 
+### Grantham–Smith の方法による無条件の結果（2026-12-04）
+
+- **$h(k_{31})=h(k_{37})=h(k_{41})=h(k_{43})=h(k_{47})=1$（GRH を仮定しない）。** Friedman の恒等式による regulator の下界（Grantham–Smith, arXiv:2612.04342 の方法）で $h<445.16$、$10731.55$、$67081.62$、$67100.60$、$146459.92$ を得て、$\ell^f$ がこれより小さい奇素数 $\ell$ を円単数の判定で除く。単項な素イデアルは上の 4 個の集合と、$k_{31}$ の新しい証明書（$10^6$ 未満の完全分解素数 2,498 個すべて）。詳細は `first_layers/README.md`、ノートは `paper/first_layers.tex`（旧ノート `k49_k81` とは別。旧ノートは Miller の結果だけでどこまでできたかの記録）。独立監査 `docs/audit_first_layers.md`（主張を壊す誤りなし、指摘は反映済み）。
+
 ## 3. 合成数次の layer（保留）
 
 $m=6,10,12,14,15,18,20,21,22,24,26,28,36$ で、`composite/` の検証器が $h(k_m)=1$ の上界条件に合格している。方法と数値の独立監査は `docs/audit.md`、文献照合は `docs/literature.md`。$m=6,10,12,18,24$ は既知。残り 8 個は、到達できた文献では GRH 下の記載しか見つかっていない。
@@ -127,6 +131,7 @@ $m=6,10,12,14,15,18,20,21,22,24,26,28,36$ で、`composite/` の検証器が $h(
 | `relations/` | 小さい元の関係式による単項性の証明。$k_{7^2}$ の 2 つ目の証明書、$k_{3^4}$ の途中経過 |
 | `composite/` | 合成数次の検証器と証明書 |
 | `lindiv/` | $p=5$、$p=7$ の全 layer での $\ell$ 非可除性：ノート `README.md`、`README_p7.md`、証明書 `out/`、`out7/`、生成 `units2.py`、`units3.py`、検査 `check_complete.py`、`check_complete3.py`、監査側のスクリプト `audit/`、`audit_p7/` |
+| `first_layers/` | Grantham–Smith の方法による第 1 layer 5 個の類数 1：`gsk.py`（上界）、`lu1.py`（円単数の判定）、$k_{31}$ の証明書 `k31_1/`、出力 `out/` |
 | `explore/` | 探索用スクリプト（浮動小数、非厳密） |
 | `.github/workflows/` | 合成数次の再検証（push 時）、$k_{7^2}$ の証明書生成（手動起動） |
 

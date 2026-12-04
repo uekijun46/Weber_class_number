@@ -1,0 +1,561 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,allcolors=blue,linktoc=page]{hyperref}
+\usepackage[capitalize]{cleveref}   % without the option nameinlink, only the number is a link
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\title[Five first layers of class number one]{Five first layers of cyclotomic $\mathbb{Z}_p$-extensions of $\mathbb{Q}$ with class number one}
+% \author{}   % to be decided
+\date{December 4, 2026 (second draft)}
+
+\emergencystretch=1.5em
+
+\begin{document}
+
+\begin{abstract}
+For $p \in \{31, 37, 41, 43, 47\}$, we prove that the first layer of the cyclotomic $\mathbb{Z}_p$-extension of $\mathbb{Q}$ has class number $1$.
+The proof does not assume the generalized Riemann hypothesis.
+We follow the method of Grantham and Smith: an identity of Friedman gives a lower bound for the regulator, and the analytic class number formula then gives an upper bound for the class number.
+The input consists of a few thousand split prime numbers whose prime ideals are known to be principal.
+The remaining prime numbers below the upper bound are excluded by a criterion with cyclotomic units.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For each positive integer $m$, let $k_m$ denote the unique subfield of degree $m$ of the cyclotomic $\hat{\mathbb{Z}}$-extension of $\mathbb{Q}$, and let $h(k_m)$ denote its class number.
+If $p$ is a prime number, then $k_p$ is the first layer of the cyclotomic $\mathbb{Z}_p$-extension of $\mathbb{Q}$; it is the subfield of degree $p$ of $\mathbb{Q}(e^{2\pi i/p^2})$.
+This field is denoted by $\mathbb{B}_{p,1}$ in \cite{Mi15b}.
+
+The equality $h(k_p) = 1$ is known without any hypothesis for $p \le 19$, and under the generalized Riemann hypothesis for $p \in \{23, 29, 31\}$; these results are due to Bauer, Masley, van der Linden, Coates, Liang, Mih\u{a}ilescu, and Miller, see \cite[Table 1, Theorem 7, and Table 2]{Mi15b} and the references there.
+In the previous note \cite{Ue}, we proved $h(k_{29}) = 1$ without any hypothesis, we confirmed the equality $h(k_{23}) = 1$, which is reported in the software repository \cite{Ch26}, and we proved $h(k_p) = 1$ for $p \in \{37, 41, 43, 47\}$ under the generalized Riemann hypothesis.
+The unconditional results of \cite{Ue} use the upper bound for class numbers due to Miller \cite[Lemma 5.1]{Mi14}.
+
+Recently, Grantham and Smith \cite{GS26} proved without any hypothesis that the maximal real subfield of the cyclotomic field of conductor $512$ has class number $1$.
+Their method is different.
+An identity of Friedman \cite{Fr89} expresses the regulator $R$ of a totally real field as a sum over the principal ideals.
+If many prime ideals are known to be principal, then all their products are principal, and the identity gives a lower bound for $R$.
+Since the product $hR$ is known from the analytic class number formula, this gives an upper bound for the class number $h$.
+In this note we apply this method to first layers.
+
+\begin{theorem} \label{thm:main}
+Let $p \in \{31, 37, 41, 43, 47\}$. Then the class number of $k_p$ is $1$.
+\end{theorem}
+
+The proof does not assume the generalized Riemann hypothesis.
+For $p = 31$, the equality was known under this hypothesis \cite[Table 2]{Mi15b}.
+For $p \in \{37, 41, 43, 47\}$, it was known under this hypothesis by \cite{Ue}.
+
+The proof has three steps.
+First, we need prime ideals that are known to be principal.
+For $p \in \{37, 41, 43, 47\}$, we use the sets of split prime numbers of \cite[Proposition 8.8]{Ue}; these sets were obtained without any hypothesis.
+For $p = 31$, we obtain a new set in the same way: the prime ideals above all $2498$ split prime numbers below $10^6$ are principal (\cref{prop:data31}).
+Second, the identity of Friedman gives an upper bound $B$ for $h(k_p)$ (\cref{prop:bound}).
+The values of $B$ are between $445$ and $146460$; see \cref{tab:bounds}.
+These bounds are much larger than the bounds of \cite{Ue}, but they are obtained without any hypothesis.
+Third, let $\ell$ be a prime number dividing $h(k_p)$.
+By a result of Masley and van der Linden, the number $\ell^f$ divides $h(k_p)$, where $f$ is the order of $\ell$ modulo $p$; hence $\ell^f < B$.
+There are at most $294$ such prime numbers $\ell \ne 2$ for each field, and we exclude each of them by a criterion with cyclotomic units (\cref{lem:units}).
+For $\ell = 2$, we use a result of Ichimura and Nakajima if $2^f < B$; this happens for $p = 31$ and $p = 43$.
+
+For comparison, the unconditional bound of Miller \cite[Lemma 5.1]{Mi14} would require that the prime ideals above all split prime numbers up to about $10^{11}$ for $p = 31$, and up to about $10^{14}$ to $10^{16}$ for $p \in \{37, 41, 43, 47\}$, are principal; see \cref{rem:miller}.
+
+All computations use exact integer arithmetic or the ball arithmetic of Arb \cite{Jo17, Jo18}.
+The programs and the lists of elements are available at
+\begin{center}
+\url{https://github.com/uekijun46/Weber_class_number}
+\end{center}
+% The programs and the certificate for k_31 are in the folder first_layers/ of the repository.
+
+\section{The fields} \label{sec:field}
+
+Let $p$ be an odd prime number.
+Put $M = p^2$, and let $\zeta$ denote the complex number $e^{2\pi i/M}$.
+Let $H$ denote the subgroup of order $p - 1$ of the cyclic group $(\mathbb{Z}/M\mathbb{Z})^\times$.
+Let $K$ denote the subfield of $\mathbb{Q}(\zeta)$ fixed by $H$, where $a \in H$ acts by $\zeta \mapsto \zeta^a$.
+Then $K = k_p$, and $K$ is a totally real cyclic field of degree $p$.
+Let $O_K$ denote its ring of integers, let $E = O_K^\times$ denote its unit group, and let $G = \operatorname{Gal}(K/\mathbb{Q})$.
+
+We use the following facts; see \cite[Lemma 2.2 and Lemma 4.1]{Ue}.
+The discriminant of $K$ is $D = p^{2(p-1)}$.
+A prime number $q \ne p$ splits completely in $K$ if and only if $q^{p-1} \equiv 1 \pmod{M}$; such a prime number is called a \emph{split prime} of $K$.
+There is exactly one prime ideal $\mathfrak{p}$ of $K$ above $p$.
+It is generated by $\pi = \prod_{a \in H} (1 - \zeta^a)$, and $N_{K/\mathbb{Q}}(\pi) = p$.
+If $q \ne p$ is a prime number that is not a split prime of $K$, then $q$ is inert in $K$, so that $qO_K$ is a principal prime ideal of norm $q^p$.
+
+The only roots of unity in $K$ are $\pm 1$.
+The different of $K$ is a power of $\mathfrak{p}$, so that it is principal.
+
+Let $\chi$ run over the $p - 1$ nontrivial Dirichlet characters of order $p$ modulo $M$; they are the nontrivial characters associated with $K$, and each of them has conductor $M$.
+Let $R(K)$ denote the regulator of $K$ and put $r_K = \prod_\chi L(1, \chi)$.
+The analytic class number formula gives
+\begin{equation} \label{eq:cnf}
+h(K) R(K) = \frac{\sqrt{D}}{2^{p-1}} \, r_K .
+\end{equation}
+
+\section{Known results} \label{sec:known}
+
+\subsection{The identity of Friedman}
+
+For a positive integer $n$ and a real number $x > 0$, put
+\[
+g_n(x) = \frac{1}{2^n} \cdot \frac{1}{2\pi i} \int_{c - i\infty}^{c + i\infty} (\pi^n x)^{-z} (4z - 1) \Gamma(z)^n \, dz ,
+\]
+where $c > 0$; the integral does not depend on $c$.
+
+\begin{proposition}[Friedman] \label{prop:friedman}
+Let $L$ be a totally real number field of degree $n$ and discriminant $D_L$.
+Suppose that $\pm 1$ are the only roots of unity in $L$ and that the different of $L$ is a principal ideal.
+Then
+\[
+R(L) = 4 \sum_{\mathfrak{a}} g_n\bigl( N(\mathfrak{a})^2 / D_L \bigr) ,
+\]
+where $\mathfrak{a}$ runs over the nonzero principal ideals of $O_L$, and the series converges absolutely.
+\end{proposition}
+
+\begin{proof}
+This is the special case of \cite[Theorem A]{Fr89} for totally real fields with principal different; see \cite[Section 3.1]{GS26}.
+In the general formula there are two sums, one over the principal ideals and one over the ideals in the class of the different.
+If the different is principal, then the two sums coincide.
+\end{proof}
+
+We checked the normalization numerically: for $L = k_5$ and $L = k_7$, which have class number $1$, the sum over all nonzero ideals agrees with $h(L) R(L)$ given by \eqref{eq:cnf} to $15$ digits.
+
+\begin{proposition}[Grantham and Smith] \label{prop:shape}
+Let $n \ge 2$.
+The function $g_n$ has exactly one zero $x_0$ in $(0, \infty)$.
+It is negative and strictly increasing on $(0, x_0]$, and it is positive on $(x_0, \infty)$.
+\end{proposition}
+
+\begin{proof}
+This follows from \cite[Theorem A.1]{GS26}, which corrects \cite[Theorem 2]{Fr07}.
+By that theorem, $g_n$ is strictly increasing up to a single maximum, strictly decreasing after it, and tends to $0$ as $x \to \infty$.
+\end{proof}
+
+In particular, if $g_n(x_1) > 0$, then $g_n(x) > 0$ for every $x \ge x_1$.
+
+\subsection{Divisibility}
+
+\begin{proposition}[Masley, van der Linden] \label{prop:masley}
+Let $\ell \ne p$ be a prime number, and let $f$ denote the order of $\ell$ in $(\mathbb{Z}/p\mathbb{Z})^\times$.
+If $\ell$ divides $h(K)$, then $\ell^f$ divides $h(K)$.
+\end{proposition}
+
+\begin{proof}
+This is \cite[Proposition 3.3]{Ue} for the cyclic extension $K/\mathbb{Q}$ of degree $p$; the only intermediate field is $\mathbb{Q}$.
+\end{proof}
+
+\begin{proposition}[Iwasawa] \label{prop:iwasawa}
+The prime number $p$ does not divide $h(K)$.
+\end{proposition}
+
+\begin{proof}
+See \cite{Iw56} and \cite[Theorem 10.4]{Wa97}; the prime $p$ is the only prime that ramifies in the cyclic extension $K/\mathbb{Q}$ of degree $p$.
+\end{proof}
+
+\begin{proposition}[Ichimura and Nakajima] \label{prop:parity}
+If $p < 500$, then $h(K)$ is odd.
+\end{proposition}
+
+\begin{proof}
+Ichimura and Nakajima \cite{IN10} proved that the $2$-part of the ideal class group of the cyclotomic $\mathbb{Z}_p$-extension $k_{p^\infty}$ of $\mathbb{Q}$ is trivial if $p < 500$.
+For every $n \ge 1$, the map from the $2$-part of the class group of $K = k_p$ to that of $k_{p^n}$ induced by extension of ideals is injective, since its composite with the norm map is multiplication by $p^{n-1}$, which is invertible on a $2$-group.
+The class group of $k_{p^\infty}$ is the direct limit of the class groups of the fields $k_{p^n}$.
+Hence the $2$-part of the class group of $K$ is trivial.
+\end{proof}
+
+\section{A lower bound for the regulator} \label{sec:lower}
+
+In this section, $n = p$ and $g = g_p$.
+Let $\mathcal{P}$ be a finite set of nonzero prime ideals of $O_K$, each of which is principal.
+Let $\mathcal{M}$ denote the set of ideals of the form $\prod_{\mathfrak{q} \in \mathcal{P}} \mathfrak{q}^{e_\mathfrak{q}}$ with nonnegative integers $e_\mathfrak{q}$; every ideal in $\mathcal{M}$ is principal.
+For $z \in \mathbb{C}$ with $\operatorname{Re} z > 0$, put
+\[
+E_{\mathcal{M}}(z) = \sum_{\mathfrak{a} \in \mathcal{M}} N(\mathfrak{a})^{-2z} = \prod_{\mathfrak{q} \in \mathcal{P}} \bigl( 1 - N(\mathfrak{q})^{-2z} \bigr)^{-1} ,
+\]
+and put
+\[
+G_{\mathcal{M}} = \sum_{\mathfrak{a} \in \mathcal{M}} g\bigl( N(\mathfrak{a})^2/D \bigr) .
+\]
+
+\begin{lemma} \label{lem:mellin}
+For every real number $c > 0$,
+\[
+G_{\mathcal{M}} = \frac{1}{2^p \pi} \operatorname{Re} \int_0^\infty \Bigl( \frac{\pi^p}{D} \Bigr)^{-z} (4z - 1) \Gamma(z)^p E_{\mathcal{M}}(z) \, dt , \qquad z = c + it .
+\]
+\end{lemma}
+
+\begin{proof}
+We insert the integral that defines $g$ and interchange the sum and the integral.
+This is allowed since $|E_{\mathcal{M}}(c + it)| \le E_{\mathcal{M}}(c) < \infty$ and the integrand of $g$ decays exponentially in $|t|$ by the formula of Stirling.
+The values of the integrand at $c + it$ and at $c - it$ are complex conjugate.
+\end{proof}
+
+\begin{lemma} \label{lem:tail}
+Let $c \ge 1/4$ and $T \ge 8$, and put $k = 8$.
+For $t \ge T$, the absolute value of the integrand of \cref{lem:mellin} is at most
+\[
+\Bigl( \frac{\pi^p}{D} \Bigr)^{-c} (4c + 3) \, \Gamma(c + k)^p \, E_{\mathcal{M}}(c) \, t^{1 - kp} .
+\]
+Hence the integral over $[T, \infty)$ is at most this expression with $t^{1 - kp}$ replaced by $T^{2 - kp}/(kp - 2)$.
+\end{lemma}
+
+\begin{proof}
+We have $|\Gamma(c + it)| = |\Gamma(c + k + it)| / \prod_{j=0}^{k-1} |c + j + it| \le \Gamma(c + k)/t^k$, since $|\Gamma(c + k + it)| \le \Gamma(c + k)$.
+Moreover $|4z - 1| \le (4c - 1) + 4t \le (4c + 3)t$ for $t \ge 1$, and $|E_{\mathcal{M}}(z)| \le E_{\mathcal{M}}(c)$.
+\end{proof}
+
+\begin{proposition} \label{prop:lower}
+Let $Y_0 \ge 1$ be a real number such that every nonzero prime ideal of $O_K$ of norm less than $Y_0$ belongs to $\mathcal{P}$.
+Let $N_1 > Y_0$ be a real number with $g(N_1^2/D) > 0$, and let $\sigma > 1/2$.
+Put
+\[
+A = \sup \bigl\{ |g(x^2/D)| \, x^{2\sigma} \bigm| x \in [Y_0, N_1),\ g(x^2/D) < 0 \bigr\} ,
+\]
+where the supremum of the empty set is $0$, and let $\zeta_K$ denote the Dedekind zeta function of $K$.
+Then
+\[
+R(K) \ge 4 \bigl( G_{\mathcal{M}} - A \, \zeta_K(2\sigma) \bigr) .
+\]
+\end{proposition}
+
+\begin{proof}
+By \cref{prop:friedman}, $R(K)$ is $4$ times the sum of $g(N(\mathfrak{a})^2/D)$ over the nonzero principal ideals $\mathfrak{a}$.
+The ideals in $\mathcal{M}$ contribute $G_{\mathcal{M}}$.
+Let $\mathfrak{a}$ be a principal ideal that does not belong to $\mathcal{M}$.
+Then $\mathfrak{a}$ has a prime factor that does not belong to $\mathcal{P}$, so that $N(\mathfrak{a}) \ge Y_0$.
+If $N(\mathfrak{a}) \ge N_1$, then $g(N(\mathfrak{a})^2/D) > 0$ by \cref{prop:shape}.
+If $Y_0 \le N(\mathfrak{a}) < N_1$ and $g(N(\mathfrak{a})^2/D) < 0$, then $|g(N(\mathfrak{a})^2/D)| \le A \, N(\mathfrak{a})^{-2\sigma}$.
+Hence the sum over the principal ideals not in $\mathcal{M}$ is at least $-A \sum_{\mathfrak{a}} N(\mathfrak{a})^{-2\sigma} = -A \, \zeta_K(2\sigma)$, where the last sum runs over all nonzero ideals of $O_K$.
+\end{proof}
+
+\begin{remark} \label{rem:sup}
+The number $A$ is bounded from above as follows.
+We divide $[Y_0, N_1)$ into intervals $[x_i, x_{i+1})$ with $\log_{10} x_{i+1} - \log_{10} x_i \le 1/64$.
+By \cref{prop:shape}, the function $x \mapsto |g(x^2/D)|$ is decreasing on the part of $(0, \infty)$ where $g(x^2/D) < 0$.
+Hence on each interval with $g(x_i^2/D) < 0$, the function $|g(x^2/D)| \, x^{2\sigma}$ is at most $|g(x_i^2/D)| \, x_{i+1}^{2\sigma}$; if $g(x_i^2/D) > 0$, then $g(x^2/D) > 0$ on the interval.
+The values $g(x_i^2/D)$ are enclosed by the residue theorem: we move the line of integration to $\operatorname{Re} z = -1/2$, the residue at the pole $z = 0$ of order $p$ is the coefficient of $z^{p-1}$ in $e^{Lz} (4z - 1) \Gamma(1 + z)^p$ with $L = -\log(\pi^p x)$, and the integral on the new line is bounded by means of $|\Gamma(-1/2 + it)|^2 = \pi / ((1/4 + t^2)\cosh(\pi t))$.
+If an enclosure of $g(x_i^2/D)$ contains $0$, the program stops; this did not happen.
+We also computed some of these values by direct integration on the line $\operatorname{Re} z = 1/3$; the results agree.
+\end{remark}
+
+\begin{corollary} \label{cor:bound}
+In the situation of \cref{prop:lower}, if $G_{\mathcal{M}} > A \, \zeta_K(2\sigma)$, then
+\[
+h(K) < \frac{\sqrt{D} \, r_K}{2^{p+1} \bigl( G_{\mathcal{M}} - A \, \zeta_K(2\sigma) \bigr)} .
+\]
+\end{corollary}
+
+\begin{proof}
+This follows from \eqref{eq:cnf} and \cref{prop:lower}.
+\end{proof}
+
+\section{Cyclotomic units} \label{sec:units}
+
+Let $u = 1 + p$, and let $\tau$ denote the restriction to $K$ of the automorphism $\zeta \mapsto \zeta^u$ of $\mathbb{Q}(\zeta)$.
+Since $u \notin H$, the automorphism $\tau$ generates $G$.
+Put
+\[
+\eta = \frac{\tau(\pi)}{\pi} = \prod_{a \in H} \frac{1 - \zeta^{ua}}{1 - \zeta^a} .
+\]
+Since $\tau(\pi)$ and $\pi$ generate the same ideal $\mathfrak{p}$, the element $\eta$ is a unit.
+Let $C$ denote the subgroup of $E$ generated by $-1$ and the conjugates $\tau^j(\eta)$ with $j \in \mathbb{Z}/p\mathbb{Z}$.
+
+\begin{lemma} \label{lem:index}
+The index of $C$ in $E$ is $2^{p-1} h(K)$.
+\end{lemma}
+
+\begin{proof}
+The group $C/\{\pm 1\}$ consists of the elements $\prod_{\rho \in G} \rho(\pi)^{e_\rho}$ with integers $e_\rho$ and $\sum_\rho e_\rho = 0$, and it is generated by the $p - 1$ units $u_\rho = \rho(\pi)/\pi$ with $\rho \ne 1$.
+Regard $K$ as a subfield of $\mathbb{R}$, and put $\phi(\rho) = \log |\rho(\pi)|$ for $\rho \in G$.
+Then $\log|\rho'(u_\rho)| = \phi(\rho\rho') - \phi(\rho')$, so that the regulator of $C$ is $|\det B|$, where $B$ is the matrix $(\phi(\rho\rho') - \phi(\rho'))_{\rho, \rho' \ne 1}$.
+
+Let $F$ be the matrix $(\phi(\rho\rho'))_{\rho, \rho' \in G}$.
+Subtract the row of $\rho = 1$ from every other row, and then add all columns to the column of $\rho' = 1$.
+Since $\sum_{\rho'} \phi(\rho\rho') = S$ for every $\rho$, where $S = \sum_{\rho} \phi(\rho) = \log |N_{K/\mathbb{Q}}(\pi)| = \log p$, the new column of $\rho' = 1$ has the entry $S$ in the row of $\rho = 1$ and $0$ in the other rows.
+The other rows and columns form the matrix $B$.
+Hence $\det F = \pm S \det B$.
+On the other hand, the formula of Dedekind for the group determinant of the finite abelian group $G$ gives $\det F = \pm \prod_{\chi} \sum_{\rho} \chi(\rho) \phi(\rho)$, where $\chi$ runs over all characters of $G$; the factor for the trivial character is $S$.
+Since $S \ne 0$, we obtain
+\[
+|\det B| = \prod_{\chi \ne 1} \Bigl| \sum_{\rho \in G} \chi(\rho) \phi(\rho) \Bigr| .
+\]
+Regard $\chi$ as a Dirichlet character modulo $M$. Then
+\[
+\sum_{\rho \in G} \chi(\rho) \phi(\rho) = \sum_{b \in (\mathbb{Z}/M\mathbb{Z})^\times} \chi(b) \log |1 - \zeta^b| ,
+\]
+and the absolute value of this number is $p \, |L(1, \bar\chi)|$ by \cite[Theorem 4.9]{Wa97}, since $\chi$ is even of conductor $M$ and its Gauss sum has absolute value $p$.
+By \eqref{eq:cnf} and $\sqrt{D} = p^{p-1}$, the regulator of $C$ is $p^{p-1} r_K = 2^{p-1} h(K) R(K)$.
+Since the regulator of $C$ is $[E : C] \, R(K)$, the assertion follows.
+\end{proof}
+
+We also checked \cref{lem:index} numerically for $p \in \{31, 37, 43\}$ by computing the regulator of $C$ with $40$ digits.
+
+\begin{remark} \label{rem:square}
+The factor $2^{p-1}$ has the following explanation.
+For $a \in H$, the number $y_a = \zeta^{a(1-u)/2} (1 - \zeta^{ua})/(1 - \zeta^a)$, where $1/2$ denotes the inverse of $2$ modulo $M$, is a real unit of $\mathbb{Q}(\zeta)$, and $y_{-a} = y_a$.
+The product $\prod_{a \in H} y_a$ equals $\eta$, since $\sum_{a \in H} a = 0$ in $\mathbb{Z}/M\mathbb{Z}$.
+Put $\xi = \prod_a y_a$, where $a$ runs over a set of representatives of $H/\{\pm 1\}$.
+Then $\xi$ is fixed by $H$, so that $\xi \in E$, and $\xi^2 = \eta$.
+Hence $C$ is generated by $-1$ and the squares of the elements of the group $C'$ generated by $-1$ and the conjugates of $\xi$, and $[E : C'] = h(K)$, in accordance with the index formula of Sinnott.
+Since $\ell$ is odd in \cref{lem:units}, the factor $2^{p-1}$ plays no role there.
+\end{remark}
+
+\begin{lemma} \label{lem:units}
+Let $\ell \ne p$ be an odd prime number.
+Let $R$ be a prime number with $R \equiv 1 \pmod{2 \ell M}$, let $\mathfrak{r}$ be a prime ideal of $O_K$ above $R$, and let $\omega \in \mathbb{F}_R^\times$ be an element of order $\ell$; note that $O_K/\mathfrak{r} = \mathbb{F}_R$.
+For $j \in \mathbb{Z}/p\mathbb{Z}$, define $d_j \in \mathbb{Z}/\ell\mathbb{Z}$ by
+\[
+\bigl( \tau^j(\eta) \bmod \mathfrak{r} \bigr)^{(R-1)/\ell} = \omega^{d_j} .
+\]
+Let $\Phi_p = 1 + X + \dots + X^{p-1}$.
+If the polynomials $\sum_{j=0}^{p-1} d_j X^j$ and $\Phi_p$ are coprime in $\mathbb{F}_\ell[X]$, then $\ell$ does not divide $h(K)$.
+\end{lemma}
+
+\begin{proof}
+Let $\varphi \colon E \to \mathbb{Z}/\ell\mathbb{Z}$ be the homomorphism defined by $(\varepsilon \bmod \mathfrak{r})^{(R-1)/\ell} = \omega^{\varphi(\varepsilon)}$.
+It vanishes on $E^\ell$, and it vanishes on $-1$ since $(R-1)/\ell$ is even.
+
+Put $\Lambda = \mathbb{Z}_\ell[X]/(\Phi_p)$, where $X$ acts on $E$ as $\tau$.
+Since $\ell \ne p$, the polynomial $\Phi_p$ is the product of distinct monic irreducible polynomials $P_1, \dots, P_s$ in $\mathbb{F}_\ell[X]$, and $\Lambda$ is the product of the corresponding unramified discrete valuation rings $\Lambda_i$ with residue fields $\mathbb{F}_\ell[X]/(P_i)$.
+The norm $1 + \tau + \dots + \tau^{p-1}$ maps $E$ to $\{\pm 1\}$.
+By the theorem of Dirichlet, $(E/\{\pm 1\}) \otimes \mathbb{Q}$ is isomorphic to $\mathbb{Q}[X]/(\Phi_p)$.
+Hence $V = (E/\{\pm 1\}) \otimes \mathbb{Z}_\ell$ is a torsion free $\Lambda$-module of rank $1$ over each $\Lambda_i$, so that $V$ is free of rank $1$ over $\Lambda$.
+
+Suppose that $\ell$ divides $h(K)$.
+By \cref{lem:index}, the module $V / \Lambda \eta$ is not zero, where $\eta$ also denotes its image in $V$.
+Hence there is an index $i$ such that the component of $\eta$ in $V \otimes_\Lambda \Lambda_i$ is not a generator, so that the image of $\eta$ in $V/\ell V \otimes_\Lambda \mathbb{F}_\ell[X]/(P_i)$ is zero.
+Let $Q_i \in \mathbb{Z}[X]$ be a polynomial whose reduction modulo $\ell$ is $(X^p - 1)/P_i$, and write $Q_i = \sum_j a_j X^j$.
+For $k \ne i$, the polynomial $P_k$ divides $(X^p - 1)/P_i$ in $\mathbb{F}_\ell[X]$.
+Hence $Q_i(\tau)\eta$ lies in $\ell V$, so that $Q_i(\tau)\eta \in \pm E^\ell$.
+Since $\varphi \circ \tau^k$ vanishes on $\pm E^\ell$ for every $k$, we obtain
+\[
+\sum_j a_j d_{j+k} = 0 \qquad \text{for every } k \in \mathbb{Z}/p\mathbb{Z} .
+\]
+In $\mathbb{F}_\ell[X]/(X^p - 1)$, this means that $Q_i(X) \cdot D(X^{-1}) = 0$, where $D = \sum_j d_j X^j$.
+Hence $P_i$ divides $D(X^{-1})$ in $\mathbb{F}_\ell[X]/(X^p - 1)$.
+The automorphism $X \mapsto X^{-1}$ of $\mathbb{F}_\ell[X]/(X^p - 1)$ maps $P_i$ to a unit multiple of an irreducible factor $P_k$ of $\Phi_p$, so that $P_k$ divides $D$.
+This contradicts the assumption.
+\end{proof}
+
+\begin{remark} \label{rem:control}
+In the computation, the prime ideal $\mathfrak{r}$ is chosen by an element $z \in \mathbb{F}_R$ of order $M$: it is the intersection with $O_K$ of the kernel of the homomorphism $\mathbb{Z}[\zeta] \to \mathbb{F}_R$ that sends $\zeta$ to $z$.
+Then $\tau^j(\eta) \bmod \mathfrak{r} = \prod_{a \in H} (1 - z^{u^{j+1} a})/(1 - z^{u^j a})$.
+As a control, we applied the same test to the cyclic cubic field of conductor $313$, whose class number is $7$: for $\ell = 7$, the test failed for each of the $20$ prime numbers $R$ that we tried, and for $\ell = 13$ it succeeded.
+\end{remark}
+
+\section{Principal prime ideals} \label{sec:principal}
+
+For a split prime $q$ of $K$, we say that $q$ is \emph{settled} if the prime ideals of $K$ above $q$ are principal.
+We use the notation of \cite[Section 8]{Ue}: $A = \mathbb{Z}[x]/(1 + x + \dots + x^{p-1})$, the module $A^T$ for a finite set $T$ of split primes, and the vectors $v(\alpha) \in A^T$ of admissible elements $\alpha \in O_K$.
+
+\begin{lemma} \label{lem:span}
+Let $T$ be a finite set of split primes, and let $\alpha_1, \dots, \alpha_r \in O_K$ be admissible for $T$.
+If the submodule of $A^T$ generated by $v(\alpha_1), \dots, v(\alpha_r)$ has finite index, and this index is a power of $p$, then every prime number in $T$ is settled.
+\end{lemma}
+
+\begin{proof}
+As in the proof of \cite[Proposition 8.4]{Ue}, the homomorphism $A^T \to \operatorname{Cl}(K)$ that sends $e_q$ to the class of the fixed prime ideal above $q$ vanishes on the vectors.
+Hence its image is a quotient of a finite group whose order is a power of $p$.
+By \cref{prop:iwasawa}, the image is trivial.
+The conjugates of a principal ideal are principal.
+\end{proof}
+
+\begin{proposition} \label{prop:data31}
+Let $p = 31$, and let $T$ be the set of the $2498$ split primes below $10^6$; its least elements are $229$, $439$, and $521$.
+There are $24689$ elements of $O_K$ of the form $c + \sum_i a_i \eta_i$ with $c \in \{-2, \dots, 2\}$ and $a_i \in \{-1, 0, 1\}$, where the $\eta_i$ are the Gaussian periods of \cite[Section 2]{Ue} with $g = 3$ and the number of indices with $a_i \ne 0$ is between $3$ and $8$, with the following properties.
+They are admissible for $T$, and their vectors generate a submodule of $A^T$ whose index is a power of $31$.
+Consequently, every split prime below $10^6$ is settled.
+\end{proposition}
+
+\begin{proof}
+The verification is done by the program of \cite[Proposition 8.8]{Ue}, with the same steps.
+After $2438$ steps of \cite[Lemma 8.5]{Ue}, there remain $60$ elements of $T$ and $22251$ vectors in $A^{60}$.
+The program forms seven square matrices of size $60$ from disjoint sets of these vectors.
+Five of the integers $\operatorname{Nm}(\det C_i)$ are $0$, and the other two have $409$ and $470$ digits.
+Their greatest common divisor is $31$.
+By \cite[Lemma 8.6]{Ue}, the index is finite and divides $31$.
+The last assertion follows from \cref{lem:span}.
+\end{proof}
+
+\begin{remark} \label{rem:search31}
+The elements were found as in \cite[Remark 8.14]{Ue}.
+We examined about $2 \cdot 10^8$ elements with at most $8$ nonzero coefficients $a_i$ in about $25$ minutes on two cores, and we kept about $3 \cdot 10^6$ elements whose norms factor suitably.
+Among the $80599$ kept elements whose norms are products of $31$ and split primes below $10^6$, we took $25000$ at random; the program for the certificate kept $24689$ of them.
+With the default rule of the program, which discards more vectors, all determinants were $0$.
+\end{remark}
+
+For $p \in \{37, 41, 43, 47\}$, let $T$ denote the set of \cite[Proposition 8.8]{Ue}; every prime number in $T$ is settled without any hypothesis.
+
+\section{The upper bounds} \label{sec:bound}
+
+Let $p \in \{31, 37, 41, 43, 47\}$, and let $T$ be as in \cref{sec:principal}.
+Let $\mathcal{P}$ consist of $\mathfrak{p}$, the prime ideals above the primes in $T$, and the prime ideals $qO_K$ for the prime numbers $q < 2000$ with $q \ne p$ that are not split primes.
+Every ideal in $\mathcal{P}$ is principal.
+Let $Y_0$ denote the least split prime that does not belong to $T$.
+Every prime ideal of norm less than $Y_0$ belongs to $\mathcal{P}$: such a prime ideal is $\mathfrak{p}$, or it lies above a split prime less than $Y_0$, or it is $qO_K$ with $q^p < Y_0$, so that $q < 2000$.
+
+\begin{proposition} \label{prop:bound}
+Let $p \in \{31, 37, 41, 43, 47\}$.
+With $\sigma = 0.55$ and the numbers $Y_0$, $N_1$, and $c$ of \cref{tab:bounds}, the quantities of \cref{sec:lower} satisfy the bounds of \cref{tab:bounds}.
+Consequently, $h(k_p)$ is less than the number $B$ in the last column of \cref{tab:bounds}.
+\end{proposition}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{cccccccc}
+\toprule
+$p$ & $|T|$ & $Y_0$ & $\log_{10} N_1$ & $c$ & $G_{\mathcal{M}} \ge$ & $A\,\zeta_K(2\sigma) \le$ & $B$ \\
+\midrule
+$31$ & $2498$ & $1000849$ & $9.5$ & $0.4131$ & $3.4715515 \cdot 10^{31}$ & $4.435 \cdot 10^{28}$ & $445.158$ \\
+$37$ & $3832$ & $347609$ & $14.125$ & $0.4034$ & $9.8147454 \cdot 10^{39}$ & $9.389 \cdot 10^{37}$ & $10731.548$ \\
+$41$ & $4434$ & $597133$ & $17.5$ & $0.4$ & $1.4432763 \cdot 10^{46}$ & $3.680 \cdot 10^{44}$ & $67081.618$ \\
+$43$ & $3528$ & $359129$ & $19.375$ & $0.4002$ & $3.3498195 \cdot 10^{50}$ & $3.813 \cdot 10^{48}$ & $67100.600$ \\
+$47$ & $9154$ & $1000793$ & $23$ & $0.4052$ & $1.6690547 \cdot 10^{57}$ & $1.914 \cdot 10^{55}$ & $146459.914$ \\
+\bottomrule
+\end{tabular}
+\caption{The bounds of \cref{prop:bound}.}
+\label{tab:bounds}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ccc}
+\toprule
+$p$ & $r_K$ & $h(k_p) R(k_p)$ \\
+\midrule
+$31$ & $0.120390311943\ldots$ & $6.17365682741\ldots \cdot 10^{34}$ \\
+$37$ & $0.100518225926\ldots$ & $4.17279488647\ldots \cdot 10^{44}$ \\
+$41$ & $0.127832734888\ldots$ & $3.77395330770\ldots \cdot 10^{51}$ \\
+$43$ & $0.969216599209\ldots$ & $8.88865724859\ldots \cdot 10^{55}$ \\
+$47$ & $0.824363126048\ldots$ & $9.66585379953\ldots \cdot 10^{62}$ \\
+\bottomrule
+\end{tabular}
+\caption{The values of $r_K$ and of $h(K)R(K)$ in \eqref{eq:cnf}.}
+\label{tab:hr}
+\end{table}
+
+\begin{proof}
+The last assertion follows from \cref{cor:bound} and \cref{tab:hr}.
+All numbers are enclosed by the ball arithmetic of Arb \cite{Jo17, Jo18} with a working precision of $160$ bits.
+The values $L(1, \chi)$ are computed by Arb.
+The integral of \cref{lem:mellin} is computed by the rigorous integration of Arb on $[0, 8]$ with the line $\operatorname{Re} z = c$, and \cref{lem:tail} with $T = 8$ bounds the rest; this bound is negligible.
+The number $A$ is bounded as in \cref{rem:sup}, and $\zeta_K(2\sigma) = \zeta(2\sigma) \prod_\chi L(2\sigma, \chi)$ is computed by Arb.
+The positivity $g(N_1^2/D) > 0$ is checked with the enclosure of \cref{rem:sup}.
+\end{proof}
+
+\begin{remark} \label{rem:checks}
+We checked the values of $G_{\mathcal{M}}$ in two further ways.
+The integral does not change, within the enclosures, if $c$ is replaced by another value; we checked $c = 0.47$ for $p = 31$ and $c = 0.36$ for $p = 37$.
+A second program, written independently with floating point numbers, gives the same values to $10$ digits for all five fields.
+The values of $h(K)R(K)$ agree with the regulators of $C$ computed for \cref{lem:index}.
+\end{remark}
+
+\begin{remark} \label{rem:negative}
+The bound $A\,\zeta_K(2\sigma)$ for the negative part is between $0.1\%$ and $2.6\%$ of $G_{\mathcal{M}}$.
+For example, for $p = 31$ we have $g(x^2/D) > 0$ for $x \ge 10^{9.5}$, so that only ideals of norm less than $3.2 \cdot 10^9$ can give negative terms.
+\end{remark}
+
+\section{Proof of the theorem} \label{sec:proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Let $p \in \{31, 37, 41, 43, 47\}$, let $B$ be as in \cref{tab:bounds}, and suppose that a prime number $\ell$ divides $h(k_p)$.
+By \cref{prop:iwasawa}, we have $\ell \ne p$.
+Let $f$ denote the order of $\ell$ modulo $p$.
+By \cref{prop:masley,prop:bound}, we have $\ell^f \le h(k_p) < B$.
+
+Suppose that $\ell = 2$.
+The order of $2$ modulo $p$ is $5$, $36$, $20$, $14$, and $23$ for $p = 31$, $37$, $41$, $43$, and $47$, respectively.
+For $p \in \{37, 41, 47\}$, we have $2^f \ge B$, which is impossible.
+For $p \in \{31, 43\}$, the number $h(k_p)$ is odd by \cref{prop:parity}.
+This is a contradiction.
+
+Suppose that $\ell$ is odd.
+The odd prime numbers $\ell \ne p$ with $\ell^f < B$ are listed in \cref{tab:ell}.
+For each of them, a program finds a prime number $R \equiv 1 \pmod{2\ell p^2}$ for which the test of \cref{lem:units} succeeds; it tries at most $20$ such prime numbers $R$, and it proves that $R$ is prime.
+By \cref{lem:units}, the prime number $\ell$ does not divide $h(k_p)$.
+This is a contradiction.
+Hence $h(k_p)$ has no prime divisor, so that $h(k_p) = 1$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{cccc}
+\toprule
+$p$ & number of odd $\ell \ne p$ with $\ell^f < B$ & those with $f \ge 2$ & largest $\ell$ \\
+\midrule
+$31$ & $3$ & $5$ ($f = 3$) & $373$ \\
+$37$ & $38$ & $73$ ($f = 2$) & $10657$ \\
+$41$ & $167$ & $3$ ($f = 8$), $163$ ($f = 2$) & $66749$ \\
+$43$ & $166$ & $257$ ($f = 2$) & $66221$ \\
+$47$ & $294$ & $281$ ($f = 2$) & $146359$ \\
+\bottomrule
+\end{tabular}
+\caption{The prime numbers excluded by \cref{lem:units}. All others satisfy $\ell \equiv 1 \pmod{p}$.}
+\label{tab:ell}
+\end{table}
+
+\section{Remarks} \label{sec:remarks}
+
+\begin{remark} \label{rem:miller}
+With the same sets $T$, the unconditional bound of Miller \cite[Lemma 5.1]{Mi14} does not give any bound for these fields, since the number $B$ of that lemma is negative.
+In that bound, each settled split prime $q$ contributes a term of size about $4\log q/q$, independently of the other prime numbers.
+In the identity of Friedman, all products of the principal prime ideals contribute, and most of the sum $G_{\mathcal{M}}$ comes from ideals with several prime factors.
+The ranges of prime numbers stated in the introduction for Miller's bound are rough floating point estimates; they are not used in the proof.
+\end{remark}
+
+\begin{remark} \label{rem:limits}
+We estimated, with floating point numbers, the bound of \cref{cor:bound} under the assumption that all split primes below $Y$ are settled.
+For $k_{53}$, $k_{59}$, and $k_{61}$, it is about $10^{7.4}$, $10^{8.4}$, and $10^{9.5}$ for $Y = 10^7$; the corresponding computations with \cref{lem:units} are short.
+However, for these fields we could not yet show that sufficiently many prime ideals are principal.
+For the second layer $k_{5^3}$, which has degree $125$, the bound is about $10^{9.7}$ even for $Y = 10^8$.
+\end{remark}
+
+
+\section*{Verification and the use of AI}
+% TODO: state who checked what.
+The programs, an independent audit of the argument and of the numbers (\texttt{docs/audit\_first\_layers.md} in the repository), and the first draft of this note were produced with the assistance of Claude (Anthropic).
+The audit recomputed the numbers of \cref{tab:bounds,tab:hr,tab:ell} with programs written independently of ours.
+
+\begin{thebibliography}{99}
+
+\bibitem{Ch26} J.~Chakkour, \texttt{b23-class-number}, software repository, 2026, \url{https://github.com/johnchakkour/b23-class-number}.
+
+\bibitem{Fr89} E.~Friedman, Analytic formulas for the regulator of a number field, Invent. Math. \textbf{98} (1989), 599--622.
+
+\bibitem{Fr07} E.~Friedman, Regulators and total positivity, Publ. Mat. (2007), Proceedings of the Primeras Jornadas de Teor\'ia de N\'umeros, 119--130.
+
+\bibitem{GS26} J.~Grantham and M.~J.~Smith, The class number of $\mathbb{Q}(\zeta_{512})^+$, preprint, arXiv:2612.04342, 2026.
+
+\bibitem{IN10} H.~Ichimura and S.~Nakajima, On the $2$-part of the ideal class group of the cyclotomic $\mathbb{Z}_p$-extension over the rationals, Abh. Math. Semin. Univ. Hambg. \textbf{80} (2010), 175--182.
+
+\bibitem{Iw56} K.~Iwasawa, A note on class numbers of algebraic number fields, Abh. Math. Sem. Univ. Hamburg \textbf{20} (1956), 257--258.
+
+\bibitem{Jo17} F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, IEEE Trans. Comput. \textbf{66} (2017), 1281--1292.
+
+\bibitem{Jo18} F.~Johansson, Numerical integration in arbitrary-precision ball arithmetic, in: Mathematical Software -- ICMS 2018, Lecture Notes in Comput. Sci. \textbf{10931}, Springer, Cham, 2018, pp.~255--263.
+
+\bibitem{Mi14} J.~C.~Miller, Class numbers of totally real fields and applications to the Weber class number problem, Acta Arith. \textbf{164} (2014), 381--398.
+
+\bibitem{Mi15b} J.~C.~Miller, Class numbers in cyclotomic $\mathbb{Z}_p$-extensions, J. Number Theory \textbf{150} (2015), 47--73.
+
+\bibitem{Ue} J.~Ueki, On the class numbers of some layers of cyclotomic $\mathbb{Z}_p$-extensions of $\mathbb{Q}$, in preparation. % numbers of results checked against the fourth draft (November 26, 2026) and the fifth draft (December 4, 2026)
+
+\bibitem{Wa97} L.~C.~Washington, Introduction to Cyclotomic Fields, 2nd ed., Grad. Texts in Math. \textbf{83}, Springer, New York, 1997.
+
+\end{thebibliography}
+
+\end{document}

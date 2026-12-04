@@ -1,0 +1,6 @@
+41 #odd l: 167  f>=2: [(3, 8), (163, 2)]  largest: 66749  all others l=1 mod p: True
+   failures: []  max #R tried: 1
+43 #odd l: 166  f>=2: [(257, 2)]  largest: 66221  all others l=1 mod p: True
+   failures: []  max #R tried: 2
+47 #odd l: 294  f>=2: [(281, 2)]  largest: 146359  all others l=1 mod p: True
+   failures: []  max #R tried: 1
