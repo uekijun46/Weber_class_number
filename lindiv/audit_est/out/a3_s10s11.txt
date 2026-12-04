@@ -1,0 +1,6 @@
+p=5 s=10: 18 primes, conjugates min 2.075e+08 max 2.271e+08 mean 2.178e+08, n_c range 31-33, bad cfgs 0
+p=5 s=11: 4 primes, conjugates min 1.135e+09 max 1.184e+09 mean 1.160e+09, n_c range 34-35, bad cfgs 0
+p=7 37965659 s=8 n_c=25 conj=9.896e+07 7^s/ell=0.152
+p=7 49495261 s=8 n_c=25 conj=9.896e+07 7^s/ell=0.116
+p=7 88859963 s=8 n_c=26 conj=1.047e+08 7^s/ell=0.065
+p=7 94624763 s=8 n_c=26 conj=1.047e+08 7^s/ell=0.061

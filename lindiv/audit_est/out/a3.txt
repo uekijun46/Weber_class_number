@@ -1,0 +1,14 @@
+p=5 ell=853235443 search=2 s=12 f=4 n_old=50 n_c=37 configs=13 conjugates(n<n_c)=6.165e+09 conjugates(n<n_old)=9.338e+09 check=OK t_find=0.0s t_check=0.0s
+p=5 ell=2441406251 search=2 s=13 f=1 n_old=54 n_c=39 configs=15 conjugates(n<n_c)=3.204e+10 conjugates(n<n_old)=5.035e+10 check=OK t_find=0.0s t_check=0.0s
+p=5 ell=4882812499 search=2 s=13 f=2 n_old=55 n_c=40 configs=15 conjugates(n<n_c)=3.326e+10 conjugates(n<n_old)=5.157e+10 check=OK t_find=0.0s t_check=0.0s
+p=7 ell=135967277 search=2 s=10 f=6 n_old=52 n_c=30 configs=22 conjugates(n<n_c)=5.697e+09 conjugates(n<n_old)=1.191e+10 check=OK t_find=0.0s t_check=0.0s
+p=7 ell=7909306973 search=2 s=11 f=1 n_old=59 n_c=34 configs=25 conjugates(n<n_c)=4.581e+10 conjugates(n<n_old)=9.524e+10 check=OK t_find=0.0s t_check=0.0s
+p=7 ell=135967277 search=1 s=10 f=6 n_old=52 n_c=52 configs=0 conjugates(n<n_c)=1.191e+10 conjugates(n<n_old)=1.191e+10 check=OK t_find=0.0s t_check=0.0s
+p=7 ell=8610224747 search=2 s=11 f=6 n_old=59 n_c=34 configs=25 conjugates(n<n_c)=4.581e+10 conjugates(n<n_old)=9.524e+10 check=OK t_find=0.0s t_check=0.0s
+p=5 ell=202513391693 search=2 s=16 f=4 n_old=65 n_c=48 configs=17 conjugates(n<n_c)=4.921e+12 conjugates(n<n_old)=7.515e+12 check=OK t_find=0.0s t_check=0.0s
+p=5 ell=305175781249 search=2 s=16 f=2 n_old=66 n_c=49 configs=17 conjugates(n<n_c)=5.074e+12 conjugates(n<n_old)=7.668e+12 check=OK t_find=0.0s t_check=0.0s
+p=7 ell=115385868869 search=2 s=13 f=6 n_old=68 n_c=40 configs=28 conjugates(n<n_c)=2.632e+12 conjugates(n<n_old)=5.345e+12 check=OK t_find=0.1s t_check=0.0s
+p=7 ell=92233439147 search=2 s=12 f=6 n_old=64 n_c=37 configs=27 conjugates(n<n_c)=3.483e+11 conjugates(n<n_old)=7.221e+11 check=OK t_find=0.0s t_check=0.0s
+p=5 ell=53834264557 search=2 s=14 f=4 n_old=59 n_c=43 configs=16 conjugates(n<n_c)=1.785e+11 conjugates(n<n_old)=2.762e+11 check=OK t_find=0.0s t_check=0.0s
+p=5 ell=85449218749 search=2 s=14 f=2 n_old=60 n_c=43 configs=17 conjugates(n<n_c)=1.785e+11 conjugates(n<n_old)=2.823e+11 check=OK t_find=0.0s t_check=0.0s
+p=5 ell=97656250001 search=2 s=14 f=1 n_old=60 n_c=44 configs=16 conjugates(n<n_c)=1.846e+11 conjugates(n<n_old)=2.823e+11 check=OK t_find=0.0s t_check=0.0s

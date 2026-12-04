@@ -1,0 +1,7 @@
+small_ell 50031251 rc 0 13.4s maxrss(children so far) 1.64 GB 50031251 s=6 f=1 ok pairs_used=3
+# primes tested in [50031251,50031252): 1
+small_ell 99609377 rc 0 0.5s maxrss(children so far) 1.64 GB # primes tested in [99609377,99609378): 0
+small_ell 99187499 rc 0 24.3s maxrss 3.18 GB 99187499 s=6 f=2 ok pairs_used=1
+# primes tested in [99187499,99187500): 1
+d_thm1p 50031251 rc 0 5.9s 50031251 s=6 f=1 ok pairs_used=3
+# part 0/1: primes with ell - 1 <= 5^s(5^s - 1) in the files: 1; tested here 1; ok 1; time 6 s 

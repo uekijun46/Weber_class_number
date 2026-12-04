@@ -1,0 +1,4 @@
+p=5, [50000000,50020000): primes expected 1097, lines 1097, missing 0, unexpected 0, problems 0
+layers below the old bound 26918; layers with a unit certificate (n < n_c) 10850; configurations checked 16068; exceptional entries 0; max n_c 20; max bits of R 76; primes that need Theorem 1' 0
+the unit condition is not recomputed by this check
+PASS

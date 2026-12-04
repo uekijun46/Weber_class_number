@@ -1,0 +1,2 @@
+p=5 select=lt:50000430 part=None files=['/home/claude/Weber_class_number/lindiv/audit_est/out/tmp_view_50000000_50000429.txt']
+lines checked: 1 (ell from 50000429 to 50000429); layers checked: 9; method counts (layers): {'gcd': 0, 'shift': 9}; FAILED layers: 0; layers that needed a conjugate zeta: 0; shift form: layers where k=0 failed: 0, largest k: 0; disagreements between the two methods: n/a; time 0s

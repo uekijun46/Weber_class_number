@@ -1,0 +1,5 @@
+[10^6,10^7): s0=5, primes scanned with s>=s0: 944, qualifying: 926, by s: {5: 739, 6: 151, 7: 29, 8: 6, 9: 1}, sum of ell/1e8 = 49.1
+[10^7,10^8): s0=6, primes scanned with s>=s0: 1596, qualifying: 1596, by s: {6: 1266, 7: 262, 8: 56, 9: 11, 10: 1}, sum of ell/1e8 = 860.4
+[10^8,10^9): s0=6, primes scanned with s>=s0: 14466, qualifying: 4880, by s: {6: 1983, 7: 2332, 8: 456, 9: 86, 10: 18, 11: 4, 12: 1}, sum of ell/1e8 = 19023.0
+[10^9,10^10): s0=7, primes scanned with s>=s0: 25864, qualifying: 17163, by s: {7: 12017, 8: 4108, 9: 838, 10: 162, 11: 29, 12: 7, 13: 2}, sum of ell/1e8 = 703563.6
+[10^10,10^11): s0=8, primes scanned with s>=s0: 46794, qualifying: 46794, by s: {8: 37353, 9: 7573, 10: 1473, 11: 304, 12: 72, 13: 16, 14: 3}, sum of ell/1e8 = 25417406.9

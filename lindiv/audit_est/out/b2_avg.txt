@@ -1,0 +1,12 @@
+10^7..10^8 const 22.9 ms
+10^7..10^8 lin 23.4 ms
+   power-law exponent 0.707
+10^7..10^8 pow 23.4 ms
+10^8..10^9 const 75.7 ms
+10^8..10^9 lin 77.1 ms
+   power-law exponent 0.691
+10^8..10^9 pow 77.1 ms
+   power-law exponent 0.556
+10^7..10^8 pow fit on all 6 points 21.5 ms
+   power-law exponent 0.556
+10^8..10^9 pow fit on all 6 points 77.5 ms

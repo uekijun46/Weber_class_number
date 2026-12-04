@@ -1,0 +1,15 @@
+LO=50000000 W=20000 primes=1097 gen=17.6s check=5.1s verify=15.0s total=37.7s per_prime=34.3ms
+PASS
+FAILED layers: 0
+LO=500000000 W=20000 primes=1003 gen=48.3s check=15.3s verify=48.5s total=112.0s per_prime=111.7ms
+PASS
+FAILED layers: 0
+LO=100000000 W=20000 primes=1081 gen=16.6s check=5.3s verify=16.0s total=37.8s per_prime=35.0ms
+PASS
+FAILED layers: 0
+LO=300000000 W=20000 primes=1046 gen=55.4s check=7.2s verify=57.5s total=120.1s per_prime=114.8ms
+PASS
+FAILED layers: 0
+LO=10000000000 W=3000 primes=126 gen=30.3s check=20.4s verify=32.3s total=83.0s per_prime=658.5ms
+PASS
+FAILED layers: 0

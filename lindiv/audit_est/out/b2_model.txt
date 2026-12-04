@@ -1,0 +1,26 @@
+== center 50000000
+  s=1: n=40 gen 2.1 ms, verify 21.6 ms, conjugates 46
+  s=2: n=20 gen 3.8 ms, verify 11.9 ms, conjugates 280
+  s=3: n=10 gen 142.0 ms, verify 162.7 ms, conjugates 1530
+  s=4: n=6 gen 417.0 ms, verify 525.3 ms, conjugates 8280
+  s=5: n=3 gen 1468.0 ms, verify 1885.3 ms, conjugates 46613
+  s=6: n=2 gen 5659.5 ms, verify 7887.5 ms, conjugates 253905
+  s=7: n=1 gen 18566.0 ms, verify 36564.0 ms, conjugates 1347655
+  s=8: n=1 gen 83978.0 ms, verify 228979.0 ms, conjugates 7519530
+  s<=2 per prime (window residual, incl. check of all lines): 12.2 ms
+  decade core-hours by part: {'s<=2': 16.6, 's=3..5': 28.4, 's=6..8': 13.6, 's>=9 gen only': 1.8} total 60.5 -> mean 42.7 ms per prime; s<=5 only: 31.8 ms
+== center 500000000
+  s=1: n=40 gen 2.3 ms, verify 17.7 ms, conjugates 50
+  s=2: n=20 gen 5.5 ms, verify 11.2 ms, conjugates 292
+  s=3: n=10 gen 634.0 ms, verify 699.7 ms, conjugates 1655
+  s=4: n=6 gen 1782.3 ms, verify 1898.7 ms, conjugates 9009
+  s=5: n=3 gen 5341.7 ms, verify 5539.7 ms, conjugates 50780
+  s=6: n=2 gen 13851.0 ms, verify 17275.0 ms, conjugates 269530
+  s=7: n=1 gen 46800.0 ms, verify 16316.0 ms, conjugates 1425780
+  s=8: n=1 gen 221593.0 ms, verify 32564.0 ms, conjugates 7910155
+  s=7 verify := 60.4 s (solo rerun); s=8 verify := 379.0 s (not measurable here)
+  s<=2 per prime (window residual, incl. check of all lines): 17.3 ms
+  decade core-hours by part: {'s<=2': 207.9, 's=3..5': 1004.0, 's=6..8': 245.6, 's>=9 gen only': 121.3} total 1578.8 -> mean 126.1 ms per prime; s<=5 only: 96.8 ms
+ratio of decade totals 10^8..10^9 / 10^7..10^8: all parts 26.1; s<=5 only 26.9
+  decade core-hours by part: {'s<=2': 207.9, 's=3..5': 1004.0, 's=6..8': 289.3, 's>=9 gen only': 121.3} total 1622.5 -> mean 129.6 ms per prime; s<=5 only: 96.8 ms
+ratio of decade totals 10^8..10^9 / 10^7..10^8: all parts 26.8; s<=5 only 26.9

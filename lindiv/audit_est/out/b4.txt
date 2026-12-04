@@ -1,0 +1,4 @@
+p=5 ell=7812499 s=9 n_c=28 R_bits=93 table m=7812499 (ell/m=1.0) build=5.1s layer n=8: 390625 conjugates in 3.01s = 7.7 us/conjugate; total conjugates 3.760e+07 -> 0.1 core-hours at this rate; maxrss 1.07 GB
+p=5 ell=853235443 s=12 n_c=37 R_bits=123 table m=8388608 (ell/m=101.7) build=5.5s layer n=8: 390625 conjugates in 15.84s = 40.5 us/conjugate; total conjugates 6.165e+09 -> 69.4 core-hours at this rate; maxrss 1.11 GB
+p=5 ell=2441406251 s=13 n_c=39 R_bits=126 table m=8388608 (ell/m=291.0) build=6.2s layer n=7: 78125 conjugates in 7.31s = 93.6 us/conjugate; total conjugates 3.204e+10 -> 833.3 core-hours at this rate; maxrss 1.11 GB
+p=5 ell=202513391693 s=16 n_c=48 R_bits=153 table m=8388608 (ell/m=24141.5) build=5.7s layer n=5: 3125 conjugates in 24.06s = 7699.5 us/conjugate; total conjugates 4.921e+12 -> 10524671.4 core-hours at this rate; maxrss 1.11 GB

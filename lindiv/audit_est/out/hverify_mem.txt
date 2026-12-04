@@ -1,0 +1,2 @@
+500891693 rc -9 time 38.2 maxrss(children so far) GB 6.273296  
+51562499 rc 0 time 224.6 maxrss(children so far) GB 6.273296 m 51562499 to 51562499); layers checked: 26; method counts (layers): {'gcd': 26, 'shift': 0}; FAILED layers: 0; layers that needed a conjugate zeta: 0; shift form: layers where k=0 failed: 0, largest k: 0; disagreements between the two methods: n/a; time 224s  
