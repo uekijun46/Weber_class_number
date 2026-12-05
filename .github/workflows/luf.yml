@@ -1,0 +1,91 @@
+name: luf
+# Lemma U for the first layer k_p and every prime ell = 1 mod p in [lo, hi) (k53/luf.c; the same test as
+# first_layers/lu1.py, without discrete logarithms).  The range is cut into jobs x nproc intervals.  Every interval prints
+# one summary line (count, FAIL list, checksum); the last job adds them up and fails if any ell failed or an interval is missing.
+# Manual start only.  Public repository: no cost.  Nothing is committed.
+on:
+  workflow_dispatch:
+    inputs:
+      p: {description: 'p', default: '53'}
+      lo: {description: 'lower end of the range of ell', default: '3'}
+      hi: {description: 'upper end (exclusive)', default: '100000000000'}
+      jobs: {description: 'number of parallel jobs (<= 20)', default: '20'}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      idx: ${{ steps.m.outputs.idx }}
+    steps:
+      - id: m
+        env:
+          J: ${{ inputs.jobs }}
+        run: python3 -c "import os,json; print('idx='+json.dumps(list(range(int(os.environ['J'])))))" >> "$GITHUB_OUTPUT"
+  run:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        i: ${{ fromJson(needs.plan.outputs.idx) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: k53
+      - name: Run
+        env:
+          P: ${{ inputs.p }}
+          LO: ${{ inputs.lo }}
+          HI: ${{ inputs.hi }}
+          J: ${{ inputs.jobs }}
+          I: ${{ matrix.i }}
+        run: |
+          set -euo pipefail
+          cd k53
+          gcc -O3 -march=native -o luf luf.c -lm
+          C=$(nproc)
+          python3 -c "
+          import os
+          lo,hi,J,I,C=int(os.environ['LO']),int(os.environ['HI']),int(os.environ['J']),int(os.environ['I']),$C
+          n=J*C
+          cuts=[lo+(hi-lo)*k//n for k in range(n+1)]
+          for c in range(C):
+              k=I*C+c; print(cuts[k],cuts[k+1])" > ranges.txt
+          cat ranges.txt
+          while read a b; do echo "./luf $P $a $b > out_$a.txt"; done < ranges.txt | xargs -P "$C" -I{} sh -c '{} || true'
+          cat out_*.txt | tee summary_job${I}.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: luf-job${{ matrix.i }}
+          path: k53/summary_job${{ matrix.i }}.txt
+  summary:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: luf-job*
+          path: art
+          merge-multiple: true
+      - env:
+          LO: ${{ inputs.lo }}
+          HI: ${{ inputs.hi }}
+        run: |
+          python3 - <<'EOF'
+          import glob, re, os, sys
+          lo, hi = int(os.environ['LO']), int(os.environ['HI'])
+          iv = []; tot = 0; fails = []; cs = 0
+          for f in glob.glob('art/**/summary_job*.txt', recursive=True):
+              for line in open(f):
+                  if line.startswith('FAIL'): fails.append(int(line.split()[1]))
+                  m = re.match(r'# luf p=(\d+) \[(\d+), (\d+)\): .* checked (\d+), FAIL (\d+), checksum\(sum R mod 2\^64\) (\d+)', line)
+                  if m: iv.append((int(m.group(2)), int(m.group(3)))); tot += int(m.group(4)); cs = (cs + int(m.group(6))) % 2**64
+          iv.sort(); x = lo; gap = False
+          for a, b in iv:
+              if a != x: gap = True
+              x = b
+          if x != hi: gap = True
+          print(f"intervals {len(iv)}, ell checked {tot}, FAIL {fails}, checksum {cs}, range covered without gaps: {not gap}")
+          sys.exit(1 if fails or gap else 0)
+          EOF
