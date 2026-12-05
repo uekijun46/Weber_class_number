@@ -22,7 +22,9 @@
 #     All unit pivots compete by span.py's cost tuple ((row length - 1)(column length - 1), q, i).
 #  3. step (c): the same determinants.  If all entries are < 2^16 in absolute value, the evaluations sum_d e_d w^(kd) are
 #     a float64 matrix product modulo primes l < 2^31 (l = 1 mod p; exact since every partial sum is an integer of
-#     absolute value < (p-1) 2^16 2^31 < 2^53); otherwise span.py's code with l < 2^62.  Only the printed number of
+#     absolute value < (p-1) 2^16 2^31 < 2^53, which needs p <= 65: checked in the code); otherwise span.py's code with
+#     l < 2^62.  Soundness also needs ONE prime ideal above each q for the whole run (the periods R are cached per q):
+#     mixing different primes above q in different rows can give false passes (audit docs/audit_span_fast.md, item B3).  Only the printed number of
 #     auxiliary primes differs from span.py.
 import sys, math, heapq, time
 if hasattr(sys,"set_int_max_str_digits"): sys.set_int_max_str_digits(0)
@@ -310,7 +312,7 @@ def prove(F,rows,core,cap=None):                      # as span.py; see the head
             num=math.prod(ts)**(p-1); den=(p-1)**(n*(p-1)); bound=math.isqrt(num//den+1)+1
             flat=[(e[d] if d<len(e) else 0) for rw in ent for e in rw for d in range(p-1)]
             mod=1; res=0; k=0
-            if max(abs(v) for v in flat)<2**16:
+            if (p-1)*2**16*2**31<2**53 and max(abs(v) for v in flat)<2**16:   # the bound needs p <= 65 (audit item B1)
                 # Same CRT with primes l < 2^31 (l = 1 mod p): the evaluations sum_d e_d w^(kd) are computed as a float64
                 # matrix product, exact because every partial sum is an integer of absolute value < (p-1) 2^16 2^31 < 2^53.
                 import numpy as np
