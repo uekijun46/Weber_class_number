@@ -103,11 +103,11 @@ jobs:
           NLP: ${{ inputs.nlp }}
         run: |
           set -euo pipefail
-          ls art | head; ls art/*.pkl | wc -l
+          find art -name 'rels_job*.pkl' | wc -l
           python3 -c "
           import pickle,glob
           r=[]
-          for f in sorted(glob.glob('art/rels_job*.pkl')): r+=pickle.load(open(f,'rb'))
+          for f in sorted(glob.glob('art/**/rels_job*.pkl',recursive=True)): r+=pickle.load(open(f,'rb'))
           pickle.dump(r,open('rels_all.pkl','wb')); print('relations', len(r))"
           cd k53
           python3 analyze.py --LP "$LP" --NLP "$NLP" ../rels_all.pkl | tee ../analyze.txt
