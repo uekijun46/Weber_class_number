@@ -1,0 +1,5 @@
+k_53^1[Y=3e+06] baseline zero at 10^28.651 margin from 10^28.951
+deg 2 eps 0.05 Delta 0.3: log10 B = 8.4759 (G-only 8.3393), neg/G = 2.699e-01, sigma 0.505, LP sigma 0.505, box 100.0
+coef: 1.00015,-0.000611375
+sign profile: [('-', np.float64(6.476), np.float64(28.651)), ('+', np.float64(28.651), np.float64(110.674))]
+min K/|K0| beyond z0+Delta (fine grid): 0.04996553856240357

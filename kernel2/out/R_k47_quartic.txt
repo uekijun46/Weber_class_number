@@ -1,0 +1,12 @@
+k_47: split primes from /home/claude/weber_class_number/relations/k47_1/span_primes2.txt (9154); Y0 = 1000793; inert < 2000: 296
+psi(u) = (185389/50000)u^0 + (-11447/625)u^2 + (149681/5000)u^4;  psi(1) = 399997/400000 = 0.999992
+P(z) = (4z-1)psi(2z) coefficients: ['-399997/400000', '-269423/100000', '-198949/2500', '565253/625', '-299362/125', '1197448/625']
+hR = [9.66585379953200e+62 +/- 2.14e+47]
+scan [10^6.0003, 10^66.520] in log10 N, step 0.015625: {'npos': 2793, 'nneg': 1762, 'namb': 1, 'nevals': 10476}, 16s
+intervals with possible negative values: 1763, right ends from 10^6.0160 to 10^22.9446
+G_M^psi = [3.77882112143e+57 +/- 3.64e+45]  (line c = 0.4072265625, 111s)
+largest weighted negative parts (log10 value, log10 N): [(53.292, np.float64(22.146)), (53.229, np.float64(21.638)), (53.13, np.float64(22.649)), (53.092, np.float64(21.13)), (52.917, np.float64(20.623))]
+NEG <= [7.67844e+54 +/- 4.09e+47] (finite range, sigma = 51/100) + [5.50369e+51 +/- 4.03e+44] (N >= 10^66.520, sigma' = 51/100)
+R >= [1.5084661844308060677169815110505737360022478574e+58 +/- 2.40e+10]   (G/psi(1) = [3.7788495e+57 +/- 3.72e+49], NEG/G = [0.002033 +/- 4.24e-7])
+h < [64077.36480 +/- 4.70e-6]   (log10 = 4.8067)
+total time 148s

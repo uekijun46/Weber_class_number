@@ -1,0 +1,11 @@
+k_47: split primes from /home/claude/weber_class_number/relations/k47_1/span_primes2.txt (9154); Y0 = 1000793; inert < 2000: 296
+psi(u) = (1)u^0;  psi(1) = 1 = 1
+P(z) = (4z-1)psi(2z) coefficients: ['-1', '4']
+hR = [9.66585379953200e+62 +/- 2.14e+47]
+scan [10^6.0003, 10^66.520] in log10 N, step 0.015625: {'npos': 2797, 'nneg': 1765, 'namb': 1, 'nevals': 10504}, 11s
+intervals with possible negative values: 1766, right ends from 10^6.0160 to 10^22.9037
+G_M^psi = [1.66905473895e+57 +/- 3.83e+45]  (line c = 0.4052734375, 120s)
+NEG <= [1.83457e+54 +/- 4.94e+48] (finite range, sigma = 51/100) + [2.79126e+48 +/- 3.96e+42] (N >= 10^66.520, sigma' = 51/100)
+R >= [6.6688806843589285867578758512904560110322252512e+57 +/- 1.85e+10]   (G/psi(1) = [1.6690547e+57 +/- 3.90e+49], NEG/G = [0.001099 +/- 1.66e-7])
+h < [144939.6721 +/- 4.33e-5]   (log10 = 5.1612)
+total time 156s

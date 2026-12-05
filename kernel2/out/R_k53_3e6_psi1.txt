@@ -1,0 +1,12 @@
+k_53: HYPOTHESIS: all 4089 split primes < 3000000 principal; Y0 = 3000463; inert < 2000: 297
+psi(u) = (1)u^0;  psi(1) = 1 = 1
+P(z) = (4z-1)psi(2z) coefficients: ['-1', '4']
+hR = [9.55514842504206e+72 +/- 2.42e+57]
+scan [10^6.4772, 10^77.939] in log10 N, step 0.015625: {'npos': 3158, 'nneg': 2113, 'namb': 1, 'nevals': 11940}, 10s
+intervals with possible negative values: 2114, right ends from 10^6.4928 to 10^28.6504
+G_M^psi = [1.09357272963e+64 +/- 3.70e+52]  (line c = 0.38671875, 55s)
+largest weighted negative parts (log10 value, log10 N): [(62.479, np.float64(27.834)), (62.419, np.float64(27.327)), (62.325, np.float64(28.338)), (62.288, np.float64(26.819)), (62.12, np.float64(26.311))]
+NEG <= [2.99852e+63 +/- 2.39e+57] (finite range, sigma = 101/200) + [3.71606e+56 +/- 3.09e+50] (N >= 10^77.939, sigma' = 51/100)
+R >= [3.1748818162387721126679729268063244391848423620e+64 +/- 2.55e+17]   (G/psi(1) = [1.0935727e+64 +/- 2.97e+56], NEG/G = [0.2742 +/- 4.91e-6])
+h < [300960759.4 +/- 0.0264]   (log10 = 8.4785)
+total time 100s
