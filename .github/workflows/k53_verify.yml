@@ -1,0 +1,51 @@
+name: k53-verify
+# Build the k_53 certificate from the relations on the branch k53-data (k53pipe/fexport.py, same output as
+# relations/span_export.py) and check it with k53pipe/span_fast.py (the verifier audited in docs/audit_span_fast.md:
+# one process, p = 53).  Prints the SHA-256 of the certificate and the verifier's output; uploads both.  Manual start only.
+on:
+  workflow_dispatch:
+    inputs:
+      tags: {description: 'relation files on k53-data (space separated tags)', default: 'w8 w9 w10a w10b w10c'}
+      opts: {description: 'extra options for span_fast.py (e.g. --rows 4,400 --core 120)', default: ''}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install python-flint==0.9.0 numpy
+      - name: Fetch relations
+        env:
+          TAGS: ${{ inputs.tags }}
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin k53-data
+          mkdir -p rels
+          for t in $TAGS; do git show FETCH_HEAD:k53data/rels_$t.pkl.gz | gunzip > rels/rels_$t.pkl; done
+          ls -la rels
+      - name: Certificate and verification
+        env:
+          OPTS: ${{ inputs.opts }}
+        run: |
+          set -euo pipefail
+          cd k53pipe
+          python3 closure.py '../rels/rels_*.pkl' | tee ../closure.txt
+          python3 fexport.py 53 ../cert.txt ../rels/rels_*.pkl --stats | tee ../export.txt
+          sha256sum ../cert.txt | tee ../cert.sha256
+          git rev-parse HEAD | tee ../commit.txt
+          OPENBLAS_NUM_THREADS=1 /usr/bin/time -v python3 -O span_fast.py ../cert.txt --primes ../primes.txt --timing $OPTS 2>&1 | tee ../span_output.txt
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: k53-verify
+          path: |
+            cert.txt
+            cert.sha256
+            commit.txt
+            closure.txt
+            export.txt
+            primes.txt
+            span_output.txt
