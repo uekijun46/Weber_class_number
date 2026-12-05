@@ -159,3 +159,19 @@ this binary dies with SIGILL; an AVX2 port is needed (estimated 1.5-2x slower, n
 - Y = 1e7 needs a nested abort before it can be competitive; NLP = 4 needs better cofactorisation.  Neither was modelled.
 - The model numbers are estimates, not measurements of a closed set; the first Actions run should be followed by `analyze.py` on real
   data before committing to the full budget.
+
+## 8. AVX2 fallback (2026-12-06)
+
+GitHub-hosted runners (cpu-check run 47542724220, 5 jobs): 3 had AVX-512 (AMD EPYC 9V45 x2, Intel Xeon 6975P-C), 2 had not
+(AMD EPYC 7763); 4 vCPU each.  On the AVX-512 runners the w=5 test slice gave the same 2 relations as here, 1.0-1.3 us/elt.
+
+`avx512_emul.h`: the AVX-512 intrinsics used by `k53s.c`, emulated with AVX2 + FMA (a 512-bit vector is a pair of 256-bit
+halves, masks stay 8-bit integers; unsigned 64-bit -> double is rounded once, as vcvtuqq2pd).  `k53s.c` includes it when
+`__AVX512F__` is not defined, so `gcc -O3 -march=native` picks the right version on each machine.
+
+Check (this machine, the AVX2 build made with `-march=x86-64-v3`, which has no zmm instruction; also `-march=znver3` on one slice):
+identical candidate files (all lines) on 6 slices -- w=5, w=7, w=8 c in -6..6, w=6 with a = +-2 (K = 9 path), w=7 without early
+abort, w=9 with LP 1e9 and 2 large primes.  Speed: 1.3-1.6x slower than the AVX-512 build (w=8 c in -6..6: 0.79 vs 0.52 us/elt).
+
+w=9, c in -6..6, 1600 parts: one part here is 1.75e8 elements in 76 s (0.435 us/elt, the walk over all supports included) and gave
+158 relations, so all of w=9 is about 34 core-hours and 2.5e5 relations.  Workflow: `.github/workflows/k53.yml`.

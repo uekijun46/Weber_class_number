@@ -12,6 +12,9 @@
 //   gcc -O3 -march=native -o k53s k53s.c -lm
 //   ./k53s PARAMS w J j0 Ycut LP NLP AMAX CMAX B1 T1 OUT [maxsupports]
 #include <immintrin.h>
+#ifndef __AVX512F__
+#include "avx512_emul.h"   /* no AVX-512: portable emulation (same results, slower) */
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>

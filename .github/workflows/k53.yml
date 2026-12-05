@@ -1,0 +1,114 @@
+name: k53-search
+# Relation search for k_53 (search only, NOT rigorous: relations are later checked by span_export.py / span.py).
+# Elements c + sum_{i in I} a_i eta_i, |I| = w, a_i = +-1, |c| <= cmax, one per Galois orbit (k53/k53s.c, k53/NOTES.md).
+# The supports of weight w are split into `parts` parts; job i of `jobs` runs the parts j = i mod jobs, one process per core.
+# Each part writes the candidates that k53s.c accepted (k53/k53s.c output format); every job converts its candidates with
+# k53post.py (re-checks the large primes with python-flint) into one pickle.  The last job merges the pickles and runs
+# analyze.py (statistics and singleton removal on the actual data; no simulation).
+# k53s.c is built with -march=native: AVX-512 where the runner has it, otherwise the AVX2 emulation (k53/avx512_emul.h,
+# same output, about 1.5x slower).  Manual start only.  Public repository: no cost.  Nothing is committed; outputs are artifacts.
+on:
+  workflow_dispatch:
+    inputs:
+      w: {description: 'weight (number of nonzero a_i)', default: '9'}
+      parts: {description: 'number of parts of the supports', default: '1600'}
+      jobs: {description: 'number of parallel jobs (<= 20)', default: '20'}
+      cmax: {description: '|c| <= cmax', default: '6'}
+      lp: {description: 'large-prime bound', default: '1e10'}
+      nlp: {description: 'maximal number of large primes', default: '3'}
+      ycut: {description: 'factor-base bound', default: '1e6'}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      idx: ${{ steps.m.outputs.idx }}
+    steps:
+      - id: m
+        env:
+          J: ${{ inputs.jobs }}
+        run: python3 -c "import os,json; print('idx='+json.dumps(list(range(int(os.environ['J'])))))" >> "$GITHUB_OUTPUT"
+  search:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        i: ${{ fromJson(needs.plan.outputs.idx) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: k53
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install python-flint==0.9.0 numpy
+      - name: Search
+        env:
+          W: ${{ inputs.w }}
+          PARTS: ${{ inputs.parts }}
+          JOBS: ${{ inputs.jobs }}
+          CMAX: ${{ inputs.cmax }}
+          LP: ${{ inputs.lp }}
+          NLP: ${{ inputs.nlp }}
+          YCUT: ${{ inputs.ycut }}
+          I: ${{ matrix.i }}
+        run: |
+          set -euo pipefail
+          cd k53
+          lscpu | grep 'Model name'
+          grep -qw avx512f /proc/cpuinfo && echo "AVX-512" || echo "no AVX-512: AVX2 emulation"
+          gcc -O3 -march=native -o k53s k53s.c -lm
+          python3 prep.py 53 1e7 params53.txt
+          mkdir -p out
+          seq "$I" "$JOBS" "$((PARTS - 1))" | xargs -P "$(nproc)" -I{} sh -c \
+            './k53s params53.txt "$W" "$PARTS" {} "$YCUT" "$LP" "$NLP" 1 "$CMAX" 1e5 150 out/w${W}_${PARTS}_{}.txt >> out/log_{}.txt 2>&1'
+          cat out/log_*.txt > out/log_job${I}.txt
+          echo "parts finished: $(grep -l '^# done' out/w*.txt | wc -l) of $(ls out/w*.txt | wc -l)"
+          python3 k53post.py 53 "$YCUT" "$LP" "$NLP" out/rels_job${I}.pkl out/w*.txt
+          tar czf cand_job${I}.tar.gz out/w*.txt out/log_job${I}.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: k53-job${{ matrix.i }}
+          path: |
+            k53/cand_job${{ matrix.i }}.tar.gz
+            k53/out/rels_job${{ matrix.i }}.pkl
+  summary:
+    needs: search
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: k53
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install python-flint==0.9.0 numpy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: k53-job*
+          path: art
+          merge-multiple: true
+      - name: Merge and analyze
+        env:
+          LP: ${{ inputs.lp }}
+          NLP: ${{ inputs.nlp }}
+        run: |
+          set -euo pipefail
+          ls art | head; ls art/*.pkl | wc -l
+          python3 -c "
+          import pickle,glob
+          r=[]
+          for f in sorted(glob.glob('art/rels_job*.pkl')): r+=pickle.load(open(f,'rb'))
+          pickle.dump(r,open('rels_all.pkl','wb')); print('relations', len(r))"
+          cd k53
+          python3 analyze.py --LP "$LP" --NLP "$NLP" ../rels_all.pkl | tee ../analyze.txt
+          python3 analyze.py --LP 1e9 --NLP 3 ../rels_all.pkl | tee ../analyze_lp1e9.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: k53-summary
+          path: |
+            rels_all.pkl
+            analyze.txt
+            analyze_lp1e9.txt
