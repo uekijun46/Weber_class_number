@@ -1,0 +1,48 @@
+name: cpu-check
+# Which CPUs do the hosted runners have?  k53/k53s.c needs AVX-512 (F, DQ, BW, VL).
+# Each job prints the CPU model and flags, then builds k53s and runs a tiny slice of the k_53 search
+# (w = 5, part 0 of 200) if the flags are present.  Manual start only.  Nothing is committed.
+on:
+  workflow_dispatch:
+    inputs:
+      jobs: {description: 'number of parallel jobs (to sample several runners)', default: '5'}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      idx: ${{ steps.m.outputs.idx }}
+    steps:
+      - id: m
+        env:
+          J: ${{ inputs.jobs }}
+        run: python3 -c "import os,json; print('idx='+json.dumps(list(range(int(os.environ['J'])))))" >> "$GITHUB_OUTPUT"
+  check:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        i: ${{ fromJson(needs.plan.outputs.idx) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: k53
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: CPU
+        run: |
+          lscpu | grep -E 'Model name|^CPU\(s\)|Thread|Flags' | cut -c1-200
+          for f in avx2 avx512f avx512dq avx512bw avx512vl avx512ifma; do
+            if grep -qw "$f" /proc/cpuinfo; then echo "$f yes"; else echo "$f NO"; fi
+          done | tee flags.txt
+      - name: Build and tiny run
+        run: |
+          if grep -q NO <(grep -E 'avx512(f|dq|bw|vl) ' flags.txt); then echo "no AVX-512: skip the run"; exit 0; fi
+          pip install python-flint==0.9.0 numpy
+          cd k53
+          gcc -O3 -march=native -o k53s k53s.c -lm
+          python3 prep.py 53 1e6 params.txt
+          /usr/bin/time -v ./k53s params.txt 5 200 0 1e6 1e10 3 1 6 1e5 150 out.txt 2> time.txt || true
+          grep -E 'Elapsed|Maximum resident' time.txt
+          tail -5 out.txt || true
