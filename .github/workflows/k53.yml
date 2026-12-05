@@ -1,7 +1,9 @@
 name: k53-search
 # Relation search for k_53 (search only, NOT rigorous: relations are later checked by span_export.py / span.py).
 # Elements c + sum_{i in I} a_i eta_i, |I| = w, a_i = +-1, |c| <= cmax, one per Galois orbit (k53/k53s.c, k53/NOTES.md).
-# The supports of weight w are split into `parts` parts; job i of `jobs` runs the parts j = i mod jobs, one process per core.
+# The supports of weight w are split into `parts` parts (round robin in lexicographic order); job i of `jobs` runs the parts
+# j = p0 + i, p0 + i + jobs, ... below p1, one process per core.  Each process walks all C(52, w-1) supports to find its part
+# (about 12 s for w = 10), so parts should be large.
 # Each part writes the candidates that k53s.c accepted (k53/k53s.c output format); every job converts its candidates with
 # k53post.py (re-checks the large primes with python-flint) into one pickle.  The last job merges the pickles and runs
 # analyze.py (statistics and singleton removal on the actual data; no simulation).
@@ -17,6 +19,8 @@ on:
       lp: {description: 'large-prime bound', default: '1e10'}
       nlp: {description: 'maximal number of large primes', default: '3'}
       ycut: {description: 'factor-base bound', default: '1e6'}
+      p0: {description: 'run only the parts p0 <= j < p1 (p1 = 0 means all parts)', default: '0'}
+      p1: {description: 'see p0', default: '0'}
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -53,6 +57,8 @@ jobs:
           NLP: ${{ inputs.nlp }}
           YCUT: ${{ inputs.ycut }}
           I: ${{ matrix.i }}
+          P0: ${{ inputs.p0 }}
+          P1: ${{ inputs.p1 }}
         run: |
           set -euo pipefail
           cd k53
@@ -61,7 +67,8 @@ jobs:
           gcc -O3 -march=native -o k53s k53s.c -lm
           python3 prep.py 53 1e7 params53.txt
           mkdir -p out
-          seq "$I" "$JOBS" "$((PARTS - 1))" | xargs -P "$(nproc)" -I{} sh -c \
+          if [ "$P1" = "0" ]; then P1="$PARTS"; fi
+          seq "$((P0 + I))" "$JOBS" "$((P1 - 1))" | xargs -P "$(nproc)" -I{} sh -c \
             './k53s params53.txt "$W" "$PARTS" {} "$YCUT" "$LP" "$NLP" 1 "$CMAX" 1e5 150 out/w${W}_${PARTS}_{}.txt >> out/log_{}.txt 2>&1'
           cat out/log_*.txt > out/log_job${I}.txt
           echo "parts finished: $(grep -l '^# done' out/w*.txt | wc -l) of $(ls out/w*.txt | wc -l)"
