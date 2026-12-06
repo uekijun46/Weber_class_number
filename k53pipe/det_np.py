@@ -81,6 +81,7 @@ def coeff_array(p, ent, n):
     return A3, mx
 
 def residue(p, n, A3, ent, l, w):
+    need((p - 1) * (2 ** 31) * (2 ** 16) < 2 ** 53, "the float64 evaluation is exact only for p <= 65")
     if A3 is not None: R = np.mod(A3, l)
     else:
         R = np.zeros((n, n, p - 1), dtype=np.int64)
@@ -122,17 +123,24 @@ def main():
                 l, w = ls[k]
                 f.write("%d %d %d %d\n" % (k, l, w, residue(p, n, A3, ent, l, w))); f.flush()
     elif cmd == "combine":
-        b = int(sys.argv[3])
+        # python3 det_np.py DUMP combine b [--extra E] RES...: CRT from the indices 0..K-1, then |r| <= bound and
+        # agreement with E further residues computed here (indices K..K+E-1; default 4) -- audit items B1, B4
+        b = int(sys.argv[3]); files = sys.argv[4:]; E = 4
+        if files and files[0] == "--extra": E = int(files[1]); files = files[2:]
         blk, ent, ts = block(p, cols, cand, rows, n, b)
         need(min(ts) > 0, "zero row in this set")
-        bd = bound_of(p, n, ts); K = nprimes_needed(p, bd); ls = primes31(p, K)
+        bd = bound_of(p, n, ts); K = nprimes_needed(p, bd); ls = primes31(p, K + E)
         res = {}
-        for f in sys.argv[4:]:
-            for line in open(f):
-                if line.startswith("#"):
-                    need(line.split()[3] == h and int(line.split()[5]) == b, "residue file of another dump or set: " + f); continue
+        for f in files:
+            txt = open(f).read()
+            need(txt.endswith("\n"), "residue file not terminated: " + f)
+            lines = txt.splitlines()
+            need(lines and lines[0].startswith("# det_np dump "), "residue file without header: " + f)
+            hd = lines[0].split()
+            need(hd[3] == h and int(hd[5]) == b, "residue file of another dump or set: " + f)
+            for line in lines[1:]:
                 k, l, w, v = map(int, line.split())
-                if k >= K: continue
+                if k >= K + E: continue
                 need((l, w) == ls[k], "wrong prime/root at index %d" % k)
                 need(res.get(k, v) == v, "conflicting residues at index %d" % k)
                 res[k] = v
@@ -143,8 +151,14 @@ def main():
             l = ls[k][0]; r = r + mod * ((res[k] - r) * pow(mod, -1, l) % l); mod *= l
         need(mod > 2 * bd, "modulus")
         if r > mod // 2: r -= mod
+        need(abs(r) <= bd, "the CRT value exceeds the bound (a wrong residue)")
+        A3, mx = coeff_array(p, ent, n)
+        for k in range(K, K + E):
+            l, w = ls[k]
+            v = res[k] if k in res else residue(p, n, A3, ent, l, w)
+            need(r % l == v, "extra residue at index %d disagrees with the CRT value" % k)
         D = abs(r)
-        print("set %d: |Nm det| %s (%d primes)" % (b, "= 0" if D == 0 else "has %d digits" % len(str(D)), K))
+        print("set %d: |Nm det| %s (%d primes, %d extra residues agree)" % (b, "= 0" if D == 0 else "has %d digits" % len(str(D)), K, E))
         open("nmdet_%s_set%d.txt" % (h, b), "w").write("%s %d %d\n" % (h, b, D))
     elif cmd == "gcd":
         g = 0
@@ -153,7 +167,9 @@ def main():
         q = g
         while q and q % p == 0: q //= p
         print("gcd %s" % ("= %d" % g if g < 10 ** 6 else "has %d digits" % len(str(g))))
-        print("PASS: the gcd is a power of p" if (g != 0 and q == 1) else "not (yet) a power of p")
+        ok = g != 0 and q == 1
+        print("PASS: the gcd is a power of p" if ok else "not (yet) a power of p")
+        sys.exit(0 if ok else 1)
     else:
         need(False, "unknown command")
 

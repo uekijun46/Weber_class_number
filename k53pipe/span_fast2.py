@@ -297,6 +297,9 @@ def prove(F,rows,core,cap=None):                      # as span.py; see the head
         dump={"p":p,"cols":cols,"cand":cand,"rows":R}
         pickle.dump(dump,open(os.environ["SPAN_DUMP"],"wb"),protocol=4)
         print("(c) not computed here: remaining matrix written to %s (span_fast2.py; determinants by det_np.py)"%os.environ["SPAN_DUMP"],flush=True)
+        print("  T: %d primes, %d of them below 10^6"%(len(T),sum(1 for q in T if q<10**6)),flush=True)
+        if os.environ.get("SPAN_PRIMES"):            # the list T of step (a) (audit item B3)
+            open(os.environ["SPAN_PRIMES"],"w").write("# field %d 1: split primes of T (step (a) of span_fast2.py); principal if det_np.py PASSes on the dump\n"%p+"".join("%d\n"%q for q in T))
         return T,None
     g=0; nblocks=0
     if n>0:
