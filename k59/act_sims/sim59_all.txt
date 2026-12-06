@@ -1,0 +1,14 @@
+relations 23883: by number of large primes {0: 5, 1: 151, 2: 2871, 3: 20856}
+distinct large primes 61694, occurring >=2: 4612, >=3: 1349; large-prime incidences 68461
+factor-base primes hit: 1317 of 1317 (hit >= 2: 1317); mean primes per relation 9.91
+actual data after singleton removal: rows 0, cols 0, split primes < 1e6 covered 0 of 1317 (with peeling 0)
+   [model R=23883: distinct primes >= 1e6: 61881, occurring >= 2: 4709]
+model R=23883: after singleton removal rows 0, cols 0 (excess 0), split primes < 1e6 covered 0 of 1317 (with peeling 0)
+   [model R=500000: distinct primes >= 1e6: 856273, occurring >= 2: 179810]
+model R=500000: after singleton removal rows 0, cols 0 (excess 0), split primes < 1e6 covered 0 of 1317 (with peeling 0)
+   [model R=1000000: distinct primes >= 1e6: 1456981, occurring >= 2: 377827]
+model R=1000000: after singleton removal rows 40755, cols 35595 (excess 5160), split primes < 1e6 covered 1317 of 1317 (with peeling 1317)
+   [model R=1500000: distinct primes >= 1e6: 1954575, occurring >= 2: 578879]
+model R=1500000: after singleton removal rows 166841, cols 124030 (excess 42811), split primes < 1e6 covered 1317 of 1317 (with peeling 1317)
+   [model R=2000000: distinct primes >= 1e6: 2383060, occurring >= 2: 780281]
+model R=2000000: after singleton removal rows 364187, cols 248974 (excess 115213), split primes < 1e6 covered 1317 of 1317 (with peeling 1317)
