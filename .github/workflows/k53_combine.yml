@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       dense_run: {description: 'run id with the artifact k53-dense', required: true}
-      res_run: {description: 'run id with the artifacts k53-res-*', required: true}
+      res_run: {description: 'run ids (space separated) with the artifacts k53-res-*', required: true}
       sets: {description: 'sets', default: '0 1 2'}
       extra: {description: 'extra residues per set', default: '4'}
 permissions:
@@ -30,13 +30,19 @@ jobs:
           name: k53-dense
           run-id: ${{ inputs.dense_run }}
           github-token: ${{ github.token }}
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: k53-res-*
-          path: res
-          merge-multiple: true
-          run-id: ${{ inputs.res_run }}
-          github-token: ${{ github.token }}
+      - name: Residues of the runs res_run (space separated)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUNS: ${{ inputs.res_run }}
+        run: |
+          set -euo pipefail
+          mkdir -p res
+          for r in $RUNS; do gh run download "$r" -R "$GITHUB_REPOSITORY" -p 'k53-res-*' -D "dl_$r"; done
+          # files of jobs stopped at the time limit may end in an unterminated line: drop that line (the index then counts
+          # as missing; a wrong residue would anyway be caught by the bound and the extra residues)
+          i=0; for f in $(find dl_* -name 'r_*.txt'); do i=$((i+1)); o="res/$(basename "$f" .txt)_$i.txt"
+            if [ -n "$(tail -c1 "$f")" ]; then sed '$d' "$f" > "$o"; echo "dropped an unterminated last line: $f"; else cp "$f" "$o"; fi; done
+          ls res | wc -l
       - name: Combine
         env:
           SETS: ${{ inputs.sets }}
