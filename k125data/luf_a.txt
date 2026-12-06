@@ -1,0 +1,1 @@
+# luf3 n=3 [100000000, 4900000000): ell = 1 mod 125 checked 2246737, FAIL 0, checksum(sum R mod 2^64) 11566882837911925273, exps 2875823360; tries: 1:2246737
