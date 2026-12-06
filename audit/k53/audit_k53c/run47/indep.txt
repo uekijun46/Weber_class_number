@@ -1,0 +1,2 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+set index b=0: independent Nm(det) has 5444 digits (941 inert primes, 1648.9 s); det_np/span_fast value D has 5444 digits; equal: True

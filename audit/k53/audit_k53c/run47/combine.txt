@@ -1,0 +1,4 @@
+set 0: |Nm det| has 5444 digits (1881 primes)
+set 1: |Nm det| has 5841 digits (1980 primes)
+gcd = 1
+PASS: the gcd is a power of p

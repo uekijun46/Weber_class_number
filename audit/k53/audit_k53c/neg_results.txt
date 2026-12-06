@@ -1,0 +1,26 @@
+== T1 drop index 100 of set 1
+FAIL: missing indices [100]
+== T2 perturb residue at index 5 of set 1 (one file only)
+set 1: |Nm det| has 5198 digits (557 primes)
+== T2b same, but with the overlapping file also present (indices 150..199 overlap; 5 does not)
+FAIL: conflicting residues at index 160
+== T3 wrong prime at index 3
+FAIL: wrong prime/root at index 3
+== T4 residues of set 2 with header (foreign set)
+FAIL: residue file of another dump or set: r_2_0.txt
+== T5 residues of set 2 WITHOUT header (header line removed)
+set 1: |Nm det| has 3168 digits (557 primes)
+e80c5df81a9e74b5 1 1760405036191812641341435940583
+== T6 truncated last digit of a residue (simulated partial write)
+set 1: |Nm det| has 5198 digits (557 primes)
+== T7 false PASS: honest sets 0 (Nm det = 0) and 1
+set 0: |Nm det| = 0 (467 primes)
+set 1: |Nm det| has 2916 digits (557 primes)
+gcd has 2916 digits
+not (yet) a power of p
+   perturbed residue at index 0 of set 0, then sets 0 and 1
+set 0: |Nm det| has 4358 digits (467 primes)
+gcd = 1
+PASS: the gcd is a power of p
+== T8 file with residues from another dump (header hash changed)
+FAIL: residue file of another dump or set: t8.txt
