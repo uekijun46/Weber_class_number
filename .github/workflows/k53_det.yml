@@ -13,6 +13,8 @@ on:
       tags: {description: 'relation files on k53-data', default: 'w8 w9 w10a w10b w10c w10d'}
       sets: {description: 'sets of rows (indices) to compute', default: '0 1 2'}
       jobs: {description: 'number of res jobs (<= 19)', default: '19'}
+      ranges: {description: 'only these index ranges "set:k0:k1 ..." (to fill gaps); empty: all of the sets', default: ''}
+      procs: {description: 'processes per job (0: nproc - 1, for memory)', default: '0'}
       dense_run: {description: 'id of an earlier k53-det run whose dense matrix (artifact k53-dense) is reused; empty: build it', default: ''}
 permissions:
   contents: read
@@ -55,6 +57,7 @@ jobs:
         env:
           SETS: ${{ inputs.sets }}
           J: ${{ inputs.jobs }}
+          RANGES: ${{ inputs.ranges }}
         run: |
           python3 - <<'EOF' >> "$GITHUB_OUTPUT"
           import re, os, json
@@ -62,13 +65,16 @@ jobs:
           for line in open('info.txt'):
               m = re.match(r'set (\d+): bound has \d+ digits, primes needed (\d+)', line)
               if m: K[int(m.group(1))] = int(m.group(2))
-          sets = [int(s) for s in os.environ['SETS'].split() if int(s) in K]
-          tot = sum(K[s] for s in sets); J = int(os.environ['J']); per = -(-tot // J)
+          if os.environ['RANGES'].strip():
+              want = [tuple(map(int, r.split(':'))) for r in os.environ['RANGES'].split()]
+          else:
+              want = [(s, 0, K[s]) for s in (int(t) for t in os.environ['SETS'].split()) if s in K]
+          tot = sum(b - a for s, a, b in want); J = int(os.environ['J']); per = -(-tot // J)
           chunks = []; cur = []; size = 0
-          for s in sets:
-              k = 0
-              while k < K[s]:
-                  take = min(per - size, K[s] - k)
+          for s, a, b in want:
+              k = a
+              while k < b:
+                  take = min(per - size, b - k)
                   cur.append([s, k, k + take]); size += take; k += take
                   if size >= per: chunks.append(cur); cur = []; size = 0
           if cur: chunks.append(cur)
@@ -109,10 +115,11 @@ jobs:
       - name: Residues
         env:
           CHUNK: ${{ matrix.chunk }}
+          PROCS: ${{ inputs.procs }}
         run: |
           set -euo pipefail
           [ "$(sha256sum dense.pkl | cut -d' ' -f1)" = "$(cut -d' ' -f1 dense.sha256)" ] || { echo 'dense.pkl hash mismatch'; exit 1; }
-          C=$(nproc); mkdir -p res
+          C=$(nproc); if [ "$PROCS" != "0" ]; then C=$PROCS; else C=$((C > 1 ? C - 1 : 1)); fi; mkdir -p res
           # split every piece s:k0:k1 of the chunk into C sub-ranges
           python3 -c "
           import os

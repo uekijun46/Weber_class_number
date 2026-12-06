@@ -88,11 +88,13 @@ def residue(p, n, A3, ent, l, w):
         for i, rw in enumerate(ent):
             for j, e in enumerate(rw):
                 for d, v in enumerate(e): R[i, j, d] = v % l
-    Rf = R.reshape(n * n, p - 1).astype(np.float64)
+    Rf = R.reshape(n * n, p - 1).astype(np.float64); del R
     V = np.array([[pow(w, e * d, l) for e in range(1, p)] for d in range(p - 1)], dtype=np.int64)   # V[d, e-1] = w^(e d)
     Vh = (V >> 16).astype(np.float64); Vl = (V & 0xffff).astype(np.float64)
-    H = np.mod(Rf @ Vh, l).astype(np.int64); L = np.mod(Rf @ Vl, l).astype(np.int64)   # exact: sums < 2^53
-    EV = np.mod(np.mod(H * 65536, l) + L, l)                                              # (n*n, p-1), entries in [0, l)
+    H = Rf @ Vh; np.mod(H, l, out=H)                  # exact: every partial sum is an integer < 2^53
+    L = Rf @ Vl; np.mod(L, l, out=L); del Rf
+    H *= 65536.0; np.mod(H, l, out=H); H += L; np.mod(H, l, out=H); del L   # all values exact integers < 2^48
+    EV = H.astype(np.int64); del H                    # (n*n, p-1), entries in [0, l)
     v = 1
     for e in range(p - 1):
         v = v * int(nmod_mat(n, n, EV[:, e].tolist(), l).det()) % l
