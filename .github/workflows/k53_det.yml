@@ -1,0 +1,153 @@
+name: k53-det
+# Step (c) of span_fast.py for the k_53 certificate, split over Actions jobs.
+#  prep:    relations from k53-data -> certificate (fexport.py) -> span_fast2.py (steps (a), (b) of span_fast.py unchanged)
+#           writes the remaining matrix (dense.pkl); det_np.py info gives the number K of auxiliary primes per set.
+#  res:     each job computes the residues Nm(det) mod l for a range of auxiliary-prime indices (det_np.py res), one
+#           process per core.
+#  combine: CRT per set (det_np.py combine checks that every index 0..K-1 is present, the primes, and the dump hash),
+#           then the gcd over the sets (PASS if a power of 53, not 0).
+# Manual start only.  Public repository: no cost.  Nothing is committed; outputs are artifacts and the logs.
+on:
+  workflow_dispatch:
+    inputs:
+      tags: {description: 'relation files on k53-data', default: 'w8 w9 w10a w10b w10c'}
+      sets: {description: 'sets of rows (indices) to compute', default: '0 1 2'}
+      jobs: {description: 'number of res jobs (<= 19)', default: '19'}
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    outputs:
+      chunks: ${{ steps.plan.outputs.chunks }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install python-flint==0.9.0 numpy
+      - name: Certificate and steps (a), (b)
+        env:
+          TAGS: ${{ inputs.tags }}
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin k53-data
+          mkdir -p rels
+          for t in $TAGS; do git show FETCH_HEAD:k53data/rels_$t.pkl.gz | gunzip > rels/rels_$t.pkl; done
+          cd k53pipe
+          python3 fexport.py 53 ../cert.txt ../rels/rels_*.pkl --stats
+          sha256sum ../cert.txt | tee ../cert.sha256
+          git rev-parse HEAD | tee ../commit.txt
+          SPAN_DUMP=../dense.pkl OPENBLAS_NUM_THREADS=1 python3 -O span_fast2.py ../cert.txt --timing --nogrh | tee ../span_ab.txt
+          sha256sum ../dense.pkl | tee ../dense.sha256
+          python3 det_np.py ../dense.pkl info 6 | tee ../info.txt
+      - id: plan
+        env:
+          SETS: ${{ inputs.sets }}
+          J: ${{ inputs.jobs }}
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import re, os, json
+          K = {}
+          for line in open('info.txt'):
+              m = re.match(r'set (\d+): bound has \d+ digits, primes needed (\d+)', line)
+              if m: K[int(m.group(1))] = int(m.group(2))
+          sets = [int(s) for s in os.environ['SETS'].split() if int(s) in K]
+          tot = sum(K[s] for s in sets); J = int(os.environ['J']); per = -(-tot // J)
+          chunks = []; cur = []; size = 0
+          for s in sets:
+              k = 0
+              while k < K[s]:
+                  take = min(per - size, K[s] - k)
+                  cur.append([s, k, k + take]); size += take; k += take
+                  if size >= per: chunks.append(cur); cur = []; size = 0
+          if cur: chunks.append(cur)
+          print('chunks=' + json.dumps([' '.join('%d:%d:%d' % tuple(c) for c in ch) for ch in chunks]))
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: k53-dense
+          path: |
+            dense.pkl
+            dense.sha256
+            cert.sha256
+            commit.txt
+            span_ab.txt
+            info.txt
+  res:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: ${{ fromJson(needs.prep.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: k53pipe
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install python-flint==0.9.0 numpy
+      - uses: actions/download-artifact@v4
+        with:
+          name: k53-dense
+      - name: Residues
+        env:
+          CHUNK: ${{ matrix.chunk }}
+        run: |
+          set -euo pipefail
+          sha256sum -c dense.sha256
+          C=$(nproc); mkdir -p res
+          # split every piece s:k0:k1 of the chunk into C sub-ranges
+          python3 -c "
+          import os
+          C=$C
+          for piece in os.environ['CHUNK'].split():
+              s,k0,k1=map(int,piece.split(':')); n=k1-k0
+              for c in range(C):
+                  a=k0+n*c//C; b=k0+n*(c+1)//C
+                  if b>a: print(s,a,b)" > sub.txt
+          cat sub.txt
+          while read s a b; do echo "OPENBLAS_NUM_THREADS=1 python3 -O k53pipe/det_np.py dense.pkl res $s $a $b res/r_${s}_${a}.txt"; done < sub.txt | xargs -P "$C" -I{} sh -c '{}'
+          ls res
+      - uses: actions/upload-artifact@v4
+        with:
+          name: k53-res-${{ strategy.job-index }}
+          path: res/
+  combine:
+    needs: res
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: k53pipe
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install python-flint==0.9.0 numpy
+      - uses: actions/download-artifact@v4
+        with:
+          name: k53-dense
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: k53-res-*
+          path: res
+          merge-multiple: true
+      - name: Combine
+        env:
+          SETS: ${{ inputs.sets }}
+        run: |
+          set -uo pipefail
+          sha256sum -c dense.sha256
+          cat cert.sha256 commit.txt; tail -3 span_ab.txt; cat info.txt
+          for s in $SETS; do python3 k53pipe/det_np.py dense.pkl combine $s res/r_${s}_*.txt || true; done
+          python3 k53pipe/det_np.py dense.pkl gcd nmdet_*_set*.txt | tee gcd.txt
+          cat nmdet_*_set*.txt | cut -c1-60
+      - uses: actions/upload-artifact@v4
+        with:
+          name: k53-det-result
+          path: |
+            nmdet_*_set*.txt
+            gcd.txt
