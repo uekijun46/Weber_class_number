@@ -162,6 +162,24 @@ def main():
         D = abs(r)
         print("set %d: |Nm det| %s (%d primes, %d extra residues agree)" % (b, "= 0" if D == 0 else "has %d digits" % len(str(D)), K, E))
         open("nmdet_%s_set%d.txt" % (h, b), "w").write("%s %d %d\n" % (h, b, D))
+    elif cmd == "missing":
+        # python3 det_np.py DUMP missing b RES...: the index ranges k0:k1 of set b (below K) that no residue file covers
+        b = int(sys.argv[3])
+        blk, ent, ts = block(p, cols, cand, rows, n, b)
+        K = nprimes_needed(p, bound_of(p, n, ts)); have = set()
+        for f in sys.argv[4:]:
+            lines = open(f).read().splitlines()
+            if not lines or not lines[0].startswith("# det_np dump ") or lines[0].split()[3] != h or int(lines[0].split()[5]) != b: continue
+            for line in lines[1:]:
+                parts = line.split()
+                if len(parts) == 4: have.add(int(parts[0]))
+        out = []; k = 0
+        while k < K:
+            if k in have: k += 1; continue
+            a = k
+            while k < K and k not in have: k += 1
+            out.append("%d:%d:%d" % (b, a, k))
+        print("set %d: K %d, have %d, missing ranges: %s" % (b, K, len(have & set(range(K))), " ".join(out) if out else "none"))
     elif cmd == "gcd":
         g = 0
         for f in sys.argv[3:]:
