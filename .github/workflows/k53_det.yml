@@ -13,6 +13,10 @@ on:
       tags: {description: 'relation files on k53-data', default: 'w8 w9 w10a w10b w10c w10d'}
       sets: {description: 'sets of rows (indices) to compute', default: '0 1 2'}
       jobs: {description: 'number of res jobs (<= 19)', default: '19'}
+      dense_run: {description: 'id of an earlier k53-det run whose dense matrix (artifact k53-dense) is reused; empty: build it', default: ''}
+permissions:
+  contents: read
+  actions: read
 jobs:
   prep:
     runs-on: ubuntu-latest
@@ -25,7 +29,14 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install python-flint==0.9.0 numpy
+      - if: inputs.dense_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: k53-dense
+          run-id: ${{ inputs.dense_run }}
+          github-token: ${{ github.token }}
       - name: Certificate and steps (a), (b)
+        if: inputs.dense_run == ''
         env:
           TAGS: ${{ inputs.tags }}
         run: |
@@ -38,7 +49,7 @@ jobs:
           sha256sum ../cert.txt | tee ../cert.sha256
           git rev-parse HEAD | tee ../commit.txt
           SPAN_DUMP=../dense.pkl OPENBLAS_NUM_THREADS=1 python3 -O span_fast2.py ../cert.txt --timing --nogrh | tee ../span_ab.txt
-          sha256sum ../dense.pkl | tee ../dense.sha256
+          (cd .. && sha256sum dense.pkl | tee dense.sha256)
           python3 det_np.py ../dense.pkl info 6 | tee ../info.txt
       - id: plan
         env:
@@ -63,7 +74,8 @@ jobs:
           if cur: chunks.append(cur)
           print('chunks=' + json.dumps([' '.join('%d:%d:%d' % tuple(c) for c in ch) for ch in chunks]))
           EOF
-      - uses: actions/upload-artifact@v4
+      - if: inputs.dense_run == ''
+        uses: actions/upload-artifact@v4
         with:
           name: k53-dense
           path: |
@@ -92,12 +104,14 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: k53-dense
+          run-id: ${{ inputs.dense_run != '' && inputs.dense_run || github.run_id }}
+          github-token: ${{ github.token }}
       - name: Residues
         env:
           CHUNK: ${{ matrix.chunk }}
         run: |
           set -euo pipefail
-          sha256sum -c dense.sha256
+          [ "$(sha256sum dense.pkl | cut -d' ' -f1)" = "$(cut -d' ' -f1 dense.sha256)" ] || { echo 'dense.pkl hash mismatch'; exit 1; }
           C=$(nproc); mkdir -p res
           # split every piece s:k0:k1 of the chunk into C sub-ranges
           python3 -c "
@@ -131,6 +145,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: k53-dense
+          run-id: ${{ inputs.dense_run != '' && inputs.dense_run || github.run_id }}
+          github-token: ${{ github.token }}
       - uses: actions/download-artifact@v4
         with:
           pattern: k53-res-*
@@ -141,7 +157,7 @@ jobs:
           SETS: ${{ inputs.sets }}
         run: |
           set -uo pipefail
-          sha256sum -c dense.sha256
+          [ "$(sha256sum dense.pkl | cut -d' ' -f1)" = "$(cut -d' ' -f1 dense.sha256)" ] || { echo 'dense.pkl hash mismatch'; exit 1; }
           cat cert.sha256 commit.txt; tail -3 span_ab.txt; cat info.txt
           for s in $SETS; do python3 k53pipe/det_np.py dense.pkl combine $s res/r_${s}_*.txt || true; done
           python3 k53pipe/det_np.py dense.pkl gcd nmdet_*_set*.txt | tee gcd.txt
