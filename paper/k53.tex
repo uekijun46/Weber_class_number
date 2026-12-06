@@ -1,0 +1,362 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,allcolors=blue,linktoc=page]{hyperref}
+\usepackage[capitalize]{cleveref}   % without the option nameinlink, only the number is a link
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[The class number of $k_{53}$]{The first layer of the cyclotomic $\mathbb{Z}_{53}$-extension of $\mathbb{Q}$ has class number one}
+% \author{}   % to be decided
+\date{December 6, 2026 (first draft; not yet checked by a person)}
+
+\emergencystretch=1.5em
+
+\begin{document}
+
+\begin{abstract}
+We prove that the subfield of degree $53$ of $\mathbb{Q}(e^{2\pi i/53^2})$ has class number $1$.
+The proof does not assume the generalized Riemann hypothesis.
+It has three parts.
+First, a computation with about $1.7$ million elements shows that the prime ideals above $126761$ split prime numbers, among them all split prime numbers below $10^6$, are principal.
+Second, a variant of an identity of Friedman, with a modified kernel, gives the upper bound $7.7426 \cdot 10^9$ for the class number.
+Third, every prime number $\ell$ that could divide the class number below this bound is excluded by a criterion with cyclotomic units; this concerns $79192515$ prime numbers $\ell \equiv 1 \pmod{53}$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For a positive integer $m$, let $k_m$ denote the unique subfield of degree $m$ of the cyclotomic $\hat{\mathbb{Z}}$-extension of $\mathbb{Q}$.
+If $p$ is a prime number, then $k_p$ is the first layer of the cyclotomic $\mathbb{Z}_p$-extension of $\mathbb{Q}$, and it is the subfield of degree $p$ of $\mathbb{Q}(e^{2\pi i/p^2})$.
+
+\begin{theorem} \label{thm:main}
+The class number of $k_{53}$ is $1$.
+\end{theorem}
+
+The proof does not assume the generalized Riemann hypothesis.
+As far as we know, the class number of $k_{53}$ was not known before, even under that hypothesis.
+The equality $h(k_p) = 1$ is known without any hypothesis for $p \le 19$, see \cite[Table 1]{Mi15b}; for $p = 23$ it is reported in \cite{Ch26} and confirmed in \cite{Ue}; for $p = 29$ it is proved in \cite{Ue}; and for $31 \le p \le 47$ it is proved in \cite{FL}.
+Together with \cref{thm:main}, we obtain $h(k_p) = 1$ for every prime number $p \le 53$.
+
+We follow the method of Grantham and Smith \cite{GS26}, as in \cite{FL}.
+The proof has three parts.
+\begin{enumerate}
+\item We show that many prime ideals are principal (\cref{prop:principal}).
+Let $T$ denote a set of split prime numbers.
+We find elements of $O_K$ whose norms are products of $53$ and of primes in $T$, and we show by exact linear algebra over $\mathbb{Z}[x]/(1 + x + \dots + x^{52})$ that the prime ideals above the primes in $T$ generate a trivial subgroup of the class group.
+Here $T$ has $126761$ elements, and it contains all $1457$ split prime numbers below $10^6$.
+This part needs much more computation than for $p \le 47$.
+\item The identity of Friedman \cite{Fr89} gives a lower bound for the regulator, and hence an upper bound for the class number (\cref{prop:bound}).
+For $k_{53}$, the original kernel of the identity does not give any bound with these principal ideals: the possible negative terms are larger than the positive terms.
+We therefore use a one-parameter family of identities of the same kind (\cref{prop:family}) and choose a kernel that is better suited.
+We obtain $h(k_{53}) < 7.7426 \cdot 10^9$.
+\item Let $\ell$ be a prime number that divides $h(k_{53})$, and let $f$ denote the order of $\ell$ modulo $53$.
+Then $\ell^f$ divides $h(k_{53})$, so that $\ell^f < 7.7426 \cdot 10^9$.
+We exclude every such $\ell$ by the criterion with cyclotomic units of \cite[Lemma 5.3]{FL}.
+For safety, we checked all prime numbers $\ell \equiv 1 \pmod{53}$ below $10^{11}$; there are $79192515$ of them (\cref{prop:ell}).
+\end{enumerate}
+
+All computations use exact integer arithmetic, exact arithmetic modulo prime numbers, or the ball arithmetic of Arb \cite{Jo17, Jo18}.
+Floating point numbers were used only to choose parameters, never in an inequality.
+The programs, the relations, and the certificate are available at
+\begin{center}
+\url{https://github.com/uekijun46/Weber_class_number}
+\end{center}
+on the branches \texttt{k53-search} (programs, the record \texttt{k53/RESULT.md}, and the audits) and \texttt{k53-data} (relations and certificate).
+
+\section{The field} \label{sec:field}
+
+Let $p = 53$ and $M = p^2$.
+Let $K = k_p$, let $O_K$ denote its ring of integers, and let $D = p^{2(p-1)}$ denote its discriminant.
+We use the facts of \cite[Section 2]{FL}.
+A prime number $q \ne p$ splits completely in $K$ if and only if $q^{p-1} \equiv 1 \pmod{M}$; such a prime number is called a \emph{split prime} of $K$.
+Every other prime number $q \ne p$ is inert in $K$.
+The prime number $p$ is totally ramified, and the prime ideal $\mathfrak{p}$ above $p$ is principal.
+The only roots of unity in $K$ are $\pm 1$, and the different of $K$ is a power of $\mathfrak{p}$, so that it is principal.
+The analytic class number formula reads
+\begin{equation} \label{eq:cnf}
+h(K) R(K) = \frac{\sqrt{D}}{2^{p-1}} \, r_K , \qquad r_K = \prod_\chi L(1, \chi) ,
+\end{equation}
+where $\chi$ runs over the $p - 1$ Dirichlet characters of order $p$ modulo $M$.
+For $p = 53$, the ball arithmetic of Arb gives $h(K)R(K) = 9.55514842504206\ldots \cdot 10^{72}$.
+
+There are $1457$ split primes below $10^6$; the least ones are $521$, $1009$, and $1153$.
+
+\section{A family of identities} \label{sec:family}
+
+For a positive integer $n$, an entire function $\psi$, and a real number $x > 0$, put
+\[
+g_n^\psi(x) = \frac{1}{2^n} \cdot \frac{1}{2\pi i} \int_{c - i\infty}^{c + i\infty} (\pi^n x)^{-z} (4z - 1) \, \psi(2z) \, \Gamma(z)^n \, dz ,
+\]
+where $c > 0$.
+In this note, $\psi$ is always an even polynomial in $s - 1/2$ with rational coefficients.
+Then the integrand decays exponentially as $|\operatorname{Im} z| \to \infty$, and the integral does not depend on $c > 0$.
+For $\psi = 1$, the function $g_n^\psi$ is the function $g_n$ of \cite[Section 3.1]{FL}.
+
+\begin{proposition} \label{prop:family}
+Let $L$ be a totally real number field of degree $n$ and discriminant $D_L$.
+Suppose that $\pm 1$ are the only roots of unity in $L$ and that the different of $L$ is a principal ideal.
+Let $\psi$ be an even polynomial in $s - 1/2$ with real coefficients, so that $\psi(1 - s) = \psi(s)$.
+Then
+\[
+\psi(1) \, R(L) = 4 \sum_{\mathfrak{a}} g_n^\psi\bigl( N(\mathfrak{a})^2 / D_L \bigr) ,
+\]
+where $\mathfrak{a}$ runs over the nonzero principal ideals of $O_L$, and the series converges absolutely.
+\end{proposition}
+
+\begin{proof}
+Let $C$ denote the class of principal ideals, let $\zeta_C(s) = \sum_{\mathfrak{a} \in C} N(\mathfrak{a})^{-s}$ for $\operatorname{Re} s > 1$, and put
+\[
+\Lambda_C(s) = \bigl( \sqrt{D_L} \, \pi^{-n/2} \bigr)^s \, \Gamma(s/2)^n \, \zeta_C(s) .
+\]
+By the theorem of Hecke on partial zeta functions of ideal classes, see \cite[Chapter VII, Corollary 5.11]{Ne99}, the function $\Lambda_C$ extends to a meromorphic function on $\mathbb{C}$ whose only poles are simple poles at $s = 0$ and $s = 1$, and $\Lambda_C(s) = \Lambda_{C'}(1 - s)$, where $C'$ is the class of $(\mathfrak{d}\mathfrak{a})^{-1}$ for $\mathfrak{a} \in C$ and $\mathfrak{d}$ denotes the different.
+Since $\mathfrak{d}$ is principal, we have $C' = C$.
+The residue of $\zeta_C$ at $s = 1$ is $2^n R(L)/(2\sqrt{D_L})$, and $\Gamma(1/2)^n = \pi^{n/2}$, so that the residue of $\Lambda_C$ at $s = 1$ is $2^{n-1} R(L)$.
+By the functional equation, the residue at $s = 0$ is $-2^{n-1} R(L)$.
+
+Put $\phi(s) = (2s - 1)\psi(s)$, so that $\phi(1 - s) = -\phi(s)$, $\phi(1) = \psi(1)$, and $\phi(0) = -\psi(1)$.
+Let $c' > 1$, and put $I = \frac{1}{2\pi i} \int_{\operatorname{Re} s = c'} \Lambda_C(s) \phi(s) \, ds$.
+We move the line of integration to $\operatorname{Re} s = 1 - c'$.
+This is allowed since $\Gamma(s/2)^n$ decays exponentially in $|\operatorname{Im} s|$ on vertical strips, while $\zeta_C(s)$ and $\phi(s)$ grow at most polynomially there.
+The residues at $s = 1$ and at $s = 0$ are $2^{n-1} R(L) \phi(1)$ and $-2^{n-1} R(L) \phi(0)$, and both are equal to $2^{n-1} R(L) \psi(1)$.
+On the new line we substitute $s \mapsto 1 - s$ and use $\Lambda_C(1 - s)\phi(1 - s) = -\Lambda_C(s)\phi(s)$; the integral over the new line is then $-I$.
+Hence $I = 2^n R(L)\psi(1) - I$, so that $I = 2^{n-1} R(L) \psi(1)$.
+
+On the line $\operatorname{Re} s = c' > 1$, the Dirichlet series of $\zeta_C$ converges absolutely, and we may integrate term by term.
+With the substitution $s = 2z$, the term of $\mathfrak{a}$ is
+\[
+\frac{1}{2\pi i} \int_{\operatorname{Re} s = c'} \Bigl( \frac{\sqrt{D_L}\,\pi^{-n/2}}{N(\mathfrak{a})} \Bigr)^s \Gamma(s/2)^n \phi(s) \, ds = 2^{n+1} g_n^\psi\bigl( N(\mathfrak{a})^2 / D_L \bigr) .
+\]
+Dividing by $2^{n-1}$ gives the assertion.
+\end{proof}
+
+For $\psi = 1$, this is the identity of Friedman \cite[Theorem A]{Fr89} in the form of \cite[Proposition 3.1]{FL}.
+We checked \cref{prop:family} numerically for $k_3$, $k_5$, and $k_7$, which have class number $1$, with a polynomial $\psi$ of degree $4$ in $s - 1/2$: the sum over all nonzero ideals agrees with $\psi(1)\,h(L) R(L)$ to at least $10$ digits.
+
+Now let $K = k_{53}$, $n = p = 53$, and $g = g_p^\psi$.
+Let $\mathcal{P}$ be a finite set of principal prime ideals of $O_K$, let $\mathcal{M}$ denote the set of all products of elements of $\mathcal{P}$, and put
+\[
+G_{\mathcal{M}}^\psi = \sum_{\mathfrak{a} \in \mathcal{M}} g\bigl( N(\mathfrak{a})^2/D \bigr) .
+\]
+As in \cite[Lemma 4.1]{FL}, for every $c > 0$,
+\begin{equation} \label{eq:mellin}
+G_{\mathcal{M}}^\psi = \frac{1}{2^p \pi} \operatorname{Re} \int_0^\infty \Bigl( \frac{\pi^p}{D} \Bigr)^{-z} (4z - 1)\psi(2z)\Gamma(z)^p \prod_{\mathfrak{q} \in \mathcal{P}} \bigl( 1 - N(\mathfrak{q})^{-2z} \bigr)^{-1} dt ,
+\end{equation}
+where $z = c + it$.
+
+\begin{proposition} \label{prop:lower}
+Let $Y_0 \ge 1$ be a real number such that every nonzero prime ideal of $O_K$ of norm less than $Y_0$ belongs to $\mathcal{P}$.
+Let $N_{\mathrm{far}} > Y_0$, and let $\sigma, \sigma' > 1/2$.
+Put
+\begin{align*}
+A_1 &= \sup \bigl\{ \max(0, -g(x^2/D)) \, x^{2\sigma} \bigm| x \in [Y_0, N_{\mathrm{far}}) \bigr\} , \\
+A_2 &= \sup \bigl\{ |g(x^2/D)| \, x^{2\sigma'} \bigm| x \in [N_{\mathrm{far}}, \infty) \bigr\} .
+\end{align*}
+If $\psi(1) > 0$, then
+\[
+\psi(1) \, R(K) \ge 4 \bigl( G_{\mathcal{M}}^\psi - A_1 \zeta_K(2\sigma) - A_2 \zeta_K(2\sigma') \bigr) .
+\]
+\end{proposition}
+
+\begin{proof}
+By \cref{prop:family}, the left side is $4$ times the sum of $g(N(\mathfrak{a})^2/D)$ over the nonzero principal ideals $\mathfrak{a}$.
+The ideals in $\mathcal{M}$ contribute $G_{\mathcal{M}}^\psi$; every ideal of $\mathcal{M}$ appears once, by unique factorization.
+Let $\mathfrak{a}$ be a principal ideal that does not belong to $\mathcal{M}$.
+Then $\mathfrak{a}$ has a prime factor that does not belong to $\mathcal{P}$, so that $N(\mathfrak{a}) \ge Y_0$.
+If $N(\mathfrak{a}) < N_{\mathrm{far}}$, then $g(N(\mathfrak{a})^2/D) \ge -A_1 N(\mathfrak{a})^{-2\sigma}$.
+If $N(\mathfrak{a}) \ge N_{\mathrm{far}}$, then $g(N(\mathfrak{a})^2/D) \ge -A_2 N(\mathfrak{a})^{-2\sigma'}$.
+Summing over all nonzero ideals gives the assertion.
+\end{proof}
+
+Unlike \cite[Proposition 4.3]{FL}, this proposition does not use any statement on the sign of $g$ for large arguments.
+This is important here, since a positivity theorem like \cite[Theorem A.1]{GS26} is not available for a general $\psi$.
+
+\section{The upper bound} \label{sec:bound}
+
+Let $T_6$ denote the set of the $1457$ split primes below $10^6$.
+
+\begin{proposition} \label{prop:bound}
+Suppose that the prime ideals above every prime in $T_6$ are principal.
+Then $h(k_{53}) < 7.7426 \cdot 10^9$.
+\end{proposition}
+
+\begin{proof}
+Let $\mathcal{P}$ consist of $\mathfrak{p}$, of the prime ideals above the primes in $T_6$, and of the ideals $qO_K$ for the $297$ inert prime numbers $q < 2000$.
+Every element of $\mathcal{P}$ is principal by the assumption and by \cref{sec:field}.
+Put $Y_0 = 1000003$; this is the least split prime above $10^6$.
+Every prime ideal of norm less than $Y_0$ belongs to $\mathcal{P}$: such a prime ideal is $\mathfrak{p}$, or it lies above a split prime below $10^6$, or it is $qO_K$ with $q^{53} < Y_0$.
+
+Take
+\[
+\psi(s) = \frac{156567}{2500000} + \frac{398679}{100000} u^2 - \frac{2373}{2500} u^4 , \qquad u = s - \frac{1}{2} ,
+\]
+so that $\psi(1) = 9999993/10000000$.
+With the line $c = 0.3720703125$ in \eqref{eq:mellin}, Arb gives $G_{\mathcal{M}}^\psi = 3.15516724645\ldots \cdot 10^{62}$ with an error less than $4 \cdot 10^{50}$.
+With $\sigma = 101/200$, $\sigma' = 51/100$, and $N_{\mathrm{far}} = 10^{77.939}$, we obtain $A_1 \zeta_K(2\sigma) \le 6.9766 \cdot 10^{60}$ and $A_2 \zeta_K(2\sigma') \le 1.2130 \cdot 10^{58}$; see \cref{rem:neg}.
+Hence the right side of \cref{prop:lower} is positive, and with \eqref{eq:cnf},
+\[
+h(K) = \frac{h(K)R(K)}{R(K)} \le \frac{\psi(1) \, h(K)R(K)}{4\bigl( G_{\mathcal{M}}^\psi - A_1\zeta_K(2\sigma) - A_2\zeta_K(2\sigma') \bigr)} < 7.7426 \cdot 10^9 .
+\]
+All quantities are enclosed by Arb; the upper end of the final enclosure is $7.74252248 \cdot 10^9$.
+\end{proof}
+
+\begin{remark} \label{rem:neg}
+The numbers $A_1$ and $A_2$ are bounded as follows; no monotonicity of $g$ is used.
+For a point $x$, the value $g(x^2/D)$ is enclosed by the residue theorem: we move the line of integration to $\operatorname{Re} z = -J - 1/2$ for a suitable integer $J \ge 0$, compute the residues at the poles $z = 0, -1, \dots, -J$ of order $p$ by power series in Arb, and bound the integral on the new line explicitly.
+For the derivatives of $\lambda \mapsto g(e^{2\lambda}/D)$, where $\lambda = \log x$, we use the crude bound $|\frac{d^j}{d\lambda^j} g| \le 2^{-p}(2\pi)^{-1} e^{-\Lambda c} \sum_k |Q_j^{(k)}(c)/k!| \int_{\mathbb{R}} |t|^k |\Gamma(c + it)|^p \, dt$, valid for every $c > 0$, where $\Lambda = \log(\pi^p x^2/D)$ and $Q_j(z) = (-2z)^j (4z - 1)\psi(2z)$; the integrals are computed by the rigorous integration of Arb.
+We cover $[Y_0, N_{\mathrm{far}})$ by intervals of width at most $1/64$ in $\log_{10} x$, subdivided where necessary, and on each interval we bound $g$ from below by its Taylor polynomial of degree $1$ at an inner point plus a bound for the remainder.
+For $x \ge N_{\mathrm{far}}$ we use the crude bound with $c \ge \sigma'$; then $e^{-\Lambda c} x^{2\sigma'}$ does not increase with $x$.
+For this $\psi$, the function $g(x^2/D)$ can be negative only for $x < 10^{26.66}$ and for $x > 10^{75.08}$; the second range contributes to $A_2$.
+\end{remark}
+
+\begin{remark} \label{rem:psi}
+The polynomial $\psi$ was chosen by a linear program in floating point numbers; this choice is not part of the proof.
+With $\psi = 1$, the original kernel of Friedman, the negative term is about $2.8$ times $G_{\mathcal{M}}^\psi$ in our floating point computation, so that no bound results.
+The reason is that the positive part of $G_{\mathcal{M}}^\psi$ comes mostly from the point $s \approx 0.81$ of the integral \eqref{eq:mellin} (in the variable $s = 2z$), while the normalization in \cref{prop:family} is at $s = 1$.
+The quadratic polynomial $\psi = 5819/100000 + (94181/25000) u^2$ gives $h(k_{53}) < 8.1111 \cdot 10^9$ in the same way.
+The same method improves the bounds of \cite{FL}: for $k_{47}$, with the same principal prime ideals as there and $\psi = 185389/50000 - (11447/625) u^2 + (149681/5000) u^4$, we obtain $h(k_{47}) < 64078$, instead of $146460$.
+\end{remark}
+
+\section{Principal prime ideals} \label{sec:principal}
+
+We use the notation of \cite[Section 8]{Ue} and \cite[Section 6]{FL}: $A = \mathbb{Z}[x]/(1 + x + \dots + x^{p-1})$, the module $A^T$ for a finite set $T$ of split primes, and the vectors $v(\alpha) \in A^T$ of elements $\alpha \in O_K$ that are admissible for $T$, that is, whose norm is $\pm$ a product of a power of $p$ and of primes in $T$.
+A split prime is \emph{settled} if the prime ideals above it are principal.
+
+\begin{proposition} \label{prop:principal}
+There are a set $T$ of $126761$ split primes, with least element $521$ and largest element $9999872683$, and $163976$ elements $\alpha_j = c_j + \sum_i a_{ij} \eta_i$ of $O_K$, where $c_j \in \{-6, \dots, 6\}$, $a_{ij} \in \{-1, 0, 1\}$, the number of indices $i$ with $a_{ij} \ne 0$ is between $8$ and $10$, and the $\eta_i$ are the Gaussian periods of \cite[Section 2]{Ue}, with the following properties.
+The elements are admissible for $T$, and their vectors generate $A^T$.
+Consequently, every prime in $T$ is settled.
+The set $T$ contains $T_6$.
+\end{proposition}
+
+\begin{proof}
+The verification follows \cite[Proposition 8.8]{Ue} and \cite[Proposition 6.2]{FL}.
+For every element, the program computes the norm exactly, checks the stated factorization, and determines, for every prime $q$ of the factorization, which prime ideal above $q$ contains the element; this gives the vector $v(\alpha_j)$.
+For each $q$, one prime ideal above $q$ is fixed for the whole computation.
+After $125899$ steps of \cite[Lemma 8.5]{Ue}, each of which uses a pivot of the form $\pm x^k$, there remain $862$ elements of $T$ and $3848$ vectors in $A^{862}$.
+The program forms square matrices of size $862$ from disjoint sets of these vectors.
+For the second and the third of these matrices, $C_1$ and $C_2$, the integers $\operatorname{Nm}(\det C_i)$ have $43113$ and $44278$ digits, and their greatest common divisor is $1$.
+By \cite[Lemma 8.6]{Ue}, the submodule generated by the vectors has finite index in $A^T$, and the index divides $1$.
+Hence the vectors generate $A^T$, and every prime in $T$ is settled as in \cite[Lemma 6.1]{FL}; here \cref{prop:iwasawa} is not needed.
+The last assertion is checked directly.
+\end{proof}
+
+\begin{remark} \label{rem:det}
+The integers $\operatorname{Nm}(\det C_i)$ are computed by the Chinese remainder theorem.
+For a prime number $l \equiv 1 \pmod{p}$ and an element $w \in \mathbb{F}_l$ of order $p$, the maps $x \mapsto w^e$ with $1 \le e \le p - 1$ are the ring homomorphisms $A \to \mathbb{F}_l$, so that $\operatorname{Nm}(\det C_i) \bmod l$ is the product of the $p - 1$ determinants of the reductions of $C_i$; each of them is a determinant of size $862$ over $\mathbb{F}_l$.
+A bound of Hadamard type gives $|\operatorname{Nm}(\det C_i)| < 10^{219552}$ and $< 10^{223892}$, respectively.
+Hence $23534$ and $24000$ prime numbers $l < 2^{31}$ suffice, and we used exactly these.
+The residues for different $l$ are independent, and they were computed in many separate processes.
+For each matrix, the program that combines the residues checks that the residue for every required $l$ is present and that the number obtained is less than the bound, and it computes $4$ further residues and checks that they agree with the number obtained.
+\end{remark}
+
+\begin{remark} \label{rem:search}
+The elements were found as follows.
+We examined all elements $c + \sum_i a_i \eta_i$ with $c \in \{-6, \dots, 6\}$, $a_i \in \{\pm 1\}$ on a support of $8$, $9$, or $10$ indices, one element for each orbit of the Galois group; these are about $2.8 \cdot 10^{12}$ elements.
+We kept the $1685352$ elements whose norm is a product of a power of $p$, of split primes below $10^6$, and of at most three further split primes below $10^{10}$.
+Then we removed, repeatedly, every element containing a prime that occurs in no other kept element, and a few further elements as in \cite{Ue}; $163976$ elements remain.
+This search is not part of the proof, since every element is checked as described in the proof of \cref{prop:principal}.
+The search took about $500$ core hours, and the computation of the determinants about $300$ core hours, on the machines of GitHub Actions.
+\end{remark}
+
+\section{Divisibility} \label{sec:ell}
+
+We recall the facts of \cite[Section 3.2]{FL} for $K = k_p$.
+
+\begin{proposition}[Masley, van der Linden] \label{prop:masley}
+Let $\ell \ne p$ be a prime number, and let $f$ denote the order of $\ell$ in $(\mathbb{Z}/p\mathbb{Z})^\times$.
+If $\ell$ divides $h(K)$, then $\ell^f$ divides $h(K)$.
+\end{proposition}
+
+\begin{proposition}[Iwasawa] \label{prop:iwasawa}
+The prime number $p$ does not divide $h(K)$.
+\end{proposition}
+
+Let $\tau$, $\eta$, and the test of \cite[Lemma 5.3]{FL} be as there: for an odd prime number $\ell \ne p$ and a prime number $R \equiv 1 \pmod{2\ell M}$, we obtain $d_0, \dots, d_{p-1} \in \mathbb{Z}/\ell\mathbb{Z}$, and if $\sum_j d_j X^j$ and $\Phi_p = 1 + X + \dots + X^{p-1}$ are coprime in $\mathbb{F}_\ell[X]$, then $\ell$ does not divide $h(K)$.
+For $\ell \equiv 1 \pmod{p}$, the test can be done without discrete logarithms.
+
+\begin{lemma} \label{lem:split}
+Let $\ell \equiv 1 \pmod{p}$, let $\theta \in \mathbb{F}_\ell$ be an element of order $p$, and put $v_j = (\tau^j(\eta) \bmod \mathfrak{r})^{(R-1)/\ell} \in \mathbb{F}_R^\times$ in the notation of \cite[Lemma 5.3]{FL}.
+Then $\sum_j d_j X^j$ and $\Phi_p$ are coprime in $\mathbb{F}_\ell[X]$ if and only if
+\[
+W_k = \prod_{j=0}^{p-1} v_j^{\,t_{kj}} \ne 1 \quad \text{for every } k \in \{1, \dots, p - 1\} ,
+\]
+where $t_{kj} \in \{0, \dots, \ell - 1\}$ denotes the representative of $\theta^{kj}$.
+\end{lemma}
+
+\begin{proof}
+Since $\ell \equiv 1 \pmod{p}$, we have $\Phi_p = \prod_{k=1}^{p-1} (X - \theta^k)$ in $\mathbb{F}_\ell[X]$.
+Hence the two polynomials are coprime if and only if $\sum_j d_j \theta^{kj} \ne 0$ in $\mathbb{F}_\ell$ for every $k$.
+We have $v_j = \omega^{d_j}$, where $\omega$ has order $\ell$, so that $W_k = \omega^{\sum_j d_j t_{kj}}$, and $W_k = 1$ if and only if $\sum_j d_j \theta^{kj} = 0$ in $\mathbb{F}_\ell$.
+\end{proof}
+
+\begin{proposition} \label{prop:ell}
+Let $\ell$ be a prime number, and let $f$ denote the order of $\ell$ modulo $53$.
+If $\ell^f < 10^{11}$, then $\ell$ does not divide $h(k_{53})$.
+\end{proposition}
+
+\begin{proof}
+For $\ell = 53$, this is \cref{prop:iwasawa}.
+The order of $2$ modulo $53$ is $52$, and $2^{52} > 10^{11}$, so that $\ell = 2$ does not occur.
+For the $79192515$ prime numbers $\ell \equiv 1 \pmod{53}$ below $10^{11}$, a program applies \cref{lem:split}.
+For each $\ell$, it takes the least prime number $R \equiv 1 \pmod{2\ell M}$ whose primality it proves by the criterion of Pocklington, and it chooses $\mathfrak{r}$ by an element $z \in \mathbb{F}_R$ of order $M$ as in \cite[Remark 5.4]{FL}.
+The test succeeded for every $\ell$ with the first $R$.
+For the $528$ odd prime numbers $\ell \ne 53$ with $f \ge 2$ and $\ell^f < 10^{11}$, the program of \cite{FL} applies \cite[Lemma 5.3]{FL} directly; the test succeeded for every $\ell$.
+By \cite[Lemma 5.3]{FL}, no such $\ell$ divides $h(k_{53})$.
+\end{proof}
+
+\section{Proof of the theorem} \label{sec:proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+By \cref{prop:principal}, the prime ideals above every split prime below $10^6$ are principal.
+By \cref{prop:bound}, we have $h(k_{53}) < 7.7426 \cdot 10^9$.
+Suppose that a prime number $\ell$ divides $h(k_{53})$, and let $f$ denote the order of $\ell$ modulo $53$.
+By \cref{prop:iwasawa}, we have $\ell \ne 53$.
+By \cref{prop:masley}, we have $\ell^f \le h(k_{53}) < 7.7426 \cdot 10^9 < 10^{11}$.
+This contradicts \cref{prop:ell}.
+Hence $h(k_{53}) = 1$.
+\end{proof}
+
+\section*{Verification and the use of AI}
+% TODO: state who checked what; human verification has not been done yet.
+The programs, three independent audits, and the first draft of this note were produced with the assistance of Claude (Anthropic).
+The audits are in the folder \texttt{docs} of the branch \texttt{k53-search} of the repository.
+The file \texttt{audit\_kernel2\_luf.md} concerns \cref{sec:family,sec:bound} and \cref{prop:ell}, and the files \texttt{audit\_span\_fast.md} and \texttt{audit\_det\_np.md} concern \cref{prop:principal,rem:det}.
+They recomputed $h(K)R(K)$ and $G_{\mathcal{M}}^\psi$ with independent programs (to $12$ to $15$ digits), the test of \cref{prop:ell} for $210$ prime numbers $\ell$ with PARI, and the integers $\operatorname{Nm}(\det C)$ for the certificates of $k_{37}$ and $k_{47}$ with PARI (exact agreement).
+The audits found errors in intermediate versions, which were corrected before the final computation; for example, the program that combines the residues of \cref{rem:det} did not first compare the result with the bound and with further residues.
+The certificate is reproduced from the relations by the program \texttt{k53pipe/fexport.py}; its SHA-256 checksum is
+\begin{center}
+\footnotesize\texttt{83daf04c443412375f9822c04f689ecd30351e389daf142b41827b5f625c6045}.
+\end{center}
+
+\begin{thebibliography}{99}
+
+\bibitem{Ch26} J.~Chakkour, \texttt{b23-class-number}, software repository, 2026, \url{https://github.com/johnchakkour/b23-class-number}.
+
+\bibitem{FL} Five first layers of cyclotomic $\mathbb{Z}_p$-extensions of $\mathbb{Q}$ with class number one, in preparation (second draft, December 4, 2026).
+
+\bibitem{Fr89} E.~Friedman, Analytic formulas for the regulator of a number field, Invent. Math. \textbf{98} (1989), 599--622.
+
+\bibitem{GS26} J.~Grantham and M.~J.~Smith, The class number of $\mathbb{Q}(\zeta_{512})^+$, preprint, arXiv:2612.04342, 2026.
+
+\bibitem{Jo17} F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, IEEE Trans. Comput. \textbf{66} (2017), 1281--1292.
+
+\bibitem{Jo18} F.~Johansson, Numerical integration in arbitrary-precision ball arithmetic, in: Mathematical Software -- ICMS 2018, Lecture Notes in Comput. Sci. \textbf{10931}, Springer, Cham, 2018, pp.~255--263.
+
+\bibitem{Mi15b} J.~C.~Miller, Class numbers in cyclotomic $\mathbb{Z}_p$-extensions, J. Number Theory \textbf{150} (2015), 47--73.
+
+\bibitem{Ne99} J.~Neukirch, Algebraic Number Theory, Grundlehren Math. Wiss. \textbf{322}, Springer, Berlin, 1999.
+
+\bibitem{Ue} J.~Ueki, On the class numbers of some layers of cyclotomic $\mathbb{Z}_p$-extensions of $\mathbb{Q}$, in preparation.
+
+\end{thebibliography}
+
+\end{document}
