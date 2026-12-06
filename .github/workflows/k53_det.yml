@@ -10,7 +10,7 @@ name: k53-det
 on:
   workflow_dispatch:
     inputs:
-      tags: {description: 'relation files on k53-data', default: 'w8 w9 w10a w10b w10c'}
+      tags: {description: 'relation files on k53-data', default: 'w8 w9 w10a w10b w10c w10d'}
       sets: {description: 'sets of rows (indices) to compute', default: '0 1 2'}
       jobs: {description: 'number of res jobs (<= 19)', default: '19'}
 jobs:
@@ -111,7 +111,8 @@ jobs:
           cat sub.txt
           while read s a b; do echo "OPENBLAS_NUM_THREADS=1 python3 -O k53pipe/det_np.py dense.pkl res $s $a $b res/r_${s}_${a}.txt"; done < sub.txt | xargs -P "$C" -I{} sh -c '{}'
           ls res
-      - uses: actions/upload-artifact@v4
+      - if: always()
+        uses: actions/upload-artifact@v4
         with:
           name: k53-res-${{ strategy.job-index }}
           path: res/

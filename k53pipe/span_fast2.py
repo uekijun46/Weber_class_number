@@ -283,8 +283,18 @@ def prove(F,rows,core,cap=None):                      # as span.py; see the head
         import pickle
         tr=lambda e:(lambda co:p*sum(v*v for v in co)-sum(co)**2)([int(v) for v in e.coeffs()])
         cand=sorted(alive,key=lambda i:(sum(tr(e) for e in rows[i].values()),i))
-        dump={"p":p,"cols":cols,"cand":cand,
-              "rows":{i:{q:[int(v) for v in rows[i][q].coeffs()] for q in rows[i]} for i in alive}}
+        import numpy as np
+        ci={q:j for j,q in enumerate(cols)}; R={}
+        for i in alive:                               # compact: column indices and an int64 array of coefficients if they fit
+            qs=sorted(rows[i]); co=[[int(v) for v in rows[i][q].coeffs()] for q in qs]
+            mx=max((abs(v) for c in co for v in c),default=0)
+            if mx<2**62:
+                a=np.zeros((len(qs),p-1),dtype=np.int64)
+                for k,c in enumerate(co): a[k,:len(c)]=c
+            else: a=co
+            R[i]=(np.array([ci[q] for q in qs],dtype=np.int32),a)
+            del co
+        dump={"p":p,"cols":cols,"cand":cand,"rows":R}
         pickle.dump(dump,open(os.environ["SPAN_DUMP"],"wb"),protocol=4)
         print("(c) not computed here: remaining matrix written to %s (span_fast2.py; determinants by det_np.py)"%os.environ["SPAN_DUMP"],flush=True)
         return T,None

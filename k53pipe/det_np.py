@@ -31,10 +31,19 @@ def load(fn):
     need(n > 0 and len(cand) >= n, "nothing to do")
     return p, cols, cand, rows, n
 
+def entries(p, row, n):
+    """row = (column indices, coefficients): the full row as a list of n coefficient lists (empty list = 0)"""
+    idx, co = row; out = [[] for _ in range(n)]
+    for k, j in enumerate(idx.tolist()):
+        c = [int(v) for v in (co[k].tolist() if hasattr(co, "shape") else co[k])]
+        while c and c[-1] == 0: c.pop()
+        out[j] = c
+    return out
+
 def block(p, cols, cand, rows, n, b):
     blk = cand[b * n:(b + 1) * n]
     need(len(blk) == n, "set %d does not exist" % b)
-    ent = [[(rows[i].get(q) or []) for q in cols] for i in blk]
+    ent = [entries(p, rows[i], n) for i in blk]
     ts = [sum(p * sum(v * v for v in e) - sum(e) ** 2 for e in rw) for rw in ent]
     return blk, ent, ts
 
