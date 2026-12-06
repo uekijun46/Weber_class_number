@@ -1,0 +1,62 @@
+name: k125-verify
+# Reproduce the k_{5^3} certificate from the relations on the branch k125-data and run the verifier (k125v/span_fast_n.py,
+# k125v/det_np_n.py, audited: docs/audit_k125v.md).  Checks the SHA-256 of the certificate (before and after removing the
+# relations of the large prime 4789839557, see k125data/CERT_README.md) and of the dump, runs step (c) for the sets 0 and 1
+# and `final --cert`, and checks that every split prime below 3e7 is in T.  Manual start only.  Exact arithmetic only.
+on:
+  workflow_dispatch:
+    inputs:
+      cert_sha: {description: 'expected SHA-256 of the exported certificate', default: 'd45d93ef6ff72d770abddcc68415652071a51ade91f58d5f8995cc0f230a8a4c'}
+      certb_sha: {description: 'expected SHA-256 after removing the relations of 4789839557', default: '7c55f2cd0ce485fb6414e9b582e5d976fd806c4b5a4812224d029a07e4fbc7fb'}
+      dump_sha: {description: 'expected SHA-256 of the dump', default: 'fe0628b599e0e739e6dee02ef27b1c43a526da07038683b77ee24525bc3bc977'}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install python-flint==0.9.0 numpy
+      - name: Relations from k125-data
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin k125-data
+          mkdir -p ../data
+          for t in w4 w5 w6 w7a; do git show FETCH_HEAD:k125data/rels_$t.pkl.gz | gunzip > ../data/rels_$t.pkl; done
+          ls -la ../data
+      - name: Export and verify
+        env:
+          CS: ${{ inputs.cert_sha }}
+          CB: ${{ inputs.certb_sha }}
+          DS: ${{ inputs.dump_sha }}
+        run: |
+          set -euo pipefail
+          cd relations
+          python3 span_export_n.py 5 3 ../../data/cert_all.txt ../../data/rels_w4.pkl ../../data/rels_w5.pkl ../../data/rels_w6.pkl ../../data/rels_w7a.pkl --Y 1e7
+          cd ../../data
+          C=$(sha256sum cert_all.txt | cut -d' ' -f1); echo "certificate $C"; test "$C" = "$CS"
+          grep -vF " 4789839557^" cert_all.txt > cert_all_b.txt
+          C=$(sha256sum cert_all_b.txt | cut -d' ' -f1); echo "certificate b $C"; test "$C" = "$CB"
+          V=$GITHUB_WORKSPACE/k125v
+          python3 -O $V/span_fast_n.py cert_all_b.txt --rows 4,400 --rows-protect 2 --stop-density 0.5 --primes T.txt --dump d_b.npz --timing
+          D=$(sha256sum d_b.npz | cut -d' ' -f1); echo "dump $D"; test "$D" = "$DS"
+          python3 -O $V/det_np_n.py d_b.npz info 2
+          python3 -O $V/det_np_n.py d_b.npz res 0 0 41 R0.txt
+          python3 -O $V/det_np_n.py d_b.npz res 1 0 50 R1.txt
+          python3 -O $V/det_np_n.py d_b.npz final --cert cert_all_b.txt R0.txt R1.txt
+          python3 -c "
+          import flint
+          T=set(int(x) for x in open('T.txt') if x.strip() and not x.startswith('#'))
+          sp=[q for q in range(7,31620443) if pow(q,4,625)==1 and flint.fmpz(q).is_prime()]
+          miss=[q for q in sp if q not in T]
+          print('T:', len(T), 'primes; split primes below 31620443:', len(sp), '; missing:', miss if miss else 'none')
+          if miss: raise SystemExit('FAILED: a split prime below 31620443 is missing from T')"
+          sha256sum T.txt R0.txt R1.txt
+          mkdir -p $GITHUB_WORKSPACE/outv && cp T.txt R0.txt R1.txt $GITHUB_WORKSPACE/outv/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: k125-verify
+          path: outv
