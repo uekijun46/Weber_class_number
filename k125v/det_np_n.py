@@ -46,8 +46,12 @@ Commands (DUMP: the .npz written by span_fast_n.py --dump; its SHA-256 ties resi
   python3 det_np_n.py DUMP missing b [--mode elem|norm] RES...               -- index ranges not covered
   python3 det_np_n.py DUMP gcd COMBINED...           -- gcd of the |Nm det|; exit 0 iff it is 1 or a power of p (PASS)
                                                         (trusts the combined files; for the record use final)
-  python3 det_np_n.py DUMP final [--mode m] [--extra E] RES...   -- combine of every set with residue files + gcd, in one
-                                                        process; exit 0 iff PASS
+  python3 det_np_n.py DUMP final [--cert CERT] [--mode m] [--extra E] RES...   -- combine of every set with residue files +
+                                                        gcd, in one process; exit 0 iff the gcd is 1 or a power of p.  The PASS
+                                                        statement is printed only with --cert; the SHA-256 of CERT must be
+                                                        the one in the dump; the dump itself must be rebuilt from CERT by
+                                                        span_fast_n.py --dump and compared (audit B2).
+  combine and final recompute FRESH = 2 residues from the matrix at indices not in the files (audit B1).
 No assert is used; every check raises SystemExit("FAILED: ...") (exit status 1).
 """
 import sys, os, math, json, hashlib, time
@@ -60,6 +64,7 @@ def need(c, msg):
 
 def is_prime(x): return x > 1 and bool(fmpz(x).is_prime())
 
+FRESH = 2                      # audit B1: residues recomputed from the matrix in combine/final (not taken from files)
 LBITS = 47                     # auxiliary primes l < 2^47 (see the int64 bounds in the header)
 F53 = 2 ** 53
 
@@ -120,8 +125,9 @@ class Mat:
         need(nnz == 0 or (self.rpos.min() >= 0 and self.rpos.max() < n and self.cpos.min() >= 0 and self.cpos.max() < n), "Mat positions")
         need(len(set(zip(self.rpos.tolist(), self.cpos.tolist()))) == nnz, "Mat: repeated position")
         if co64 is not None:
+            # audit C1: np.abs(-2^63) overflows, so check both ends before taking absolute values
+            need(nnz == 0 or (int(co64.min()) > -2 ** 62 and int(co64.max()) < 2 ** 62), "int64 coefficients")
             self.maxabs = int(np.abs(co64).max()) if nnz else 0
-            need(self.maxabs < 2 ** 62, "int64 coefficients")
         else:
             self.maxabs = max((abs(v) for c in cobig for v in c), default=0)
     def coeffs(self, t):                                # coefficient list of entry t (Python ints)
@@ -208,9 +214,20 @@ def crt_vec(vals_by_prime, ls):
     for a in range(d): out.append(crt_list([(vals_by_prime[k][a], ls[k]) for k in range(len(ls))]))
     return out
 
-def combine_values(L, M, res, mode, E, Bn, Bc, log=None):
+def fresh_indices(res, k0, cnt):                        # the first cnt indices >= k0 that are not in res
+    out = []; k = k0
+    while len(out) < cnt:
+        if k not in res: out.append(k)
+        k += 1
+    return out
+
+def combine_values(L, M, res, mode, E, Bn, Bc, log=None, fresh=0):
     """res: dict k -> (l, w, list of ph values).  Returns (D, coeffs or None, K).  Checks: all indices 0..K-1 present,
-    (l, w) = aux(k), |value| <= bound, the E extra primes K..K+E-1 agree (computed here when not in res)."""
+    (l, w) = aux(k), |value| <= bound, the E extra primes K..K+E-1 agree (computed here when not in res), and (audit B1)
+    `fresh` further residues, computed HERE from the matrix M at the first indices >= K+E that are not in res, agree with
+    the value.  The fresh check ties the value to M itself: a set of residue lines that is consistent but belongs to another
+    matrix (another set, an older dump, a forged file) disagrees with M at a fresh prime unless the two values agree modulo
+    that prime (for elem mode: all phi(N) evaluations must agree)."""
     need(mode in ("elem", "norm"), "mode")
     bound = Bc if mode == "elem" else Bn
     K = L.nprimes(bound)
@@ -241,6 +258,10 @@ def combine_values(L, M, res, mode, E, Bn, Bc, log=None):
             v = 1
             for x in vals: v = v * x % l
             need(r % l == v, "extra residue at index %d disagrees with the CRT value" % k)
+        for k in fresh_indices(res, K + E, fresh):
+            l, w = L.aux(k); v = 1
+            for x in residues(L, M, l, w): v = v * x % l
+            need(r % l == v, "fresh residue at index %d (computed from the matrix) disagrees" % k)
         return abs(fmpz(r)), None, K
     # elem mode: coefficients mod l by interpolation, CRT per coefficient
     cm = []
@@ -258,6 +279,9 @@ def combine_values(L, M, res, mode, E, Bn, Bc, log=None):
         l, w = L.aux(k)
         vals = res[k][2] if k in res else residues(L, M, l, w)
         need(eval_poly_mod(L, co, l, w) == [int(x) % l for x in vals], "extra residue at index %d disagrees with the CRT value" % k)
+    for k in fresh_indices(res, K + E, fresh):
+        l, w = L.aux(k)
+        need(eval_poly_mod(L, co, l, w) == [int(x) % l for x in residues(L, M, l, w)], "fresh residue at index %d (computed from the matrix) disagrees" % k)
     d = fmpz_poly(co)
     D = abs(d.resultant(L.Phi)) if not d.is_zero() else fmpz(0)
     return fmpz(D), co, K
@@ -334,7 +358,7 @@ def read_res(fns, h, b, L):
             parts = line.split()
             need(len(parts) == 3 + L.ph, "bad residue line in " + f)
             k, l, w = int(parts[0]), int(parts[1]), int(parts[2]); vals = [int(v) for v in parts[3:]]
-            need(k0 <= k <= k1 and all(0 <= v < l for v in vals), "index or value out of range in " + f)
+            need(0 <= k0 <= k <= k1 <= 10 ** 6 and all(0 <= v < l for v in vals), "index or value out of range in " + f)   # audit C2: bounded index
             need((l, w) == L.aux(k), "wrong prime/root at index %d in %s" % (k, f))
             need(k not in res or res[k][2] == vals, "conflicting residues at index %d" % k)
             res[k] = (l, w, vals)
@@ -385,7 +409,7 @@ def main():
                 out.append("%d:%d:%d" % (b, a, k))
             print("set %d (%s mode): K %d, have %d, missing ranges: %s" % (b, mode, K, len(set(res) & set(range(K))), " ".join(out) if out else "none"))
             return
-        Dv, co, K2 = combine_values(L, M, res, mode, E, Bn, Bc)
+        Dv, co, K2 = combine_values(L, M, res, mode, E, Bn, Bc, fresh=FRESH)
         s = str(Dv)
         print("set %d (%s mode): |Nm det| %s (%d primes, %d extra residues agree)" % (b, mode, "= 0" if Dv == 0 else "has %d digits" % len(s), K2, E))
         outf = "nmdet_%s_set%d_%s.txt" % (h, b, mode)
@@ -397,6 +421,9 @@ def main():
         # python3 det_np_n.py DUMP final [--mode elem|norm] [--extra E] RES...: combine every set that has residue files
         # (files are grouped by the set in their header) and the gcd, in one process (no combined files are trusted)
         mode = opt("--mode", "elem"); E = int(opt("--extra", "4")); need(mode in ("elem", "norm") and E >= 1, "--mode, --extra")
+        cert = opt("--cert", None)   # audit B2: without --cert no statement about principal ideals is printed
+        if cert is not None:
+            need(sha256_file(cert) == D.meta["cert_sha256"], "the certificate's SHA-256 differs from the one recorded in the dump")
         byset = {}
         for f in args:
             hd = open(f).readline().split()
@@ -406,17 +433,20 @@ def main():
         g = fmpz(0)
         for b in sorted(byset):
             M = D.block_mat(b); Bn, Bc = bounds(L, M); need(Bn is not None, "zero row in set %d" % b)
-            Dv, co, K2 = combine_values(L, M, read_res(byset[b], h, b, L), mode, E, Bn, Bc); g = g.gcd(Dv)
+            Dv, co, K2 = combine_values(L, M, read_res(byset[b], h, b, L), mode, E, Bn, Bc, fresh=FRESH); g = g.gcd(Dv)
             print("set %d (%s mode): |Nm det| %s (%d primes, %d extra residues agree)" % (b, mode, "= 0" if Dv == 0 else "has %d digits" % len(str(Dv)), K2, E), flush=True)
         q = g
         while q != 0 and q % L.p == 0: q //= L.p
         ok = g != 0 and q == 1
         print("gcd over the sets %s: %s" % (sorted(byset), ("= %s" % g) if g < 10 ** 6 else "has %d digits" % len(str(g))))
-        if ok:
+        if ok and cert is None:
+            print("gcd is 1 or a power of p; no --cert given, so no statement about the certificate is made")
+        elif ok:
             hyp = "no hypothesis" if L.nl == 1 else "assuming h(k_{%d^j}) = 1 for j < %d" % (L.p, L.nl)
             print("PASS: the gcd is %s; with the dump %s (certificate sha256 %s, T: %d primes, T sha256 %s): the prime ideals above the primes of T are principal (%s%s)."
                   % ("1" if g == 1 else "a power of p", D.sha, D.meta["cert_sha256"], len(D.T), D.meta["T_sha256"], hyp,
                      "" if g == 1 else "; Iwasawa's theorem is used: p does not divide h(K)"))
+            print("  (valid only if this dump is the one span_fast_n.py writes from the certificate: rebuild it with --dump and compare the SHA-256 %s)" % D.sha)
         else: print("not (yet) 1 or a power of p")
         sys.exit(0 if ok else 1)
     elif cmd == "gcd":
@@ -431,12 +461,8 @@ def main():
         while q != 0 and q % L.p == 0: q //= L.p
         print("gcd over %d values (sets/modes %s): %s" % (len(args), sorted(seen), ("= %s" % g) if g < 10 ** 6 else "has %d digits" % len(str(g))))
         ok = g != 0 and q == 1
-        if ok:
-            hyp = "no hypothesis" if L.nl == 1 else "assuming h(k_{%d^j}) = 1 for j < %d" % (L.p, L.nl)
-            print("PASS: the gcd is %s; with the dump %s (certificate sha256 %s, T: %d primes, T sha256 %s): the prime ideals above the primes of T are principal (%s%s)."
-                  % ("1" if g == 1 else "a power of p", D.sha, D.meta["cert_sha256"], len(D.T), D.meta["T_sha256"], hyp,
-                     "" if g == 1 else "; Iwasawa's theorem is used: p does not divide h(K)"))
-        else: print("not (yet) 1 or a power of p")
+        # audit B2: the combined files are trusted here, so no statement about principal ideals is printed (use final)
+        print("gcd is 1 or a power of p (trusting the combined files; the record is the output of final)" if ok else "not (yet) 1 or a power of p")
         sys.exit(0 if ok else 1)
     else:
         need(False, "unknown command")
