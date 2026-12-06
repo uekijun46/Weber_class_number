@@ -1,0 +1,26 @@
+k_5^3[Y=1e+07] grid 105533 setup 32s log10 hR 125.3749
+baseline zero at 10^18.557
+   [D 3 eps 0.01 s 0.505 box 1e+06: it 1 extra 13 log10B 10.8209 t 36s]
+deg 6 eps 0.01 Delta 0.05: log10 B = 10.8209 (G-only 10.8209) G/psi1 = 5.409 neg/G = 3.07e-09 sigma 0.51 [LP s 0.505 box 1e+06 iters 1 extra 13]
+   monomial coef (u^0,u^2,..): 9.705577463, -65.16436717, 121.3877692, -0.07815956281
+   sign profile: [('-', np.float64(6.998), np.float64(18.576)), ('+', np.float64(18.576), np.float64(213.115))]
+   [D 3 eps 0.03 s 0.505 box 1e+06: it 1 extra 13 log10B 10.8282 t 40s]
+deg 6 eps 0.03 Delta 0.05: log10 B = 10.8282 (G-only 10.8282) G/psi1 = 5.320 neg/G = 3.06e-09 sigma 0.51 [LP s 0.505 box 1e+06 iters 1 extra 13]
+   monomial coef (u^0,u^2,..): 9.529707211, -63.84791531, 118.935491, -0.07658058174
+   sign profile: [('-', np.float64(6.998), np.float64(18.576)), ('+', np.float64(18.576), np.float64(213.115))]
+   [D 4 eps 0.01 s 0.505 box 1e+06: it 1 extra 20 log10B 10.3188 t 43s]
+deg 8 eps 0.01 Delta 0.05: log10 B = 10.3188 (G-only 10.3188) G/psi1 = 17.190 neg/G = 5.27e-09 sigma 0.51 [LP s 0.505 box 1e+06 iters 1 extra 20]
+   monomial coef (u^0,u^2,..): 50.13142303, -626.5862814, 3136.50535, -7462.514156, 7189.848738
+   sign profile: [('-', np.float64(6.998), np.float64(18.596)), ('+', np.float64(18.596), np.float64(213.115))]
+   [D 4 eps 0.03 s 0.505 box 1e+06: it 1 extra 7 log10B 10.3271 t 45s]
+deg 8 eps 0.03 Delta 0.05: log10 B = 10.3271 (G-only 10.3271) G/psi1 = 16.863 neg/G = 5.26e-09 sigma 0.51 [LP s 0.505 box 1e+06 iters 1 extra 7]
+   monomial coef (u^0,u^2,..): 49.11327934, -613.3404557, 3068.905604, -7298.805383, 7029.521517
+   sign profile: [('-', np.float64(6.998), np.float64(18.596)), ('+', np.float64(18.596), np.float64(213.115))]
+   [D 6 eps 0.01 s 0.505 box 1e+06: it 11 extra 70 log10B 9.9809 t 61s]
+deg 12 eps 0.01 Delta 0.05: log10 B = 9.9809 (G-only 9.9809) G/psi1 = 37.428 neg/G = 7.37e-09 sigma 0.51 [LP s 0.505 box 1e+06 iters 11 extra 70]
+   monomial coef (u^0,u^2,..): 147.1052536, -2391.876158, 17072.09506, -68570.90559, 164029.2656, -222642.5978, 135017.8311
+   sign profile: [('-', np.float64(6.998), np.float64(18.608)), ('+', np.float64(18.608), np.float64(213.115))]
+   [D 6 eps 0.03 s 0.505 box 1e+06: it 2 extra 39 log10B 9.9895 t 64s]
+deg 12 eps 0.03 Delta 0.05: log10 B = 9.9895 (G-only 9.9895) G/psi1 = 36.692 neg/G = 7.37e-09 sigma 0.51 [LP s 0.505 box 1e+06 iters 2 extra 39]
+   monomial coef (u^0,u^2,..): 144.14877, -2343.464995, 16727.07431, -67189.95255, 160743.803, -218215.1237, 132356.3798
+   sign profile: [('-', np.float64(6.998), np.float64(18.608)), ('+', np.float64(18.608), np.float64(213.115))]

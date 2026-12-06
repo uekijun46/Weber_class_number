@@ -1,0 +1,13 @@
+100002251 500011255001 1 gcd-degree 0 checksum-match True OK
+100002751 1375037826251 1 gcd-degree 0 checksum-match True OK
+100004501 500022505001 1 gcd-degree 0 checksum-match True OK
+100005001 625031256251 1 gcd-degree 0 checksum-match True OK
+100009501 1375130638751 1 gcd-degree 0 checksum-match True OK
+100014251 375053441251 1 gcd-degree 0 checksum-match True OK
+100018001 875157508751 1 gcd-degree 0 checksum-match True OK
+100019501 1125219386251 1 gcd-degree 0 checksum-match True OK
+100020251 500101255001 1 gcd-degree 0 checksum-match True OK
+100021751 1125244698751 1 gcd-degree 0 checksum-match True OK
+100028251 250070627501 1 gcd-degree 0 checksum-match True OK
+100030001 1625487516251 1 gcd-degree 0 checksum-match True OK
+# checked 12 lines, mismatches 0

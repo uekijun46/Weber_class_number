@@ -1,0 +1,11 @@
+1000001501 3750005628751 1 gcd-degree 0 checksum-match True OK
+1000003751 8750032821251 1 gcd-degree 0 checksum-match True OK
+1000004251 7500031882501 1 gcd-degree 0 checksum-match True OK
+1000005001 18750093768751 1 gcd-degree 0 checksum-match True OK
+1000005751 7500043132501 1 gcd-degree 0 checksum-match True OK
+1000006751 15000101265001 1 gcd-degree 0 checksum-match True OK
+1000010251 10000102510001 1 gcd-degree 0 checksum-match True OK
+1000012501 6250078131251 1 gcd-degree 0 checksum-match True OK
+1000017751 6250110943751 1 gcd-degree 0 checksum-match True OK
+1000018001 1250022501251 1 gcd-degree 0 checksum-match True OK
+# checked 10 lines, mismatches 0

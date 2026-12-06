@@ -1,0 +1,7 @@
+50000000251 312500001568751 1 gcd-degree 0 checksum-match True OK
+50000004251 562500047823751 1 gcd-degree 0 checksum-match True OK
+50000007751 125000019377501 1 gcd-degree 0 checksum-match True OK
+50000011001 62500013751251 1 gcd-degree 0 checksum-match True OK
+50000013001 500000130010001 1 gcd-degree 0 checksum-match True OK
+50000015251 1250000381275001 1 gcd-degree 0 checksum-match True OK
+# checked 6 lines, mismatches 0
