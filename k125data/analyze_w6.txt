@@ -1,0 +1,3 @@
+relations 339853 (by number of large primes {0: 1990, 1: 24007, 2: 114800, 3: 199056}); unfactored 0, exponent>1 dropped 1738; distinct ideals up to Galois 336480
+distinct-ideal rows: primes >= Y: 501866 distinct, >=2: 123384; split primes < 1e+07 (fb): 5333 of 5333 hit; split primes < COV=1e+07: 5333 of 5333 hit
+large primes by decade: {7: 257521, 8: 282372, 9: 303809}
