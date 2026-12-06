@@ -13,10 +13,11 @@
 - `det_np_n.py d_b.npz res 0 0 41 R0.txt`, `res 1 0 50 R1.txt`, `final --cert cert_all_b.txt R0.txt R1.txt`:
   set 0 |Nm det| 16,956 digits (37 primes), set 1 22,268 digits (46 primes), 4 extra + 2 fresh residues agree, gcd = 1: PASS.
 - T contains every split prime below 3e7 (14,902 primes); the least split prime not in T is 31,620,443.
-- Not yet: reproduction in GitHub Actions, human check.
+- Reproduced in GitHub Actions run 47698608508 (k125_verify.yml): same certificate and dump SHA-256, PASS (gcd 1), T contains all 15,677 split primes below 31,620,443.  Human check: not yet.
 
 ## l-check (2026-12-07, local, one core per range)
 
 - `gcc -O3 -march=native k125/luf3.c`, `./luf3 100000000 4900000000`, `./luf3 4900000000 10000000000` (luf_a.txt, luf_b.txt):
   4,492,313 primes l = 1 mod 125 in [1e8, 1e10), FAIL 0, every l passed with the first R.  luf3.c sha256 in luf3_src.sha256.
-- Not audited yet (audit running 2026-12-07).
+- Audited: docs/audit_k125b.md (no (A); fixes B1-B3 applied).  [1, 1e8) by the fixed luf3: luf_0.txt (57,641 primes, FAIL 0).  f >= 2: fge2.txt (89 primes, all pass).
+- Summary of the proof: k125/RESULT.md on the branch k53-search.
