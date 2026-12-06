@@ -1,13 +1,12 @@
 name: k53-collect
-# Collect the relations of a finished k53-search run: download its artifacts, merge the pickles of all jobs, run analyze.py
-# (statistics and singleton removal on the actual data, no simulation) and commit the merged pickle (gzip) and the analysis
-# to the branch k53-data (created if missing; it holds only data files, so that they can be fetched with git).
-# Search output only: nothing here is rigorous (span_export.py / span.py check the relations later).  Manual start only.
+# Branch k59-feas only: collect the artifacts of a finished k59 feasibility run (k53.yml on k59-feas): merged relation
+# pickles per p, the "# done" lines of every part (elements, time, relations) and the job logs, committed to k59/data/ on the
+# branch k59-feas (data only, so that they can be fetched with git).  Search output only: nothing here is rigorous.
 on:
   workflow_dispatch:
     inputs:
-      run_id: {description: 'id of the k53-search run', required: true}
-      tag: {description: 'short name for the files (e.g. w9)', required: true}
+      run_id: {description: 'id of the run', required: true}
+      tag: {description: 'short name for the files', required: true}
 permissions:
   contents: write
   actions: read
@@ -17,52 +16,47 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: k53
+          sparse-checkout: k59
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install python-flint==0.9.0 numpy
       - uses: actions/download-artifact@v4
         with:
-          pattern: k53-job*
+          pattern: k59-*
           path: art
-          merge-multiple: true
           run-id: ${{ inputs.run_id }}
           github-token: ${{ github.token }}
-      - name: Merge and analyze
+      - name: Merge
         env:
           TAG: ${{ inputs.tag }}
           RUN: ${{ inputs.run_id }}
         run: |
           set -euo pipefail
-          find art -name 'rels_job*.pkl' | wc -l
-          mkdir -p data
-          python3 -c "
-          import pickle,glob,os
-          r=[]; fs=sorted(glob.glob('art/**/rels_job*.pkl',recursive=True))
-          for f in fs: r+=pickle.load(open(f,'rb'))
-          pickle.dump(r,open('data/rels_'+os.environ['TAG']+'.pkl','wb')); print('files',len(fs),'relations', len(r))"
-          for f in $(find art -name 'cand_job*.tar.gz'); do tar xzf "$f" -O --wildcards 'out/log_job*.txt'; done > data/log_${TAG}.txt
-          echo "parts with '# done': $(for f in $(find art -name 'cand_job*.tar.gz'); do tar xzf "$f" -O --wildcards 'out/w*.txt'; done | grep -c '^# done')"
-          cd k53
-          python3 analyze.py --LP 1e10 --NLP 3 ../data/rels_${TAG}.pkl | tee ../data/analyze_${TAG}_lp1e10.txt
-          python3 analyze.py --LP 1e9 --NLP 3 ../data/rels_${TAG}.pkl | tee ../data/analyze_${TAG}_lp1e9.txt
-          cd ..
-          gzip -9 data/rels_${TAG}.pkl
-          echo "run $RUN" > data/source_${TAG}.txt
-          ls -la data
-      - name: Commit to k53-data
+          find art -type f | head -50
+          D=k59/data/$TAG; mkdir -p $D
+          D=$D python3 -c "
+          import pickle,glob,os,collections
+          D=os.environ['D']; by=collections.defaultdict(list)
+          for f in sorted(glob.glob('art/**/rels_p*_job*.pkl',recursive=True)):
+              p=os.path.basename(f).split('_')[1]; by[p]+=pickle.load(open(f,'rb'))
+          for p,r in by.items():
+              pickle.dump(r,open(D+'/rels_'+p+'.pkl','wb')); print(p,'relations',len(r))"
+          for f in $(find art -name 'cand_p*_job*.tar.gz'); do
+            mkdir -p x; tar xzf "$f" -C x
+            for g in x/out/p*.txt; do echo "$(basename $g) $(grep '^# done' $g || echo 'NO DONE LINE')"; done >> $D/done.txt
+            cat x/out/log_p*_job*.txt >> $D/logs.txt; for c in x/out/cpu_*.txt; do echo "$(basename $c) $(cat $c)"; done >> $D/cpu.txt
+            rm -rf x
+          done
+          find art -name 'out_est_*.txt' -exec cp {} $D/ \; || true
+          gzip -9 $D/rels_*.pkl
+          echo "run $RUN" > $D/source.txt
+          ls -la $D; wc -l $D/done.txt
+      - name: Commit to k59-feas
         env:
           TAG: ${{ inputs.tag }}
         run: |
           set -euo pipefail
           git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
-          mv data /tmp/data
-          git sparse-checkout disable
-          if git ls-remote --exit-code origin k53-data >/dev/null; then
-            git fetch --depth=1 origin k53-data && git checkout -B k53-data FETCH_HEAD
-          else
-            git checkout --orphan k53-data && git rm -rq --cached . && git clean -fdq
-          fi
-          mkdir -p k53data && cp /tmp/data/* k53data/
-          git add k53data && git commit -qm "k53 relations: ${TAG} (run ${{ inputs.run_id }})" && git push origin k53-data
+          git add k59/data/$TAG
+          git commit -q -m "k59-feas: data of run ${{ inputs.run_id }} ($TAG; search output, not rigorous)"
+          git push origin HEAD:k59-feas
