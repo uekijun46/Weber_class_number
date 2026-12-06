@@ -1,121 +1,131 @@
 name: k53-search
-# Relation search for k_53 (search only, NOT rigorous: relations are later checked by span_export.py / span.py).
-# Elements c + sum_{i in I} a_i eta_i, |I| = w, a_i = +-1, |c| <= cmax, one per Galois orbit (k53/k53s.c, k53/NOTES.md).
-# The supports of weight w are split into `parts` parts (round robin in lexicographic order); job i of `jobs` runs the parts
-# j = p0 + i, p0 + i + jobs, ... below p1, one process per core.  Each process walks all C(52, w-1) supports to find its part
-# (about 12 s for w = 10), so parts should be large.
-# Each part writes the candidates that k53s.c accepted (k53/k53s.c output format); every job converts its candidates with
-# k53post.py (re-checks the large primes with python-flint) into one pickle.  The last job merges the pickles and runs
-# analyze.py (statistics and singleton removal on the actual data; no simulation).
-# k53s.c is built with -march=native: AVX-512 where the runner has it, otherwise the AVX2 emulation (k53/avx512_emul.h,
-# same output, about 1.5x slower).  Manual start only.  Public repository: no cost.  Nothing is committed; outputs are artifacts.
+# Branch k59-feas only: feasibility measurements for k_59 and k_61 (search only, NOT rigorous; nothing here is a proof).
+# Code: k59/ (copy of k53/ with p as a parameter; k53s.c has an optional wall-time limit TLIMIT).
+# For each p in `ps`, `jobs` jobs; job i runs, for each item w:J:n of `plan`, the parts j = i, i + jobs, ... < n of the J
+# round-robin parts of the weight-w supports (k53s.c), all items interleaved, one process per core, with a common deadline
+# (`minutes` after the start; a process still running at the deadline stops after its current support and records the
+# elements it did).  Candidates -> k53post.py -> pickle; artifacts only, nothing is committed.
+# Optionally (`kernel` = 1) one job per p computes the floating-point psi-kernel upper bounds (k59/kernel/polyopt.py) for
+# "all prime ideals of norm < Y principal", Y = 1e6, 3e6, 1e7.  Manual start only.  Public repository: no cost.
 on:
   workflow_dispatch:
     inputs:
-      w: {description: 'weight (number of nonzero a_i)', default: '9'}
-      parts: {description: 'number of parts of the supports', default: '1600'}
-      jobs: {description: 'number of parallel jobs (<= 20)', default: '20'}
+      ps: {description: 'primes p (space separated)', default: '59 61'}
+      jobs: {description: 'search jobs per p', default: '9'}
+      plan: {description: 'items w:J:n (weight w, J parts, parts 0..n-1)', default: '7:40:40 8:600:200 9:6000:250 10:60000:100'}
+      minutes: {description: 'deadline for the search processes (minutes)', default: '45'}
       cmax: {description: '|c| <= cmax', default: '6'}
       lp: {description: 'large-prime bound', default: '1e10'}
       nlp: {description: 'maximal number of large primes', default: '3'}
       ycut: {description: 'factor-base bound', default: '1e6'}
-      p0: {description: 'run only the parts p0 <= j < p1 (p1 = 0 means all parts)', default: '0'}
-      p1: {description: 'see p0', default: '0'}
+      kernel: {description: 'also run the kernel-bound jobs (1/0)', default: '1'}
 jobs:
   plan:
     runs-on: ubuntu-latest
     outputs:
-      idx: ${{ steps.m.outputs.idx }}
+      mat: ${{ steps.m.outputs.mat }}
+      kmat: ${{ steps.m.outputs.kmat }}
     steps:
       - id: m
         env:
           J: ${{ inputs.jobs }}
-        run: python3 -c "import os,json; print('idx='+json.dumps(list(range(int(os.environ['J'])))))" >> "$GITHUB_OUTPUT"
+          PS: ${{ inputs.ps }}
+        run: |
+          python3 -c "import os,json; print('mat='+json.dumps([{'p':int(p),'i':i} for p in os.environ['PS'].split() for i in range(int(os.environ['J']))]))" >> "$GITHUB_OUTPUT"
+          python3 -c "import os,json; print('kmat='+json.dumps([int(p) for p in os.environ['PS'].split()]))" >> "$GITHUB_OUTPUT"
   search:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
-        i: ${{ fromJson(needs.plan.outputs.idx) }}
+        include: ${{ fromJson(needs.plan.outputs.mat) }}
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: k53
+          sparse-checkout: k59
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install python-flint==0.9.0 numpy
       - name: Search
         env:
-          W: ${{ inputs.w }}
-          PARTS: ${{ inputs.parts }}
+          P: ${{ matrix.p }}
+          I: ${{ matrix.i }}
           JOBS: ${{ inputs.jobs }}
+          PLAN: ${{ inputs.plan }}
+          MINUTES: ${{ inputs.minutes }}
           CMAX: ${{ inputs.cmax }}
           LP: ${{ inputs.lp }}
           NLP: ${{ inputs.nlp }}
           YCUT: ${{ inputs.ycut }}
-          I: ${{ matrix.i }}
-          P0: ${{ inputs.p0 }}
-          P1: ${{ inputs.p1 }}
         run: |
           set -euo pipefail
-          cd k53
-          lscpu | grep 'Model name'
+          cd k59
+          lscpu | grep 'Model name'; nproc
           grep -qw avx512f /proc/cpuinfo && echo "AVX-512" || echo "no AVX-512: AVX2 emulation"
           gcc -O3 -march=native -o k53s k53s.c -lm
-          python3 prep.py 53 1e7 params53.txt
+          python3 prep.py "$P" 1e7 params.txt
           mkdir -p out
-          if [ "$P1" = "0" ]; then P1="$PARTS"; fi
-          seq "$((P0 + I))" "$JOBS" "$((P1 - 1))" | xargs -P "$(nproc)" -I{} sh -c \
-            './k53s params53.txt "$W" "$PARTS" {} "$YCUT" "$LP" "$NLP" 1 "$CMAX" 1e5 150 out/w${W}_${PARTS}_{}.txt >> out/log_{}.txt 2>&1'
-          cat out/log_*.txt > out/log_job${I}.txt
-          echo "parts finished: $(grep -l '^# done' out/w*.txt | wc -l) of $(ls out/w*.txt | wc -l)"
-          python3 k53post.py 53 "$YCUT" "$LP" "$NLP" out/rels_job${I}.pkl out/w*.txt
-          tar czf cand_job${I}.tar.gz out/w*.txt out/log_job${I}.txt
+          export DEADLINE=$(( $(date +%s) + 60 * MINUTES ))
+          # task list "w J j", items interleaved by relative position
+          python3 -c "
+          import os
+          I,JOBS=int(os.environ['I']),int(os.environ['JOBS'])
+          t=[]
+          for it in os.environ['PLAN'].split():
+              w,J,n=map(int,it.split(':')); js=list(range(I,n,JOBS))
+              t+=[((k+0.5)/len(js),w,J,j) for k,j in enumerate(js)]
+          for x in sorted(t): print(x[1],x[2],x[3])" > tasks.txt
+          wc -l tasks.txt
+          cat > one.sh <<'EOS'
+          #!/bin/bash
+          w=$1; J=$2; j=$3; left=$(( DEADLINE - $(date +%s) ))
+          if [ "$left" -lt 20 ]; then echo "skip w=$w part $j/$J"; exit 0; fi
+          TLIMIT=$left ./k53s params.txt "$w" "$J" "$j" "$YCUT" "$LP" "$NLP" 1 "$CMAX" 1e5 150 "out/p${P}_w${w}_${J}_${j}.txt"
+          EOS
+          chmod +x one.sh
+          xargs -P "$(nproc)" -L 1 ./one.sh < tasks.txt > out/log_p${P}_job${I}.txt 2>&1 || true
+          cat out/log_p${P}_job${I}.txt | tail -5
+          echo "files: $(ls out/p*.txt | wc -l), done lines: $(grep -l '^# done' out/p*.txt | wc -l), stopped: $(grep -l 'stopped by TLIMIT' out/p*.txt | wc -l || true)"
+          python3 k53post.py "$P" "$YCUT" "$LP" "$NLP" out/rels_p${P}_job${I}.pkl out/p*.txt
+          lscpu | grep 'Model name' > out/cpu_p${P}_job${I}.txt
+          tar czf cand_p${P}_job${I}.tar.gz out/p*.txt out/log_p${P}_job${I}.txt out/cpu_p${P}_job${I}.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: k53-job${{ matrix.i }}
+          name: k59-p${{ matrix.p }}-job${{ matrix.i }}
           path: |
-            k53/cand_job${{ matrix.i }}.tar.gz
-            k53/out/rels_job${{ matrix.i }}.pkl
-  summary:
-    needs: search
-    if: always()
+            k59/cand_p${{ matrix.p }}_job${{ matrix.i }}.tar.gz
+            k59/out/rels_p${{ matrix.p }}_job${{ matrix.i }}.pkl
+  kernel:
+    needs: plan
+    if: inputs.kernel == '1'
     runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        p: ${{ fromJson(needs.plan.outputs.kmat) }}
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: k53
+          sparse-checkout: k59
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install python-flint==0.9.0 numpy
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: k53-job*
-          path: art
-          merge-multiple: true
-      - name: Merge and analyze
+      - run: pip install python-flint==0.9.0 numpy scipy
+      - name: Kernel bounds (floating point)
         env:
-          LP: ${{ inputs.lp }}
-          NLP: ${{ inputs.nlp }}
+          P: ${{ matrix.p }}
         run: |
-          set -euo pipefail
-          find art -name 'rels_job*.pkl' | wc -l
-          python3 -c "
-          import pickle,glob
-          r=[]
-          for f in sorted(glob.glob('art/**/rels_job*.pkl',recursive=True)): r+=pickle.load(open(f,'rb'))
-          pickle.dump(r,open('rels_all.pkl','wb')); print('relations', len(r))"
-          cd k53
-          python3 analyze.py --LP "$LP" --NLP "$NLP" ../rels_all.pkl | tee ../analyze.txt
-          python3 analyze.py --LP 1e9 --NLP 3 ../rels_all.pkl | tee ../analyze_lp1e9.txt
+          cd k59/kernel
+          export STEP_LP=128 STEP_CHECK=512 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+          for Y in 1e6 3e6 1e7; do echo "$Y"; done | xargs -P 3 -I{} sh -c \
+            'timeout 100m python3 polyopt.py "${P}@{}" 0 1 2 > "out_est_${P}_{}.txt" 2>&1; echo "exit $? for {}"'
+          tail -n 30 out_est_*.txt
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: k53-summary
-          path: |
-            rels_all.pkl
-            analyze.txt
-            analyze_lp1e9.txt
+          name: k59-kernel-p${{ matrix.p }}
+          path: k59/kernel/out_est_*.txt
