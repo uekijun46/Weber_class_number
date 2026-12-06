@@ -1,0 +1,11 @@
+k_59^1[Y=1e+07] n 59 log10 D 205.419 log10 hR 84.8326 Y0 10001212.999999983 #gens 11529 c_M 0.3971
+   log10 G = 75.8528  neg/G = 3.5269e-02
+deg  0: [neg ignored: log10 hR/(4 G/psi1) = 8.3778]  log10 B = 8.3934  (B = 2.47391e+08)  G/psi1 = 1.0000e+00  neg/psi1 = 3.527e-02 (units 10^75.85)  sigma 0.505
+   psi coef (u^0,u^2,...): [1.0]
+   sign profile beyond Y0 (fine grid): [('-', np.float64(6.999), np.float64(34.698)), ('+', np.float64(34.698), np.float64(126.101))]
+deg  2: [neg ignored: log10 hR/(4 G/psi1) = 8.3522]  log10 B = 8.3684  (B = 2.33553e+08)  G/psi1 = 1.0606e+00  neg/psi1 = 3.873e-02 (units 10^75.85)  sigma 0.505
+   psi coef (u^0,u^2,...): [1.09117, -0.364673]
+   sign profile beyond Y0 (fine grid): [('-', np.float64(6.999), np.float64(34.702)), ('+', np.float64(34.702), np.float64(83.399)), ('-', np.float64(83.399), np.float64(126.101))]
+deg  4: [neg ignored: log10 hR/(4 G/psi1) = 8.7983]  log10 B = 8.7984  (B = 6.28578e+08)  G/psi1 = 3.7974e-01  neg/psi1 = 4.955e-05 (units 10^75.85)  sigma 0.505
+   psi coef (u^0,u^2,...): [0.0536367, 3.94516, -0.638815]
+   sign profile beyond Y0 (fine grid): [('-', np.float64(6.999), np.float64(32.503)), ('+', np.float64(32.503), np.float64(89.144)), ('-', np.float64(89.144), np.float64(126.101))]

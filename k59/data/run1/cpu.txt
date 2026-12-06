@@ -1,0 +1,18 @@
+cpu_p59_job6.txt Model name:                              AMD EPYC 9V74 80-Core Processor
+cpu_p61_job8.txt Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+cpu_p59_job1.txt Model name:                              AMD EPYC 9V74 80-Core Processor
+cpu_p61_job7.txt Model name:                              AMD EPYC 9V74 80-Core Processor
+cpu_p59_job2.txt Model name:                              AMD EPYC 7763 64-Core Processor
+cpu_p61_job0.txt Model name:                              AMD EPYC 9V74 80-Core Processor
+cpu_p59_job4.txt Model name:                              AMD EPYC 7763 64-Core Processor
+cpu_p61_job3.txt Model name:                              AMD EPYC 9V74 80-Core Processor
+cpu_p59_job5.txt Model name:                              AMD EPYC 7763 64-Core Processor
+cpu_p59_job7.txt Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+cpu_p59_job3.txt Model name:                              AMD EPYC 9V74 80-Core Processor
+cpu_p61_job1.txt Model name:                              AMD EPYC 9V45 96-Core Processor
+cpu_p61_job5.txt Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+cpu_p61_job4.txt Model name:                              Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+cpu_p59_job0.txt Model name:                              Intel(R) Xeon(R) 6975P-C
+cpu_p61_job6.txt Model name:                              AMD EPYC 9V74 80-Core Processor
+cpu_p61_job2.txt Model name:                              Intel(R) Xeon(R) 6973P-C
+cpu_p59_job8.txt Model name:                              AMD EPYC 9V45 96-Core Processor
