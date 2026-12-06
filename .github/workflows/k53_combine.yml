@@ -1,0 +1,57 @@
+name: k53-combine
+# CRT and gcd of the k_53 step (c) from the residues of an earlier k53-det run, with the checks added after the audit
+# (docs/audit_det_np.md): header and final newline of every residue file, |CRT value| <= bound, and `extra` further residues
+# (computed here) that must agree with the CRT value.  The dense matrix is the artifact k53-dense of run dense_run.
+# Manual start only.  Nothing is committed.
+on:
+  workflow_dispatch:
+    inputs:
+      dense_run: {description: 'run id with the artifact k53-dense', required: true}
+      res_run: {description: 'run id with the artifacts k53-res-*', required: true}
+      sets: {description: 'sets', default: '0 1 2'}
+      extra: {description: 'extra residues per set', default: '4'}
+permissions:
+  contents: read
+  actions: read
+jobs:
+  combine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: k53pipe
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install python-flint==0.9.0 numpy && python3 -c "import numpy, flint; print(numpy.__version__, flint.__version__)"
+      - uses: actions/download-artifact@v4
+        with:
+          name: k53-dense
+          run-id: ${{ inputs.dense_run }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: k53-res-*
+          path: res
+          merge-multiple: true
+          run-id: ${{ inputs.res_run }}
+          github-token: ${{ github.token }}
+      - name: Combine
+        env:
+          SETS: ${{ inputs.sets }}
+          E: ${{ inputs.extra }}
+        run: |
+          set -uo pipefail
+          [ "$(sha256sum dense.pkl | cut -d' ' -f1)" = "$(cut -d' ' -f1 dense.sha256)" ] || { echo 'dense.pkl hash mismatch'; exit 1; }
+          cat dense.sha256 cert.sha256 commit.txt; git rev-parse HEAD; tail -3 span_ab.txt; cat info.txt
+          ls res | wc -l
+          for s in $SETS; do OPENBLAS_NUM_THREADS=1 python3 -O k53pipe/det_np.py dense.pkl combine $s --extra "$E" res/r_${s}_*.txt; done
+          OPENBLAS_NUM_THREADS=1 python3 -O k53pipe/det_np.py dense.pkl gcd nmdet_*_set*.txt | tee gcd.txt
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: k53-combine-result
+          path: |
+            nmdet_*_set*.txt
+            gcd.txt
