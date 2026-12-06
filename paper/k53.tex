@@ -262,7 +262,7 @@ For each matrix, the program that combines the residues checks that the residue 
 The elements were found as follows.
 We examined all elements $c + \sum_i a_i \eta_i$ with $c \in \{-6, \dots, 6\}$, $a_i \in \{\pm 1\}$ on a support of $8$, $9$, or $10$ indices, one element for each orbit of the Galois group; these are about $2.8 \cdot 10^{12}$ elements.
 We kept the $1685352$ elements whose norm is a product of a power of $p$, of split primes below $10^6$, and of at most three further split primes below $10^{10}$.
-Then we removed, repeatedly, every element containing a prime that occurs in no other kept element, and a few further elements as in \cite{Ue}; $163976$ elements remain.
+Then we removed, repeatedly, every element containing a prime that occurs in no other kept element, and we removed the elements whose factorization into prime ideals is not of the form required in \cite[Section 8]{Ue}; $163976$ elements remain.
 This search is not part of the proof, since every element is checked as described in the proof of \cref{prop:principal}.
 The search took about $500$ core hours, and the computation of the determinants about $300$ core hours, on the machines of GitHub Actions.
 \end{remark}
