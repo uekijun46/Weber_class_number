@@ -1,0 +1,67 @@
+name: k125-collect
+# Collect the relations of a finished k125-search run: download its artifacts, merge the pickles of all jobs, run analyze125.py
+# (statistics and singleton removal on the actual data, no simulation) and commit the merged pickle (gzip) and the analysis
+# to the branch k125-data (created if missing; it holds only data files, so that they can be fetched with git).
+# Search output only: nothing here is rigorous (span_export_n.py / span_n.py check the relations later).  Manual start only.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: {description: 'id of the k125-search run', required: true}
+      tag: {description: 'short name for the files (e.g. w9)', required: true}
+permissions:
+  contents: write
+  actions: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: k125s
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install python-flint==0.9.0 numpy mpmath
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: k125-job*
+          path: art
+          merge-multiple: true
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Merge and analyze
+        env:
+          TAG: ${{ inputs.tag }}
+          RUN: ${{ inputs.run_id }}
+        run: |
+          set -euo pipefail
+          find art -name 'rels_job*.pkl' | wc -l
+          mkdir -p data
+          python3 -c "
+          import pickle,glob,os
+          r=[]; fs=sorted(glob.glob('art/**/rels_job*.pkl',recursive=True))
+          for f in fs: r+=pickle.load(open(f,'rb'))
+          pickle.dump(r,open('data/rels_'+os.environ['TAG']+'.pkl','wb')); print('files',len(fs),'relations', len(r))"
+          for f in $(find art -name 'cand_job*.tar.gz'); do tar xzf "$f" -O --wildcards 'out/log_job*.txt'; done > data/log_${TAG}.txt
+          echo "parts with '# done': $(for f in $(find art -name 'cand_job*.tar.gz'); do tar xzf "$f" -O --wildcards 'out/w*.txt'; done | grep -c '^# done')"
+          cd k125s/ref
+          python3 analyze125.py --LP 1e10 --NLP 3 --Y 1e7 --COV 1e7 ../../data/rels_${TAG}.pkl | tee ../../data/analyze_${TAG}.txt
+          cd ../..
+          gzip -9 data/rels_${TAG}.pkl
+          echo "run $RUN" > data/source_${TAG}.txt
+          ls -la data
+      - name: Commit to k125-data
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          mv data /tmp/data
+          git sparse-checkout disable
+          if git ls-remote --exit-code origin k125-data >/dev/null; then
+            git fetch --depth=1 origin k125-data && git checkout -B k125-data FETCH_HEAD
+          else
+            git checkout --orphan k125-data && git rm -rq --cached . && git clean -fdq
+          fi
+          mkdir -p k125data && cp /tmp/data/* k125data/
+          git add k125data && git commit -qm "k125 relations: ${TAG} (run ${{ inputs.run_id }})" && git push origin k125-data
