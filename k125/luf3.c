@@ -1,5 +1,5 @@
 // Lemma U (lindiv/README.md, Section 2) for the layer n = 3 of the cyclotomic Z_5-extension, k_{5^3} (degree 125),
-// for the primes ell = 1 mod 125 (order f = 1 modulo 125, so r = min(n, s) = 3, tau = sigma).  Search tool only; not audited.
+// for the primes ell = 1 mod 125 (order f = 1 modulo 125, so r = min(n, s) = 3, tau = sigma).  Audited 2026-12-07 (docs/audit_k125b.md).
 //   R = 1 mod 2*ell*5^4 prime (Pocklington: R - 1 = t * F, F = 2*ell*625, F^2 > R, prime factors 2, 5, ell of F),
 //   z in F_R of order 625 (first x = 2, 3, ... with z = x^((R-1)/625) of order 625; same rule as luf.c / units2.py with n0 = n + 1),
 //   D_j = prod_{delta in mu_4 mod 625} (1 - z^{6^j delta}),  u_j = D_{j+1} / D_j = sigma^j(eta_3) mod r,
@@ -34,6 +34,7 @@ static inline uint64_t redc(u128 T) {
 }
 static inline uint64_t mmul(uint64_t a, uint64_t b) { return redc((u128)a * b); }
 static void mont_setup(uint64_t R) {
+    if (R >> 63) { fprintf(stderr, "R >= 2^63\n"); exit(2); }   // audit (k125b) B3: Montgomery needs R < 2^63
     MR = R; uint64_t inv = R;                  // Newton: inv = R^{-1} mod 2^64
     for (int i = 0; i < 6; i++) inv *= 2 - R * inv;
     MRinv = -inv;
@@ -117,7 +118,9 @@ static int testR(uint64_t R, uint64_t ell, uint64_t *cs) {
 
 int main(int argc, char **argv) {
     if (argc < 3) { fprintf(stderr, "usage: luf3 lo hi [list]\n"); return 2; }
-    uint64_t lo = strtoull(argv[1], 0, 10), hi = strtoull(argv[2], 0, 10); int list = argc > 3;
+    char *e1, *e2; uint64_t lo = strtoull(argv[1], &e1, 10), hi = strtoull(argv[2], &e2, 10); int list = argc > 3;
+    // audit (k125b) B2, B3: reject non-numeric arguments, empty ranges and ranges where R could reach 2^63
+    if (*e1 || *e2 || lo >= hi || hi > 1000000000000ULL) { fprintf(stderr, "bad range (need integers lo < hi <= 1e12)\n"); return 2; }
     { int nd = 0; for (int a = 1; a < 5; a++) { int x = 1; for (int e = 0; e < 125; e++) x = x * a % MM; Delta[nd++] = x; }
       for (int i = 0; i < 4; i++) for (int k = 0; k < i; k++) if (Delta[i] == Delta[k]) { fprintf(stderr, "Delta\n"); return 2; }
       for (int i = 0; i < 4; i++) { long x = 1; for (int e = 0; e < 4; e++) x = x * Delta[i] % MM; if (x != 1) { fprintf(stderr, "Delta4\n"); return 2; } } }
@@ -152,5 +155,5 @@ int main(int argc, char **argv) {
            (unsigned long long)lo, (unsigned long long)hi, nell, nfail, (unsigned long long)csum, nexp);
     for (int i = 1; i <= TRIES; i++) if (hist[i]) printf(" %d:%ld", i, hist[i]);
     printf("\n");
-    return nfail ? 1 : 0;
+    return (nfail || nell == 0) ? 1 : 0;   // audit (k125b) B2: an empty run is not a pass
 }

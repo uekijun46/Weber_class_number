@@ -92,6 +92,8 @@ class Scanner:
         while stack:
             a, b, dep = stack.pop()
             lo, up, g0 = self.interval(a, b)
+            if not (arb(lo).is_finite() and arb(up).is_finite() and g0.is_finite()):   # audit (k125b) B1: a NaN/inf enclosure
+                raise SystemExit("FAILED: non-finite enclosure of g on [%r, %r]" % (a, b))   # would otherwise be recorded as neg = 0
             if lo > 0:
                 npos += 1; continue
             # negative or ambiguous
