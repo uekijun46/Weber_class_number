@@ -46,6 +46,7 @@ jobs:
           [ "$(sha256sum dense.pkl | cut -d' ' -f1)" = "$(cut -d' ' -f1 dense.sha256)" ] || { echo 'dense.pkl hash mismatch'; exit 1; }
           cat dense.sha256 cert.sha256 commit.txt; git rev-parse HEAD; tail -3 span_ab.txt; cat info.txt
           ls res | wc -l
+          for s in $SETS; do python3 k53pipe/det_np.py dense.pkl missing $s res/r_${s}_*.txt; done
           for s in $SETS; do OPENBLAS_NUM_THREADS=1 python3 -O k53pipe/det_np.py dense.pkl combine $s --extra "$E" res/r_${s}_*.txt; done
           OPENBLAS_NUM_THREADS=1 python3 -O k53pipe/det_np.py dense.pkl gcd nmdet_*_set*.txt | tee gcd.txt
       - if: always()
