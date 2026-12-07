@@ -5,8 +5,9 @@ Hypothesis used (known results): h(k_5) = 1 (Bauer) and h(k_25) = 1 (from h(Q(ze
 Math. 17 (2014), Theorem 1.1, Table 1; the norm map of class groups from Q(zeta_125)^+ to k_25 is surjective since the
 quadratic extension is ramified at 5).  Miller (2014): Theorem 1.1 (h^+_m = 1 for composite m, m != 2 mod 4, phi(m) <= 116,
 m not in {136, 145, 212}), Table 1 row "125 22 2" (h^+_125 <= 2) and Section 7 (parity check: h^- odd implies h^+ odd).
-Checked 2026-12-07 from the open PDF on cambridge.org through a summarizing web tool, and earlier in docs/literature.md
-(2026-11-22, Theorem 1.1, Section 7, Table 1 for other conductors).  A direct reading by a person is still advisable.
+Checked 2026-12-07 in the PDF of the paper (provided by the user): Theorem 1.1 (p. 405), Section 7 (p. 411: "an application of
+the Parity Check Theorem shows that the real cyclotomic fields of conductors 119, 129, 141, 125, 176, 196 also have class
+number 1", with h^- from Washington's table), Table 1 (p. 411, row m = 125, c = 22, h^+ <= 2).
 
 1. **Principal prime ideals.**  Certificate: 407,525 relations c + sum a_i eta_i (|c| <= 2, a_i = +-1, 4 to 7 nonzero a_i),
    SHA-256 7c55f2cd0ce485fb6414e9b582e5d976fd806c4b5a4812224d029a07e4fbc7fb (branch k125-data,
