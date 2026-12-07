@@ -1,0 +1,23 @@
+p=13: verify jobs read 332; passed 219; not passed 113
+jobs not passed, by reason: {(('no-env',), 'API rate limit in log', ''): 112, (('no-env',), '', 'Server Error in log'): 1}
+ell=1256923 s=5 f=4 n1=51: ranges 10 {'log_47737159987.txt': 10}, layers 50 (want 50), gaps/overlaps [], distinct certificate lines 1 OK
+ell=2006897 s=5 f=3 n1=51: ranges 10 {'log_47737159987.txt': 10}, layers 50 (want 50), gaps/overlaps [], distinct certificate lines 1 OK
+ell=2378191 s=5 f=6 n1=52: ranges 11 {'log_47737159987.txt': 11}, layers 51 (want 51), gaps/overlaps [], distinct certificate lines 1 OK
+ell=2819911 s=5 f=3 n1=52: ranges 11 {'log_47737159987.txt': 11}, layers 51 (want 51), gaps/overlaps [], distinct certificate lines 1 OK
+ell=2970343 s=5 f=2 n1=52: ranges 11 {'log_47737159987.txt': 11}, layers 51 (want 51), gaps/overlaps [], distinct certificate lines 1 OK
+ell=3079537 s=5 f=12 n1=52: ranges 11 {'log_47737159987.txt': 11}, layers 51 (want 51), gaps/overlaps [], distinct certificate lines 1 OK
+ell=3222581 s=5 f=12 n1=52: ranges 11 {'log_47737159987.txt': 10, 'log_47758927386.txt': 1}, layers 51 (want 51), gaps/overlaps [], distinct certificate lines 1 OK
+ell=3460693 s=5 f=12 n1=52: ranges 11 {'log_47737159987.txt': 9, 'log_47758927386.txt': 2}, layers 51 (want 51), gaps/overlaps [], distinct certificate lines 1 OK
+ell=3603737 s=5 f=12 n1=52: ranges 11 {'log_47737159987.txt': 7, 'log_47758927386.txt': 4}, layers 51 (want 51), gaps/overlaps [], distinct certificate lines 1 OK
+ell=3933791 s=5 f=6 n1=52: ranges 11 {'log_47737159987.txt': 8, 'log_47758927386.txt': 3}, layers 51 (want 51), gaps/overlaps [], distinct certificate lines 1 OK
+ell=4305083 s=5 f=3 n1=53: ranges 11 {'log_47758927386.txt': 6, 'log_47737159987.txt': 5}, layers 52 (want 52), gaps/overlaps [], distinct certificate lines 1 OK
+ell=4346323 s=5 f=12 n1=53: ranges 11 {'log_47737159987.txt': 3, 'log_47758927386.txt': 8}, layers 52 (want 52), gaps/overlaps [], distinct certificate lines 1 OK
+ell=5450339 s=5 f=12 n1=53: ranges 11 {'log_47758927386.txt': 11}, layers 52 (want 52), gaps/overlaps [], distinct certificate lines 1 OK
+ell=6574081 s=5 f=12 n1=53: ranges 11 {'log_47758927386.txt': 11}, layers 52 (want 52), gaps/overlaps [], distinct certificate lines 1 OK
+ell=6833707 s=5 f=6 n1=53: ranges 11 {'log_47758927386.txt': 11}, layers 52 (want 52), gaps/overlaps [], distinct certificate lines 1 OK
+ell=7275427 s=5 f=3 n1=53: ranges 11 {'log_47758927386.txt': 11}, layers 52 (want 52), gaps/overlaps [], distinct certificate lines 1 OK
+ell=7654109 s=6 f=4 n1=59: ranges 12 {'log_47758927386.txt': 12}, layers 58 (want 58), gaps/overlaps [], distinct certificate lines 1 OK
+ell=7940197 s=5 f=4 n1=54: ranges 11 {'log_47758927386.txt': 11}, layers 53 (want 53), gaps/overlaps [], distinct certificate lines 1 OK
+ell=8911031 s=5 f=2 n1=54: ranges 11 {'log_47758927386.txt': 11}, layers 53 (want 53), gaps/overlaps [], distinct certificate lines 1 OK
+ell=9432757 s=5 f=3 n1=54: ranges 11 {'log_47758927386.txt': 11}, layers 53 (want 53), gaps/overlaps [], distinct certificate lines 1 OK
+total layers rechecked 1037; RESULT OK

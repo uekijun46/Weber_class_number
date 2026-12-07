@@ -1,0 +1,6 @@
+p=13: jobs read 45; SHA256SUMS entries 45; DMAX values {frozenset({'30000'})}
+primes 586081, layers 18861055, exceptional entries 26, max bound 59, max digits of R 76
+verifier: lines 586061, layers 18860018; lines not recomputed 20
+intervals with unverified lines: [(1200000, 1), (2000000, 1), (2200000, 1), (2800000, 2), (3000000, 1), (3200000, 1), (3400000, 1), (3600000, 1), (3800000, 1), (4200000, 2), (5400000, 1), (6400000, 1), (6800000, 1), (7200000, 1), (7600000, 1), (7800000, 1), (8800000, 1), (9400000, 1)]
+problems: none
+RESULT OK

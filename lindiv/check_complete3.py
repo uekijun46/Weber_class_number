@@ -4,7 +4,7 @@
 usage: check_complete3.py p lo hi [class24|class26] file... [--recheck K] [--summary FILE]
 Expected set: odd primes ell != p in [lo, hi)   (with class24, p = 5: ell = 24 mod 25, ell != 124 mod 125;
 with class26, p = 7: ell = 19, 31 mod 49, ell^6 != 1 mod 343; the expected set is formed here independently).
-Checks: each expected prime exactly once and nothing else; s, f and the bound (n0 for p = 5, n1 for p = 7, 11)
+Checks: each expected prime exactly once and nothing else; s, f and the bound (n0 for p = 5, n1 for p = 7, 11, 13)
 agree with the definitions; every R and R' is = 1 mod 2*ell*p^bound and proved prime (Pocklington);
 exceptional layers lie in [1, bound).  --recheck K recomputes the test of units3.py for K random lines.
 --summary FILE writes one line in the format read by cert_collect.py (for the workflow lindiv.yml, p = 11, 13):

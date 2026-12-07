@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Collects the one-line summaries written by cert_check.py --summary for consecutive intervals.
+"""Collects the one-line summaries written by cert_check.py --summary (p = 5, 7) or check_complete3.py --summary
+(p = 11, 13) for consecutive intervals.
 Checks: same p everywhere, every interval PASS, the intervals tile [lo, hi) exactly (no gap, no overlap).
 Prints the totals; the last line is PASS or FAIL and the exit status is 0 only for PASS.
 This is bookkeeping only: it reads the summaries, not the certificates (it does not detect a summary that was
-edited, and PASS here means no more than PASS of cert_check.py for every interval; see there for what that
+edited, and PASS here means no more than PASS of cert_check.py or check_complete3.py for every interval; see there for what that
 does not include).
 usage: cert_collect.py p lo hi summary-file...
 """

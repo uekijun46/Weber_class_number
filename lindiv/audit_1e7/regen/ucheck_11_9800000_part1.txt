@@ -1,0 +1,23 @@
+  0/6157 ell=9800009 0s
+  500/6157 ell=9816221 117s
+  1000/6157 ell=9832019 245s
+  1500/6157 ell=9848381 335s
+  2000/6157 ell=9864749 480s
+  2500/6157 ell=9881107 561s
+  3000/6157 ell=9896927 640s
+  3500/6157 ell=9913549 716s
+  4000/6157 ell=9929729 789s
+  4500/6157 ell=9945709 869s
+  5000/6157 ell=9962087 934s
+  5500/6157 ell=9978281 1008s
+  6000/6157 ell=9994799 1060s
+part (1, 2): lines 6157, layers 218378, exceptional entries 0, max bits of R 223, unit condition failed 0 [], structure problems 0 [], time 1083s
+lines with only some layers recomputed (p^s > maxfull): 7, layers left out: 312
+   partial: 9826177 s = 4 n1 = 51 layers [1, 2, 3, 4, 5, 50]
+   partial: 9851327 s = 5 n1 = 56 layers [1, 2, 3, 4, 5, 6, 55]
+   partial: 9860209 s = 4 n1 = 51 layers [1, 2, 3, 4, 5, 50]
+   partial: 9866071 s = 4 n1 = 51 layers [1, 2, 3, 4, 5, 50]
+   partial: 9905141 s = 4 n1 = 51 layers [1, 2, 3, 4, 5, 50]
+   partial: 9926599 s = 4 n1 = 51 layers [1, 2, 3, 4, 5, 50]
+   partial: 9973307 s = 4 n1 = 51 layers [1, 2, 3, 4, 5, 50]
+RESULT OK

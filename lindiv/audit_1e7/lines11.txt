@@ -1,0 +1,6 @@
+p=11: verify jobs read 37; passed 36; not passed 1
+jobs not passed, by reason: {(('no-env',), '', 'Server Error in log'): 1}
+ell=2120879 s=6 f=10 n1=58: ranges 12 {'log_47717025668_a1.txt': 12}, layers 57 (want 57), gaps/overlaps [], distinct certificate lines 1 OK
+ell=3164419 s=6 f=5 n1=59: ranges 12 {'log_47717025668_a1.txt': 11, 'log_47717025668_rerun.txt': 1}, layers 58 (want 58), gaps/overlaps [], distinct certificate lines 1 OK
+ell=4556137 s=6 f=5 n1=60: ranges 12 {'log_47717025668_a1.txt': 12}, layers 59 (want 59), gaps/overlaps [], distinct certificate lines 1 OK
+total layers rechecked 174; RESULT OK

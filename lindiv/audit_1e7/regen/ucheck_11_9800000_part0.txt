@@ -1,0 +1,19 @@
+completeness: expected 12314, lines 12314, distinct 12314
+  0/6157 ell=9800003 0s
+  500/6157 ell=9816203 125s
+  1000/6157 ell=9832007 267s
+  1500/6157 ell=9848369 401s
+  2000/6157 ell=9864733 523s
+  2500/6157 ell=9881101 641s
+  3000/6157 ell=9896911 786s
+  3500/6157 ell=9913531 939s
+  4000/6157 ell=9929719 1089s
+  4500/6157 ell=9945707 1247s
+  5000/6157 ell=9962083 1414s
+  5500/6157 ell=9978277 1550s
+  6000/6157 ell=9994769 1700s
+part (0, 2): lines 6157, layers 218327, exceptional entries 0, max bits of R 208, unit condition failed 0 [], structure problems 0 [], time 1736s
+lines with only some layers recomputed (p^s > maxfull): 2, layers left out: 88
+   partial: 9884741 s = 4 n1 = 51 layers [1, 2, 3, 4, 5, 50]
+   partial: 9926597 s = 4 n1 = 51 layers [1, 2, 3, 4, 5, 50]
+RESULT OK
