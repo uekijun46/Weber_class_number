@@ -13,6 +13,9 @@ on:
       run_id: {description: 'id of the run of lindiv.yml whose certificates are used', default: ''}
       primes: {description: 'primes ell, separated by spaces', default: ''}
       layers_per_job: {description: '0 = whole line in one job; k > 0 = k layers per job (p = 11, 13 only)', default: '0'}
+      lo: {description: 'lo of the lindiv.yml run (with block: download only the artifact that holds the line)', default: ''}
+      block: {description: 'block of the lindiv.yml run', default: ''}
+      only: {description: 'optional: only these ranges, as ell:a separated by spaces', default: ''}
 permissions:
   actions: read
   contents: read
@@ -34,6 +37,9 @@ jobs:
           P: ${{ inputs.p }}
           PRIMES: ${{ inputs.primes }}
           K: ${{ inputs.layers_per_job }}
+          LO: ${{ inputs.lo }}
+          BLOCK: ${{ inputs.block }}
+          ONLY: ${{ inputs.only }}
         run: |
           cd lindiv
           python3 - <<'EOF' >> "$GITHUB_OUTPUT"
@@ -41,15 +47,21 @@ jobs:
           p = int(os.environ["P"]); t = os.environ["PRIMES"].split(); k = int(os.environ["K"])
           if p not in (5, 7, 11, 13) or not t or not all(x.isdigit() for x in t) or k < 0 or (k > 0 and p < 11):
               sys.exit("bad input")
+          lo, blk = os.environ["LO"].strip(), os.environ["BLOCK"].strip()
+          only = set(os.environ["ONLY"].split())
+          def art(ell):
+              # one artifact (cert-p-i holds [lo + i*block, lo + (i+1)*block)); '' = download all (API-heavy)
+              return f"cert-{p}-{(ell - int(lo)) // int(blk)}" if lo and blk else ""
           jobs = []
           for ell in sorted({int(x) for x in t}):
               if k == 0:
-                  jobs.append({"ell": ell, "a": 0, "b": 0})
+                  jobs.append({"ell": ell, "a": 0, "b": 0, "art": art(ell)})
               else:
                   from units3 import params, bound
                   s, f = params(p, ell); top = bound(p, ell, s)
                   for a in range(1, top, k):
-                      jobs.append({"ell": ell, "a": a, "b": min(a + k, top)})
+                      if not only or f"{ell}:{a}" in only:
+                          jobs.append({"ell": ell, "a": a, "b": min(a + k, top), "art": art(ell)})
           if len(jobs) > 250:
               sys.exit("more than 250 jobs")
           print("list=" + json.dumps(jobs))
@@ -73,7 +85,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: certs
-          pattern: cert-${{ inputs.p }}-*
+          name: ${{ matrix.job.art }}
+          pattern: ${{ matrix.job.art == '' && format('cert-{0}-*', inputs.p) || '' }}
           merge-multiple: true
           run-id: ${{ inputs.run_id }}
           github-token: ${{ github.token }}
