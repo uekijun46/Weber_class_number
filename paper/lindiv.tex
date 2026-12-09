@@ -45,7 +45,7 @@
 
 \title[Small primes and the layers of cyclotomic $\mathbb{Z}_p$-extensions]{Small primes do not divide the class numbers of the layers of the cyclotomic $\mathbb{Z}_p$-extensions of $\mathbb{Q}$ for $p=5,7,11,13$}
 \author{}
-\date{Draft, December 7, 2026}
+\date{Draft, December 9, 2026}
 
 \begin{document}
 
@@ -65,8 +65,8 @@ Let $p$ be a prime number.
 For $n\ge0$ we write $k_{p^n}$ for the unique subfield of $\mathbb{Q}(\zeta_{p^{n+1}})$ (of $\mathbb{Q}(\zeta_{2^{n+2}})$ if $p=2$) that is cyclic of degree $p^n$ over $\mathbb{Q}$; it is the $n$-th layer of the cyclotomic $\mathbb{Z}_p$-extension of $\mathbb{Q}$.
 We write $h_n=h(k_{p^n})$ when $p$ is fixed.
 Weber's class number problem asks whether $h_n=1$ for all $p$ and $n$.
-By the theorem of Iwasawa, $p$ does not divide $h_n$.
-Washington showed that, for a fixed prime $\ell\ne p$, the $\ell$-part of $h_n$ is bounded as $n$ grows.
+By a theorem of Iwasawa \cite{Iw56}, $p$ does not divide $h_n$.
+Washington \cite{Wa78} showed that, for a fixed prime $\ell\ne p$, the $\ell$-part of $h_n$ is bounded as $n$ grows.
 For many pairs $(p,\ell)$ much more is known; see \cref{sec:literature}.
 
 In this note we treat $p\in\{5,7,11,13\}$.
@@ -76,7 +76,7 @@ Let $(p,X)$ be one of $(5,10^8)$, $(7,10^8)$, $(11,10^7)$, $(13,10^7)$.
 Then no prime number $\ell<X$ divides $h(k_{p^n})$ for any $n\ge0$.
 \end{mainthm}
 
-For $\ell=p$ this is the theorem of Iwasawa, and for $\ell=2$ it follows from the theorem of Ichimura and Nakajima \cite{IN} (see \cref{rem:ell2}).
+For $\ell=p$ this is the theorem of Iwasawa mentioned above, and for $\ell=2$ it follows from the theorem of Ichimura and Nakajima \cite{IN} (see \cref{rem:ell2}).
 The content of \cref{thm:A} is the case of odd primes $\ell\ne p$.
 
 \begin{mainthm}\label{thm:B}
@@ -102,8 +102,9 @@ If a prime $\ell$ divides $h_n/h_{n-1}$, then $h_n\ge\ell^{d}$, where $d$ is the
 Hence, if $h_{n-1}=1$ and an upper bound $h_n<X$ is known, then \cref{thm:A} gives $h_n=1$.
 For a single layer, however, it is cheaper to check only the primes $\ell$ with $\ell^d$ below the upper bound, as was done in \cite{k49}, and the main difficulty lies in the upper bound.
 
-Second, they can be compared with the heuristics of Cohen and Lenstra.
-In the form used by Miller \cite[Section~2]{Mi15b}, the expected number of pairs $(\ell,n)$ with $\ell\mid h_n/h_{n-1}$ is approximately $\sum_{\ell}\sum_n(\varphi(p^n)/d)\,\ell^{-2d}$.
+Second, they can be compared with the heuristics of Cohen and Lenstra \cite{CL84}, which Buhler, Pomerance, and Robertson \cite{BPR04} and Miller \cite{Mi15b} applied to Weber's problem.
+In the form used by Miller \cite[Sections~3 and~4]{Mi15b}, the heuristic probability that $\ell$ does not divide $h_n/h_{n-1}$ is $\prod_{k\ge2}(1-\ell^{-dk})^{\varphi(p^n)/d}$, with $d$ as above.
+Hence the expected number of pairs $(\ell,n)$ with $\ell\mid h_n/h_{n-1}$ is approximately $\sum_{\ell}\sum_n(\varphi(p^n)/d)\,\ell^{-2d}$.
 We computed this sum numerically over the layers whose class numbers are not known to us (\cref{tab:heuristic}).
 Almost all of it comes from primes $\ell<X$, which \cref{thm:A} excludes; the largest terms are listed in the table.
 Thus \cref{thm:A} confirms, for these four primes $p$, the part of the heuristic prediction that carries almost all of its weight.
@@ -136,7 +137,7 @@ For $p=5$ and $7$ we also prove a criterion that covers most layers below $n_p(\
 \item \emph{Small layers.}
 For each remaining layer $n$, a computer checks that the cyclotomic units of $k_{p^n}$ are not $\ell$-th powers in a way that is detected modulo an auxiliary prime $R$ (\cref{lem:U}).
 \end{enumerate}
-This scheme is the one used by Fukuda and Komatsu for $p=2$ \cite{FK3} and by Morisawa for $p=3$ \cite{Mo-thesis,FKM}.
+This scheme is the one used by Fukuda and Komatsu for $p=2$ \cite{FK3} and by Morisawa for $p=3$ \cite{Mo12,FKM}.
 The bound in part~(1) is of the same type as Lemma~3 of Horie and Horie \cite{HH09}; see \cref{rem:HH}.
 We do not claim novelty of the method.
 To our knowledge, \cref{thm:A} for $\ell>13$ and the parts of \cref{thm:B} listed in \cref{sec:literature} have not appeared in the literature.
@@ -731,6 +732,7 @@ The densities follow from counting residue classes modulo $p^2$ or $p^3$.
 \begin{remark}\label{rem:ell2}
 For $\ell=2$, Ichimura and Nakajima \cite{IN} show that $h(\mathbb{Q}(\zeta_{p^{n+1}}))/h(\mathbb{Q}(\zeta_p))$ is odd for $p\le509$.
 Since $h(\mathbb{Q}(\zeta_p))=1$ for $p\le19$ and $\mathbb{Q}(\zeta_{p^{n+1}})/k_{p^n}$ is totally ramified at $p$, the norm map on class groups is surjective, and $h(k_{p^n})$ divides $h(\mathbb{Q}(\zeta_{p^{n+1}}))$, which is odd.
+See also \cite{IN10}, where the $2$-part of the class group of the cyclotomic $\mathbb{Z}_p$-extension of $\mathbb{Q}$ is treated for $p<500$.
 \end{remark}
 
 \section{Comparison with the literature}\label{sec:literature}
@@ -747,7 +749,7 @@ We did not find statements like \cref{thm:A} for $p\ge5$ and $\ell>13$ (MathSciN
 \item \emph{Congruence classes.}
 For $s=1$ and $f=p-1$ (that is, $\ell$ a primitive root modulo $p^2$) the conclusion of \cref{thm:B} is due to Horie and Horie for $3\le p\le23$ (see \cite[Theorem~1.2(3)]{MO}); for $p=5$ and $p=7$ also the class $f=(p-1)/2$ is known \cite{Ho05,HH09}.
 For $p=5$ the classes $(s,f)=(1,1)$, $(2,4)$, $(2,2)$ and for $p=7$ the classes $(1,1)$, $(1,2)$, $(2,6)$ were not found in the literature.
-For $p=11$ and $p=13$ we have not checked whether the classes with $f\ne p-1$ are known.
+For $p=11$ and $p=13$, we did not find the classes with $f\ne p-1$ in \cite{HH09,HH12,MO} or by a web search (December 2026), but we have not searched MathSciNet for them.
 \end{enumerate}
 
 \section{Verification}\label{sec:verification}
@@ -765,17 +767,22 @@ The ranges $[10^6,10^8)$ for $p=5,7$ and $[10^6,10^7)$ for $p=11,13$ were audite
 No human has yet checked the proofs or the computations.
 
 \begin{thebibliography}{99}
+\bibitem{BPR04} J. Buhler, C. Pomerance, and L. Robertson, Heuristics for class numbers of prime-power real cyclotomic fields, in: High Primes and Misdemeanours, Fields Inst. Commun. \textbf{41}, Amer. Math. Soc., Providence, RI, 2004, 149--157.
+\bibitem{CL84} H. Cohen and H. W. Lenstra, Jr., Heuristics on class groups of number fields, in: Number Theory, Noordwijkerhout 1983, Lecture Notes in Math. \textbf{1068}, Springer, Berlin, 1984, 33--62.
 \bibitem{FK3} T. Fukuda and K. Komatsu, Weber's class number problem in the cyclotomic $\mathbb{Z}_2$-extension of $\mathbb{Q}$, III, Int. J. Number Theory \textbf{7} (2011), 1627--1635.
 \bibitem{FKM} T. Fukuda, K. Komatsu, and T. Morisawa, Weber's class number one problem, in: Iwasawa Theory 2012, Contrib. Math. Comput. Sci. \textbf{7}, Springer, 2014, 221--226.
 \bibitem{Ho05} K. Horie, Primary components of the ideal class group of the $\mathbb{Z}_p$-extension over $\mathbb{Q}$ for typical inert primes, Proc. Japan Acad. Ser. A Math. Sci. \textbf{81} (2005), 40--43.
 \bibitem{HH09} K. Horie and M. Horie, The ideal class group of the $\mathbb{Z}_p$-extension over the rationals, Tohoku Math. J. (2) \textbf{61} (2009), 551--570.
 \bibitem{HH12} K. Horie and M. Horie, The $l$-class group of the $\mathbb{Z}_p$-extension over the rational field, J. Math. Soc. Japan \textbf{64} (2012), 1071--1089.
+\bibitem{IN10} H. Ichimura and S. Nakajima, On the 2-part of the ideal class group of the cyclotomic $\mathbb{Z}_p$-extension over the rationals, Abh. Math. Semin. Univ. Hambg. \textbf{80} (2010), 175--182.
 \bibitem{IN} H. Ichimura and S. Nakajima, On the 2-part of the class numbers of cyclotomic fields of prime power conductors, J. Math. Soc. Japan \textbf{64} (2012), 317--342.
+\bibitem{Iw56} K. Iwasawa, A note on class numbers of algebraic number fields, Abh. Math. Sem. Univ. Hamburg \textbf{20} (1956), 257--258.
 \bibitem{Mi15b} J.~C.~Miller, Class numbers in cyclotomic $\mathbb{Z}_p$-extensions, J. Number Theory \textbf{150} (2015), 47--73.
 \bibitem{k49} (Companion note) On the class numbers of some layers of cyclotomic $\mathbb{Z}_p$-extensions of $\mathbb{Q}$, draft, \cite{repo}, \texttt{paper/k49\_k81.tex}.
 \bibitem{MO} T. Morisawa and R. Okazaki, Height and Weber's class number problem, J. Th\'eor. Nombres Bordeaux \textbf{28} (2016), 811--828.
-\bibitem{Mo-thesis} T. Morisawa, Ph.D. thesis (Waseda University).
+\bibitem{Mo12} T. Morisawa, Mahler measure of the Horie unit and Weber's class number problem in the cyclotomic $\mathbb{Z}_3$-extension of $\mathbb{Q}$, Acta Arith. \textbf{153} (2012), 35--49.
 \bibitem{repo} Weber\_class\_number, GitHub repository \texttt{uekijun46/Weber\_class\_number}, directory \texttt{lindiv/}.
+\bibitem{Wa78} L. C. Washington, The non-$p$-part of the class number in a cyclotomic $\mathbb{Z}_p$-extension, Invent. Math. \textbf{49} (1978), 87--97.
 \end{thebibliography}
 
 \end{document}

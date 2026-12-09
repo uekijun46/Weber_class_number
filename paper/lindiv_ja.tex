@@ -1,4 +1,4 @@
-% 日本語版．英語版 lindiv.tex（第 1 稿，2026-12-07）の訳．
+% 日本語版．英語版 lindiv.tex（2026-12-09 の稿）の訳．
 % 数式，数値，番号は英語版と同じ．内容を変えるときは英語版を先に変える．
 % コンパイル：lualatex lindiv_ja.tex （2 回）
 \documentclass[11pt,a4paper]{ltjsarticle}
@@ -46,7 +46,7 @@
 
 \title{$p=5,7,11,13$に対する$\mathbb{Q}$の円分$\mathbb{Z}_p$拡大のlayerの類数を小さい素数は割らない}
 \author{}   % 著者欄は未記入
-\date{2026年12月8日（第1稿の日本語版）}
+\date{2026年12月9日（英語版の同日の稿の日本語版）}
 
 \begin{document}
 
@@ -67,8 +67,8 @@ $p$を素数とする．
 $n\ge0$に対し，$k_{p^n}$を$\mathbb{Q}(\zeta_{p^{n+1}})$（$p=2$のときは$\mathbb{Q}(\zeta_{2^{n+2}})$）の部分体で$\mathbb{Q}$上$p^n$次の巡回拡大であるただ一つのものとする；これは$\mathbb{Q}$の円分$\mathbb{Z}_p$拡大の第$n$ layerである．
 $p$を固定するとき$h_n=h(k_{p^n})$と書く．
 Weberの類数問題は，すべての$p$と$n$で$h_n=1$であるかを問う．
-岩澤の定理により，$p$は$h_n$を割らない．
-Washingtonは，$p$と異なる素数$\ell$を固定すると，$h_n$の$\ell$部分は$n$について有界であることを示した．
+岩澤の定理\cite{Iw56}により，$p$は$h_n$を割らない．
+Washington \cite{Wa78}は，$p$と異なる素数$\ell$を固定すると，$h_n$の$\ell$部分は$n$について有界であることを示した．
 多くの組$(p,\ell)$については，これよりはるかに多くのことが知られている；\cref{sec:literature}を見よ．
 
 本稿では$p\in\{5,7,11,13\}$を扱う．
@@ -78,7 +78,7 @@ $(p,X)$を$(5,10^8)$，$(7,10^8)$，$(11,10^7)$，$(13,10^7)$のいずれかと�
 このとき，$X$より小さいどの素数$\ell$も，どの$n\ge0$に対しても$h(k_{p^n})$を割らない．
 \end{mainthm}
 
-$\ell=p$のときは岩澤の定理であり，$\ell=2$のときは市村と中島の定理\cite{IN}から従う（\cref{rem:ell2}を見よ）．
+$\ell=p$のときは上に述べた岩澤の定理であり，$\ell=2$のときは市村と中島の定理\cite{IN}から従う（\cref{rem:ell2}を見よ）．
 \cref{thm:A}の内容は，$p$と異なる奇素数$\ell$の場合である．
 
 \begin{mainthm}\label{thm:B}
@@ -104,8 +104,9 @@ $\ell$を素数とする．
 したがって，$h_{n-1}=1$であり，上界$h_n<X$が知られているならば，\cref{thm:A}から$h_n=1$が従う．
 しかし一つのlayerについては，$\ell^d$が上界より小さい素数$\ell$だけを調べるほうが安上がりであり（\cite{k49}ではそうしている），主な困難は上界のほうにある．
 
-第二に，CohenとLenstraのヒューリスティクスと比べることができる．
-Miller \cite[Section~2]{Mi15b}が使った形では，$\ell\mid h_n/h_{n-1}$となる組$(\ell,n)$の個数の期待値はおよそ$\sum_{\ell}\sum_n(\varphi(p^n)/d)\,\ell^{-2d}$である．
+第二に，CohenとLenstraのヒューリスティクス\cite{CL84}と比べることができる．Buhler，Pomerance，Robertson \cite{BPR04}とMiller \cite{Mi15b}はこれをWeberの問題に適用した．
+Miller \cite[Sections~3 and~4]{Mi15b}が使った形では，$\ell$が$h_n/h_{n-1}$を割らない確率の予測値は$\prod_{k\ge2}(1-\ell^{-dk})^{\varphi(p^n)/d}$である（$d$は上のとおり）．
+したがって，$\ell\mid h_n/h_{n-1}$となる組$(\ell,n)$の個数の期待値はおよそ$\sum_{\ell}\sum_n(\varphi(p^n)/d)\,\ell^{-2d}$である．
 我々は，類数が我々の知る限り知られていないlayerにわたって，この和を数値的に計算した（\cref{tab:heuristic}）．
 そのほとんどすべては素数$\ell<X$から来ており，それは\cref{thm:A}が除外するものである；表には最も大きい項も挙げる．
 したがって\cref{thm:A}は，これら4個の素数$p$について，ヒューリスティクスの予測のうち重みのほとんどすべてを担う部分を確かめている．
@@ -138,7 +139,7 @@ $p=5$と$7$については，$n_p(\ell)$より下のlayerの大部分を扱う�
 \item \emph{小さいlayer．}
 残りの各layer $n$について，$k_{p^n}$の円単数が，補助の素数$R$を法として検出できる形で$\ell$乗でないことを，計算機で確かめる（\cref{lem:U}）．
 \end{enumerate}
-この組み立ては，$p=2$に対して福田と小松が\cite{FK3}，$p=3$に対して森澤が\cite{Mo-thesis,FKM}使ったものである．
+この組み立ては，$p=2$に対して福田と小松が\cite{FK3}，$p=3$に対して森澤が\cite{Mo12,FKM}使ったものである．
 (1)の限界は，堀江と堀江\cite{HH09}のLemma~3と同じ型である；\cref{rem:HH}を見よ．
 方法の新しさは主張しない．
 我々の知る限り，$\ell>13$に対する\cref{thm:A}と，\cref{sec:literature}に挙げる\cref{thm:B}の部分は文献に現れていない．
@@ -742,6 +743,7 @@ $p=13$では$s=1$かつ$f\in\{3,4,6,12\}$．
 \begin{remark}\label{rem:ell2}
 $\ell=2$について，市村と中島\cite{IN}は$p\le509$に対して$h(\mathbb{Q}(\zeta_{p^{n+1}}))/h(\mathbb{Q}(\zeta_p))$が奇数であることを示している．
 $p\le19$に対して$h(\mathbb{Q}(\zeta_p))=1$であり，$\mathbb{Q}(\zeta_{p^{n+1}})/k_{p^n}$は$p$で完全分岐するから，類群のノルム写像は全射であり，$h(k_{p^n})$は奇数$h(\mathbb{Q}(\zeta_{p^{n+1}}))$を割る．
+\cite{IN10}も見よ．そこでは$p<500$に対して$\mathbb{Q}$の円分$\mathbb{Z}_p$拡大の類群の$2$部分が扱われている．
 \end{remark}
 
 \section{文献との比較}\label{sec:literature}
@@ -758,7 +760,7 @@ $p\ge5$かつ$\ell>13$に対する\cref{thm:A}のような主張は見つから�
 \item \emph{合同類．}
 $s=1$かつ$f=p-1$（すなわち$\ell$が$p^2$を法とする原始根）の場合の\cref{thm:B}の結論は，$3\le p\le23$について堀江と堀江による（\cite[Theorem~1.2(3)]{MO}を見よ）；$p=5$と$p=7$では類$f=(p-1)/2$も知られている\cite{Ho05,HH09}．
 $p=5$の類$(s,f)=(1,1)$，$(2,4)$，$(2,2)$と$p=7$の類$(1,1)$，$(1,2)$，$(2,6)$は文献に見つからなかった．
-$p=11$と$p=13$については，$f\ne p-1$の類が知られているかは確かめていない．
+$p=11$と$p=13$については，$f\ne p-1$の類は\cite{HH09,HH12,MO}にもWeb検索（2026年12月）でも見つからなかったが，MathSciNetでは探していない．
 \end{enumerate}
 
 \section{検証}\label{sec:verification}
@@ -776,17 +778,22 @@ $p=11$と$p=13$については，$f\ne p-1$の類が知られているかは確�
 証明と計算はまだ人間による確認を受けていない．
 
 \begin{thebibliography}{99}
+\bibitem{BPR04} J. Buhler, C. Pomerance, and L. Robertson, Heuristics for class numbers of prime-power real cyclotomic fields, in: High Primes and Misdemeanours, Fields Inst. Commun. \textbf{41}, Amer. Math. Soc., Providence, RI, 2004, 149--157.
+\bibitem{CL84} H. Cohen and H. W. Lenstra, Jr., Heuristics on class groups of number fields, in: Number Theory, Noordwijkerhout 1983, Lecture Notes in Math. \textbf{1068}, Springer, Berlin, 1984, 33--62.
 \bibitem{FK3} T. Fukuda and K. Komatsu, Weber's class number problem in the cyclotomic $\mathbb{Z}_2$-extension of $\mathbb{Q}$, III, Int. J. Number Theory \textbf{7} (2011), 1627--1635.
 \bibitem{FKM} T. Fukuda, K. Komatsu, and T. Morisawa, Weber's class number one problem, in: Iwasawa Theory 2012, Contrib. Math. Comput. Sci. \textbf{7}, Springer, 2014, 221--226.
 \bibitem{Ho05} K. Horie, Primary components of the ideal class group of the $\mathbb{Z}_p$-extension over $\mathbb{Q}$ for typical inert primes, Proc. Japan Acad. Ser. A Math. Sci. \textbf{81} (2005), 40--43.
 \bibitem{HH09} K. Horie and M. Horie, The ideal class group of the $\mathbb{Z}_p$-extension over the rationals, Tohoku Math. J. (2) \textbf{61} (2009), 551--570.
 \bibitem{HH12} K. Horie and M. Horie, The $l$-class group of the $\mathbb{Z}_p$-extension over the rational field, J. Math. Soc. Japan \textbf{64} (2012), 1071--1089.
+\bibitem{IN10} H. Ichimura and S. Nakajima, On the 2-part of the ideal class group of the cyclotomic $\mathbb{Z}_p$-extension over the rationals, Abh. Math. Semin. Univ. Hambg. \textbf{80} (2010), 175--182.
 \bibitem{IN} H. Ichimura and S. Nakajima, On the 2-part of the class numbers of cyclotomic fields of prime power conductors, J. Math. Soc. Japan \textbf{64} (2012), 317--342.
+\bibitem{Iw56} K. Iwasawa, A note on class numbers of algebraic number fields, Abh. Math. Sem. Univ. Hamburg \textbf{20} (1956), 257--258.
 \bibitem{Mi15b} J.~C.~Miller, Class numbers in cyclotomic $\mathbb{Z}_p$-extensions, J. Number Theory \textbf{150} (2015), 47--73.
 \bibitem{k49} （関連するノート）On the class numbers of some layers of cyclotomic $\mathbb{Z}_p$-extensions of $\mathbb{Q}$，草稿，\cite{repo}，\texttt{paper/k49\_k81.tex}．
 \bibitem{MO} T. Morisawa and R. Okazaki, Height and Weber's class number problem, J. Th\'eor. Nombres Bordeaux \textbf{28} (2016), 811--828.
-\bibitem{Mo-thesis} T. Morisawa, Ph.D. thesis (Waseda University).
+\bibitem{Mo12} T. Morisawa, Mahler measure of the Horie unit and Weber's class number problem in the cyclotomic $\mathbb{Z}_3$-extension of $\mathbb{Q}$, Acta Arith. \textbf{153} (2012), 35--49.
 \bibitem{repo} Weber\_class\_number, GitHub repository \texttt{uekijun46/Weber\_class\_number}, directory \texttt{lindiv/}.
+\bibitem{Wa78} L. C. Washington, The non-$p$-part of the class number in a cyclotomic $\mathbb{Z}_p$-extension, Invent. Math. \textbf{49} (1978), 87--97.
 \end{thebibliography}
 
 \end{document}
