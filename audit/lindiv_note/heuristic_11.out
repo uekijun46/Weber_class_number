@@ -1,0 +1,8 @@
+p=11 X=1e+07 layers n>=2: primes below X (l != p): 664578; examined 61010
+  sum over l<X, simple form  sum (phi/d) l^(-2d)      = 8.8947e-04
+  sum over l<X, exact form   -log prod (1-l^(-dk))^.. = 8.9142e-04
+  largest terms (term, l, n, s, f): [('3.73e-04', 3, 2, 2, 5), ('2.08e-04', 727, 2, 2, 1), ('1.71e-04', 2663, 3, 3, 1), ('5.21e-05', 1453, 2, 2, 1), ('2.32e-05', 2179, 2, 2, 1), ('1.55e-05', 2663, 2, 3, 1)]
+  tail l>=X, d=1 classes: exact part X<=l<10X = 2.399e-08, estimate of the rest = 3.205e-09, total ~ 2.719e-08
+  for comparison: int_X^inf dt/(t^2 log t) ~ 5.867e-09 per layer with p^n << X; number of layers with p^n < X: 5
+  per layer (n, exact X..10X, rest): [(2, '5.34e-09', '5.17e-10'), (3, '5.40e-09', '5.17e-10'), (4, '5.16e-09', '5.17e-10'), (5, '4.53e-09', '5.17e-10'), (6, '3.56e-09', '5.17e-10'), (7, '0.00e+00', '5.17e-10'), (8, '0.00e+00', '9.65e-11'), (9, '0.00e+00', '7.83e-12'), (10, '0.00e+00', '6.42e-13'), (11, '0.00e+00', '5.32e-14')]
+real	0m0.830s

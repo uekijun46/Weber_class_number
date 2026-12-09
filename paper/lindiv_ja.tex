@@ -46,7 +46,7 @@
 
 \title{$p=5,7,11,13$に対する$\mathbb{Q}$の円分$\mathbb{Z}_p$拡大のlayerの類数を小さい素数は割らない}
 \author{}   % 著者欄は未記入
-\date{2026年12月9日（英語版の同日の稿の日本語版）}
+\date{2026年12月9日（英語版の同日の第2稿の日本語版）}
 
 \begin{document}
 
@@ -64,7 +64,7 @@ $10^8$より小さい素数$\ell$は，どの$n$に対しても$k_{5^n}$の類�
 \section{序}\label{sec:intro}
 
 $p$を素数とする．
-$n\ge0$に対し，$k_{p^n}$を$\mathbb{Q}(\zeta_{p^{n+1}})$（$p=2$のときは$\mathbb{Q}(\zeta_{2^{n+2}})$）の部分体で$\mathbb{Q}$上$p^n$次の巡回拡大であるただ一つのものとする；これは$\mathbb{Q}$の円分$\mathbb{Z}_p$拡大の第$n$ layerである．
+$n\ge0$に対し，$k_{p^n}$で$\mathbb{Q}$の円分$\mathbb{Z}_p$拡大の第$n$ layerを表す．$p$が奇数ならば，$k_{p^n}$は$\mathbb{Q}(\zeta_{p^{n+1}})$の部分体で$\mathbb{Q}$上$p^n$次のただ一つのものである．
 $p$を固定するとき$h_n=h(k_{p^n})$と書く．
 Weberの類数問題は，すべての$p$と$n$で$h_n=1$であるかを問う．
 岩澤の定理\cite{Iw56}により，$p$は$h_n$を割らない．
@@ -99,30 +99,33 @@ $\ell$を素数とする．
 \subsection*{Weberの問題との関係}
 これらの定理は，等式$h(k_{p^n})=1$に二通りの形で関わる．
 
-第一に，一つのlayerについて$h(k_{p^n})=1$を証明する際に使える．
-素数$\ell$が$h_n/h_{n-1}$を割るならば，$h_n\ge\ell^{d}$である．ここで$d$は$p^n$を法とする$\ell$の位数である．
-したがって，$h_{n-1}=1$であり，上界$h_n<X$が知られているならば，\cref{thm:A}から$h_n=1$が従う．
-しかし一つのlayerについては，$\ell^d$が上界より小さい素数$\ell$だけを調べるほうが安上がりであり（\cite{k49}ではそうしている），主な困難は上界のほうにある．
+第一に，一つのlayerについて$h(k_{p^n})=1$を証明する際に使える：上界$h_n<X$が知られているならば，\cref{thm:A}から$h_n=1$が従う．
+しかし一つのlayerについては，これより少ないことで足りる．
+素数$\ell$が$h_n/h_{n-1}$を割るならば，$h_n/h_{n-1}\ge\ell^{d}$である．ここで$d$は$p^n$を法とする$\ell$の位数である．
+したがって，$h_{n-1}=1$ならば，$\ell^d$が上界より小さい素数$\ell$だけを調べれば足りる．\cite{k49}ではそうしている．
+主な困難は上界のほうにある．
 
 第二に，CohenとLenstraのヒューリスティクス\cite{CL84}と比べることができる．Buhler，Pomerance，Robertson \cite{BPR04}とMiller \cite{Mi15b}はこれをWeberの問題に適用した．
 Miller \cite[Sections~3 and~4]{Mi15b}が使った形では，$\ell$が$h_n/h_{n-1}$を割らない確率の予測値は$\prod_{k\ge2}(1-\ell^{-dk})^{\varphi(p^n)/d}$である（$d$は上のとおり）．
 したがって，$\ell\mid h_n/h_{n-1}$となる組$(\ell,n)$の個数の期待値はおよそ$\sum_{\ell}\sum_n(\varphi(p^n)/d)\,\ell^{-2d}$である．
-我々は，類数が我々の知る限り知られていないlayerにわたって，この和を数値的に計算した（\cref{tab:heuristic}）．
-そのほとんどすべては素数$\ell<X$から来ており，それは\cref{thm:A}が除外するものである；表には最も大きい項も挙げる．
+等式$h_n=1$は$k_5$，$k_{5^2}$，$k_7$，$k_{11}$，$k_{13}$について知られている；\cite[Table~1]{Mi15b}とそこに挙げられた文献を見よ．
+我々は，これら以外のすべてのlayerにわたって，この和を数値的に計算した（\cref{tab:heuristic}）．
+そのほとんどすべては素数$\ell<X$から来ており，それは\cref{thm:A}が除外するものである；表には大きいほうから2個の項も挙げる．
 したがって\cref{thm:A}は，これら4個の素数$p$について，ヒューリスティクスの予測のうち重みのほとんどすべてを担う部分を確かめている．
-一方で，ヒューリスティクス自身がすでにこれらの等式を高い確率で予測しており，Weberの問題全体にとっての主な不確かさは，大きい$p$に対する第1 layer $k_p$にある\cite{Mi15b}．本稿はこれを扱わない．
+（等式$h(k_{7^2})=1$はノート\cite{k49}で証明されているが，このノートは査読を受けていない．$p=7$でlayer $n=2$を除くと，$\ell<X$にわたる和は$1.9\cdot10^{-4}$で，その最大の項は$(1373,3)$である．）
+一方で，ヒューリスティクス自身がすでにこれらの等式を高い確率で予測しており，Weberの問題全体にとっての主な不確かさは，大きい$p$に対する第1 layer $k_p$にある\cite[Section~13]{Mi15b}．本稿はこれを扱わない．
 
 \begin{table}[ht]
 \centering
-\caption{ヒューリスティクスの和$\sum_\ell\sum_{n\ge n_0}(\varphi(p^n)/d)\,\ell^{-2d}$を$X$で分けたもの（数値であり，証明された評価ではない）．$\ell<X$の部分は厳密に計算し，$\ell\ge X$の部分は各layerについて$\int_X^\infty dt/(t^2\log t)$で見積もった．}\label{tab:heuristic}
+\caption{ヒューリスティクスの和$\sum_\ell\sum_{n\ge n_0}(\varphi(p^n)/d)\,\ell^{-2d}$を$X$で分けたもの（浮動小数の値であり，証明された評価ではない）．$\ell<X$の部分は直接足した．$\ell\ge X$の部分は，$\ell<10X$かつ$\ell\equiv1\pmod{p^n}$の範囲を直接足し，$10X$より先を積分で見積もった．}\label{tab:heuristic}
 \begin{tabular}{lllll}
 \toprule
 $p$ & layer & $\ell<X$ & $\ell\ge X$ & 最大の項$(\ell,n)$\\
 \midrule
-$5$ & $n\ge4$ & $1.9\cdot10^{-5}$ & $6\cdot10^{-14}$ & $(11251,4)$，$(62501,6)$\\
-$7$ & $n\ge3$ & $1.9\cdot10^{-4}$ & $5\cdot10^{-14}$ & $(1373,3)$，$(14407,4)$\\
-$11$ & $n\ge2$ & $8.9\cdot10^{-4}$ & $5\cdot10^{-12}$ & $(3,2)$，$(727,2)$\\
-$13$ & $n\ge2$ & $4.4\cdot10^{-4}$ & $4\cdot10^{-12}$ & $(677,2)$，$(2029,2)$\\
+$5$ & $n\ge3$ & $1.9\cdot10^{-3}$ & $4\cdot10^{-9}$ & $(251,3)$，$(751,3)$\\
+$7$ & $n\ge2$ & $1.6\cdot10^{-3}$ & $4\cdot10^{-9}$ & $(197,2)$，$(491,2)$\\
+$11$ & $n\ge2$ & $8.9\cdot10^{-4}$ & $3\cdot10^{-8}$ & $(3,2)$，$(727,2)$\\
+$13$ & $n\ge2$ & $4.4\cdot10^{-4}$ & $2\cdot10^{-8}$ & $(677,2)$，$(2029,2)$\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -146,9 +149,9 @@ $p=5$と$7$については，$n_p(\ell)$より下のlayerの大部分を扱う�
 
 \subsection*{検証}
 本稿の議論とプログラムはすべてAIシステム（Claude，Anthropic）の助けを借りて書いた．
-その後，数学の各部分と各計算を，その部分を書いていない別のAIのインスタンスが確かめた（\cref{sec:verification}）．
+その後，数学と計算を，その部分を書いていない別のAIのインスタンスが，\cref{sec:verification}に述べる範囲で確かめた．
 本稿はまだ人間の専門家による確認を受けていない．
-プログラム，$\ell<10^6$に対する証明書，およびそれより大きい範囲についての要約とSHA-256の値は，リポジトリ\cite{repo}にある．
+プログラム，$\ell<10^6$に対する証明書と\cref{subsec:classes}の2個の類に対する証明書，およびそれより大きい範囲についての要約とSHA-256の値は，リポジトリ\cite{repo}にある．
 
 \subsection*{記号}
 以下，$p$は奇素数，$\ell$は$p$と異なる奇素数とする．
@@ -165,6 +168,10 @@ $n\ge1$を固定し，$M=p^{n+1}$，$\zeta=\zeta_M$，$g=p+1$，$\Delta=\mu_{p-1
 とおく．これは$k_{p^n}$の単数である．
 $E_n$で$k_{p^n}$の単数群を表し，$C_n$で$-1$と$\eta_n$の共役たちで生成される部分群を表す．
 
+$\ell\ne p$であるから，$\mathbb{Z}_\ell[G]=\prod_{m=0}^n\mathbb{Z}_\ell[X]/(\Phi_{p^m}(X))$である．ここで$X$は$\sigma$に対応する．
+これに応じて，任意の$\mathbb{Z}_\ell[G]$加群$A$は，その\emph{$\Phi_{p^m}$成分}$A\otimes_{\mathbb{Z}_\ell[G]}\mathbb{Z}_\ell[X]/(\Phi_{p^m}(X))$（$0\le m\le n$）の直和である．
+以下で使う円単数と類数公式についての事実は\cite[Chapters~4 and~8]{Wa97}を見よ．
+
 \begin{lemma}\label{lem:facts}
 \begin{enumerate}
 \item $[E_n:C_n]=2^{p^n-1}h_n$．
@@ -177,7 +184,7 @@ $E_n$で$k_{p^n}$の単数群を表し，$C_n$で$-1$と$\eta_n$の共役たち�
 (1) $\pi_n=\prod_{\delta\in\Delta}(1-\zeta^\delta)=N_{\mathbb{Q}(\zeta)/k_{p^n}}(1-\zeta)$とおく．
 すると$\eta_n=\pi_n^{\sigma-1}$であるから，$C_n/\{\pm1\}=\{\pi_n^\alpha:\alpha\in I_G\}$である．ここで$I_G$は添加イデアルである．
 導手$p^{m+1}$（$1\le m\le n$）の$G$の自明でない指標$\chi$に対し，ノルムの関係$N(1-\zeta_{p^{n+1}})=1-\zeta_{p^{m+1}}$から$\sum_{\tau\in G}\chi(\tau)\log|\pi_n^\tau|=\sum_{a\bmod p^{m+1}}\chi(a)\log|1-\zeta_{p^{m+1}}^a|$が得られる．
-$C_n$の単数規準はこれらの量の$\chi\ne1$にわたる積の絶対値であり，解析的類数公式$h_nR_n=\prod_{\chi\ne1}\bigl(-\tfrac12\sum_a\chi(a)\log|1-\zeta_{f_\chi}^a|\bigr)$から，それは$2^{p^n-1}h_nR_n$に等しい．
+$C_n$の単数規準はこれらの量の$\chi\ne1$にわたる積の絶対値である．$R_n$で$k_{p^n}$の単数規準を，$f_\chi$で$\chi$の導手を表す．解析的類数公式$h_nR_n=\prod_{\chi\ne1}\bigl(-\tfrac12\sum_a\chi(a)\log|1-\zeta_{f_\chi}^a|\bigr)$から，$C_n$の単数規準は$2^{p^n-1}h_nR_n$に等しく，したがって$[E_n:C_n]=2^{p^n-1}h_n$である．
 
 (2) $\ell\ne p$であるから，環$\mathbb{Z}_\ell[G]$は不分岐な離散付値環の直積であり，$E_n\otimes\mathbb{Q}\cong\mathbb{Q}[G]/(N_G)$である．
 
@@ -201,10 +208,10 @@ $\mathbb{F}_\ell[X]$において
 \end{lemma}
 
 \begin{proof}
-写像$\varphi\colon E_n\to\mathbb{Z}/\ell\mathbb{Z}$，$\varepsilon\mapsto\log_\omega\bigl((\varepsilon\bmod\mathfrak r)^{(R-1)/\ell}\bigr)$は準同型であり，$E_n^\ell$と$-1$を消す．
+写像$\vartheta\colon E_n\to\mathbb{Z}/\ell\mathbb{Z}$，$\varepsilon\mapsto\log_\omega\bigl((\varepsilon\bmod\mathfrak r)^{(R-1)/\ell}\bigr)$は準同型であり，$E_n^\ell$と$-1$を消す．
 $P=P_i(X^{p^{n-r}})$に対する成分が自明でないと仮定する．
 \cref{lem:facts}(2)により，これは$q_i(\tau)\eta_n\in\pm E_n^\ell$を意味する．ここで$q_i=(X^{p^r}-1)/P_i=\sum_ja_jX^j$である．
-すると，すべての$k$に対して$\varphi(\tau^kq_i(\tau)\eta_n)=\sum_ja_jd_{j+k}=0$である．
+すると，すべての$k$に対して$\vartheta(\tau^kq_i(\tau)\eta_n)=\sum_ja_jd_{j+k}=0$である．
 これは$q_i(X)\sum_jd_jX^{-j}\equiv0\pmod{X^{p^r}-1}$，すなわち$P_i(X)$が$\sum_jd_jX^{-j}$を割ることを意味する．
 $X\mapsto X^{-1}$は$\Phi_{p^r}$の既約因子を入れ替えるから，多項式$\sum_jd_jX^j$は$\Phi_{p^r}$と共通因子をもつ．
 \end{proof}
@@ -221,13 +228,13 @@ $X\mapsto X^{-1}$を施して$i$を動かせば主張を得る．
 \end{proof}
 
 \cref{lem:Uprime}の条件は離散対数を必要としないが，gcdの条件より強い．
-計算では，\cref{lem:Uprime}が適用できるときはそれを使い，そうでないときは\cref{lem:U}を使う（\cref{sec:computation}）．
+プログラムは，範囲に応じて二つの条件のどちらかを使う；\cref{lem:Uprime}の条件が成り立たないlayerは，gcdの条件で判定し直す（\cref{sec:computation}）．
 
 \begin{definition}\label{def:certificate}
 $(\ell,n)$に対する\emph{単数の証明書}とは，素数$R\equiv1\pmod{2\ell p^{n+1}}$と，位数$p^{n+1}$の元$\zeta\in\mathbb{F}_R$の選び方（これが$\mathfrak r$を定める）との組であって，\cref{lem:U}のgcdの条件が成り立つものをいう．
 \end{definition}
 
-実際には，与えられた$\ell$に対して一つの素数$R\equiv1\pmod{2\ell p^{T}}$をすべてのlayer $n<T$に使う．$R-1$の素因数分解済みの部分$2\ell p^{T}$が$\sqrt R$を超えるので，$R$が素数であることはPocklingtonの判定法で証明する．
+実際には，与えられた$\ell$に対して一つの素数$R\equiv1\pmod{2\ell p^{T}}$をすべてのlayer $n<T$に使う．生成プログラムは，$R-1$の素因数分解済みの部分$2\ell p^{T}$が$\sqrt R$を超えるように$R$を選び，検査プログラムは$R$が素数であることをPocklingtonの判定法で証明する．
 
 \section{鏡映と閉じた式}\label{sec:reflection}
 
@@ -243,12 +250,15 @@ S(\chi)=\sum_{\substack{0<a<F/2\\(a,p\ell)=1}}\chi(a)a^{-1}\in\bar{\mathbb{F}}_\
 \end{lemma}
 
 \begin{proof}
-$K'=k_{p^n}(\zeta_\ell)$とし，$A$で$K'$の類群の$\ell$部分を表し，$A(\cdot)$で固有空間を表す；次数$[K':\mathbb{Q}]=p^n(\ell-1)$は$\ell$と素である．
+$K'=k_{p^n}(\zeta_\ell)$とし，$A$で$K'$の類群の$\ell$部分を表す．
+次数$[K':\mathbb{Q}]=p^n(\ell-1)$は$\ell$と素である．
+したがって，$\operatorname{Gal}(K'/\mathbb{Q})$の$\bar{\mathbb{Q}}_\ell$値の指標は還元によって$\bar{\mathbb{F}}_\ell$値の指標と対応し，$A\otimes\mathbb{Z}_\ell[\zeta_{p^n(\ell-1)}]$は固有空間の直和である；固有空間を$A(\cdot)$と書き，$\chi$の持ち上げにも同じ文字$\chi$を使う．
 $\omega_\ell$を$\ell$を法とするTeichm\"uller指標とし，$\psi=\chi\omega_\ell^{-1}$とおく．これは導手$F$の奇指標である．
+$B_{1,\psi}=\frac1F\sum_{a=1}^{F-1}\psi(a)a$で一般Bernoulli数を表し，$F$と素な整数$a$に対して$\sigma_a$で自己同型$\zeta_F\mapsto\zeta_F^a$の$K'$への制限を表す．
 \begin{enumerate}
-\item 鏡映定理により，$\operatorname{rank}A(\chi)\le\operatorname{rank}A(\omega_\ell\chi^{-1})$である．
+\item 鏡映定理\cite[Section~10.2]{Wa97}により，$A(\chi)$の$\ell$階数は$A(\omega_\ell\chi^{-1})$の$\ell$階数以下である．
 （$\zeta_\ell\in K'$上のKummer理論は$A(\chi)/\ell$を$B(\omega_\ell\chi^{-1})$型の群と組にし，$B\to A[\ell]$の核は$E_{K'}/E_{K'}^\ell$から来る．その奇部分は指標$\omega_\ell\ne\omega_\ell\chi^{-1}$をもつ$\mu_\ell$である．）
-\item $\theta=\sum_{(a,F)=1}\{a/F\}\sigma_a^{-1}$とおく．Stickelbergerの定理により，$(2-\sigma_2)\theta$は類群を消す．
+\item $\theta=\sum_{(a,F)=1}\{a/F\}\sigma_a^{-1}$とおく．アーベル体に対するStickelbergerの定理\cite[Theorem~6.10]{Wa97}により，$(2-\sigma_2)\theta$は$K'$の類群を消す．
 これは$A(\psi^{-1})$上で$(2-\psi^{-1}(2))B_{1,\psi}$として作用する．
 \item $\ell$の上にある素イデアルを法として
 \[
@@ -256,8 +266,10 @@ $\omega_\ell$を$\ell$を法とするTeichm\"uller指標とし，$\psi=\chi\omeg
 \]
 である．
 \end{enumerate}
-したがって，$S(\chi)\ne0$ならば$A(\omega_\ell\chi^{-1})=0$であり，よって$A(\chi)=0$である．
-$k_{p^n}$の$\ell$類群の$\Phi_{p^n}$部分は，位数$p^n$の$\chi$にわたる$A(\chi)$の和である．
+$\psi^{-1}=\omega_\ell\chi^{-1}$であるから，$S(\chi)\ne0$ならば$A(\omega_\ell\chi^{-1})=0$であり，よって$A(\chi)=0$である．
+次数$[K':k_{p^n}]$と$[k_{p^n}:k_{p^{n-1}}]$は$\ell$と素である．
+したがって，$k_{p^n}$の類群の$\ell$部分は$A$のうち$\operatorname{Gal}(K'/k_{p^n})$で固定される部分であり，その$\Phi_{p^m}$成分（$m<n$）の全体は$k_{p^{n-1}}$の類群の$\ell$部分をなす．
+よって$h_n/h_{n-1}$の$\ell$部分は$\Phi_{p^n}$成分の位数であり，位数$p^n$のすべての$\chi$に対して$A(\chi)=0$ならば，この成分は自明である．
 \end{proof}
 
 $\xi$を原始$p^n$乗根として$\chi(\delta g^j)=\xi^j$と書く．
@@ -282,7 +294,7 @@ $\sum_jc_jX^j=\sum_{k<p^{n-s}}X^k\tilde S(g^k)(X^{p^{n-s}})$であり，$\ell$�
 
 \begin{proposition}\label{prop:F}
 $n\ge2s-1$と仮定する．
-$\tilde\alpha\equiv1\pmod p$とし，$v=(g^{p^{n-s}}-1)/p^N\bmod p^s$，$\Pi=p^N\bmod\ell$，$U=(\ell p^s-3)/2$とおく．
+$\tilde\alpha$を$\tilde\alpha\equiv1\pmod p$をみたす整数とし，$v=(g^{p^{n-s}}-1)/p^N\bmod p^s$，$\Pi=p^N\bmod\ell$，$U=(\ell p^s-3)/2$とおく．
 $\delta\in\Delta$に対し，
 \begin{itemize}
 \item $\tilde x_\delta\in(0,M)$を$M$を法とする$\delta\tilde\alpha$の剰余，$x_\delta=\tilde x_\delta\bmod p^N$，$E_\delta=\lfloor\tilde x_\delta/p^N\rfloor$，
@@ -310,7 +322,7 @@ $u=D+p^st\ge0$として$a=x_\delta+p^ND+Mt=x_\delta+p^Nu$と書くと，$Y^m=Y^{
 
 \begin{lemma}\label{lem:D}
 $n\ge2s-1$と仮定する．
-$\tilde\alpha,\tilde\alpha'\equiv1\pmod p$とし，$\tilde\alpha'$に対する\cref{prop:F}の量をプライムをつけて表す．
+$\tilde\alpha$と$\tilde\alpha'$を$p$を法として$1$と合同な整数とし，$\tilde\alpha'$に対する\cref{prop:F}の量を$E'_\delta$，$y'_\delta$，$h'_\delta$，$e'_\delta$と書く．
 すべての$\delta\in\Delta$で$E_\delta=E'_\delta$，$y_\delta=y'_\delta$，$e_\delta=e'_\delta$であり，$\delta\ne\pm1$で$h_\delta=h'_\delta$であり，$h_1=1$，$h'_1=0$であり，$y_1\ne\Pi/2$であると仮定する．
 このとき
 \[
@@ -339,7 +351,7 @@ $p=5$では少し異なる議論を使う（\cref{subsec:p5}）．
 \subsection{$p=5$の場合}\label{subsec:p5}
 
 $p=5$とする．
-$n_5(\ell)$で，$n\ge2s$かつ$8\ell^2\cdot5^{n+1}\le(5^{n-s+1}-4)^2$をみたす最小の整数$n$を表す；おおよそ$n_5(\ell)\approx2s-1+2\log_5(2\sqrt2\,\ell)$である．
+$n_5(\ell)$で，$n\ge2s$かつ$8\ell^2\cdot5^{n+1}\le(5^{n-s+1}-4)^2$をみたす最小の整数$n$を表す；おおよそ$n_5(\ell)\approx2s-1+2\log_5(2\sqrt2\,\ell)$である．商$(5^{n-s+1}-4)^2/5^{n+1}$は$n$について増加するから，この不等式はすべての$n\ge n_5(\ell)$で成り立つ．
 $\iota\in\Delta$を$\iota\equiv2\pmod5$となる元とする．
 $x_{-\delta}=5^N-x_\delta$，$E_{-\delta}=5^s-1-E_\delta$，$e_{-\delta}=-e_\delta$であるから，\cref{prop:F}は
 \[
@@ -349,7 +361,7 @@ $x_{-\delta}=5^N-x_\delta$，$E_{-\delta}=5^s-1-E_\delta$，$e_{-\delta}=-e_\del
 
 \begin{lemma}\label{lem:L5}
 $N\ge s\ge1$，$\iota^2\equiv-1\pmod{5^N}$とし，$\ell\cdot5^{(N+s)/2}/\sqrt2\le5^N/4-1$と仮定する．
-このとき，任意の$b\equiv1\pmod5$，$y_1,y_\iota\in\mathbb{Z}/\ell\mathbb{Z}$，$h_1,h_\iota\in\{0,1\}$に対し，整数$x$で$0<x<5^N$，$x\equiv b\pmod{5^s}$，$x\equiv y_1\pmod\ell$，$[x<5^N/2]=h_1$をみたし，さらに$x'=\iota x\bmod5^N\in(0,5^N)$が$x'\equiv y_\iota\pmod\ell$と$[x'<5^N/2]=h_\iota$をみたすものがある．
+主張$P$に対し，$P$が成り立つとき$[P]=1$，そうでないとき$[P]=0$と書く．このとき，$b\equiv1\pmod5$をみたす任意の整数$b$，任意の$y_1,y_\iota\in\mathbb{Z}/\ell\mathbb{Z}$，任意の$h_1,h_\iota\in\{0,1\}$に対し，整数$x$で$0<x<5^N$，$x\equiv b\pmod{5^s}$，$x\equiv y_1\pmod\ell$，$[x<5^N/2]=h_1$をみたし，さらに$x'=\iota x\bmod5^N\in(0,5^N)$が$x'\equiv y_\iota\pmod\ell$と$[x'<5^N/2]=h_\iota$をみたすものがある．
 \end{lemma}
 
 \begin{proof}
@@ -366,9 +378,9 @@ $\mathcal{A}$において，$y\ne1/2$ならば$V_1(y,1;e)-V_1(y,0;e)=2Y^{-(U+2)e
 
 \begin{proof}
 最初の主張は\cref{lem:D}の証明の計算である．
-体$\mathbb{F}_\ell[Y]/(P_i)$で考え，写像が値$\kappa$の定数であると仮定する．
-$\kappa=0$ならば$V_1\equiv0$であり，最初の主張に反する．
-$\kappa\ne0$ならば，$V_1$の値は$X^{5^s}=\kappa$の$5^s$個の根のどれかであるから，値の差で$0$でないものは高々$5^s(5^s-1)$通りである．
+体$\mathbb{F}_\ell[Y]/(P_i)$で考え，写像が値$z$の定数であると仮定する．
+$z=0$ならば$V_1\equiv0$であり，最初の主張に反する．
+$z\ne0$ならば，$V_1$の値は$X^{5^s}=z$の$5^s$個の根のどれかであるから，値の差で$0$でないものは高々$5^s(5^s-1)$通りである．
 最初の主張により，$y\ne1/2$に対する差は$\ell-1$個の相異なる$0$でない値をとる．
 \end{proof}
 
@@ -380,9 +392,11 @@ $n\ge n_5(\ell)$ならば，$\ell$は$h_n/h_{n-1}$を割らない．
 \begin{proof}
 ある$P_i$に対し，すべての$\tilde\alpha$で$\tilde S(\tilde\alpha)\equiv0$であると仮定する．
 $N+s=n+1$であるから，$n_5(\ell)$を定める不等式は\cref{lem:L5}の仮定である．
-\cref{lem:L5}を$b=v^{-1}$で使うと，任意の$(y_1,h_1,y_\iota,h_\iota)$に対し$e_1=1$，$e_\iota=\iota^{-1}$となる$\tilde\alpha$が見つかり，それに対して$Y^cV_1(y_1/\Pi,h_1;1)\equiv-Y^{c'}V_1(y_\iota/\Pi,h_\iota;\iota^{-1})$である．
-$5^s$乗すると$Y$の冪は消え，両辺は独立な引数に依存するので，$V_1(\cdot\,;1)^{5^s}$は$P_i$を法として定数である．
+\cref{lem:L5}を$b=v^{-1}$で使うと，任意の$(y_1,h_1,y_\iota,h_\iota)$に対し$e_1=1$，$e_\iota=\iota^{-1}$となる$\tilde\alpha$が見つかり，それに対して，ある整数$a$，$a'$により$Y^{a}V_1(y_1/\Pi,h_1;1)\equiv-Y^{a'}V_1(y_\iota/\Pi,h_\iota;\iota^{-1})\pmod{P_i}$である．
+$5^s$乗すると$Y$の冪は消える．
+すると左辺は$(y_1,h_1)$だけに，右辺は$(y_\iota,h_\iota)$だけに依存し，この二つの組は別々に選べる；よって$V_1(\cdot\,;1)^{5^s}$は$P_i$を法として定数である．
 これは\cref{lem:D5}に反する．
+したがって，各$i$に対して$\tilde S(\tilde\alpha)\not\equiv0\pmod{P_i}$となる$\tilde\alpha$があり，\eqref{eq:equivalence}と\cref{lem:R}から主張が従う（$n\ge2s$であるから\cref{prop:F}が使えることに注意する）．
 \end{proof}
 
 \begin{theorem}\label{thm:large5prime}
@@ -390,13 +404,17 @@ $p=5$とし，$\ell-1\le5^s(5^s-1)$とする．
 $\ell$を法とする$\Phi_{5^s}$のどの既約因子$P_i$に対しても，写像$(y,h)\mapsto V_1(y,h;1)^{5^s}\bmod P_i$が定数でないならば，\cref{thm:large5}の結論が成り立つ．
 \end{theorem}
 
+\begin{proof}
+\cref{thm:large5}の証明は，仮定$\ell-1>5^s(5^s-1)$を，$e=1$に対する\cref{lem:D5}の2番目の主張を通してしか使わない．これがここでの仮定である．
+\end{proof}
+
 \cref{thm:large5prime}の仮定は有限の計算（すべての$(y,h)$にわたる$V_1(y,h;1)^{5^s}-V_1(0,0;1)^{5^s}$と$\Phi_{5^s}$のgcd）であり，$\ell-1\le5^s(5^s-1)$をみたす$10^8$未満のすべての素数$\ell$について実行した（\cref{sec:computation}）．
 
 \subsection{2点の補題と$p=7$}\label{subsec:p7}
 
 $p=7$では$\Delta/\{\pm1\}=\{1,\omega,\omega^2\}$は3個の元からなり，\cref{thm:large5}の議論は使えない．
 代わりに，\cref{lem:D}のような2点$\tilde\alpha,\tilde\alpha'$を選ぶ．
-$n_7(\ell)$で，$n\ge3s-1$かつ$100\cdot7^{n+1-3s}\ge36481\,\ell^2$をみたす最小の整数$n$を表す；おおよそ$n_7(\ell)\approx3s-1+2\log_7(19.1\,\ell)$である．
+$n_7(\ell)$で，$n\ge3s-1$かつ$100\cdot7^{n+1-3s}\ge36481\,\ell^2$をみたす最小の整数$n$を表す；おおよそ$n_7(\ell)\approx3s-1+2\log_7(19.1\,\ell)$である．このとき不等式はすべての$n\ge n_7(\ell)$で成り立つ；下の$n_{11}(\ell)$と$n_{13}(\ell)$についても同じである．
 
 \begin{lemma}\label{lem:L7}
 $n\ge3s-1$，$N=n-s+1$，$a=\ell\cdot7^{(n+1+s)/2}$とし，$7^N\ge19.1\,a$と仮定する．
@@ -461,22 +479,22 @@ $\sigma$を巡回置換$(\sigma x)_i=x_{i-1}$とし，
 とおく．
 
 \begin{lemma}\label{lem:K11}
-$c=\ell\cdot11^{(3n+3+s)/4}$，$\kappa_0=\sqrt{24\varphi/25}=1.2463\ldots$とする．ここで$\varphi=(1+\sqrt5)/2$である．
+$c=\ell\cdot11^{(3n+3+s)/4}$，$\kappa_0=\sqrt{24\rho/25}=1.2463\ldots$とする．ここで$\rho=(1+\sqrt5)/2$である．
 座標の和が$0$の任意の$t\in\mathbb{R}^5$と任意の$x^*\in\mathbb{Z}^5$に対し，$x\in x^*+\Lambda$で$\max_i|x_i-x^*_i-t_i|\le\kappa_0c$をみたすものがある．
 \end{lemma}
 
 \begin{proof}
 $\mathbb{Z}^5_0$上で$1+\sigma+\dots+\sigma^4=0$であるから，$\mathcal O=\mathbb{Z}[\zeta_5]$が$\zeta_5\mapsto\sigma$で作用し，$\mathbb{Z}^5_0=\mathcal O\cdot(e_0-e_1)$は階数1の自由加群である（これは添加イデアル$(1-\sigma)\mathbb{Z}[C_5]\cong\mathbb{Z}[C_5]/(N)$に対応する）．
-$\omega^5\equiv1$かつ$11^s\mid M$であるから$\Lambda$は$\sigma$で保たれる；$\mathcal O$は単項イデアル整域であるから，ある$\beta\in\mathcal O$により$\Lambda=\beta\,\mathbb{Z}^5_0$である．
+$\omega^5\equiv1$かつ$11^s\mid M$であるから$\Lambda$は$\sigma$で保たれる；$\mathcal O$は単項イデアル整域である\cite[Theorem~11.1]{Wa97}から，ある$\beta\in\mathcal O$により$\Lambda=\beta\,\mathbb{Z}^5_0$である．
 $\omega-1$は$M$を法として単元であるから$1+\omega+\dots+\omega^4\equiv0\pmod M$であり，$[\mathbb{Z}^5_0:\Lambda]=M^3\cdot11^s\cdot\ell^4=c^4=|N(\beta)|$と計算できる．
 
 空間$\mathbb{R}^5_0=\mathbb{Z}^5_0\otimes\mathbb{R}$は，$\sigma$がそれぞれ$\pm2\pi/5$と$\pm4\pi/5$の回転として働く平面$W_1$と$W_2$の直交和であり，$z\in\mathcal O$による掛け算は$W_k$上で比$|\sigma_k(z)|$の相似である．ここで$\sigma_1,\sigma_2$は埋め込み$\zeta_5\mapsto e^{2\pi i/5},e^{4\pi i/5}$である．
-単数$\phi=1+\zeta_5+\zeta_5^4$は$|\sigma_1\phi|=\varphi$，$|\sigma_2\phi|=\varphi^{-1}$をみたす．
-$\beta$を$\beta\phi^m$で置き換えて$|\sigma_1\beta|/|\sigma_2\beta|\in[\varphi^{-1},\varphi]$としてよい；このとき$\beta$による掛け算の作用素ノルムは高々$\sqrt\varphi\,c$である．
+単数$\phi=1+\zeta_5+\zeta_5^4$は$|\sigma_1\phi|=\rho$，$|\sigma_2\phi|=\rho^{-1}$をみたす．
+$\beta$を$\beta\phi^m$で置き換えて$|\sigma_1\beta|/|\sigma_2\beta|\in[\rho^{-1},\rho]$としてよい；このとき$\beta$による掛け算の作用素ノルムは高々$\sqrt\rho\,c$である．
 
-$\mathbb{Z}^5_0$（ルート格子$A_4$）の被覆半径は高々$\sqrt{6/5}$である：$m\in\mathbb{Z}^5$，$0\le r_i<1$として$t=m+r$と書き，$k=\sum r_i\in\{0,\dots,4\}$とおき，$r_i$の大きい$k$個の座標で$m$に$1$を加える；誤差の2乗は$r$の凸関数で，頂点を明示的に列挙できる多面体の上で考えればよく，その最大値は$k(5-k)/5\le6/5$である．
-したがって，すべての$t\in\mathbb{R}^5_0$は$\Lambda$からEuclid距離$\sqrt\varphi\sqrt{6/5}\,c$以内にある．
-最後に，$x\in\mathbb{R}^5_0$に対して$x_i^2\le4(\|x\|^2-x_i^2)$，すなわち$|x_i|\le(2/\sqrt5)\|x\|$であり，$(2/\sqrt5)\sqrt\varphi\sqrt{6/5}=\kappa_0$である．
+$\mathbb{Z}^5_0$（ルート格子$A_4$）の被覆半径は高々$\sqrt{6/5}$である（\cite[Chapter~4, Section~6.1]{CS}を見よ；直接の議論は次のとおり）：$m\in\mathbb{Z}^5$，$0\le r_i<1$として$t=m+r$と書き，$k=\sum r_i\in\{0,\dots,4\}$とおき，$r_i$の大きい$k$個の座標で$m$に$1$を加える；誤差の2乗は$r$の凸関数で，頂点を明示的に列挙できる多面体の上で考えればよく，その最大値は$k(5-k)/5\le6/5$である．
+したがって，すべての$t\in\mathbb{R}^5_0$は$\Lambda$からEuclid距離$\sqrt\rho\sqrt{6/5}\,c$以内にある．
+最後に，$x\in\mathbb{R}^5_0$に対して$x_i^2\le4(\|x\|^2-x_i^2)$，すなわち$|x_i|\le(2/\sqrt5)\|x\|$であり，$(2/\sqrt5)\sqrt\rho\sqrt{6/5}=\kappa_0$である．
 \end{proof}
 
 \begin{lemma}\label{lem:L11}
@@ -535,7 +553,7 @@ $c=\ell\cdot13^{(3n+3+s)/4}$，$\kappa_0=\sqrt{2/3}\,(2+\sqrt3)^{1/4}\sqrt{4/3}=
 \begin{proof}
 符号つきの巡回置換$\tau(x)=(x_1,x_2,x_3,x_4,x_5,-x_0)$は$V$と$\Gamma$を保ち，$V$上で$\tau^4=\tau^2-1$であるから，$\mathcal O=\mathbb{Z}[\zeta_{12}]$が$\zeta_{12}\mapsto\tau$で$\Gamma$に作用する．
 $z\in\mathcal O$の基底$1,\zeta_{12},\zeta_{12}^2,\zeta_{12}^3$に関する$1$の係数を$\lambda(z)$とすると，$z\mapsto(\lambda(\zeta_{12}^iz))_{0\le i\le5}$は作用と可換な同型$\mathcal O\to\Gamma$である．
-格子$\Lambda$は指数$M^3\cdot13^s\cdot\ell^4=c^4$の部分加群であり，$\mathbb{Q}(\zeta_{12})$の類数は1であるから，$|N(\beta)|=c^4$となる$\beta$により$\Lambda=\beta\Gamma$である．
+格子$\Lambda$は指数$M^3\cdot13^s\cdot\ell^4=c^4$の部分加群であり，$\mathbb{Q}(\zeta_{12})$の類数は1である\cite[Theorem~11.1]{Wa97}から，$|N(\beta)|=c^4$となる$\beta$により$\Lambda=\beta\Gamma$である．
 $V$上の$\tau$の作用の固有多項式は$\Phi_{12}$であるから，$V$は二つの平面の直交和であり，その上で$z\in\mathcal O$はそれぞれ比$|\sigma_1(z)|$，$|\sigma_5(z)|$の相似として働く．
 単数$1+\zeta_{12}$は$|\sigma_1|/|\sigma_5|=2+\sqrt3$をみたすので，$\beta$にその冪を掛けたあとでは，$\beta$の作用素ノルムは高々$(2+\sqrt3)^{1/4}c$である．
 格子$\Gamma$は偶数番目と奇数番目の座標に分かれ，それぞれ$\{(a,b,b-a)\}$の写しである．これは中央の座標の符号を変えると$\mathbb{Z}^3_0$になる；\cref{lem:K11}の議論によりその被覆半径は高々$\sqrt{2/3}$であり，$\Gamma$の被覆半径は高々$\sqrt{4/3}$である．
@@ -575,72 +593,171 @@ $n\ge n_{13}(\ell)$ならば，$\ell$は$h_n/h_{n-1}$を割らない．
 \end{proof}
 
 \begin{remark}\label{rem:HH}
-堀江と堀江\cite[Lemma~3とTheorem~1の証明]{HH09}は，すべての奇素数$p$について，$\ell\mid h_n/h_{n-1}$かつ$n\ge2s-1$ならば$p^{n+1-s}<((p-1)\,|S^*|\,\ell/2)^{\varphi(p-1)}$であることを示している．ここで$|S^*|\le p^s$である．
+堀江と堀江\cite[Lemma~3とTheorem~1の証明]{HH09}は，すべての奇素数$p$について，$\ell\mid h_n/h_{n-1}$かつ$n\ge2s-1$ならば$p^{n+1-s}<((p-1)\,|S^*|\,\ell/2)^{\varphi(p-1)}$であることを示している．ここで$S^*$はそこで定義される整数の有限集合で，$|S^*|\le p^s$である．
 彼らの限界は，$p=7$と$p=11$では我々のものより約2 layer，$p=13$では約1.5 layerよい．
-$p=5$かつ$s=f=1$では，彼らの限界は$5^n\ge100\ell^2$，我々のものはおよそ$5^n\ge40\ell^2$であり，彼らの限界は$\ell-1>5^s(5^s-1)$のような条件を必要としない．
+$p=5$かつ$s=f=1$では，彼らの限界は$5^n\ge100\ell^2$，我々のものはおよそ$5^n\ge40\ell^2$であり，我々の見る限り，彼らの限界は$\ell-1>5^s(5^s-1)$のような条件を必要としない．
 我々が自前の限界を使うのは，彼らの補題の仮定をすべて確認してはいないからである；我々の計算は自前の限界より下のすべてのlayerを覆っているので，結論はこの選択によらない．
-仕組みは両方の証明で同じである：$p$の上にある素イデアルの高い冪で割り切れ，座標の小さい$\mathbb{Z}[\zeta_{p-1}]$の元は$0$でなければならない．
+どちらの証明も，$p$の上にある素イデアルの高い冪である$\mathbb{Z}[\zeta_{p-1}]$のイデアルが与える格子の幾何に基づいている．
 \end{remark}
 
 \section{$p=5$と$p=7$に対する中間のlayer}\label{sec:middle}
 
 この節では$p\in\{5,7\}$とする．
-$n\ge2s$，$M=p^{n+1}$，$N=n+1-s$，$u=N-s\ge1$とする．
-$p=5$のとき$g=2$，$p=7$のとき$g=3$として$w=g^{p^n}\bmod M$とおく；これは位数$p-1$の$\Delta$の元である．$r=(p-1)/2$とおき，$E=\{1,w,\dots,w^{r-1}\}$を$\Delta/\{\pm1\}$の代表系とする．
-$\eta\in E$に対し$b_0(\eta)\in(0,p^s)$を$b_0(\eta)\equiv\eta^{-1}\pmod{p^s}$で定め，
+$n\ge2s-1$，$M=p^{n+1}$，$N=n+1-s$とする．
+$w\in\Delta$を，$p=5$のとき$w\equiv2\pmod5$，$p=7$のとき$w\equiv3\pmod7$をみたす元とする；その位数は$p-1$である．
+$\mathcal{E}=\{1,w,\dots,w^{(p-3)/2}\}$を$\Delta/\{\pm1\}$の代表系とする．
+$\eta\in\mathcal{E}$に対し$b_0(\eta)\in(0,p^s)$を$b_0(\eta)\equiv\eta^{-1}\pmod{p^s}$をみたす整数とし，
 \[
-\Psi(T)=\sum_{\eta\in E}\ \prod_{\eta'\in E\setminus\{\eta\}}\bigl(1-T^{\eta'p^s\ell}\bigr)\sum_{\substack{0<b<p^s\ell,\ \ell\nmid b\\b\equiv\eta^{-1}\ (p^s)}}b^{-1}T^{\eta b}\in\mathbb{F}_\ell[T]/(T^M-1)
+\Psi(T)=\sum_{\eta\in\mathcal{E}}\ \prod_{\eta'\in\mathcal{E}\setminus\{\eta\}}\bigl(1-T^{\eta'p^s\ell}\bigr)\sum_{\substack{0<b<p^s\ell,\ \ell\nmid b\\b\equiv\eta^{-1}\ (p^s)}}b^{-1}T^{\eta b}\in\mathbb{F}_\ell[T]/(T^M-1)
 \]
 とおく．
+ここで$b^{-1}$は$\mathbb{F}_\ell$での$b$の逆元であり，指数は$M$を法として読む．
 
 \begin{theorem}\label{thm:S}
 $n\ge2s-1$と仮定する．
 すべての原始$M$乗根$\zeta\in\bar{\mathbb{F}}_\ell$に対して$\Psi(\zeta)\ne0$ならば，位数$p^n$のすべての$\chi$に対して$S(\chi)\ne0$であり，したがって$\ell$は$h_n/h_{n-1}$を割らない．
 \end{theorem}
 
-\begin{proof}[証明の概略]
-$S(\chi)=0$と仮定する．
-$S(\chi)^{\ell^k}=S(\chi^{\ell^k})$であるから，$\tau\equiv1\pmod{p^s}$をみたすすべての$\tau$に対して$S(\chi^\tau)=0$でもある．
-$R(T)=(\sum_{b=1}^{\ell-1}b^{-1}T^b)/(1-T^\ell)$，$\Lambda(\chi)=\sum_{c\in(\mathbb{Z}/M)^\times}\bar\chi(c)R(\zeta^c)$とおく．
-標数$0$での計算により，$\ell$の上にある素イデアルを法として$\Lambda(\chi)\equiv-\tau(\bar\chi_0)B_{1,\psi}$である．ここで$\chi_0$は$\chi$の持ち上げであり，$\tau(\bar\chi_0)$は$\ell$と素なGauss和である．
-\cref{lem:R}の証明の(3)により$2(1-\bar\chi(2))B_{1,\psi}\equiv-S(\chi)$であり，$2^{p-1}\not\equiv1\pmod{p^2}$であるから$\chi(2)\ne1$である．
-したがって，$\tau\equiv1\pmod{p^s}$をみたすすべての$\tau$に対して$\Lambda(\chi^\tau)=0$である．
-部分群$1+p^N\mathbb{Z}/M\mathbb{Z}$にわたって和をとり，次に$\tau$にわたって和をとって，得られる部分和$F_v$について$F_v(-c)=F_v(c)$を使うと，すべての$c_1$に対して$\sum_{\eta\in E}F_v(\eta c_1)=0$を得る．
-$c_1\equiv v\pmod{p^s}$と選び，$\zeta'=\zeta^{c_1}$として$\prod_{\eta}(1-\zeta'^{\eta p^s\ell})\ne0$を掛けると$\Psi(\zeta')=0$を得る．
-詳細は\cite[\texttt{lindiv/README\_cauchy.md}，\S1]{repo}にある．
+この主張とその証明は，福田と小松\cite{FK3}が$p=2$に対して使う議論を$p=5$と$p=7$に移したものである；$p=3$については\cite{Mo12,FKM}も見よ．
+
+\begin{proof}
+原始$M$乗根$\zeta\in\bar{\mathbb{F}}_\ell$を固定する．
+位数$p^n$のある$\chi$に対して$S(\chi)=0$であると仮定する．
+$\Psi(\zeta')=0$となる原始$M$乗根$\zeta'$を構成する．
+すると定理の最後の主張は\cref{lem:R}から従う．
+
+\emph{第1段．}
+$S(\chi)$の定義で$a^{-1}\in\mathbb{F}_\ell$であるから，$k\ge0$に対して$S(\chi)^{\ell^k}=S(\chi^{\ell^k})$である．
+$p$は奇数で$p^s\,\|\,\ell^f-1$であるから，剰余$\ell^{fk}\bmod p^n$（$k\ge0$）の全体は$\mathcal{T}=\{j\in\mathbb{Z}/p^n\mathbb{Z}:j\equiv1\pmod{p^s}\}$にちょうど一致する．
+したがって，すべての$j\in\mathcal{T}$に対して$S(\chi^j)=0$である．
+
+\emph{第2段．}
+$\Omega(T)=\bigl(\sum_{b=1}^{\ell-1}b^{-1}T^b\bigr)/(1-T^\ell)$とし，
+\[
+L(\chi)=\sum_{c\in(\mathbb{Z}/M\mathbb{Z})^\times}\bar\chi(c)\,\Omega(\zeta^c)\in\bar{\mathbb{F}}_\ell
+\]
+とおく；$\zeta^{c\ell}\ne1$であることに注意する．
+$S(\chi)=0$ならば$L(\chi)=0$であることを示す．
+
+$\zeta_0\in\mathbb{C}$を原始$M$乗根，$\chi_0$を$\chi$の標数$0$への持ち上げ（$M$を法とする原始的な偶Dirichlet指標）とし，$\omega_\ell$と$\psi=\chi_0\omega_\ell^{-1}$を\cref{lem:R}の証明のとおりとし，$\Omega_0(T)=\bigl(\sum_{b=1}^{\ell-1}\omega_\ell^{-1}(b)T^b\bigr)/(1-T^\ell)$とする．
+$1$でない$M$乗根$z$に対して$1/(1-z)=-\frac1M\sum_{k=0}^{M-1}kz^k$である．
+$\chi_0$は原始的であるから，すべての整数$a$に対して$\sum_c\bar\chi_0(c)\zeta_0^{ca}=\chi_0(a)\gamma_0$である．ここで$\gamma_0=\sum_c\bar\chi_0(c)\zeta_0^c$はGauss和である．
+$1\le b\le\ell-1$，$0\le k\le M-1$として$a=b+\ell k$と書くと，$1\le a<F$，$\ell\nmid a$，$k=\lfloor a/\ell\rfloor$であり，
+\[
+\sum_c\bar\chi_0(c)\,\Omega_0(\zeta_0^c)=-\frac{\gamma_0}{M}\sum_{a=1}^{F-1}\Bigl\lfloor\frac a\ell\Bigr\rfloor\psi(a)
+\]
+を得る．
+ここで$\lfloor a/\ell\rfloor=(a-(a\bmod\ell))/\ell$であり，
+\[
+\sum_{a=1}^{F-1}\psi(a)(a\bmod\ell)=\sum_{b=1}^{\ell-1}\omega_\ell^{-1}(b)\,b\sum_{k\bmod M}\chi_0(b+\ell k)=0
+\]
+である．
+したがって右辺は$-\gamma_0\cdot\frac1{M\ell}\sum_a\psi(a)a=-\gamma_0B_{1,\psi}$に等しい．
+
+$\mathfrak{L}$を$\ell$の上にある$\mathbb{Q}(\zeta_0,\zeta_{\ell-1})$の素イデアルで，すべての整数$b$に対して$\omega_\ell(b)\equiv b\pmod{\mathfrak{L}}$となるものとする．
+$1-\zeta_0^{c\ell}$は$p$を割るから，上の等式の左辺は$\mathfrak{L}$で整である．
+$\gamma_0\bar\gamma_0=M$であるから，Gauss和$\gamma_0$は$\mathfrak{L}$で単数である．
+$\mathfrak{L}$を法として還元する．$\zeta_0$の還元が$\zeta$であるとしてよく，$L(\chi)\equiv-\gamma_0B_{1,\psi}$を得る．
+\cref{lem:R}の証明により$(2-\psi^{-1}(2))B_{1,\psi}\equiv-S(\chi)$であり，$2-\psi^{-1}(2)\equiv2(1-\bar\chi(2))$である．
+$p=5$と$p=7$では$2^{p-1}\not\equiv1\pmod{p^2}$であるから，$2\notin\Delta$であり$\chi(2)\ne1$である；したがって$\bar{\mathbb{F}}_\ell$において$2(1-\bar\chi(2))\ne0$である．
+よって，$S(\chi)=0$ならば$B_{1,\psi}\equiv0$であり，$L(\chi)=0$である．
+第1段と合わせて，すべての$j\in\mathcal{T}$に対して$L(\chi^j)=0$である．
+
+\emph{第3段．}
+$\mathbb{F}_\ell$上の多項式として，$\sum_{0<b<p^s\ell,\ \ell\nmid b}b^{-1}T^b=\bigl(\sum_{b=1}^{\ell-1}b^{-1}T^b\bigr)\sum_{i<p^s}T^{\ell i}$かつ$1-T^{p^s\ell}=(1-T^\ell)\sum_{i<p^s}T^{\ell i}$である．
+$\zeta^{cp^s\ell}\ne1$であるから，
+\[
+\Omega(\zeta^c)=\frac{1}{1-\zeta^{cp^s\ell}}\sum_{0<b<p^s\ell,\ \ell\nmid b}b^{-1}\zeta^{cb}
+\]
+である．
+集合$\mathcal{U}=\{1+p^Nx\bmod M:x\in\mathbb{Z}/p^s\mathbb{Z}\}$は$(\mathbb{Z}/M\mathbb{Z})^\times$の位数$p^s$の部分群であり，$2N\ge n+1$であるから$(1+p^Nx)(1+p^Ny)\equiv1+p^N(x+y)\pmod M$である．
+$\chi$の核は$\Delta$であるから，$\theta_\chi=\bar\chi(1+p^N)$は原始$p^s$乗根であり，$\bar\chi(1+p^Nx)=\theta_\chi^x$である．
+$\zeta^{p^N}$も原始$p^s$乗根であるから，$\theta_\chi=\zeta^{-p^N\nu}$となる$\nu\in(\mathbb{Z}/p^s\mathbb{Z})^\times$がただ一つある．
+$c=c_0(1+p^Nx)$に対して$\zeta^{cb}=\zeta^{c_0b}\zeta^{p^Nc_0bx}$，$\zeta^{cp^s\ell}=\zeta^{c_0p^s\ell}$である．
+$x\in\mathbb{Z}/p^s\mathbb{Z}$にわたる$\zeta^{p^N(c_0b-\nu)x}$の和は，$c_0b\equiv\nu\pmod{p^s}$のとき$p^s$，そうでないとき$0$である．
+したがって，$(\mathbb{Z}/M\mathbb{Z})^\times/\mathcal{U}$の代表系$C_0$に対して
+\[
+L(\chi)=p^s\sum_{c_0\in C_0}\bar\chi(c_0)\,F_\nu(c_0),\qquad
+F_\nu(c)=\frac{1}{1-\zeta^{cp^s\ell}}\sum_{\substack{0<b<p^s\ell,\ \ell\nmid b\\cb\equiv\nu\ (p^s)}}b^{-1}\zeta^{cb}
+\]
+である．
+$j\in\mathcal{T}$ならば$\theta_{\chi^j}=\theta_\chi$であるから，$\chi^j$に対しても同じ$\nu$が使え，$L(\chi^j)=p^s\sum_{c_0\in C_0}\bar\chi(c_0)^jF_\nu(c_0)$である．
+
+\emph{第4段．}
+$c_1\in(\mathbb{Z}/M\mathbb{Z})^\times$とする．
+位数が$p^n$を割る$1$の冪根$\varepsilon\in\bar{\mathbb{F}}_\ell$に対し，和$\sum_{j\in\mathcal{T}}\varepsilon^j=\varepsilon\sum_{y\bmod p^{n-s}}(\varepsilon^{p^s})^y$は，$\varepsilon^{p^s}=1$のとき$p^{n-s}\varepsilon$に等しく，そうでないとき$0$に等しい．
+$\varepsilon=\chi(c_1/c_0)$に対しては，条件$\varepsilon^{p^s}=1$は$(c_1/c_0)^{p^s}\in\Delta$，すなわち$c_0\in c_1\Delta\,\mathcal{U}$を意味する．
+$\Delta\cap\mathcal{U}=\{1\}$であるから，$C_0$をすべての$\delta\in\Delta$に対して$\delta c_1$を含むように選べる．
+すると
+\[
+0=\sum_{j\in\mathcal{T}}\chi(c_1)^jL(\chi^j)=p^n\sum_{\delta\in\Delta}F_\nu(\delta c_1)
+\]
+である．
+さらに$F_\nu(-c)=F_\nu(c)$である：置き換え$b\mapsto p^s\ell-b$によって因子$b^{-1}$は符号を変え，$\zeta^{-cb}$は$\zeta^{-cp^s\ell}\zeta^{c(p^s\ell-b)}$になり，$-z^{-1}/(1-z^{-1})=1/(1-z)$である．
+$\mathbb{F}_\ell$において$2p^n\ne0$であるから，すべての$c_1\in(\mathbb{Z}/M\mathbb{Z})^\times$に対して$\sum_{\eta\in\mathcal{E}}F_\nu(\eta c_1)=0$を得る．
+
+\emph{第5段．}
+$c_1\equiv\nu\pmod{p^s}$となる$c_1\in(\mathbb{Z}/M\mathbb{Z})^\times$を選び，$\zeta'=\zeta^{c_1}$とおく．
+$F_\nu(\eta c_1)$の中で条件$\eta c_1b\equiv\nu$は$b\equiv\eta^{-1}\pmod{p^s}$になり，$\zeta^{\eta c_1b}=\zeta'^{\eta b}$である．
+等式$\sum_{\eta\in\mathcal{E}}F_\nu(\eta c_1)=0$に$\prod_{\eta\in\mathcal{E}}(1-\zeta'^{\eta p^s\ell})\ne0$を掛けると，$\Psi(\zeta')=0$を得る．
 \end{proof}
 
+以下$n\ge2s$と仮定し，$u=N-s\ge1$とおく．
 $T_1=T^{p^s}$と書く．
-$\eta\in E$に対し$\kappa(\eta)=(\eta b_0(\eta)-1)/p^s\bmod p^N$とおく．
-積を展開すると$\Psi(T)=T\cdot Q(T_1)$となる．ここで
+$\eta\in\mathcal{E}$に対し$\kappa(\eta)=(\eta b_0(\eta)-1)/p^s\bmod p^N$とおく．
+$0\le i<\ell$として$b=b_0(\eta)+p^si$と書き，積を展開すると，$\Psi(T)=T\cdot Q(T_1)$となる．ここで
 \[
 Q(T_1)=\sum_{(\eta,A)}(-1)^{|A|}\sum_{\substack{0\le i<\ell\\\ell\nmid b_0(\eta)+p^si}}\frac{T_1^{\,o(\eta,A)+\eta i}}{b_0(\eta)+p^si},\qquad o(\eta,A)=\kappa(\eta)+\ell\sum_{\eta'\in A}\eta'
 \]
-であり，$A$は$E\setminus\{\eta\}$の部分集合を動く；組$(\eta,A)$を\emph{種類}と呼ぶ．
-指数$e=o(\eta,A)+\eta i\bmod p^N$の項について，$e\bmod p^u$をその\emph{行}，$\lfloor e/p^u\rfloor\bmod p^s$をその\emph{冪}と呼ぶ．
+であり，$\eta$は$\mathcal{E}$を，$A$は$\mathcal{E}\setminus\{\eta\}$の部分集合を動く．
+次の用語を使う．
+組$(\eta,A)$を\emph{種類}と呼ぶ．
+$0\le i<\ell$をみたす三つ組$(\eta,A,i)$を，種類$(\eta,A)$，\emph{添字}$i$の\emph{成分}と呼ぶ；ここではすべての$i$を数え，$\ell\mid b_0(\eta)+p^si$となるもの（$Q$には現れない）も含める．
+$e\in[0,p^N)$を$p^N$を法とする$o(\eta,A)+\eta i$の剰余とする．
+$e\bmod p^u$をこの成分の\emph{行}，$\lfloor e/p^u\rfloor$をその\emph{段}と呼ぶ．
 
 \begin{proposition}\label{prop:C}
-$d,\rho_0,K$を整数とし，$\eta\in E$に対して$d_\eta$で$\eta^{-1}d\bmod p^N$の絶対値最小の代表を表す．
+$d,\rho_0,K$を整数とし，$\eta\in\mathcal{E}$に対して$d_\eta$で$\eta^{-1}d\bmod p^N$の絶対値最小の代表を表す．
 次を仮定する：
 \begin{enumerate}
 \item $0\le t<K$に対して$0\le\rho_0+td<p^u$であり，$1\le K\le\ell$である（プログラムは$\ell\nmid d$も課すが，証明はこれを使わない）；
-\item すべての種類$(\eta,A)$と$0\le t<K$に対し，行$\rho_0+td$の項の（添字，冪）の組の集合は，行$\rho_0$のそれの添字に$td_\eta$を加えたものである；また，行$\rho_0$に項をもつすべての種類について$\ell\nmid d_\eta$である；
-\item 行$\rho_0$の項（\emph{列}）の個数$c$は$c\ge1$と$K\ge2c$をみたす；
-\item 各列$(\eta,A,i)$に$y=-(b_0(\eta)+p^si)(p^sd_\eta)^{-1}\in\mathbb{F}_\ell$を対応させるとき，ある列の値$y$はほかのすべての列の値と異なる．
+\item すべての種類$(\eta,A)$と$0\le t<K$をみたすすべての$t$に対し，行$\rho_0+td$にあるこの種類の成分の（添字，段）の組の集合は，行$\rho_0$に対する集合の添字に$td_\eta$を加えたものである；また，行$\rho_0$に成分をもつすべての種類について$\ell\nmid d_\eta$である；
+\item 行$\rho_0$の成分の個数$c$は$c\ge1$と$K\ge2c$をみたす；
+\item 行$\rho_0$の各成分$\gamma=(\eta,A,i)$に$y_\gamma=-(b_0(\eta)+p^si)(p^sd_\eta)^{-1}\in\mathbb{F}_\ell$を対応させるとき，行$\rho_0$のある成分$\gamma$の値$y_\gamma$は，行$\rho_0$のほかのすべての成分の値と異なる．
 \end{enumerate}
-このとき，すべての原始$M$乗根$\zeta$に対して$\Psi(\zeta)\ne0$である．
+このとき，すべての原始$p^N$乗根$t_1\in\bar{\mathbb{F}}_\ell$に対して$Q(t_1)\ne0$であり，したがってすべての原始$M$乗根$\zeta\in\bar{\mathbb{F}}_\ell$に対して$\Psi(\zeta)\ne0$である．
 \end{proposition}
 
 \begin{proof}
-原始$p^N$乗根$t_1$に対して$Q(t_1)=0$と仮定し，$\theta'=t_1^{p^u}$とおく．
-$[\mathbb{F}_\ell(t_1):\mathbb{F}_\ell(\theta')]=p^u$であるから，冪$1,t_1,\dots,t_1^{p^u-1}$は$\mathbb{F}_\ell(\theta')$上1次独立であり，各行の寄与は$0$になる．
-行$\rho_0+td$の項は列$\gamma$で番号づけられ，その分母は$p^sd_\eta(t-y_\gamma)$である．
-したがって，$r_\gamma\ne0$として$G(X)=\sum_\gamma r_\gamma/(X-y_\gamma)$は，すべての$\gamma$で$t\not\equiv y_\gamma$となるすべての$t\in\{0,\dots,K-1\}$で$0$になる；そのような$t$は少なくとも$K-c\ge c$個ある．
-(4)により$G\ne0$であり，$G$の零点は高々$c-1$個であるから，矛盾である．
+原始$p^N$乗根$t_1$に対して$Q(t_1)=0$と仮定し，$\theta'=t_1^{p^u}$とおく．これは原始$p^s$乗根である．
+$\mathbb{F}_\ell(t_1)$の$\mathbb{F}_\ell$上の次数は$p^N$を法とする$\ell$の位数$fp^{N-s}$であり，$\mathbb{F}_\ell(\theta')$の次数は$f$である．
+したがって$[\mathbb{F}_\ell(t_1):\mathbb{F}_\ell(\theta')]=p^u$であり，$1,t_1,\dots,t_1^{p^u-1}$は$\mathbb{F}_\ell(\theta')$上1次独立である．
+$q_e\in\mathbb{F}_\ell$で$Q$における$T_1^e$の係数を表すと，$Q(t_1)=\sum_{\rho<p^u}t_1^\rho\sum_{m<p^s}q_{\rho+p^um}\theta'^{\,m}$である．
+よって，すべての行$\rho$に対して
+\[
+\sum\frac{(-1)^{|A|}\,\theta'^{\,m}}{b_0(\eta)+p^si}=0
+\]
+である．ここで和は行$\rho$の成分$(\eta,A,i)$で$\ell\nmid b_0(\eta)+p^si$をみたすものにわたり，$m$は成分の段を表す．
+
+これを$0\le t<K$に対する行$\rho_0+td$に使う．
+(2)により，この行の成分は行$\rho_0$の成分$\gamma=(\eta,A,i_\gamma)$と対応する：$\gamma$に対応する成分は添字$i_\gamma+td_\eta$と同じ段$m_\gamma$をもつ．
+その分母は$b_0(\eta)+p^si_\gamma+p^sd_\eta t=p^sd_\eta(t-y_\gamma)$であり，これが$\ell$で割り切れることは$t\equiv y_\gamma\pmod\ell$と同値である．
+$\beta_\gamma=(-1)^{|A|}\theta'^{\,m_\gamma}/(p^sd_\eta)\ne0$，
+\[
+G(X)=\sum_\gamma\frac{\beta_\gamma}{X-y_\gamma}\in\mathbb{F}_\ell(\theta')(X)
+\]
+とおく．
+すると，$\ell$を法とする剰余がどの$y_\gamma$とも異なるすべての$t\in\{0,\dots,K-1\}$に対して$G(t)=0$である．
+$K\le\ell$であるから整数$0,\dots,K-1$は$\ell$を法として相異なり，相異なる値$y_\gamma$は高々$c$個である；よってそのような$t$は少なくとも$K-c\ge c$個ある．
+$G$の項を$y_\gamma$が等しいものごとにまとめる：$G=\sum_yB_y/(X-y)$，$B_y=\sum_{\gamma:\,y_\gamma=y}\beta_\gamma$．
+(4)により，ある$y$に対して$B_y=\beta_\gamma\ne0$であるから，$G\ne0$である．
+$B_y\ne0$となる$y$の個数を$c'\le c$とすると，$G$は次数が高々$c'-1$の$0$でない多項式を次数$c'$の多項式で割ったものであり，零点は高々$c'-1$個である．
+これは$c$個の零点があることに反する．
 \end{proof}
 
 (1)--(4)をみたす組$(d,\rho_0,K)$を$(\ell,n)$に対する\emph{配置}と呼ぶ．
-各素数$\ell$に対し，$n_c(\ell)\le n<n_p(\ell)$をみたすすべての$n$で配置が見つかっているような最小の整数を$n_c(\ell)$とする．
+\cref{prop:C,thm:S}により，$(\ell,n)$に対する配置があれば$\ell\nmid h_n/h_{n-1}$である．
+各素数$\ell$に対し，$2s\le n_c(\ell)\le n_p(\ell)$をみたす整数で，$n_c(\ell)\le n<n_p(\ell)$をみたすすべての$n$で配置が見つかっているような最小のものを$n_c(\ell)$とする．
 配置は発見的な探索で見つけ，そのあと別のプログラムで定義から確かめる（\cref{sec:computation}）；典型的には$n_c(\ell)\approx2s+7$であり，単数の証明書が必要なlayerの数を約$40\,\%$に減らす．
 
 \section{計算}\label{sec:computation}
@@ -658,7 +775,11 @@ $p\in\{5,7,11,13\}$とし，$\ell<X$を$p$と異なる奇素数とする．
 証明書は，python-flint（FLINT）とgmpy2を使うPythonのプログラムで作る．
 各$\ell$に対し，一つの素数$R\equiv1\pmod{2\ell p^{T}}$（$T=n_p(\ell)$または$T=n_c(\ell)$）をすべてのlayerに使う；判定が通らない少数のlayerについては，別のそのような素数を記録する．
 元$\zeta$は決定的な規則で定めるので，証明書は「$\ell$，$s$，$f$，$T$，$R$，および例外$n{:}R'$」の1行である．
-証明書は，生成プログラムを読み込まないプログラムで確かめる：一つは構造（範囲内のすべての素数がちょうど一回現れること，$s$，$f$，$T$の値，合同式と$R$の素数性のPocklingtonによる証明，および配置を定義から）を確かめ，もう一つは独立に書かれたもので，すべてのlayerについて\cref{lem:U}のgcdの条件を計算し直す．
+証明書は二通りに確かめる．
+第一は構造の検査である：範囲内のすべての素数がちょうど一回現れること；$s$，$f$，$T$の値が定義と一致すること；各$R$が合同式をみたしPocklingtonの判定法を通ること；そして，$p\in\{5,7\}$かつ$\ell\ge10^6$のときは，各配置が\cref{prop:C}の条件をみたすことを定義から確かめる．
+$p\in\{5,7\}$かつ$\ell\ge10^6$に対する構造の検査プログラムは，生成プログラムを読み込まない．
+そのほかの範囲の検査プログラムは，$s$，$f$，$n_p(\ell)$を計算する部分とPocklingtonの判定法を生成プログラムと共有する；そこでは，監査者が自前の実装で構造の検査をやり直した．その対象は，$\ell<10^6$のすべての行と，それより大きい範囲のいくつかの区間である（\cref{sec:verification}）．
+第二に，監査者の一人が書いた，生成プログラムを読み込まない検証プログラムが，\cref{tab:counts}に示すlayerについて\cref{lem:U}のgcdの条件を計算し直す．
 
 \subsection{結果}
 \cref{tab:counts}に範囲と規模を挙げる．
@@ -666,7 +787,7 @@ $\ell<10^6$についてはすべての証明書がリポジトリにある；Git
 
 \begin{table}[ht]
 \centering
-\caption{\cref{thm:A}のための計算．「layer」は単数の証明書のある組$(\ell,n)$の個数；「計算し直し」は，2番目の実装による\cref{lem:U}の条件の再計算を指す．}\label{tab:counts}
+\caption{\cref{thm:A}のための計算．「layer」は単数の証明書のある組$(\ell,n)$の個数；「計算し直し」は，2番目の実装による\cref{lem:U}の条件の再計算を指す．（$^*$）素数$\ell=3376853$の$18$個のlayerを除く；これらのlayerについては，結論$\ell\nmid h_n/h_{n-1}$を監査者が見つけた配置によって確かめた．}\label{tab:counts}
 \begin{tabular}{llrrl}
 \toprule
 $p$ & $\ell$の範囲 & 素数 & layer & 計算し直し\\
@@ -674,8 +795,8 @@ $p$ & $\ell$の範囲 & 素数 & layer & 計算し直し\\
 $5$ & $<10^6$ & $78{,}496$ & $1{,}423{,}020$ & 全部\\
 $5$ & $[10^6,10^7)$ & $586{,}081$ & $5{,}214{,}045$ & 全部\\
 $5$ & $[10^7,10^8)$ & $5{,}096{,}876$ & $50{,}299{,}544$ & 全部\\
-$7$ & $<10^6$ & $78{,}496$ & $1{,}422{,}038$ & 一部\\
-$7$ & $[10^6,10^7)$ & $586{,}081$ & $4{,}794{,}670$ & 全部\\
+$7$ & $<10^6$ & $78{,}496$ & $1{,}422{,}038$ & 抜き取り\\
+$7$ & $[10^6,10^7)$ & $586{,}081$ & $4{,}794{,}670$ & 全部$^*$\\
 $7$ & $[10^7,10^8)$ & $5{,}096{,}876$ & $45{,}402{,}640$ & 全部\\
 $11$ & $<10^6$ & $78{,}496$ & $2{,}345{,}114$ & $90\,\%$\\
 $11$ & $[10^6,10^7)$ & $586{,}081$ & $20{,}089{,}113$ & 全部\\
@@ -691,13 +812,13 @@ $p=5$と$p=7$で$\ell\ge10^6$のとき，layer $n_c(\ell)\le n<n_p(\ell)$は配�
 \subsection{合同類}\label{subsec:classes}
 \cref{thm:B}のためには，\cref{thm:A}の範囲を超えて次の計算も必要である．
 \begin{itemize}
-\item $p=5$，$(s,f)=(2,2)$，すなわち$\ell\equiv24\pmod{25}$かつ$\ell\not\equiv124\pmod{125}$：このような$2.2\cdot10^8$未満のすべての素数$\ell$とすべての$n<n_5(\ell)$に対する単数の証明書（$481{,}719$個の素数と$12{,}706{,}751$個のlayer）．これらの素数は$\ell-1>5^2(5^2-1)$をみたすので，\cref{thm:large5}が適用できる．
+\item $p=5$，$(s,f)=(2,2)$，すなわち$\ell\equiv24\pmod{25}$かつ$\ell\not\equiv124\pmod{125}$：このような素数$\ell$で$10^6<\ell<2.2\cdot10^8$をみたすすべてのものと，すべての$n<n_5(\ell)$に対する単数の証明書（$481{,}719$個の素数と$12{,}706{,}751$個のlayer）；この類の$10^6$未満の素数は\cref{thm:A}で扱われている．これらの素数は$\ell-1>5^2(5^2-1)$をみたすので，\cref{thm:large5}が適用できる．\cref{sec:computation}の検証プログラムで，これらすべてのlayerについて\cref{lem:U}の条件を計算し直した．
 \item $p=7$，$(s,f)=(2,6)$：必要な素数は$10^8$より小さいので\cref{thm:A}で足りる；この類は\cref{thm:A}を広げる前に別に計算した（$232{,}011$個の素数）．
 \end{itemize}
 
 \section{合同類}\label{sec:classes}
 
-$p$を$7\le p\le19$の素数とし，$c=(p-1)p^{s-1}$として
+$p$を$7\le p\le19$をみたす素数とし，$c=(p-1)p^{s-1}$として
 \begin{gather*}
 K_p=\frac{\sqrt\pi\,(p-1)\sqrt{p+1}}{2\sqrt6\,p^{(p-2)/(2(p-1))}\log\bigl((p^{(p+1)/p^2}+\sqrt{p^{2(p+1)/p^2}+4})/2\bigr)},\\
 G(p,s,f)=\Bigl(K_p^{\,c}\,\Bigl(\frac{c+2}2\Bigr)!\Bigr)^{1/f}
@@ -706,6 +827,7 @@ G(p,s,f)=\Bigl(K_p^{\,c}\,\Bigl(\frac{c+2}2\Bigr)!\Bigr)^{1/f}
 $p=5$に対しては，森澤と岡崎は$K_5$の代わりに定数$2\sqrt\pi/(5^{3/8}\log((5^{31/125}+\sqrt{5^{62/125}+4})/2))$を使う．
 
 \begin{theorem}[{森澤と岡崎\cite[Theorem~A]{MO}}]\label{thm:MO}
+$p=5$または$7\le p\le19$とし，$\ell$を$p$と異なる奇素数とする．
 $\ell>G(p,s,f)$ならば，$\ell$はどの$n\ge0$に対しても$h(k_{p^n})$を割らない．
 \end{theorem}
 
@@ -751,49 +873,71 @@ $p\le19$に対して$h(\mathbb{Q}(\zeta_p))=1$であり，$\mathbb{Q}(\zeta_{p^{
 \begin{enumerate}
 \item \emph{大きいlayer．}
 \cref{thm:large5,thm:large7,thm:large11,thm:large13}の型の限界は，すべての奇素数$p$について\cite{HH09}のLemma~3から従う（\cref{rem:HH}）．
-我々の証明は形は異なるが同じ仕組みに基づいており，これらの定理を新しいものとはみなさない．
+我々の証明は形は異なるが同じ種類の格子の議論に基づいており，これらの定理を新しいものとはみなさない．
 \item \emph{小さい$\ell$．}
 以前から知られていたのは$\ell=2$\cite{IN}と，$p\le101$に対する$3\le\ell\le13$\cite{HH12}である．
 森澤と岡崎\cite[Remark~1.7]{MO}は，小さい素数は扱わないと述べている．
 $p=2$と$p=3$については，福田，小松，森澤がすべての$\ell<10^9$を扱っている\cite{FK3,FKM}．
-$p\ge5$かつ$\ell>13$に対する\cref{thm:A}のような主張は見つからなかった（MathSciNet，\cite{HH09,HH12,MO,FKM}を引用している論文，Web検索，2026年11月）．
+$p\ge5$かつ$\ell>13$に対する\cref{thm:A}のような主張は見つからなかった．調べたのは，MathSciNetによれば\cite{FK3,FKM,HH09,MO13,MO}のどれかを引用している論文の題名と，Web検索（2026年11月と12月）である．
 \item \emph{合同類．}
-$s=1$かつ$f=p-1$（すなわち$\ell$が$p^2$を法とする原始根）の場合の\cref{thm:B}の結論は，$3\le p\le23$について堀江と堀江による（\cite[Theorem~1.2(3)]{MO}を見よ）；$p=5$と$p=7$では類$f=(p-1)/2$も知られている\cite{Ho05,HH09}．
+$s=1$かつ$f=p-1$（すなわち$\ell$が$p^2$を法とする原始根）の場合の\cref{thm:B}の結論は，$p=5$と$p=7$について堀江\cite{Ho05}により，$3\le p\le23$について堀江と堀江による（\cite[Theorem~1.2(3)]{MO}を見よ）；$p=5$と$p=7$では$s=1$かつ$f=(p-1)/2$の類も知られている\cite[Theorems~2 and~3]{HH09}．
 $p=5$の類$(s,f)=(1,1)$，$(2,4)$，$(2,2)$と$p=7$の類$(1,1)$，$(1,2)$，$(2,6)$は文献に見つからなかった．
-$p=11$と$p=13$については，$f\ne p-1$の類は\cite{HH09,HH12,MO}にもWeb検索（2026年12月）でも見つからなかったが，MathSciNetでは探していない．
+$p=11$と$p=13$については，$f\ne p-1$の類が知られているかどうかを我々は知らない．これらは\cite[Theorem~1.2]{MO}には挙げられておらず，1回のWeb検索（2026年12月）で見つかったのは$p^2$を法とする原始根についての結果だけであった；\cite{Ho07}にはそのような結果がありうるが，我々は読んでいない．
 \end{enumerate}
 
 \section{検証}\label{sec:verification}
 
 議論とプログラムはClaude（Anthropic）とともに書いた．
-それらは次のように確かめた；「独立監査」とは，それを書いていない別のClaudeのインスタンスによる，本文とプログラムの読み直しと計算の再実装をいう．
+それらを，それを書いていない別のClaudeのインスタンスが確かめた；このような確認を\emph{監査}と呼ぶ．
+監査は，本文とプログラムの読み直しと，下に述べる範囲での，監査者が書いたプログラムによる計算のやり直しからなる．
 報告は\cite{repo}のディレクトリ\texttt{docs/}にある．
 \begin{itemize}
-\item \cref{sec:units,sec:reflection}と\cref{subsec:p5}：$p=5$と$p=7$に対する独立監査．$p=5$，$\ell<10^6$のすべての単数の証明書の再計算を含む．
-\item \cref{sec:middle}：独立監査．\cref{thm:S}の証明の中の等式と，数千個の配置に対する\cref{prop:C}の条件の確認を含む．
-\item \cref{subsec:p11,subsec:p13}：独立監査；監査者は，いくつかの$\ell$について$n=n_p(\ell)$と$n_p(\ell)+1$で\cref{thm:large11,thm:large13}の結論を定義から直接確かめた．
-\item 計算：すべての行の構造を確かめ，\cref{lem:U}の条件を\cref{tab:counts}に挙げた割合で独立な実装により計算し直した．
-範囲$p=5,7$の$[10^6,10^8)$と$p=11,13$の$[10^6,10^7)$は別に監査を受けた．ただし$p=5$の$[10^7,10^8)$は除く．そのプログラムと手順は範囲$[10^6,10^7)$で監査を受けた．
+\item \emph{作業ノート．}
+\cref{sec:units,sec:reflection,sec:large,sec:middle}の証明は，はじめ作業ノート（日本語，\cite{repo}にある）として書かれ，そこで監査を受けた：\cref{sec:units,sec:reflection}と\cref{subsec:p5,subsec:p7}は$p=5$と$p=7$の監査で，\cref{subsec:p11,subsec:p13}は$p=11$と$p=13$の監査で，\cref{sec:middle}は別の監査で扱われた．
+監査者は，\cref{prop:F}，\cref{lem:D}，および\cref{thm:large7,thm:large11,thm:large13}の結論を，いくつかの$\ell$について$n=n_p(\ell)$と$n_p(\ell)+1$で定義から数値的に確かめ，数千個の配置について\cref{prop:C}の条件を確かめた．
+\item \emph{本稿．}
+本稿の文章は別に監査を受けた：すべての証明を1行ずつ読み，定数を導き直し，\cref{prop:F}，\cref{lem:D}，\cref{lem:L7,lem:L11,lem:L13}，\cref{thm:S}，\cref{tab:heuristic,tab:G}の値，\cref{thm:B}の同値と密度，および\cref{tab:counts}の個数のうち定義から決まるものを計算し直した．
+この監査で指摘された点は本稿のこの版で直してある；\cref{thm:S,prop:C}の証明の今の形は，この監査のあとに書いた．
+\item \emph{$\ell<10^6$の計算．}
+監査者は，自前の実装ですべての行の構造を確かめ，\cref{tab:counts}に示すlayerについて\cref{lem:U}の条件を計算し直した．
+\item \emph{$p=5$と$p=7$，$10^6\le\ell<10^7$．}
+監査者は，自前の実装ですべての行とすべての配置を確かめ，\cref{lem:U}の条件を計算し直した（\cref{tab:counts}に注記した例外を除く）．
+$p=5$の最初の監査は，\cref{thm:large5}の仮定が考慮されていなかったことを見つけた；\cref{thm:large5prime}の確認はそのときに加えた．
+\item \emph{$p=7$，$10^7\le\ell<10^8$と，$p=11,13$，$10^6\le\ell<10^7$．}
+これらの範囲は，それぞれ$45$個の区間に分けてGitHub Actionsで計算した．
+監査者は，$3$個の区間（$p=7$）と$2$個ずつの区間（$p=11,13$）を作り直してSHA-256の値を比べたうえで，そのすべての行を自前の実装で計算し直した．
+そのほかの区間については，主張は\cref{sec:computation}の構造の検査プログラムと検証プログラムの実行の記録に基づく；$p=11,13$については，監査者がこれらの実行のログをすべて読んだ．
+\item \emph{$p=5$，$10^7\le\ell<10^8$．}
+この範囲は$45$個の区間に分けてGitHub Actionsで計算した．
+監査者は，実行のログをすべて読み，$3$個の区間（$343{,}946$行，範囲の$6.7\,\%$）を作り直してSHA-256の値を比べ，そのうえで，これらの区間のすべての行，すべての配置，すべてのlayerと，該当する素数に対する\cref{thm:large5prime}の仮定を，新しく書いた実装で確かめた．
+そのほかの$42$個の区間については，主張は，構造の検査プログラム，\cref{thm:large5prime}のための二つの実装，および検証プログラムの実行の記録に基づく．
+\item \emph{$p=5$の類$(s,f)=(2,2)$．}
+全$481{,}719$行の構造は，2人の監査者がそれぞれ自前の実装で確かめた．
+\cref{lem:U}の条件は，全$12{,}706{,}751$個のlayerについて\cref{sec:computation}の検証プログラムで計算し直した；この実行は，本稿の監査のあとに，本稿を書いた側のインスタンスが行ったもので，それ自体は監査を受けていない．
 \end{itemize}
 証明と計算はまだ人間による確認を受けていない．
 
 \begin{thebibliography}{99}
 \bibitem{BPR04} J. Buhler, C. Pomerance, and L. Robertson, Heuristics for class numbers of prime-power real cyclotomic fields, in: High Primes and Misdemeanours, Fields Inst. Commun. \textbf{41}, Amer. Math. Soc., Providence, RI, 2004, 149--157.
 \bibitem{CL84} H. Cohen and H. W. Lenstra, Jr., Heuristics on class groups of number fields, in: Number Theory, Noordwijkerhout 1983, Lecture Notes in Math. \textbf{1068}, Springer, Berlin, 1984, 33--62.
+\bibitem{CS} J. H. Conway and N. J. A. Sloane, Sphere Packings, Lattices and Groups, 3rd ed., Grundlehren Math. Wiss. \textbf{290}, Springer, New York, 1999.
 \bibitem{FK3} T. Fukuda and K. Komatsu, Weber's class number problem in the cyclotomic $\mathbb{Z}_2$-extension of $\mathbb{Q}$, III, Int. J. Number Theory \textbf{7} (2011), 1627--1635.
 \bibitem{FKM} T. Fukuda, K. Komatsu, and T. Morisawa, Weber's class number one problem, in: Iwasawa Theory 2012, Contrib. Math. Comput. Sci. \textbf{7}, Springer, 2014, 221--226.
 \bibitem{Ho05} K. Horie, Primary components of the ideal class group of the $\mathbb{Z}_p$-extension over $\mathbb{Q}$ for typical inert primes, Proc. Japan Acad. Ser. A Math. Sci. \textbf{81} (2005), 40--43.
+\bibitem{Ho07} K. Horie, Certain primary components of the ideal class group of the $\mathbb{Z}_p$-extension over the rationals, Tohoku Math. J. (2) \textbf{59} (2007), 259--291.
 \bibitem{HH09} K. Horie and M. Horie, The ideal class group of the $\mathbb{Z}_p$-extension over the rationals, Tohoku Math. J. (2) \textbf{61} (2009), 551--570.
 \bibitem{HH12} K. Horie and M. Horie, The $l$-class group of the $\mathbb{Z}_p$-extension over the rational field, J. Math. Soc. Japan \textbf{64} (2012), 1071--1089.
 \bibitem{IN10} H. Ichimura and S. Nakajima, On the 2-part of the ideal class group of the cyclotomic $\mathbb{Z}_p$-extension over the rationals, Abh. Math. Semin. Univ. Hambg. \textbf{80} (2010), 175--182.
 \bibitem{IN} H. Ichimura and S. Nakajima, On the 2-part of the class numbers of cyclotomic fields of prime power conductors, J. Math. Soc. Japan \textbf{64} (2012), 317--342.
 \bibitem{Iw56} K. Iwasawa, A note on class numbers of algebraic number fields, Abh. Math. Sem. Univ. Hamburg \textbf{20} (1956), 257--258.
 \bibitem{Mi15b} J.~C.~Miller, Class numbers in cyclotomic $\mathbb{Z}_p$-extensions, J. Number Theory \textbf{150} (2015), 47--73.
-\bibitem{k49} （関連するノート）On the class numbers of some layers of cyclotomic $\mathbb{Z}_p$-extensions of $\mathbb{Q}$，草稿，\cite{repo}，\texttt{paper/k49\_k81.tex}．
+\bibitem{k49} J. Ueki, On the class numbers of some layers of cyclotomic $\mathbb{Z}_p$-extensions of $\mathbb{Q}$, 草稿，2026；\cite{repo}のファイル\texttt{paper/k49\_k81.tex}．
+\bibitem{MO13} T. Morisawa and R. Okazaki, Mahler measure and Weber's class number problem in the cyclotomic $\mathbb{Z}_p$-extension of $\mathbb{Q}$ for odd prime number $p$, Tohoku Math. J. (2) \textbf{65} (2013), 253--272.
 \bibitem{MO} T. Morisawa and R. Okazaki, Height and Weber's class number problem, J. Th\'eor. Nombres Bordeaux \textbf{28} (2016), 811--828.
 \bibitem{Mo12} T. Morisawa, Mahler measure of the Horie unit and Weber's class number problem in the cyclotomic $\mathbb{Z}_3$-extension of $\mathbb{Q}$, Acta Arith. \textbf{153} (2012), 35--49.
-\bibitem{repo} Weber\_class\_number, GitHub repository \texttt{uekijun46/Weber\_class\_number}, directory \texttt{lindiv/}.
+\bibitem{repo} Weber\_class\_number, GitHub repository \texttt{uekijun46/Weber\_class\_number}, branch \texttt{lindiv-p11}, directories \texttt{lindiv/}, \texttt{docs/}, and \texttt{paper/}.
 \bibitem{Wa78} L. C. Washington, The non-$p$-part of the class number in a cyclotomic $\mathbb{Z}_p$-extension, Invent. Math. \textbf{49} (1978), 87--97.
+\bibitem{Wa97} L. C. Washington, Introduction to Cyclotomic Fields, 2nd ed., Grad. Texts in Math. \textbf{83}, Springer, New York, 1997.
 \end{thebibliography}
 
 \end{document}

@@ -1,0 +1,2 @@
+RESULT units c5_56000000_58000000.txt [56000000,58000000) s in [1,2] part 0/1: lines 107583, layers computed 1044346, layers skipped 0, FAILED layers 0, layers also decided by the literal form 104456; per s (lines, computed, skipped): {1: [89639, 830418, 0], 2: [17944, 213928, 0]}; problems 0; time 681 s
+exit 0

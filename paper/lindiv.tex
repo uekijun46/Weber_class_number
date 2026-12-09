@@ -62,7 +62,7 @@ The method is of a known type: an explicit bound on the layer beyond which $\ell
 \section{Introduction}\label{sec:intro}
 
 Let $p$ be a prime number.
-For $n\ge0$ we write $k_{p^n}$ for the unique subfield of $\mathbb{Q}(\zeta_{p^{n+1}})$ (of $\mathbb{Q}(\zeta_{2^{n+2}})$ if $p=2$) that is cyclic of degree $p^n$ over $\mathbb{Q}$; it is the $n$-th layer of the cyclotomic $\mathbb{Z}_p$-extension of $\mathbb{Q}$.
+For $n\ge0$ we write $k_{p^n}$ for the $n$-th layer of the cyclotomic $\mathbb{Z}_p$-extension of $\mathbb{Q}$. If $p$ is odd, then $k_{p^n}$ is the unique subfield of $\mathbb{Q}(\zeta_{p^{n+1}})$ of degree $p^n$ over $\mathbb{Q}$.
 We write $h_n=h(k_{p^n})$ when $p$ is fixed.
 Weber's class number problem asks whether $h_n=1$ for all $p$ and $n$.
 By a theorem of Iwasawa \cite{Iw56}, $p$ does not divide $h_n$.
@@ -97,30 +97,33 @@ Part of \cref{thm:B} was known before; see \cref{sec:literature}.
 \subsection*{Relation to Weber's problem}
 The theorems bear on the equality $h(k_{p^n})=1$ in two ways.
 
-First, they can be used in a proof of $h(k_{p^n})=1$ for a single layer.
-If a prime $\ell$ divides $h_n/h_{n-1}$, then $h_n\ge\ell^{d}$, where $d$ is the order of $\ell$ modulo $p^n$.
-Hence, if $h_{n-1}=1$ and an upper bound $h_n<X$ is known, then \cref{thm:A} gives $h_n=1$.
-For a single layer, however, it is cheaper to check only the primes $\ell$ with $\ell^d$ below the upper bound, as was done in \cite{k49}, and the main difficulty lies in the upper bound.
+First, they can be used in a proof of $h(k_{p^n})=1$ for a single layer: if an upper bound $h_n<X$ is known, then \cref{thm:A} gives $h_n=1$.
+For a single layer, however, less is needed.
+If a prime $\ell$ divides $h_n/h_{n-1}$, then $h_n/h_{n-1}\ge\ell^{d}$, where $d$ is the order of $\ell$ modulo $p^n$.
+Hence, if $h_{n-1}=1$, then it suffices to check the primes $\ell$ with $\ell^d$ below the upper bound, as was done in \cite{k49}.
+The main difficulty lies in the upper bound.
 
 Second, they can be compared with the heuristics of Cohen and Lenstra \cite{CL84}, which Buhler, Pomerance, and Robertson \cite{BPR04} and Miller \cite{Mi15b} applied to Weber's problem.
 In the form used by Miller \cite[Sections~3 and~4]{Mi15b}, the heuristic probability that $\ell$ does not divide $h_n/h_{n-1}$ is $\prod_{k\ge2}(1-\ell^{-dk})^{\varphi(p^n)/d}$, with $d$ as above.
 Hence the expected number of pairs $(\ell,n)$ with $\ell\mid h_n/h_{n-1}$ is approximately $\sum_{\ell}\sum_n(\varphi(p^n)/d)\,\ell^{-2d}$.
-We computed this sum numerically over the layers whose class numbers are not known to us (\cref{tab:heuristic}).
-Almost all of it comes from primes $\ell<X$, which \cref{thm:A} excludes; the largest terms are listed in the table.
+The equality $h_n=1$ is known for $k_5$, $k_{5^2}$, $k_7$, $k_{11}$, and $k_{13}$; see \cite[Table~1]{Mi15b} and the references given there.
+We computed the sum numerically over all other layers (\cref{tab:heuristic}).
+Almost all of it comes from primes $\ell<X$, which \cref{thm:A} excludes; the two largest terms are listed in the table.
 Thus \cref{thm:A} confirms, for these four primes $p$, the part of the heuristic prediction that carries almost all of its weight.
-On the other hand, the heuristic itself already predicts these equalities with high probability, and for Weber's problem as a whole the main uncertainty lies in the first layers $k_p$ for large $p$ \cite{Mi15b}, which this note does not treat.
+(The equality $h(k_{7^2})=1$ is proved in the note \cite{k49}, which has not been refereed. If the layer $n=2$ is omitted for $p=7$, then the sum over $\ell<X$ is $1.9\cdot10^{-4}$ and its largest term is $(1373,3)$.)
+On the other hand, the heuristic itself already predicts these equalities with high probability, and for Weber's problem as a whole the main uncertainty lies in the first layers $k_p$ for large $p$ \cite[Section~13]{Mi15b}, which this note does not treat.
 
 \begin{table}[ht]
 \centering
-\caption{The heuristic sum $\sum_\ell\sum_{n\ge n_0}(\varphi(p^n)/d)\,\ell^{-2d}$, split at $X$ (numerical values, not proved bounds). The term with $\ell<X$ is computed exactly; the term with $\ell\ge X$ is estimated by $\int_X^\infty dt/(t^2\log t)$ for each layer.}\label{tab:heuristic}
+\caption{The heuristic sum $\sum_\ell\sum_{n\ge n_0}(\varphi(p^n)/d)\,\ell^{-2d}$, split at $X$ (floating-point values, not proved bounds). The part with $\ell<X$ is summed directly. The part with $\ell\ge X$ is summed directly for $\ell<10X$ and $\ell\equiv1\pmod{p^n}$, and estimated by an integral beyond $10X$.}\label{tab:heuristic}
 \begin{tabular}{lllll}
 \toprule
 $p$ & layers & $\ell<X$ & $\ell\ge X$ & largest terms $(\ell,n)$\\
 \midrule
-$5$ & $n\ge4$ & $1.9\cdot10^{-5}$ & $6\cdot10^{-14}$ & $(11251,4)$, $(62501,6)$\\
-$7$ & $n\ge3$ & $1.9\cdot10^{-4}$ & $5\cdot10^{-14}$ & $(1373,3)$, $(14407,4)$\\
-$11$ & $n\ge2$ & $8.9\cdot10^{-4}$ & $5\cdot10^{-12}$ & $(3,2)$, $(727,2)$\\
-$13$ & $n\ge2$ & $4.4\cdot10^{-4}$ & $4\cdot10^{-12}$ & $(677,2)$, $(2029,2)$\\
+$5$ & $n\ge3$ & $1.9\cdot10^{-3}$ & $4\cdot10^{-9}$ & $(251,3)$, $(751,3)$\\
+$7$ & $n\ge2$ & $1.6\cdot10^{-3}$ & $4\cdot10^{-9}$ & $(197,2)$, $(491,2)$\\
+$11$ & $n\ge2$ & $8.9\cdot10^{-4}$ & $3\cdot10^{-8}$ & $(3,2)$, $(727,2)$\\
+$13$ & $n\ge2$ & $4.4\cdot10^{-4}$ & $2\cdot10^{-8}$ & $(677,2)$, $(2029,2)$\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -144,9 +147,9 @@ To our knowledge, \cref{thm:A} for $\ell>13$ and the parts of \cref{thm:B} liste
 
 \subsection*{Verification}
 All arguments and programs in this note were written with the help of an AI system (Claude, Anthropic).
-Each part of the mathematics and each computation was then checked by separate AI instances that did not write the part they checked (\cref{sec:verification}).
+The mathematics and the computations were then checked by separate AI instances that did not write the part they checked, to the extent described in \cref{sec:verification}.
 The note has not yet been checked by a human expert.
-The programs, the certificates for $\ell<10^6$, and summaries with SHA-256 values for the larger ranges are in the repository \cite{repo}.
+The programs, the certificates for $\ell<10^6$ and for the two classes of \cref{subsec:classes}, and summaries with SHA-256 values for the larger ranges are in the repository \cite{repo}.
 
 \subsection*{Notation}
 Throughout, $p$ is an odd prime number and $\ell\ne p$ is an odd prime number.
@@ -164,6 +167,10 @@ Let
 which is a unit of $k_{p^n}$.
 Let $E_n$ denote the unit group of $k_{p^n}$, and let $C_n$ denote the subgroup generated by $-1$ and the conjugates of $\eta_n$.
 
+Since $\ell\ne p$, we have $\mathbb{Z}_\ell[G]=\prod_{m=0}^n\mathbb{Z}_\ell[X]/(\Phi_{p^m}(X))$, where $X$ corresponds to $\sigma$.
+Accordingly, every $\mathbb{Z}_\ell[G]$-module $A$ is the direct sum of its \emph{$\Phi_{p^m}$-components} $A\otimes_{\mathbb{Z}_\ell[G]}\mathbb{Z}_\ell[X]/(\Phi_{p^m}(X))$, $0\le m\le n$.
+For the facts on cyclotomic units and class number formulas used below, see \cite[Chapters~4 and~8]{Wa97}.
+
 \begin{lemma}\label{lem:facts}
 \begin{enumerate}
 \item $[E_n:C_n]=2^{p^n-1}h_n$.
@@ -176,7 +183,7 @@ Let $E_n$ denote the unit group of $k_{p^n}$, and let $C_n$ denote the subgroup 
 (1) Put $\pi_n=\prod_{\delta\in\Delta}(1-\zeta^\delta)=N_{\mathbb{Q}(\zeta)/k_{p^n}}(1-\zeta)$.
 Then $\eta_n=\pi_n^{\sigma-1}$, so $C_n/\{\pm1\}=\{\pi_n^\alpha:\alpha\in I_G\}$, where $I_G$ is the augmentation ideal.
 For a nontrivial character $\chi$ of $G$ of conductor $p^{m+1}$ with $1\le m\le n$, the norm relation $N(1-\zeta_{p^{n+1}})=1-\zeta_{p^{m+1}}$ gives $\sum_{\tau\in G}\chi(\tau)\log|\pi_n^\tau|=\sum_{a\bmod p^{m+1}}\chi(a)\log|1-\zeta_{p^{m+1}}^a|$.
-The regulator of $C_n$ is the absolute value of the product of these quantities over $\chi\ne1$, and the analytic class number formula $h_nR_n=\prod_{\chi\ne1}\bigl(-\tfrac12\sum_a\chi(a)\log|1-\zeta_{f_\chi}^a|\bigr)$ shows that it equals $2^{p^n-1}h_nR_n$.
+The regulator of $C_n$ is the absolute value of the product of these quantities over $\chi\ne1$. Let $R_n$ denote the regulator of $k_{p^n}$ and $f_\chi$ the conductor of $\chi$. The analytic class number formula $h_nR_n=\prod_{\chi\ne1}\bigl(-\tfrac12\sum_a\chi(a)\log|1-\zeta_{f_\chi}^a|\bigr)$ shows that the regulator of $C_n$ equals $2^{p^n-1}h_nR_n$, and hence $[E_n:C_n]=2^{p^n-1}h_n$.
 
 (2) Since $\ell\ne p$, the ring $\mathbb{Z}_\ell[G]$ is a product of unramified discrete valuation rings, and $E_n\otimes\mathbb{Q}\cong\mathbb{Q}[G]/(N_G)$.
 
@@ -200,10 +207,10 @@ then $\ell$ does not divide $h_n/h_{n-1}$.
 \end{lemma}
 
 \begin{proof}
-The map $\varphi\colon E_n\to\mathbb{Z}/\ell\mathbb{Z}$, $\varepsilon\mapsto\log_\omega\bigl((\varepsilon\bmod\mathfrak r)^{(R-1)/\ell}\bigr)$, is a homomorphism that kills $E_n^\ell$ and $-1$.
+The map $\vartheta\colon E_n\to\mathbb{Z}/\ell\mathbb{Z}$, $\varepsilon\mapsto\log_\omega\bigl((\varepsilon\bmod\mathfrak r)^{(R-1)/\ell}\bigr)$, is a homomorphism that kills $E_n^\ell$ and $-1$.
 Suppose that the component for $P=P_i(X^{p^{n-r}})$ is nontrivial.
 By \cref{lem:facts}(2), this means that $q_i(\tau)\eta_n\in\pm E_n^\ell$, where $q_i=(X^{p^r}-1)/P_i=\sum_ja_jX^j$.
-Then $\varphi(\tau^kq_i(\tau)\eta_n)=\sum_ja_jd_{j+k}=0$ for every $k$.
+Then $\vartheta(\tau^kq_i(\tau)\eta_n)=\sum_ja_jd_{j+k}=0$ for every $k$.
 This says that $q_i(X)\sum_jd_jX^{-j}\equiv0\pmod{X^{p^r}-1}$, that is, $P_i(X)$ divides $\sum_jd_jX^{-j}$.
 Since $X\mapsto X^{-1}$ permutes the irreducible factors of $\Phi_{p^r}$, the polynomial $\sum_jd_jX^j$ has a common factor with $\Phi_{p^r}$.
 \end{proof}
@@ -220,13 +227,13 @@ Applying $X\mapsto X^{-1}$ and letting $i$ vary gives the claim.
 \end{proof}
 
 The condition of \cref{lem:Uprime} needs no discrete logarithms, but it is stronger than the gcd condition.
-In the computations we use \cref{lem:Uprime} when it applies and \cref{lem:U} otherwise (\cref{sec:computation}).
+The programs use one of the two conditions, depending on the range; a layer that fails the condition of \cref{lem:Uprime} is tested again with the gcd condition (\cref{sec:computation}).
 
 \begin{definition}\label{def:certificate}
 A \emph{unit certificate} for $(\ell,n)$ is a prime number $R\equiv1\pmod{2\ell p^{n+1}}$ together with a choice of $\zeta\in\mathbb{F}_R$ of order $p^{n+1}$ (which fixes $\mathfrak r$) such that the gcd condition of \cref{lem:U} holds.
 \end{definition}
 
-In practice one prime $R\equiv1\pmod{2\ell p^{T}}$ serves for all layers $n<T$ of a given $\ell$, and its primality is proved by the Pocklington criterion, since the factored part $2\ell p^{T}$ of $R-1$ exceeds $\sqrt R$.
+In practice one prime $R\equiv1\pmod{2\ell p^{T}}$ serves for all layers $n<T$ of a given $\ell$. The generating program chooses $R$ so that the factored part $2\ell p^{T}$ of $R-1$ exceeds $\sqrt R$, and the checking programs prove the primality of $R$ by the Pocklington criterion.
 
 \section{Reflection and a closed formula}\label{sec:reflection}
 
@@ -242,20 +249,25 @@ If $S(\chi)\ne0$ for every $\chi$ of order $p^n$, then $\ell$ does not divide $h
 \end{lemma}
 
 \begin{proof}
-Let $K'=k_{p^n}(\zeta_\ell)$, let $A$ denote the $\ell$-part of the class group of $K'$, and let $A(\cdot)$ denote eigenspaces; the degree $[K':\mathbb{Q}]=p^n(\ell-1)$ is prime to $\ell$.
+Let $K'=k_{p^n}(\zeta_\ell)$, and let $A$ denote the $\ell$-part of the class group of $K'$.
+The degree $[K':\mathbb{Q}]=p^n(\ell-1)$ is prime to $\ell$.
+Hence the characters of $\operatorname{Gal}(K'/\mathbb{Q})$ with values in $\bar{\mathbb{Q}}_\ell$ correspond to those with values in $\bar{\mathbb{F}}_\ell$ by reduction, and $A\otimes\mathbb{Z}_\ell[\zeta_{p^n(\ell-1)}]$ is the direct sum of its eigenspaces; we write $A(\cdot)$ for the eigenspaces and use the same letter $\chi$ for the lift of $\chi$.
 Let $\omega_\ell$ be the Teichm\"uller character modulo $\ell$ and $\psi=\chi\omega_\ell^{-1}$, an odd character of conductor $F$.
+Let $B_{1,\psi}=\frac1F\sum_{a=1}^{F-1}\psi(a)a$ denote the generalized Bernoulli number, and for an integer $a$ prime to $F$ let $\sigma_a$ denote the restriction to $K'$ of the automorphism $\zeta_F\mapsto\zeta_F^a$.
 \begin{enumerate}
-\item By the reflection theorem, $\operatorname{rank}A(\chi)\le\operatorname{rank}A(\omega_\ell\chi^{-1})$.
+\item By the reflection theorem \cite[Section~10.2]{Wa97}, the $\ell$-rank of $A(\chi)$ is at most the $\ell$-rank of $A(\omega_\ell\chi^{-1})$.
 (Kummer theory over $K'\ni\zeta_\ell$ pairs $A(\chi)/\ell$ with a group of type $B(\omega_\ell\chi^{-1})$, and the kernel of $B\to A[\ell]$ comes from $E_{K'}/E_{K'}^\ell$, whose odd part is $\mu_\ell$ with character $\omega_\ell\ne\omega_\ell\chi^{-1}$.)
-\item Put $\theta=\sum_{(a,F)=1}\{a/F\}\sigma_a^{-1}$. By the Stickelberger theorem, $(2-\sigma_2)\theta$ annihilates the class group.
+\item Put $\theta=\sum_{(a,F)=1}\{a/F\}\sigma_a^{-1}$. By the Stickelberger theorem for abelian fields \cite[Theorem~6.10]{Wa97}, $(2-\sigma_2)\theta$ annihilates the class group of $K'$.
 On $A(\psi^{-1})$ it acts as $(2-\psi^{-1}(2))B_{1,\psi}$.
 \item Modulo the prime above $\ell$, we have
 \[
 (2-\psi^{-1}(2))B_{1,\psi}=\sum_{a=1}^{F-1}\psi(a)\lfloor2a/F\rfloor=-\sum_{0<a<F/2}\psi(a)\equiv-S(\chi).
 \]
 \end{enumerate}
-Hence, if $S(\chi)\ne0$, then $A(\omega_\ell\chi^{-1})=0$ and therefore $A(\chi)=0$.
-The $\Phi_{p^n}$-part of the $\ell$-class group of $k_{p^n}$ is the sum of the $A(\chi)$ for $\chi$ of order $p^n$.
+Since $\psi^{-1}=\omega_\ell\chi^{-1}$, it follows that, if $S(\chi)\ne0$, then $A(\omega_\ell\chi^{-1})=0$ and therefore $A(\chi)=0$.
+The degrees $[K':k_{p^n}]$ and $[k_{p^n}:k_{p^{n-1}}]$ are prime to $\ell$.
+Hence the $\ell$-part of the class group of $k_{p^n}$ is the part of $A$ fixed by $\operatorname{Gal}(K'/k_{p^n})$, and its $\Phi_{p^m}$-components with $m<n$ form the $\ell$-part of the class group of $k_{p^{n-1}}$.
+Therefore the $\ell$-part of $h_n/h_{n-1}$ is the order of the $\Phi_{p^n}$-component, and this component is trivial if $A(\chi)=0$ for all $\chi$ of order $p^n$.
 \end{proof}
 
 Write $\chi(\delta g^j)=\xi^j$ with $\xi$ a primitive $p^n$-th root of unity.
@@ -278,7 +290,7 @@ S(\chi)\ne0\text{ for all }\chi\iff\text{for each }i\text{ there is }\tilde\alph
 
 \begin{proposition}\label{prop:F}
 Assume $n\ge2s-1$.
-Let $\tilde\alpha\equiv1\pmod p$ and put $v=(g^{p^{n-s}}-1)/p^N\bmod p^s$, $\Pi=p^N\bmod\ell$, and $U=(\ell p^s-3)/2$.
+Let $\tilde\alpha$ be an integer with $\tilde\alpha\equiv1\pmod p$, and put $v=(g^{p^{n-s}}-1)/p^N\bmod p^s$, $\Pi=p^N\bmod\ell$, and $U=(\ell p^s-3)/2$.
 For $\delta\in\Delta$ let
 \begin{itemize}
 \item $\tilde x_\delta\in(0,M)$ be the residue of $\delta\tilde\alpha$ modulo $M$, $x_\delta=\tilde x_\delta\bmod p^N$, and $E_\delta=\lfloor\tilde x_\delta/p^N\rfloor$,
@@ -305,7 +317,7 @@ The condition $a<F/2$ means $u+x_\delta/p^N<\ell p^s/2$, that is, $u\le U$, or $
 
 \begin{lemma}\label{lem:D}
 Assume $n\ge2s-1$.
-Let $\tilde\alpha,\tilde\alpha'\equiv1\pmod p$, and denote by primes the quantities of \cref{prop:F} for $\tilde\alpha'$.
+Let $\tilde\alpha$ and $\tilde\alpha'$ be integers congruent to $1$ modulo $p$, and write $E'_\delta$, $y'_\delta$, $h'_\delta$, $e'_\delta$ for the quantities of \cref{prop:F} for $\tilde\alpha'$.
 Assume that $E_\delta=E'_\delta$, $y_\delta=y'_\delta$, and $e_\delta=e'_\delta$ for all $\delta\in\Delta$, that $h_\delta=h'_\delta$ for $\delta\ne\pm1$, that $h_1=1$ and $h'_1=0$, and that $y_1\ne\Pi/2$.
 Then
 \[
@@ -333,7 +345,7 @@ For $p=5$ we use a slightly different argument (\cref{subsec:p5}).
 \subsection{The case $p=5$}\label{subsec:p5}
 
 Let $p=5$.
-Let $n_5(\ell)$ denote the least integer $n\ge2s$ with $8\ell^2\cdot5^{n+1}\le(5^{n-s+1}-4)^2$; roughly, $n_5(\ell)\approx2s-1+2\log_5(2\sqrt2\,\ell)$.
+Let $n_5(\ell)$ denote the least integer $n\ge2s$ with $8\ell^2\cdot5^{n+1}\le(5^{n-s+1}-4)^2$; roughly, $n_5(\ell)\approx2s-1+2\log_5(2\sqrt2\,\ell)$. The quotient $(5^{n-s+1}-4)^2/5^{n+1}$ increases with $n$, so the inequality holds for every $n\ge n_5(\ell)$.
 Let $\iota\in\Delta$ denote the element with $\iota\equiv2\pmod5$.
 Since $x_{-\delta}=5^N-x_\delta$, $E_{-\delta}=5^s-1-E_\delta$, and $e_{-\delta}=-e_\delta$, \cref{prop:F} reads
 \[
@@ -343,7 +355,7 @@ where $V_\Pi(y,h;e)=W_\Pi(y,h,e)+Y^{-e}W_\Pi(\Pi-y,1-h,-e)=\Pi^{-1}V_1(y/\Pi,h;e
 
 \begin{lemma}\label{lem:L5}
 Let $N\ge s\ge1$, let $\iota^2\equiv-1\pmod{5^N}$, and assume $\ell\cdot5^{(N+s)/2}/\sqrt2\le5^N/4-1$.
-Then for every $b\equiv1\pmod5$, $y_1,y_\iota\in\mathbb{Z}/\ell\mathbb{Z}$, and $h_1,h_\iota\in\{0,1\}$, there is an integer $x$ with $0<x<5^N$ such that $x\equiv b\pmod{5^s}$, $x\equiv y_1\pmod\ell$, $[x<5^N/2]=h_1$, and such that $x'=\iota x\bmod5^N\in(0,5^N)$ satisfies $x'\equiv y_\iota\pmod\ell$ and $[x'<5^N/2]=h_\iota$.
+For a statement $P$, write $[P]=1$ if $P$ holds and $[P]=0$ otherwise. Then for every integer $b\equiv1\pmod5$, all $y_1,y_\iota\in\mathbb{Z}/\ell\mathbb{Z}$, and all $h_1,h_\iota\in\{0,1\}$, there is an integer $x$ with $0<x<5^N$ such that $x\equiv b\pmod{5^s}$, $x\equiv y_1\pmod\ell$, $[x<5^N/2]=h_1$, and such that $x'=\iota x\bmod5^N\in(0,5^N)$ satisfies $x'\equiv y_\iota\pmod\ell$ and $[x'<5^N/2]=h_\iota$.
 \end{lemma}
 
 \begin{proof}
@@ -360,9 +372,9 @@ Consequently, if $\ell-1>5^s(5^s-1)$, then for every irreducible factor $P_i$ of
 
 \begin{proof}
 The first claim is the computation in the proof of \cref{lem:D}.
-Work in the field $\mathbb{F}_\ell[Y]/(P_i)$ and suppose that the map is constant with value $\kappa$.
-If $\kappa=0$, then $V_1\equiv0$, which contradicts the first claim.
-If $\kappa\ne0$, then the values of $V_1$ are among the $5^s$ roots of $X^{5^s}=\kappa$, so the nonzero differences of values take at most $5^s(5^s-1)$ values.
+Work in the field $\mathbb{F}_\ell[Y]/(P_i)$ and suppose that the map is constant with value $z$.
+If $z=0$, then $V_1\equiv0$, which contradicts the first claim.
+If $z\ne0$, then the values of $V_1$ are among the $5^s$ roots of $X^{5^s}=z$, so the nonzero differences of values take at most $5^s(5^s-1)$ values.
 By the first claim, the differences for $y\ne1/2$ take $\ell-1$ distinct nonzero values.
 \end{proof}
 
@@ -374,9 +386,11 @@ If $n\ge n_5(\ell)$, then $\ell$ does not divide $h_n/h_{n-1}$.
 \begin{proof}
 Suppose that for some $P_i$ we have $\tilde S(\tilde\alpha)\equiv0$ for all $\tilde\alpha$.
 Since $N+s=n+1$, the inequality defining $n_5(\ell)$ is the hypothesis of \cref{lem:L5}.
-Applying \cref{lem:L5} with $b=v^{-1}$, we find for every $(y_1,h_1,y_\iota,h_\iota)$ an $\tilde\alpha$ with $e_1=1$ and $e_\iota=\iota^{-1}$, and for it $Y^cV_1(y_1/\Pi,h_1;1)\equiv-Y^{c'}V_1(y_\iota/\Pi,h_\iota;\iota^{-1})$.
-Raising to the $5^s$-th power removes the powers of $Y$, and the two sides depend on independent arguments, so $V_1(\cdot\,;1)^{5^s}$ is constant modulo $P_i$.
+Applying \cref{lem:L5} with $b=v^{-1}$, we find for every $(y_1,h_1,y_\iota,h_\iota)$ an $\tilde\alpha$ with $e_1=1$ and $e_\iota=\iota^{-1}$, and for it $Y^{a}V_1(y_1/\Pi,h_1;1)\equiv-Y^{a'}V_1(y_\iota/\Pi,h_\iota;\iota^{-1})\pmod{P_i}$ for some integers $a$ and $a'$.
+Raising to the $5^s$-th power removes the powers of $Y$.
+The left side then depends only on $(y_1,h_1)$ and the right side only on $(y_\iota,h_\iota)$, and the two pairs can be chosen separately; so $V_1(\cdot\,;1)^{5^s}$ is constant modulo $P_i$.
 This contradicts \cref{lem:D5}.
+Hence for each $i$ there is $\tilde\alpha$ with $\tilde S(\tilde\alpha)\not\equiv0\pmod{P_i}$, and \eqref{eq:equivalence} and \cref{lem:R} give the claim (note that $n\ge2s$, so \cref{prop:F} applies).
 \end{proof}
 
 \begin{theorem}\label{thm:large5prime}
@@ -384,13 +398,17 @@ Let $p=5$ and $\ell-1\le5^s(5^s-1)$.
 If, for every irreducible factor $P_i$ of $\Phi_{5^s}$ modulo $\ell$, the map $(y,h)\mapsto V_1(y,h;1)^{5^s}\bmod P_i$ is not constant, then the conclusion of \cref{thm:large5} holds.
 \end{theorem}
 
+\begin{proof}
+The proof of \cref{thm:large5} uses the assumption $\ell-1>5^s(5^s-1)$ only through the second claim of \cref{lem:D5} for $e=1$, which is the hypothesis here.
+\end{proof}
+
 The hypothesis of \cref{thm:large5prime} is a finite computation (gcds of $V_1(y,h;1)^{5^s}-V_1(0,0;1)^{5^s}$ with $\Phi_{5^s}$ over all $(y,h)$), which we performed for every prime $\ell<10^8$ with $\ell-1\le5^s(5^s-1)$ (\cref{sec:computation}).
 
 \subsection{The two-point lemma and $p=7$}\label{subsec:p7}
 
 For $p=7$, $\Delta/\{\pm1\}=\{1,\omega,\omega^2\}$ has three elements and the argument of \cref{thm:large5} does not apply.
 Instead we choose two points $\tilde\alpha,\tilde\alpha'$ as in \cref{lem:D}.
-Let $n_7(\ell)$ denote the least integer $n\ge3s-1$ with $100\cdot7^{n+1-3s}\ge36481\,\ell^2$; roughly, $n_7(\ell)\approx3s-1+2\log_7(19.1\,\ell)$.
+Let $n_7(\ell)$ denote the least integer $n\ge3s-1$ with $100\cdot7^{n+1-3s}\ge36481\,\ell^2$; roughly, $n_7(\ell)\approx3s-1+2\log_7(19.1\,\ell)$. The inequality then holds for every $n\ge n_7(\ell)$; the same remark applies to $n_{11}(\ell)$ and $n_{13}(\ell)$ below.
 
 \begin{lemma}\label{lem:L7}
 Let $n\ge3s-1$, $N=n-s+1$, $a=\ell\cdot7^{(n+1+s)/2}$, and assume $7^N\ge19.1\,a$.
@@ -454,22 +472,22 @@ Let $\sigma$ be the cyclic shift $(\sigma x)_i=x_{i-1}$, and put
 \]
 
 \begin{lemma}\label{lem:K11}
-Let $c=\ell\cdot11^{(3n+3+s)/4}$ and $\kappa_0=\sqrt{24\varphi/25}=1.2463\ldots$, where $\varphi=(1+\sqrt5)/2$.
+Let $c=\ell\cdot11^{(3n+3+s)/4}$ and $\kappa_0=\sqrt{24\rho/25}=1.2463\ldots$, where $\rho=(1+\sqrt5)/2$.
 For every $t\in\mathbb{R}^5$ with coordinate sum $0$ and every $x^*\in\mathbb{Z}^5$, there is $x\in x^*+\Lambda$ with $\max_i|x_i-x^*_i-t_i|\le\kappa_0c$.
 \end{lemma}
 
 \begin{proof}
 On $\mathbb{Z}^5_0$ we have $1+\sigma+\dots+\sigma^4=0$, so $\mathcal O=\mathbb{Z}[\zeta_5]$ acts by $\zeta_5\mapsto\sigma$, and $\mathbb{Z}^5_0=\mathcal O\cdot(e_0-e_1)$ is free of rank one (it corresponds to the augmentation ideal $(1-\sigma)\mathbb{Z}[C_5]\cong\mathbb{Z}[C_5]/(N)$).
-The lattice $\Lambda$ is stable under $\sigma$ because $\omega^5\equiv1$ and $11^s\mid M$; hence $\Lambda=\beta\,\mathbb{Z}^5_0$ for some $\beta\in\mathcal O$, as $\mathcal O$ is a principal ideal domain.
+The lattice $\Lambda$ is stable under $\sigma$ because $\omega^5\equiv1$ and $11^s\mid M$; hence $\Lambda=\beta\,\mathbb{Z}^5_0$ for some $\beta\in\mathcal O$, as $\mathcal O$ is a principal ideal domain \cite[Theorem~11.1]{Wa97}.
 Since $\omega-1$ is a unit modulo $M$, we have $1+\omega+\dots+\omega^4\equiv0\pmod M$, and one computes $[\mathbb{Z}^5_0:\Lambda]=M^3\cdot11^s\cdot\ell^4=c^4=|N(\beta)|$.
 
 The space $\mathbb{R}^5_0=\mathbb{Z}^5_0\otimes\mathbb{R}$ is the orthogonal sum of the planes $W_1$ and $W_2$ on which $\sigma$ rotates by $\pm2\pi/5$ and $\pm4\pi/5$, and multiplication by $z\in\mathcal O$ is a similarity with ratio $|\sigma_k(z)|$ on $W_k$, where $\sigma_1,\sigma_2$ are the embeddings $\zeta_5\mapsto e^{2\pi i/5},e^{4\pi i/5}$.
-The unit $\phi=1+\zeta_5+\zeta_5^4$ satisfies $|\sigma_1\phi|=\varphi$ and $|\sigma_2\phi|=\varphi^{-1}$.
-Replacing $\beta$ by $\beta\phi^m$, we may assume $|\sigma_1\beta|/|\sigma_2\beta|\in[\varphi^{-1},\varphi]$; then multiplication by $\beta$ has operator norm at most $\sqrt\varphi\,c$.
+The unit $\phi=1+\zeta_5+\zeta_5^4$ satisfies $|\sigma_1\phi|=\rho$ and $|\sigma_2\phi|=\rho^{-1}$.
+Replacing $\beta$ by $\beta\phi^m$, we may assume $|\sigma_1\beta|/|\sigma_2\beta|\in[\rho^{-1},\rho]$; then multiplication by $\beta$ has operator norm at most $\sqrt\rho\,c$.
 
-The covering radius of $\mathbb{Z}^5_0$ (the root lattice $A_4$) is at most $\sqrt{6/5}$: write $t=m+r$ with $m\in\mathbb{Z}^5$ and $0\le r_i<1$, let $k=\sum r_i\in\{0,\dots,4\}$, and add $1$ to the $k$ coordinates of $m$ with the largest $r_i$; the squared error is a convex function of $r$ on a polytope whose vertices one lists explicitly, and its maximum is $k(5-k)/5\le6/5$.
-Hence every $t\in\mathbb{R}^5_0$ is within Euclidean distance $\sqrt\varphi\sqrt{6/5}\,c$ of $\Lambda$.
-Finally, for $x\in\mathbb{R}^5_0$ we have $x_i^2\le4(\|x\|^2-x_i^2)$, that is, $|x_i|\le(2/\sqrt5)\|x\|$, and $(2/\sqrt5)\sqrt\varphi\sqrt{6/5}=\kappa_0$.
+The covering radius of $\mathbb{Z}^5_0$ (the root lattice $A_4$) is at most $\sqrt{6/5}$ (see \cite[Chapter~4, Section~6.1]{CS}; a direct argument is as follows): write $t=m+r$ with $m\in\mathbb{Z}^5$ and $0\le r_i<1$, let $k=\sum r_i\in\{0,\dots,4\}$, and add $1$ to the $k$ coordinates of $m$ with the largest $r_i$; the squared error is a convex function of $r$ on a polytope whose vertices one lists explicitly, and its maximum is $k(5-k)/5\le6/5$.
+Hence every $t\in\mathbb{R}^5_0$ is within Euclidean distance $\sqrt\rho\sqrt{6/5}\,c$ of $\Lambda$.
+Finally, for $x\in\mathbb{R}^5_0$ we have $x_i^2\le4(\|x\|^2-x_i^2)$, that is, $|x_i|\le(2/\sqrt5)\|x\|$, and $(2/\sqrt5)\sqrt\rho\sqrt{6/5}=\kappa_0$.
 \end{proof}
 
 \begin{lemma}\label{lem:L11}
@@ -527,7 +545,7 @@ For every $t\in V$ and every $x^*\in\mathbb{Z}^6$, there is $x\in x^*+\Lambda$ w
 \begin{proof}
 The signed shift $\tau(x)=(x_1,x_2,x_3,x_4,x_5,-x_0)$ preserves $V$ and $\Gamma$, and $\tau^4=\tau^2-1$ on $V$, so $\mathcal O=\mathbb{Z}[\zeta_{12}]$ acts on $\Gamma$ by $\zeta_{12}\mapsto\tau$.
 If $\lambda(z)$ denotes the coefficient of $1$ of $z\in\mathcal O$ in the basis $1,\zeta_{12},\zeta_{12}^2,\zeta_{12}^3$, then $z\mapsto(\lambda(\zeta_{12}^iz))_{0\le i\le5}$ is an isomorphism $\mathcal O\to\Gamma$ commuting with the actions.
-The lattice $\Lambda$ is a submodule of index $M^3\cdot13^s\cdot\ell^4=c^4$, hence $\Lambda=\beta\Gamma$ with $|N(\beta)|=c^4$, since $\mathbb{Q}(\zeta_{12})$ has class number one.
+The lattice $\Lambda$ is a submodule of index $M^3\cdot13^s\cdot\ell^4=c^4$, hence $\Lambda=\beta\Gamma$ with $|N(\beta)|=c^4$, since $\mathbb{Q}(\zeta_{12})$ has class number one \cite[Theorem~11.1]{Wa97}.
 The action of $\tau$ on $V$ has characteristic polynomial $\Phi_{12}$, so $V$ is the orthogonal sum of two planes on which $z\in\mathcal O$ acts as a similarity with ratio $|\sigma_1(z)|$, resp.\ $|\sigma_5(z)|$.
 The unit $1+\zeta_{12}$ has $|\sigma_1|/|\sigma_5|=2+\sqrt3$, so after multiplying $\beta$ by a power of it, the operator norm of $\beta$ is at most $(2+\sqrt3)^{1/4}c$.
 The lattice $\Gamma$ splits into the even and the odd coordinates, each a copy of $\{(a,b,b-a)\}$, which becomes $\mathbb{Z}^3_0$ after changing the sign of the middle coordinate; by the argument of \cref{lem:K11} its covering radius is at most $\sqrt{2/3}$, so that of $\Gamma$ is at most $\sqrt{4/3}$.
@@ -567,70 +585,163 @@ Apply \cref{lem:L13,lem:D}, \eqref{eq:equivalence}, and \cref{lem:R}.
 \end{proof}
 
 \begin{remark}\label{rem:HH}
-Horie and Horie \cite[Lemma~3 and the proof of Theorem~1]{HH09} prove, for every odd prime $p$, that $\ell\mid h_n/h_{n-1}$ and $n\ge2s-1$ imply $p^{n+1-s}<((p-1)\,|S^*|\,\ell/2)^{\varphi(p-1)}$ with $|S^*|\le p^s$.
-Their bound is better than ours by about two layers for $p=7$ and $p=11$, and by about $1.5$ layers for $p=13$. For $p=5$ and $s=f=1$, their bound reads $5^n\ge100\ell^2$ and ours reads roughly $5^n\ge40\ell^2$; their bound needs no condition like $\ell-1>5^s(5^s-1)$.
+Horie and Horie \cite[Lemma~3 and the proof of Theorem~1]{HH09} prove, for every odd prime $p$, that $\ell\mid h_n/h_{n-1}$ and $n\ge2s-1$ imply $p^{n+1-s}<((p-1)\,|S^*|\,\ell/2)^{\varphi(p-1)}$, where $S^*$ is a finite set of integers defined there with $|S^*|\le p^s$.
+Their bound is better than ours by about two layers for $p=7$ and $p=11$, and by about $1.5$ layers for $p=13$. For $p=5$ and $s=f=1$, their bound reads $5^n\ge100\ell^2$ and ours reads roughly $5^n\ge40\ell^2$; as far as we see, their bound needs no condition like $\ell-1>5^s(5^s-1)$.
 We use our own bounds because we have not checked every hypothesis of their lemma; our computations cover all layers below our bounds, so the conclusions do not depend on this choice.
-The mechanism is the same in both proofs: an element of $\mathbb{Z}[\zeta_{p-1}]$ that is divisible by a high power of a prime above $p$ and has small coordinates must vanish.
+Both proofs rest on the geometry of the lattice given by an ideal of $\mathbb{Z}[\zeta_{p-1}]$ that is a high power of a prime ideal above $p$.
 \end{remark}
 
 \section{Middle layers for $p=5$ and $p=7$}\label{sec:middle}
 
 In this section $p\in\{5,7\}$.
-Let $n\ge2s$, $M=p^{n+1}$, $N=n+1-s$, and $u=N-s\ge1$.
-Let $w=g^{p^n}\bmod M$ with $g=2$ for $p=5$ and $g=3$ for $p=7$; it is an element of $\Delta$ of order $p-1$. Put $r=(p-1)/2$, and let $E=\{1,w,\dots,w^{r-1}\}$, a set of representatives of $\Delta/\{\pm1\}$.
-For $\eta\in E$ let $b_0(\eta)\in(0,p^s)$ satisfy $b_0(\eta)\equiv\eta^{-1}\pmod{p^s}$, and put
+Let $n\ge2s-1$, $M=p^{n+1}$, and $N=n+1-s$.
+Let $w\in\Delta$ be the element with $w\equiv2\pmod5$ if $p=5$ and with $w\equiv3\pmod7$ if $p=7$; it has order $p-1$.
+Let $\mathcal{E}=\{1,w,\dots,w^{(p-3)/2}\}$, a set of representatives of $\Delta/\{\pm1\}$.
+For $\eta\in\mathcal{E}$ let $b_0(\eta)\in(0,p^s)$ be the integer with $b_0(\eta)\equiv\eta^{-1}\pmod{p^s}$, and put
 \[
-\Psi(T)=\sum_{\eta\in E}\ \prod_{\eta'\in E\setminus\{\eta\}}\bigl(1-T^{\eta'p^s\ell}\bigr)\sum_{\substack{0<b<p^s\ell,\ \ell\nmid b\\b\equiv\eta^{-1}\ (p^s)}}b^{-1}T^{\eta b}\in\mathbb{F}_\ell[T]/(T^M-1).
+\Psi(T)=\sum_{\eta\in\mathcal{E}}\ \prod_{\eta'\in\mathcal{E}\setminus\{\eta\}}\bigl(1-T^{\eta'p^s\ell}\bigr)\sum_{\substack{0<b<p^s\ell,\ \ell\nmid b\\b\equiv\eta^{-1}\ (p^s)}}b^{-1}T^{\eta b}\in\mathbb{F}_\ell[T]/(T^M-1).
 \]
+Here $b^{-1}$ is the inverse of $b$ in $\mathbb{F}_\ell$, and the exponents are read modulo $M$.
 
 \begin{theorem}\label{thm:S}
 Assume $n\ge2s-1$.
 If $\Psi(\zeta)\ne0$ for every primitive $M$-th root of unity $\zeta\in\bar{\mathbb{F}}_\ell$, then $S(\chi)\ne0$ for every $\chi$ of order $p^n$, and hence $\ell$ does not divide $h_n/h_{n-1}$.
 \end{theorem}
 
-\begin{proof}[Sketch of proof]
-Suppose $S(\chi)=0$.
-Since $S(\chi)^{\ell^k}=S(\chi^{\ell^k})$, also $S(\chi^\tau)=0$ for every $\tau\equiv1\pmod{p^s}$.
-Let $R(T)=(\sum_{b=1}^{\ell-1}b^{-1}T^b)/(1-T^\ell)$ and $\Lambda(\chi)=\sum_{c\in(\mathbb{Z}/M)^\times}\bar\chi(c)R(\zeta^c)$.
-A computation in characteristic $0$ shows $\Lambda(\chi)\equiv-\tau(\bar\chi_0)B_{1,\psi}$ modulo a prime above $\ell$, where $\chi_0$ lifts $\chi$ and $\tau(\bar\chi_0)$ is a Gauss sum prime to $\ell$.
-By step~3 of the proof of \cref{lem:R}, $2(1-\bar\chi(2))B_{1,\psi}\equiv-S(\chi)$, and $\chi(2)\ne1$ because $2^{p-1}\not\equiv1\pmod{p^2}$.
-Hence $\Lambda(\chi^\tau)=0$ for all $\tau\equiv1\pmod{p^s}$.
-Summing over the subgroup $1+p^N\mathbb{Z}/M\mathbb{Z}$ and then over $\tau$, and using $F_v(-c)=F_v(c)$ for the resulting partial sums $F_v$, one obtains $\sum_{\eta\in E}F_v(\eta c_1)=0$ for all $c_1$.
-Choosing $c_1\equiv v\pmod{p^s}$ and multiplying by $\prod_{\eta}(1-\zeta'^{\eta p^s\ell})\ne0$ with $\zeta'=\zeta^{c_1}$ gives $\Psi(\zeta')=0$.
-The details are in \cite[\texttt{lindiv/README\_cauchy.md}, \S1]{repo}.
+The statement and its proof adapt to $p=5$ and $p=7$ the arguments that Fukuda and Komatsu \cite{FK3} use for $p=2$; see also \cite{Mo12,FKM} for $p=3$.
+
+\begin{proof}
+Fix a primitive $M$-th root of unity $\zeta\in\bar{\mathbb{F}}_\ell$.
+Suppose that $S(\chi)=0$ for some $\chi$ of order $p^n$.
+We construct a primitive $M$-th root of unity $\zeta'$ with $\Psi(\zeta')=0$.
+The last claim of the theorem then follows from \cref{lem:R}.
+
+\emph{Step 1.}
+Since $a^{-1}\in\mathbb{F}_\ell$ in the definition of $S(\chi)$, we have $S(\chi)^{\ell^k}=S(\chi^{\ell^k})$ for $k\ge0$.
+Since $p$ is odd and $p^s\,\|\,\ell^f-1$, the residues $\ell^{fk}\bmod p^n$ with $k\ge0$ are exactly the elements of $\mathcal{T}=\{j\in\mathbb{Z}/p^n\mathbb{Z}:j\equiv1\pmod{p^s}\}$.
+Hence $S(\chi^j)=0$ for all $j\in\mathcal{T}$.
+
+\emph{Step 2.}
+Let $\Omega(T)=\bigl(\sum_{b=1}^{\ell-1}b^{-1}T^b\bigr)/(1-T^\ell)$ and
+\[
+L(\chi)=\sum_{c\in(\mathbb{Z}/M\mathbb{Z})^\times}\bar\chi(c)\,\Omega(\zeta^c)\in\bar{\mathbb{F}}_\ell;
+\]
+note that $\zeta^{c\ell}\ne1$.
+We claim that $S(\chi)=0$ implies $L(\chi)=0$.
+
+Let $\zeta_0\in\mathbb{C}$ be a primitive $M$-th root of unity, let $\chi_0$ be the lift of $\chi$ to characteristic $0$ (a primitive even Dirichlet character modulo $M$), let $\omega_\ell$ and $\psi=\chi_0\omega_\ell^{-1}$ be as in the proof of \cref{lem:R}, and let $\Omega_0(T)=\bigl(\sum_{b=1}^{\ell-1}\omega_\ell^{-1}(b)T^b\bigr)/(1-T^\ell)$.
+For an $M$-th root of unity $z\ne1$ we have $1/(1-z)=-\frac1M\sum_{k=0}^{M-1}kz^k$.
+Since $\chi_0$ is primitive, $\sum_c\bar\chi_0(c)\zeta_0^{ca}=\chi_0(a)\gamma_0$ for all integers $a$, where $\gamma_0=\sum_c\bar\chi_0(c)\zeta_0^c$ is the Gauss sum.
+Writing $a=b+\ell k$ with $1\le b\le\ell-1$ and $0\le k\le M-1$, so that $1\le a<F$, $\ell\nmid a$, and $k=\lfloor a/\ell\rfloor$, we obtain
+\[
+\sum_c\bar\chi_0(c)\,\Omega_0(\zeta_0^c)=-\frac{\gamma_0}{M}\sum_{a=1}^{F-1}\Bigl\lfloor\frac a\ell\Bigr\rfloor\psi(a).
+\]
+Now $\lfloor a/\ell\rfloor=(a-(a\bmod\ell))/\ell$, and
+\[
+\sum_{a=1}^{F-1}\psi(a)(a\bmod\ell)=\sum_{b=1}^{\ell-1}\omega_\ell^{-1}(b)\,b\sum_{k\bmod M}\chi_0(b+\ell k)=0.
+\]
+Hence the right side equals $-\gamma_0\cdot\frac1{M\ell}\sum_a\psi(a)a=-\gamma_0B_{1,\psi}$.
+
+Let $\mathfrak{L}$ be a prime ideal of $\mathbb{Q}(\zeta_0,\zeta_{\ell-1})$ above $\ell$ with $\omega_\ell(b)\equiv b\pmod{\mathfrak{L}}$ for all integers $b$.
+The left side of the displayed equation is integral at $\mathfrak{L}$, because $1-\zeta_0^{c\ell}$ divides $p$.
+The Gauss sum $\gamma_0$ is a unit at $\mathfrak{L}$, because $\gamma_0\bar\gamma_0=M$.
+Reducing modulo $\mathfrak{L}$, we may assume that $\zeta_0$ reduces to $\zeta$, and we get $L(\chi)\equiv-\gamma_0B_{1,\psi}$.
+By the proof of \cref{lem:R}, $(2-\psi^{-1}(2))B_{1,\psi}\equiv-S(\chi)$, and $2-\psi^{-1}(2)\equiv2(1-\bar\chi(2))$.
+For $p=5$ and $p=7$ we have $2^{p-1}\not\equiv1\pmod{p^2}$, so $2\notin\Delta$ and $\chi(2)\ne1$; hence $2(1-\bar\chi(2))\ne0$ in $\bar{\mathbb{F}}_\ell$.
+Therefore $S(\chi)=0$ implies $B_{1,\psi}\equiv0$ and $L(\chi)=0$.
+With Step~1, $L(\chi^j)=0$ for all $j\in\mathcal{T}$.
+
+\emph{Step 3.}
+As polynomials over $\mathbb{F}_\ell$, we have $\sum_{0<b<p^s\ell,\ \ell\nmid b}b^{-1}T^b=\bigl(\sum_{b=1}^{\ell-1}b^{-1}T^b\bigr)\sum_{i<p^s}T^{\ell i}$ and $1-T^{p^s\ell}=(1-T^\ell)\sum_{i<p^s}T^{\ell i}$.
+Since $\zeta^{cp^s\ell}\ne1$,
+\[
+\Omega(\zeta^c)=\frac{1}{1-\zeta^{cp^s\ell}}\sum_{0<b<p^s\ell,\ \ell\nmid b}b^{-1}\zeta^{cb}.
+\]
+The set $\mathcal{U}=\{1+p^Nx\bmod M:x\in\mathbb{Z}/p^s\mathbb{Z}\}$ is a subgroup of $(\mathbb{Z}/M\mathbb{Z})^\times$ of order $p^s$, and $(1+p^Nx)(1+p^Ny)\equiv1+p^N(x+y)\pmod M$ because $2N\ge n+1$.
+The kernel of $\chi$ is $\Delta$, so $\theta_\chi=\bar\chi(1+p^N)$ is a primitive $p^s$-th root of unity and $\bar\chi(1+p^Nx)=\theta_\chi^x$.
+Since $\zeta^{p^N}$ is also a primitive $p^s$-th root of unity, there is a unique $\nu\in(\mathbb{Z}/p^s\mathbb{Z})^\times$ with $\theta_\chi=\zeta^{-p^N\nu}$.
+For $c=c_0(1+p^Nx)$ we have $\zeta^{cb}=\zeta^{c_0b}\zeta^{p^Nc_0bx}$ and $\zeta^{cp^s\ell}=\zeta^{c_0p^s\ell}$.
+The sum of $\zeta^{p^N(c_0b-\nu)x}$ over $x\in\mathbb{Z}/p^s\mathbb{Z}$ is $p^s$ if $c_0b\equiv\nu\pmod{p^s}$ and $0$ otherwise.
+Hence, for a set $C_0$ of representatives of $(\mathbb{Z}/M\mathbb{Z})^\times/\mathcal{U}$,
+\[
+L(\chi)=p^s\sum_{c_0\in C_0}\bar\chi(c_0)\,F_\nu(c_0),\qquad
+F_\nu(c)=\frac{1}{1-\zeta^{cp^s\ell}}\sum_{\substack{0<b<p^s\ell,\ \ell\nmid b\\cb\equiv\nu\ (p^s)}}b^{-1}\zeta^{cb}.
+\]
+If $j\in\mathcal{T}$, then $\theta_{\chi^j}=\theta_\chi$, so the same $\nu$ serves for $\chi^j$, and $L(\chi^j)=p^s\sum_{c_0\in C_0}\bar\chi(c_0)^jF_\nu(c_0)$.
+
+\emph{Step 4.}
+Let $c_1\in(\mathbb{Z}/M\mathbb{Z})^\times$.
+For a root of unity $\varepsilon\in\bar{\mathbb{F}}_\ell$ whose order divides $p^n$, the sum $\sum_{j\in\mathcal{T}}\varepsilon^j=\varepsilon\sum_{y\bmod p^{n-s}}(\varepsilon^{p^s})^y$ equals $p^{n-s}\varepsilon$ if $\varepsilon^{p^s}=1$ and $0$ otherwise.
+For $\varepsilon=\chi(c_1/c_0)$, the condition $\varepsilon^{p^s}=1$ means $(c_1/c_0)^{p^s}\in\Delta$, that is, $c_0\in c_1\Delta\,\mathcal{U}$.
+Since $\Delta\cap\mathcal{U}=\{1\}$, we may choose $C_0$ so that it contains $\delta c_1$ for every $\delta\in\Delta$.
+Then
+\[
+0=\sum_{j\in\mathcal{T}}\chi(c_1)^jL(\chi^j)=p^n\sum_{\delta\in\Delta}F_\nu(\delta c_1).
+\]
+Moreover $F_\nu(-c)=F_\nu(c)$: under the substitution $b\mapsto p^s\ell-b$ the factor $b^{-1}$ changes sign and $\zeta^{-cb}$ becomes $\zeta^{-cp^s\ell}\zeta^{c(p^s\ell-b)}$, and $-z^{-1}/(1-z^{-1})=1/(1-z)$.
+Since $2p^n\ne0$ in $\mathbb{F}_\ell$, we get $\sum_{\eta\in\mathcal{E}}F_\nu(\eta c_1)=0$ for every $c_1\in(\mathbb{Z}/M\mathbb{Z})^\times$.
+
+\emph{Step 5.}
+Choose $c_1\in(\mathbb{Z}/M\mathbb{Z})^\times$ with $c_1\equiv\nu\pmod{p^s}$, and put $\zeta'=\zeta^{c_1}$.
+In $F_\nu(\eta c_1)$ the condition $\eta c_1b\equiv\nu$ becomes $b\equiv\eta^{-1}\pmod{p^s}$, and $\zeta^{\eta c_1b}=\zeta'^{\eta b}$.
+Multiplying the equation $\sum_{\eta\in\mathcal{E}}F_\nu(\eta c_1)=0$ by $\prod_{\eta\in\mathcal{E}}(1-\zeta'^{\eta p^s\ell})\ne0$, we get $\Psi(\zeta')=0$.
 \end{proof}
 
+From now on assume $n\ge2s$, and put $u=N-s\ge1$.
 Write $T_1=T^{p^s}$.
-For $\eta\in E$ put $\kappa(\eta)=(\eta b_0(\eta)-1)/p^s\bmod p^N$.
-Expanding the product gives $\Psi(T)=T\cdot Q(T_1)$ with
+For $\eta\in\mathcal{E}$ put $\kappa(\eta)=(\eta b_0(\eta)-1)/p^s\bmod p^N$.
+Writing $b=b_0(\eta)+p^si$ with $0\le i<\ell$ and expanding the product, we get $\Psi(T)=T\cdot Q(T_1)$ with
 \[
 Q(T_1)=\sum_{(\eta,A)}(-1)^{|A|}\sum_{\substack{0\le i<\ell\\\ell\nmid b_0(\eta)+p^si}}\frac{T_1^{\,o(\eta,A)+\eta i}}{b_0(\eta)+p^si},\qquad o(\eta,A)=\kappa(\eta)+\ell\sum_{\eta'\in A}\eta',
 \]
-where $A$ runs over the subsets of $E\setminus\{\eta\}$; the pairs $(\eta,A)$ are the \emph{types}.
-For a term with exponent $e=o(\eta,A)+\eta i\bmod p^N$, its \emph{row} is $e\bmod p^u$ and its \emph{power} is $\lfloor e/p^u\rfloor\bmod p^s$.
+where $\eta$ runs over $\mathcal{E}$ and $A$ runs over the subsets of $\mathcal{E}\setminus\{\eta\}$.
+We use the following terms.
+A pair $(\eta,A)$ is a \emph{type}.
+A triple $(\eta,A,i)$ with $0\le i<\ell$ is an \emph{entry} of type $(\eta,A)$ with \emph{index} $i$; here every $i$ is counted, including those with $\ell\mid b_0(\eta)+p^si$, which do not occur in $Q$.
+Let $e\in[0,p^N)$ be the residue of $o(\eta,A)+\eta i$ modulo $p^N$.
+The \emph{row} of the entry is $e\bmod p^u$, and its \emph{level} is $\lfloor e/p^u\rfloor$.
 
 \begin{proposition}\label{prop:C}
-Let $d,\rho_0,K$ be integers, and for $\eta\in E$ let $d_\eta$ be the representative of $\eta^{-1}d\bmod p^N$ of least absolute value.
+Let $d,\rho_0,K$ be integers, and for $\eta\in\mathcal{E}$ let $d_\eta$ be the representative of $\eta^{-1}d\bmod p^N$ of least absolute value.
 Assume:
 \begin{enumerate}
 \item $0\le\rho_0+td<p^u$ for $0\le t<K$, and $1\le K\le\ell$ (the programs also require $\ell\nmid d$, which the proof does not use);
-\item for every type $(\eta,A)$ and $0\le t<K$, the set of pairs (index, power) of the terms in row $\rho_0+td$ is obtained from that of row $\rho_0$ by adding $td_\eta$ to the index; and $\ell\nmid d_\eta$ for every type with a term in row $\rho_0$;
-\item the number $c$ of terms in row $\rho_0$ (the \emph{columns}) satisfies $c\ge1$ and $K\ge2c$;
-\item with $y=-(b_0(\eta)+p^si)(p^sd_\eta)^{-1}\in\mathbb{F}_\ell$ attached to each column $(\eta,A,i)$, some column has a value $y$ different from those of all other columns.
+\item for every type $(\eta,A)$ and every $t$ with $0\le t<K$, the set of pairs (index, level) of the entries of this type in row $\rho_0+td$ is obtained from the set for row $\rho_0$ by adding $td_\eta$ to the index; and $\ell\nmid d_\eta$ for every type with an entry in row $\rho_0$;
+\item the number $c$ of entries in row $\rho_0$ satisfies $c\ge1$ and $K\ge2c$;
+\item with $y_\gamma=-(b_0(\eta)+p^si)(p^sd_\eta)^{-1}\in\mathbb{F}_\ell$ attached to each entry $\gamma=(\eta,A,i)$ in row $\rho_0$, some entry $\gamma$ in row $\rho_0$ has a value $y_\gamma$ different from those of all other entries in row $\rho_0$.
 \end{enumerate}
-Then $\Psi(\zeta)\ne0$ for every primitive $M$-th root of unity $\zeta$.
+Then $Q(t_1)\ne0$ for every primitive $p^N$-th root of unity $t_1\in\bar{\mathbb{F}}_\ell$, and hence $\Psi(\zeta)\ne0$ for every primitive $M$-th root of unity $\zeta\in\bar{\mathbb{F}}_\ell$.
 \end{proposition}
 
 \begin{proof}
-Suppose $Q(t_1)=0$ for a primitive $p^N$-th root of unity $t_1$, and put $\theta'=t_1^{p^u}$.
-Since $[\mathbb{F}_\ell(t_1):\mathbb{F}_\ell(\theta')]=p^u$, the powers $1,t_1,\dots,t_1^{p^u-1}$ are linearly independent over $\mathbb{F}_\ell(\theta')$, so the contribution of each row vanishes.
-In row $\rho_0+td$ the terms are indexed by the columns $\gamma$, with denominators $p^sd_\eta(t-y_\gamma)$.
-Hence $G(X)=\sum_\gamma r_\gamma/(X-y_\gamma)$, with $r_\gamma\ne0$, vanishes at every $t\in\{0,\dots,K-1\}$ with $t\not\equiv y_\gamma$ for all $\gamma$; there are at least $K-c\ge c$ such $t$.
-By (4), $G\ne0$, and $G$ has at most $c-1$ zeros, a contradiction.
+Suppose $Q(t_1)=0$ for a primitive $p^N$-th root of unity $t_1$, and put $\theta'=t_1^{p^u}$, a primitive $p^s$-th root of unity.
+The degree of $\mathbb{F}_\ell(t_1)$ over $\mathbb{F}_\ell$ is the order $fp^{N-s}$ of $\ell$ modulo $p^N$, and the degree of $\mathbb{F}_\ell(\theta')$ is $f$.
+Hence $[\mathbb{F}_\ell(t_1):\mathbb{F}_\ell(\theta')]=p^u$, and $1,t_1,\dots,t_1^{p^u-1}$ are linearly independent over $\mathbb{F}_\ell(\theta')$.
+If $q_e\in\mathbb{F}_\ell$ denotes the coefficient of $T_1^e$ in $Q$, then $Q(t_1)=\sum_{\rho<p^u}t_1^\rho\sum_{m<p^s}q_{\rho+p^um}\theta'^{\,m}$.
+It follows that, for every row $\rho$,
+\[
+\sum\frac{(-1)^{|A|}\,\theta'^{\,m}}{b_0(\eta)+p^si}=0,
+\]
+where the sum runs over the entries $(\eta,A,i)$ in row $\rho$ with $\ell\nmid b_0(\eta)+p^si$, and $m$ denotes the level of the entry.
+
+We apply this to the row $\rho_0+td$ with $0\le t<K$.
+By (2), the entries in this row correspond to the entries $\gamma=(\eta,A,i_\gamma)$ in row $\rho_0$: the entry corresponding to $\gamma$ has index $i_\gamma+td_\eta$ and the same level $m_\gamma$.
+Its denominator is $b_0(\eta)+p^si_\gamma+p^sd_\eta t=p^sd_\eta(t-y_\gamma)$, which is divisible by $\ell$ if and only if $t\equiv y_\gamma\pmod\ell$.
+Put $\beta_\gamma=(-1)^{|A|}\theta'^{\,m_\gamma}/(p^sd_\eta)\ne0$ and
+\[
+G(X)=\sum_\gamma\frac{\beta_\gamma}{X-y_\gamma}\in\mathbb{F}_\ell(\theta')(X).
+\]
+Then $G(t)=0$ for every $t\in\{0,\dots,K-1\}$ whose residue modulo $\ell$ differs from all $y_\gamma$.
+Since $K\le\ell$, the integers $0,\dots,K-1$ are distinct modulo $\ell$, and there are at most $c$ distinct values $y_\gamma$; so there are at least $K-c\ge c$ such $t$.
+Collect the terms of $G$ with equal $y_\gamma$: $G=\sum_yB_y/(X-y)$ with $B_y=\sum_{\gamma:\,y_\gamma=y}\beta_\gamma$.
+By (4), $B_y=\beta_\gamma\ne0$ for some $y$, so $G\ne0$.
+If $c'\le c$ denotes the number of $y$ with $B_y\ne0$, then $G$ is the quotient of a nonzero polynomial of degree at most $c'-1$ by a polynomial of degree $c'$, and has at most $c'-1$ zeros.
+This contradicts the existence of $c$ zeros.
 \end{proof}
 
 A triple $(d,\rho_0,K)$ satisfying (1)--(4) is called a \emph{configuration} for $(\ell,n)$.
-For each prime $\ell$ we let $n_c(\ell)$ be the least integer such that configurations were found for all $n$ with $n_c(\ell)\le n<n_p(\ell)$.
+By \cref{prop:C,thm:S}, if a configuration for $(\ell,n)$ exists, then $\ell\nmid h_n/h_{n-1}$.
+For each prime $\ell$, let $n_c(\ell)$ be the least integer with $2s\le n_c(\ell)\le n_p(\ell)$ such that configurations were found for all $n$ with $n_c(\ell)\le n<n_p(\ell)$.
 Configurations are found by a heuristic search and then checked from the definitions by a separate program (\cref{sec:computation}); typically $n_c(\ell)\approx2s+7$, which reduces the number of layers that need unit certificates to about $40\,\%$.
 
 \section{The computations}\label{sec:computation}
@@ -648,7 +759,11 @@ Then $\ell\nmid h_n/h_{n-1}$ for all $n\ge1$, and since $h_0=1$, $\ell\nmid h_n$
 The certificates are produced by Python programs using python-flint (FLINT) and gmpy2.
 For each $\ell$, one prime $R\equiv1\pmod{2\ell p^{T}}$ (with $T=n_p(\ell)$ or $T=n_c(\ell)$) is used for all layers; for the few layers where the test fails, another such prime is recorded.
 The element $\zeta$ is fixed by a deterministic rule, so that a certificate is a line ``$\ell$, $s$, $f$, $T$, $R$, and exceptions $n{:}R'$''.
-The certificates are checked by programs that do not import the generating programs: one checks the structure (that every prime in the range appears exactly once, the values of $s$, $f$, $T$, the congruences and the Pocklington proofs of primality of $R$, and the configurations from the definitions), and another, written independently, recomputes the gcd condition of \cref{lem:U} for every layer.
+The certificates are checked in two ways.
+First, a structural check: every prime in the range appears exactly once; the values of $s$, $f$, and $T$ agree with the definitions; each $R$ satisfies the congruence and passes the Pocklington test; and, for $p\in\{5,7\}$ and $\ell\ge10^6$, each configuration satisfies the conditions of \cref{prop:C}, checked from the definitions.
+For $p\in\{5,7\}$ and $\ell\ge10^6$ the structural checker does not import the generating programs.
+For the other ranges it shares with the generating program the routines that compute $s$, $f$, and $n_p(\ell)$ and the Pocklington test; there the auditors repeated the structural check with their own implementations, for all lines with $\ell<10^6$ and for some intervals of the larger ranges (\cref{sec:verification}).
+Second, a verifier that was written by one of the auditors and does not import the generating programs recomputes the gcd condition of \cref{lem:U} for the layers indicated in \cref{tab:counts}.
 
 \subsection{Results}
 \Cref{tab:counts} lists the ranges and sizes.
@@ -656,7 +771,7 @@ For $\ell<10^6$ all certificates are in the repository; for the larger ranges, w
 
 \begin{table}[ht]
 \centering
-\caption{Computations for \cref{thm:A}. ``Layers'' is the number of pairs $(\ell,n)$ with a unit certificate; ``rechecked'' refers to the recomputation of the condition of \cref{lem:U} by a second implementation.}\label{tab:counts}
+\caption{Computations for \cref{thm:A}. ``Layers'' is the number of pairs $(\ell,n)$ with a unit certificate; ``rechecked'' refers to the recomputation of the condition of \cref{lem:U} by a second implementation. ($^*$) Except $18$ layers of the prime $\ell=3376853$; for these layers the conclusion $\ell\nmid h_n/h_{n-1}$ was confirmed by configurations found by the auditor.}\label{tab:counts}
 \begin{tabular}{llrrl}
 \toprule
 $p$ & range of $\ell$ & primes & layers & rechecked\\
@@ -665,7 +780,7 @@ $5$ & $<10^6$ & $78{,}496$ & $1{,}423{,}020$ & all\\
 $5$ & $[10^6,10^7)$ & $586{,}081$ & $5{,}214{,}045$ & all\\
 $5$ & $[10^7,10^8)$ & $5{,}096{,}876$ & $50{,}299{,}544$ & all\\
 $7$ & $<10^6$ & $78{,}496$ & $1{,}422{,}038$ & sample\\
-$7$ & $[10^6,10^7)$ & $586{,}081$ & $4{,}794{,}670$ & all\\
+$7$ & $[10^6,10^7)$ & $586{,}081$ & $4{,}794{,}670$ & all$^*$\\
 $7$ & $[10^7,10^8)$ & $5{,}096{,}876$ & $45{,}402{,}640$ & all\\
 $11$ & $<10^6$ & $78{,}496$ & $2{,}345{,}114$ & $90\,\%$\\
 $11$ & $[10^6,10^7)$ & $586{,}081$ & $20{,}089{,}113$ & all\\
@@ -681,13 +796,13 @@ The hypothesis of \cref{thm:large5prime} was checked for the $417$, $926$, and $
 \subsection{The congruence classes}\label{subsec:classes}
 For \cref{thm:B} we also need the following computations beyond the range of \cref{thm:A}.
 \begin{itemize}
-\item $p=5$, $(s,f)=(2,2)$, that is, $\ell\equiv24\pmod{25}$ and $\ell\not\equiv124\pmod{125}$: unit certificates for all $n<n_5(\ell)$ and all such primes $\ell<2.2\cdot10^8$ ($481{,}719$ primes and $12{,}706{,}751$ layers). These primes satisfy $\ell-1>5^2(5^2-1)$, so \cref{thm:large5} applies.
+\item $p=5$, $(s,f)=(2,2)$, that is, $\ell\equiv24\pmod{25}$ and $\ell\not\equiv124\pmod{125}$: unit certificates for all $n<n_5(\ell)$ and all such primes $\ell$ with $10^6<\ell<2.2\cdot10^8$ ($481{,}719$ primes and $12{,}706{,}751$ layers); the primes of this class below $10^6$ are covered by \cref{thm:A}. These primes satisfy $\ell-1>5^2(5^2-1)$, so \cref{thm:large5} applies. The verifier of \cref{sec:computation} recomputed the condition of \cref{lem:U} for all these layers.
 \item $p=7$, $(s,f)=(2,6)$: these primes lie below $10^8$ as needed, so \cref{thm:A} suffices; the class was also computed separately before \cref{thm:A} was extended ($232{,}011$ primes).
 \end{itemize}
 
 \section{Congruence classes}\label{sec:classes}
 
-Let $p\ge7$ be a prime with $7\le p\le19$, let $c=(p-1)p^{s-1}$, and put
+Let $p$ be a prime number with $7\le p\le19$, let $c=(p-1)p^{s-1}$, and put
 \[
 K_p=\frac{\sqrt\pi\,(p-1)\sqrt{p+1}}{2\sqrt6\,p^{(p-2)/(2(p-1))}\log\bigl((p^{(p+1)/p^2}+\sqrt{p^{2(p+1)/p^2}+4})/2\bigr)},\qquad
 G(p,s,f)=\Bigl(K_p^{\,c}\,\Bigl(\frac{c+2}2\Bigr)!\Bigr)^{1/f}.
@@ -695,6 +810,7 @@ G(p,s,f)=\Bigl(K_p^{\,c}\,\Bigl(\frac{c+2}2\Bigr)!\Bigr)^{1/f}.
 For $p=5$, Morisawa and Okazaki use the constant $2\sqrt\pi/(5^{3/8}\log((5^{31/125}+\sqrt{5^{62/125}+4})/2))$ in place of $K_5$.
 
 \begin{theorem}[{Morisawa and Okazaki \cite[Theorem~A]{MO}}]\label{thm:MO}
+Let $p=5$ or $7\le p\le19$, and let $\ell\ne p$ be an odd prime number.
 If $\ell>G(p,s,f)$, then $\ell$ does not divide $h(k_{p^n})$ for any $n\ge0$.
 \end{theorem}
 
@@ -740,49 +856,71 @@ See also \cite{IN10}, where the $2$-part of the class group of the cyclotomic $\
 \begin{enumerate}
 \item \emph{Large layers.}
 Bounds of the type of \cref{thm:large5,thm:large7,thm:large11,thm:large13} follow from Lemma~3 of \cite{HH09} for every odd $p$ (\cref{rem:HH}).
-Our proofs are different in form but rest on the same mechanism, and we do not regard these theorems as new.
+Our proofs are different in form but rest on the same kind of lattice argument, and we do not regard these theorems as new.
 \item \emph{Small $\ell$.}
 Known before were $\ell=2$ \cite{IN} and $3\le\ell\le13$ for $p\le101$ \cite{HH12}.
 Morisawa and Okazaki \cite[Remark~1.7]{MO} state that they do not treat small primes.
 For $p=2$ and $p=3$, Fukuda, Komatsu, and Morisawa treat all $\ell<10^9$ \cite{FK3,FKM}.
-We did not find statements like \cref{thm:A} for $p\ge5$ and $\ell>13$ (MathSciNet, the papers citing \cite{HH09,HH12,MO,FKM}, and a web search, November 2026).
+We did not find statements like \cref{thm:A} for $p\ge5$ and $\ell>13$. We looked at the titles of the papers that, according to MathSciNet, cite one of \cite{FK3,FKM,HH09,MO13,MO}, and we made web searches (November and December 2026).
 \item \emph{Congruence classes.}
-For $s=1$ and $f=p-1$ (that is, $\ell$ a primitive root modulo $p^2$) the conclusion of \cref{thm:B} is due to Horie and Horie for $3\le p\le23$ (see \cite[Theorem~1.2(3)]{MO}); for $p=5$ and $p=7$ also the class $f=(p-1)/2$ is known \cite{Ho05,HH09}.
+For $s=1$ and $f=p-1$ (that is, $\ell$ a primitive root modulo $p^2$) the conclusion of \cref{thm:B} is due to Horie \cite{Ho05} for $p=5$ and $p=7$, and to Horie and Horie for $3\le p\le23$ (see \cite[Theorem~1.2(3)]{MO}); for $p=5$ and $p=7$ also the class with $s=1$ and $f=(p-1)/2$ is known \cite[Theorems~2 and~3]{HH09}.
 For $p=5$ the classes $(s,f)=(1,1)$, $(2,4)$, $(2,2)$ and for $p=7$ the classes $(1,1)$, $(1,2)$, $(2,6)$ were not found in the literature.
-For $p=11$ and $p=13$, we did not find the classes with $f\ne p-1$ in \cite{HH09,HH12,MO} or by a web search (December 2026), but we have not searched MathSciNet for them.
+For $p=11$ and $p=13$, we do not know whether the classes with $f\ne p-1$ are known. They are not mentioned in \cite[Theorem~1.2]{MO}, and one web search (December 2026) gave only results on primitive roots modulo $p^2$; we have not read \cite{Ho07}, where such results could appear.
 \end{enumerate}
 
 \section{Verification}\label{sec:verification}
 
 The arguments and the programs were written with Claude (Anthropic).
-They were checked as follows; ``independent audit'' means a reading of the text and the programs, and a reimplementation of the computations, by a separate Claude instance that had not written them.
+They were checked by separate Claude instances that had not written them; we call such a check an \emph{audit}.
+An audit consists of a reading of the text and the programs and, to the extent stated below, of a recomputation with programs written by the auditor.
 The reports are in the directory \texttt{docs/} of \cite{repo}.
 \begin{itemize}
-\item \cref{sec:units,sec:reflection} and \cref{subsec:p5}: independent audits for $p=5$ and $p=7$, including a recomputation of all unit certificates for $p=5$, $\ell<10^6$.
-\item \cref{sec:middle}: independent audit, including the identities in the proof of \cref{thm:S} and the conditions of \cref{prop:C} for thousands of configurations.
-\item \cref{subsec:p11,subsec:p13}: independent audits; the auditors also checked the conclusions of \cref{thm:large11,thm:large13} directly from the definitions for several $\ell$ at $n=n_p(\ell)$ and $n_p(\ell)+1$.
-\item The computations: every line was checked structurally, and the condition of \cref{lem:U} was recomputed by an independent implementation for the fractions given in \cref{tab:counts}.
-The ranges $[10^6,10^8)$ for $p=5,7$ and $[10^6,10^7)$ for $p=11,13$ were audited separately, except $p=5$, $[10^7,10^8)$, whose programs and procedure were audited on the range $[10^6,10^7)$.
+\item \emph{The working notes.}
+The proofs in \cref{sec:units,sec:reflection,sec:large,sec:middle} were first written as working notes (in Japanese, in \cite{repo}) and audited there: \cref{sec:units,sec:reflection} and \cref{subsec:p5,subsec:p7} in the audits for $p=5$ and $p=7$, \cref{subsec:p11,subsec:p13} in the audits for $p=11$ and $p=13$, and \cref{sec:middle} in a separate audit.
+The auditors checked \cref{prop:F}, \cref{lem:D}, and the conclusions of \cref{thm:large7,thm:large11,thm:large13} numerically from the definitions for several $\ell$ at $n=n_p(\ell)$ and $n_p(\ell)+1$, and the conditions of \cref{prop:C} for thousands of configurations.
+\item \emph{This note.}
+The text of this note was audited separately: all proofs were read line by line, the constants were derived again, and \cref{prop:F}, \cref{lem:D}, \cref{lem:L7,lem:L11,lem:L13}, \cref{thm:S}, the values in \cref{tab:heuristic,tab:G}, the equivalences and densities in \cref{thm:B}, and the counts in \cref{tab:counts} that follow from the definitions were recomputed.
+The points raised in this audit are corrected in the present version; the proofs of \cref{thm:S,prop:C} in their present form were written after it.
+\item \emph{The computations for $\ell<10^6$.}
+The auditors checked the structure of all lines with their own implementations and recomputed the condition of \cref{lem:U} for the layers indicated in \cref{tab:counts}.
+\item \emph{$p=5$ and $p=7$, $10^6\le\ell<10^7$.}
+The auditors checked all lines and all configurations and recomputed the condition of \cref{lem:U} with their own implementations (with the exception noted in \cref{tab:counts}).
+The first audit for $p=5$ found that the hypothesis of \cref{thm:large5} had not been taken into account; the check of \cref{thm:large5prime} was added then.
+\item \emph{$p=7$, $10^7\le\ell<10^8$, and $p=11,13$, $10^6\le\ell<10^7$.}
+These ranges were computed on GitHub Actions in $45$ intervals each.
+The auditors recomputed all lines of $3$ intervals ($p=7$) and of $2$ intervals (each of $p=11,13$) with their own implementations, after regenerating these intervals and comparing the SHA-256 values.
+For the other intervals the statements rest on the recorded runs of the structural checker and of the verifier of \cref{sec:computation}; for $p=11,13$ the auditor read all logs of these runs.
+\item \emph{$p=5$, $10^7\le\ell<10^8$.}
+This range was computed on GitHub Actions in $45$ intervals.
+An auditor read all logs of the runs, regenerated $3$ intervals ($343{,}946$ lines, $6.7\,\%$ of the range) and compared the SHA-256 values, and then checked all lines, all configurations, and all layers of these intervals and the hypothesis of \cref{thm:large5prime} for the primes concerned, with a new implementation.
+For the other $42$ intervals the statements rest on the recorded runs of the structural checker, of the two implementations for \cref{thm:large5prime}, and of the verifier.
+\item \emph{The class $(s,f)=(2,2)$ for $p=5$.}
+The structure of all $481{,}719$ lines was checked by two auditors with their own implementations.
+The condition of \cref{lem:U} was recomputed for all $12{,}706{,}751$ layers with the verifier of \cref{sec:computation}; this run was made by the authoring instance after the audit of this note and has not been audited itself.
 \end{itemize}
 No human has yet checked the proofs or the computations.
 
 \begin{thebibliography}{99}
 \bibitem{BPR04} J. Buhler, C. Pomerance, and L. Robertson, Heuristics for class numbers of prime-power real cyclotomic fields, in: High Primes and Misdemeanours, Fields Inst. Commun. \textbf{41}, Amer. Math. Soc., Providence, RI, 2004, 149--157.
 \bibitem{CL84} H. Cohen and H. W. Lenstra, Jr., Heuristics on class groups of number fields, in: Number Theory, Noordwijkerhout 1983, Lecture Notes in Math. \textbf{1068}, Springer, Berlin, 1984, 33--62.
+\bibitem{CS} J. H. Conway and N. J. A. Sloane, Sphere Packings, Lattices and Groups, 3rd ed., Grundlehren Math. Wiss. \textbf{290}, Springer, New York, 1999.
 \bibitem{FK3} T. Fukuda and K. Komatsu, Weber's class number problem in the cyclotomic $\mathbb{Z}_2$-extension of $\mathbb{Q}$, III, Int. J. Number Theory \textbf{7} (2011), 1627--1635.
 \bibitem{FKM} T. Fukuda, K. Komatsu, and T. Morisawa, Weber's class number one problem, in: Iwasawa Theory 2012, Contrib. Math. Comput. Sci. \textbf{7}, Springer, 2014, 221--226.
 \bibitem{Ho05} K. Horie, Primary components of the ideal class group of the $\mathbb{Z}_p$-extension over $\mathbb{Q}$ for typical inert primes, Proc. Japan Acad. Ser. A Math. Sci. \textbf{81} (2005), 40--43.
+\bibitem{Ho07} K. Horie, Certain primary components of the ideal class group of the $\mathbb{Z}_p$-extension over the rationals, Tohoku Math. J. (2) \textbf{59} (2007), 259--291.
 \bibitem{HH09} K. Horie and M. Horie, The ideal class group of the $\mathbb{Z}_p$-extension over the rationals, Tohoku Math. J. (2) \textbf{61} (2009), 551--570.
 \bibitem{HH12} K. Horie and M. Horie, The $l$-class group of the $\mathbb{Z}_p$-extension over the rational field, J. Math. Soc. Japan \textbf{64} (2012), 1071--1089.
 \bibitem{IN10} H. Ichimura and S. Nakajima, On the 2-part of the ideal class group of the cyclotomic $\mathbb{Z}_p$-extension over the rationals, Abh. Math. Semin. Univ. Hambg. \textbf{80} (2010), 175--182.
 \bibitem{IN} H. Ichimura and S. Nakajima, On the 2-part of the class numbers of cyclotomic fields of prime power conductors, J. Math. Soc. Japan \textbf{64} (2012), 317--342.
 \bibitem{Iw56} K. Iwasawa, A note on class numbers of algebraic number fields, Abh. Math. Sem. Univ. Hamburg \textbf{20} (1956), 257--258.
 \bibitem{Mi15b} J.~C.~Miller, Class numbers in cyclotomic $\mathbb{Z}_p$-extensions, J. Number Theory \textbf{150} (2015), 47--73.
-\bibitem{k49} (Companion note) On the class numbers of some layers of cyclotomic $\mathbb{Z}_p$-extensions of $\mathbb{Q}$, draft, \cite{repo}, \texttt{paper/k49\_k81.tex}.
+\bibitem{k49} J. Ueki, On the class numbers of some layers of cyclotomic $\mathbb{Z}_p$-extensions of $\mathbb{Q}$, draft, 2026; file \texttt{paper/k49\_k81.tex} in \cite{repo}.
+\bibitem{MO13} T. Morisawa and R. Okazaki, Mahler measure and Weber's class number problem in the cyclotomic $\mathbb{Z}_p$-extension of $\mathbb{Q}$ for odd prime number $p$, Tohoku Math. J. (2) \textbf{65} (2013), 253--272.
 \bibitem{MO} T. Morisawa and R. Okazaki, Height and Weber's class number problem, J. Th\'eor. Nombres Bordeaux \textbf{28} (2016), 811--828.
 \bibitem{Mo12} T. Morisawa, Mahler measure of the Horie unit and Weber's class number problem in the cyclotomic $\mathbb{Z}_3$-extension of $\mathbb{Q}$, Acta Arith. \textbf{153} (2012), 35--49.
-\bibitem{repo} Weber\_class\_number, GitHub repository \texttt{uekijun46/Weber\_class\_number}, directory \texttt{lindiv/}.
+\bibitem{repo} Weber\_class\_number, GitHub repository \texttt{uekijun46/Weber\_class\_number}, branch \texttt{lindiv-p11}, directories \texttt{lindiv/}, \texttt{docs/}, and \texttt{paper/}.
 \bibitem{Wa78} L. C. Washington, The non-$p$-part of the class number in a cyclotomic $\mathbb{Z}_p$-extension, Invent. Math. \textbf{49} (1978), 87--97.
+\bibitem{Wa97} L. C. Washington, Introduction to Cyclotomic Fields, 2nd ed., Grad. Texts in Math. \textbf{83}, Springer, New York, 1997.
 \end{thebibliography}
 
 \end{document}

@@ -1,0 +1,2 @@
+RESULT struct c5_10000000_12000000.txt [10000000,12000000) part 0/1: lines 123481, primes of the interval 123481, per-line checks on 123481 lines, configurations checked 1617347, primes that need Theorem 1' (among the checked lines) 40; whole file: layers below n0 2778604, layers below nc 1161257, exceptional entries 3, max nc 28, max bits of R 96; problems 0; time 227 s
+exit 0

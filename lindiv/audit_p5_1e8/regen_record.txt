@@ -1,0 +1,23 @@
+Regeneration of three intervals (auditor, 2026-12-09), outside the repository: /home/claude/tmp5/regen/
+code: git archive of origin/lindiv-p11 (f66eb45), directory lindiv; command (one process per interval):
+  python3 cert_gen.py 5 A B --search 1 > c5_A_B.txt
+python 3.13.18, python-flint 0.9.0, gmpy2 2.3.2, sympy 1.14.0, numpy 2.5.3; LINDIV_PROCS not set (1)
+
+[10000000,12000000): exit status 0, lines 123481, bytes 26762791, seconds 1127
+   sha256 regenerated: ba83d062ff441c617a793f0e69165093073a3e2c8e07849ba97079a91c47dc31
+   sha256 out5d      : ba83d062ff441c617a793f0e69165093073a3e2c8e07849ba97079a91c47dc31
+   equal: yes
+[56000000,58000000): exit status 0, lines 112006, bytes 28069758, seconds 2907
+   sha256 regenerated: 2cf26bf3242b5b582de4a07f8880e207a9113c1f18e58f0577bd0a56e2b71b94
+   sha256 out5d      : 2cf26bf3242b5b582de4a07f8880e207a9113c1f18e58f0577bd0a56e2b71b94
+   equal: yes
+[98000000,100000000): exit status 0, lines 108459, bytes 28544196, seconds 2037
+   sha256 regenerated: f530012cc5b4c3d1474ec43404e304ca09d165b0acdd06cf5cffd4fad16a3866
+   sha256 out5d      : f530012cc5b4c3d1474ec43404e304ca09d165b0acdd06cf5cffd4fad16a3866
+   equal: yes
+
+Code of the generating commit 72506db (python3 cert_gen.py 5 A B, no --search option at that commit):
+  [10000000,10020000): 1242 lines, identical to the first lines of c5_10000000_12000000.txt: yes
+  [99980000,100000000): 1077 lines, identical to the last lines of c5_98000000_100000000.txt: yes
+
+stderr of the three runs: 0 bytes

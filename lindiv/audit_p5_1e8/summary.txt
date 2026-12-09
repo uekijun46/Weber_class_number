@@ -1,0 +1,17 @@
+interval [10000000,12000000):
+   struct: lines 123481, configurations 1617347, Theorem 1' 40, layers below n0 2778604, below nc 1161257, exceptional 3, max nc 28, bits 96; problems 0; equal to the counts of cert_check.py in the log: True
+   Theorem 1': 40 primes, tested 40, ok 40: all confirmed
+   units per s (lines, layers computed, layers skipped): {1: [98744, 875227, 0], 2: [19761, 217371, 0], 3: [3939, 51592, 0], 4: [826, 13164, 0], 5: [171, 3078, 0], 6: [33, 660, 0], 7: [5, 113, 0], 8: [1, 25, 0], 9: [1, 27, 0]}
+   units: lines 123481 of 123481, layers computed 1161257, skipped 0, sum 1161257 of 1161257, failed or problems 0; layers of s <= 2 also decided by the literal form 109212: complete
+interval [56000000,58000000):
+   struct: lines 112006, configurations 1635215, Theorem 1' 33, layers below n0 2743938, below nc 1108723, exceptional 0, max nc 27, bits 94; problems 0; equal to the counts of cert_check.py in the log: True
+   Theorem 1': 33 primes, tested 33, ok 33: all confirmed
+   units per s (lines, layers computed, layers skipped): {1: [89639, 830418, 0], 2: [17944, 213928, 0], 3: [3533, 49462, 0], 4: [713, 11501, 0], 5: [144, 2706, 0], 6: [27, 567, 0], 7: [5, 115, 0], 8: [1, 26, 0]}
+   units: lines 112006 of 112006, layers computed 1108723, skipped 0, sum 1108723 of 1108723, failed or problems 0; layers of s <= 2 also decided by the literal form 104456: complete
+interval [98000000,100000000):
+   struct: lines 108459, configurations 1645203, Theorem 1' 29, layers below n0 2765813, below nc 1120610, exceptional 0, max nc 27, bits 96; problems 0; equal to the counts of cert_check.py in the log: True
+   Theorem 1': 29 primes, tested 29, ok 29: all confirmed
+   units per s (lines, layers computed, layers skipped): {1: [86768, 848715, 0], 2: [17333, 207996, 0], 3: [3461, 48499, 0], 4: [709, 11756, 0], 5: [159, 3021, 0], 6: [24, 504, 0], 7: [4, 93, 0], 8: [1, 26, 0]}
+   units: lines 108459 of 108459, layers computed 1120610, skipped 0, sum 1120610 of 1120610, failed or problems 0; layers of s <= 2 also decided by the literal form 105642: complete
+totals: {'lines': 343946, 'cfg': 4897765, 't1': 102, 'ulines': 343946, 'ulayers': 3390590, 'uskipped': 0, 'ufailed': 0, 'lit': 319310}
+SUMMARY: all checks complete, no failure

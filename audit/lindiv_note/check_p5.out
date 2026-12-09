@@ -1,0 +1,46 @@
+(1),(2) p=5 l=3 n=2 (s,f)=(1,4): cumulative mismatches 0
+(1),(2) p=5 l=3 n=3 (s,f)=(1,4): cumulative mismatches 0
+(1),(2) p=5 l=7 n=3 (s,f)=(2,4): cumulative mismatches 0
+(1),(2) p=5 l=7 n=4 (s,f)=(2,4): cumulative mismatches 0
+(1),(2) p=5 l=11 n=2 (s,f)=(1,1): cumulative mismatches 0
+(1),(2) p=5 l=19 n=3 (s,f)=(1,2): cumulative mismatches 0
+(1),(2) p=5 l=101 n=3 (s,f)=(2,1): cumulative mismatches 0
+(1),(2) p=5 l=43 n=4 (s,f)=(2,4): cumulative mismatches 0
+(3) Lemma 4.1: l=3 n=4 N=4 s=1: hypothesis holds; realised 36 of 36 combinations
+(3) Lemma 4.1: l=3 n=5 N=5 s=1: hypothesis holds; realised 36 of 36 combinations
+(3) Lemma 4.1: l=7 n=7 N=6 s=2: hypothesis holds; realised 980 of 980 combinations
+(3) Lemma 4.1: l=11 n=6 N=6 s=1: hypothesis holds; realised 484 of 484 combinations
+(3) Lemma 4.1: l=19 n=6 N=6 s=1: hypothesis holds; realised 1444 of 1444 combinations
+(3) Lemma 4.1: l=31 n=7 N=7 s=1: hypothesis holds; realised 3844 of 3844 combinations
+(4) l=3 (s,f)=(1,4) l-1<=5^s(5^s-1): True; V_1(.,.;1)^(5^s) non-constant modulo every P_i: True
+(4) l=7 (s,f)=(2,4) l-1<=5^s(5^s-1): True; V_1(.,.;1)^(5^s) non-constant modulo every P_i: True
+(4) l=11 (s,f)=(1,1) l-1<=5^s(5^s-1): True; V_1(.,.;1)^(5^s) non-constant modulo every P_i: True
+(4) l=13 (s,f)=(1,4) l-1<=5^s(5^s-1): True; V_1(.,.;1)^(5^s) non-constant modulo every P_i: True
+(4) l=17 (s,f)=(1,4) l-1<=5^s(5^s-1): True; V_1(.,.;1)^(5^s) non-constant modulo every P_i: True
+(4) l=19 (s,f)=(1,2) l-1<=5^s(5^s-1): True; V_1(.,.;1)^(5^s) non-constant modulo every P_i: True
+(4) l=43 (s,f)=(2,4) l-1<=5^s(5^s-1): True; V_1(.,.;1)^(5^s) non-constant modulo every P_i: True
+(4) l=101 (s,f)=(2,1) l-1<=5^s(5^s-1): True; V_1(.,.;1)^(5^s) non-constant modulo every P_i: True
+(4) l=251 (s,f)=(3,1) l-1<=5^s(5^s-1): True; V_1(.,.;1)^(5^s) non-constant modulo every P_i: True
+(4) l=443 (s,f)=(4,4) l-1<=5^s(5^s-1): True; V_1(.,.;1)^(5^s) non-constant modulo every P_i: True
+(5) p=5 l=3 (s,f)=(1,4) n_p=4 n=4: gcd(C,Phi_(p^n))=1: True; right side of (3.1): True; factors of Phi_(p^s): 1
+(5) p=5 l=3 (s,f)=(1,4) n_p=4 n=5: gcd(C,Phi_(p^n))=1: True; right side of (3.1): True; factors of Phi_(p^s): 1
+(5) p=5 l=7 (s,f)=(2,4) n_p=7 n=7: gcd(C,Phi_(p^n))=1: True; right side of (3.1): True; factors of Phi_(p^s): 5
+(5) p=5 l=7 (s,f)=(2,4) n_p=7 n=8: gcd(C,Phi_(p^n))=1: True; right side of (3.1): True; factors of Phi_(p^s): 5
+(5) p=5 l=11 (s,f)=(1,1) n_p=6 n=6: gcd(C,Phi_(p^n))=1: True; right side of (3.1): True; factors of Phi_(p^s): 4
+(5) p=5 l=11 (s,f)=(1,1) n_p=6 n=7: gcd(C,Phi_(p^n))=1: True; right side of (3.1): True; factors of Phi_(p^s): 4
+(5) p=5 l=13 (s,f)=(1,4) n_p=6 n=6: gcd(C,Phi_(p^n))=1: True; right side of (3.1): True; factors of Phi_(p^s): 1
+(5) p=5 l=13 (s,f)=(1,4) n_p=6 n=7: gcd(C,Phi_(p^n))=1: True; right side of (3.1): True; factors of Phi_(p^s): 1
+(5) p=5 l=19 (s,f)=(1,2) n_p=6 n=6: gcd(C,Phi_(p^n))=1: True; right side of (3.1): True; factors of Phi_(p^s): 2
+(5) p=5 l=19 (s,f)=(1,2) n_p=6 n=7: gcd(C,Phi_(p^n))=1: True; right side of (3.1): True; factors of Phi_(p^s): 2
+(5) p=5 l=31 (s,f)=(1,1) n_p=7 n=7: gcd(C,Phi_(p^n))=1: True; right side of (3.1): True; factors of Phi_(p^s): 4
+(5) p=5 l=31 (s,f)=(1,1) n_p=7 n=8: gcd(C,Phi_(p^n))=1: True; right side of (3.1): True; factors of Phi_(p^s): 4
+(5) p=7 l=3 (s,f)=(1,6) n_p=7 n=7: gcd(C,Phi_(p^n))=1: True; right side of (3.1): True; factors of Phi_(p^s): 1
+(5) p=7 l=3 n=8: skipped (too large for the brute-force table)
+(5) p=7 l=5 (s,f)=(1,6) n_p=7 n=7: gcd(C,Phi_(p^n))=1: True; right side of (3.1): True; factors of Phi_(p^s): 1
+(5) p=7 l=5 n=8: skipped (too large for the brute-force table)
+(3.1) on 20 small layers: the two sides agree in 20; S(chi)=0 for some chi in 3 of them
+total problems: 0
+
+real	0m29.382s
+user	0m13.476s
+sys	0m1.147s

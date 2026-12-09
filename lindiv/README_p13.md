@@ -18,7 +18,7 @@ $\ell=13$ は岩澤の定理。$\ell=2$ は Ichimura–Nakajima（$p\le509$）�
 
 **系 B13（Morisawa–Okazaki の Theorem A に依存）.** 素数 $\ell$ が $\ell^{12}\not\equiv1 \pmod{169}$ かつ $\ell^2\not\equiv1 \pmod{13}$ を満たすなら（奇素数 $\ell\ne13$ では $s=1$ かつ $f\in\{3,4,6,12\}$ と同値、密度 $10/13\approx76.9$ %。$\ell=2$ と $\ell=13$ もこの条件を満たすが、そちらは Ichimura–Nakajima と岩澤の定理による）、$\ell$ はどの $n$ でも $h(k_{13^n})$ を割らない。
 
-系 B13 の証明：Theorem A（$7\le p\le19$）の式（`README_p7.md` の系 B7 の証明、`README_p11.md` の §1 の注意）で $K_{13}=8.57752\ldots$、$c=12\cdot13^{s-1}$。$G(13,1,12)\approx17.5$、$G(13,1,6)\approx304.6$、$G(13,1,4)\approx5317.3$、$G(13,1,3)\approx92809.4$。残りは系 A13。$f=2$（$G\approx2.8\cdot10^7$）と $f=1$（$G\approx8.0\cdot10^{14}$）、$s\ge2$ は届かない。Theorem A の式と $h(k_{13})=1$ の使い方は、`README_p11.md` の §1 の注意のとおり本文で確かめた（2026-12-07）。系 B13 のうち $f=12$ の類は Horie–Horie の結果（Morisawa–Okazaki の Theorem 1.2 (3)：$\bmod p^2$ の原始根）で既知。$f=3,4,6$ の類が既知かは調べていない。
+系 B13 の証明：Theorem A（$7\le p\le19$）の式（`README_p7.md` の系 B7 の証明、`README_p11.md` の §1 の注意）で $K_{13}=8.57752\ldots$、$c=12\cdot13^{s-1}$。$G(13,1,12)\approx17.5$、$G(13,1,6)\approx304.6$、$G(13,1,4)\approx5317.3$、$G(13,1,3)\approx92809.4$。残りは系 A13。$f=2$（$G\approx2.8\cdot10^7$）と $f=1$（$G\approx8.0\cdot10^{14}$）、$s\ge2$ は届かない。Theorem A の式と $h(k_{13})=1$ の使い方は、`README_p11.md` の §1 の注意のとおり本文で確かめた（2026-12-07）。系 B13 のうち $f=12$ の類は Horie–Horie の結果（Morisawa–Okazaki の Theorem 1.2 (3)：$\bmod p^2$ の原始根）で既知。$f=3,4,6$ の類は、Web 検索 1 回（2026-12-09、`docs/literature.md` の最後の追記）では既知の結果が見つからなかった（網羅的ではない。MathSciNet では探していない）。
 
 **既知の結果との関係.** Horie–Horie (2009) の Lemma 3 からは $13^{n+1-5s}\ge(6\ell)^4$（$|S^*|\le13^s$）で足りる評価が得られ、定理 7 の $(15.73\ell)^4$ より $2.62^4\approx47$ 倍（layer で約 1.5 個）よい。定理 7 は新しい主張ではない。証明書は定理 7 の $n_1(\ell)$ までを覆っているので、結論はどちらの閾値でも成り立つ。新しさの扱いは `README_p11.md` の §1 と同じ。
 
