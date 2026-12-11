@@ -1,0 +1,6 @@
+completeness: expected 1, lines 0, distinct 0
+part (0, 1): lines 0, layers 0, exceptional entries 0, max bits of R 0, unit condition failed 0 [], structure problems 1 [('set of primes', 1, 0, 0)], time 0s
+lines with only some layers recomputed (p^s > maxfull): 0, layers left out: 0
+RESULT NOT OK
+1049129 4 3 45 structure ok layers [(1, True, 0), (2, True, 0), (3, True, 0), (4, True, 1), (5, True, 2), (6, True, 2), (7, True, 2), (8, True, 2), (9, True, 2), (10, True, 2), (11, True, 3), (12, True, 3), (13, True, 3), (14, True, 3), (15, True, 3), (16, True, 3), (17, True, 3), (18, True, 4), (19, True, 4), (20, True, 4), (21, True, 4), (22, True, 4), (23, True, 4), (24, True, 4), (25, True, 5), (26, True, 5), (27, True, 5), (28, True, 5), (29, True, 5), (30, True, 5), (31, True, 5), (32, True, 5), (33, True, 5), (34, True, 6), (35, True, 6), (36, True, 6), (37, True, 6), (38, True, 6), (39, True, 6), (40, True, 6), (41, True, 7), (42, True, 7), (43, True, 7), (44, True, 7)]
+RESULT OK

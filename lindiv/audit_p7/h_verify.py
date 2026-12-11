@@ -8,6 +8,8 @@ usage: h_verify.py p SELECT file...
                          line in each of K consecutive blocks) -- "spread over the whole range"
   optional trailing arguments:  part:i:m  (process only lines whose index in the selection is i mod m)
                                 both      (also run the second method on every layer and compare)
+                                layers:a:b (check only the layers a <= n < b; added by the author on 2026-12-07,
+                                           for splitting a line with very many conjugates into several jobs)
 Method per line:
   literal gcd condition of Lemma U (discrete logs: full table if ell <= 400000, else BSGS) when s >= 3 or
   ell <= 400000;  otherwise the shift form (equivalent to the gcd condition, see cert.py).
@@ -21,13 +23,15 @@ import cert
 args = sys.argv[1:]
 p = int(args[0]); sel = args[1]
 rest = args[2:]
-part = None; both = False
+part = None; both = False; lay = None
 files = []
 for a in rest:
     if a.startswith("part:"):
         _, i, m = a.split(":"); part = (int(i), int(m))
     elif a == "both":
         both = True
+    elif a.startswith("layers:"):
+        _, a0, a1 = a.split(":"); lay = (int(a0), int(a1))
     else:
         files.append(a)
 lines = []
@@ -62,7 +66,7 @@ for (ell, s, f, top, R, exc) in chosen:
     nl += 1
     use_gcd = s >= 3 or ell <= 400000
     for Rr in sorted(set([R] + list(exc.values()))):
-        ns = [n for n in range(1, top) if exc.get(n, R) == Rr]
+        ns = [n for n in range(1, top) if exc.get(n, R) == Rr and (lay is None or lay[0] <= n < lay[1])]
         if not ns:
             continue
         if (Rr - 1) % (2 * ell * p ** top):

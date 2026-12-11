@@ -1,0 +1,33 @@
+ell=3 s=2 n=11: main R -> False, R' -> True
+ell=3 s=2 n=14: main R -> False, R' -> True
+ell=89 s=1 n=6: main R -> False, R' -> True
+ell=199 s=1 n=11: main R -> False, R' -> True
+ell=397 s=1 n=2: main R -> False, R' -> True
+ell=463 s=1 n=2: main R -> False, R' -> True
+ell=2531 s=1 n=7: main R -> False, R' -> True
+ell=2663 s=3 n=3: main R -> False, R' -> True
+ell=2663 s=3 n=5: main R -> False, R' -> True
+ell=2663 s=3 n=6: main R -> False, R' -> True
+ell=2663 s=3 n=8: main R -> False, R' -> True
+ell=2663 s=3 n=9: main R -> False, R' -> True
+ell=2663 s=3 n=11: main R -> False, R' -> True
+ell=2663 s=3 n=18: main R -> False, R' -> True
+ell=2663 s=3 n=19: main R -> False, R' -> True
+ell=2663 s=3 n=21: main R -> False, R' -> True
+ell=2663 s=3 n=31: main R -> False, R' -> True
+ell=3697 s=1 n=19: main R -> False, R' -> True
+entries 18, with (main R fails, R' passes): 18
+ell=3 s=1 n=5: main R -> False, R' -> True
+ell=3 s=1 n=9: main R -> False, R' -> True
+ell=53 s=1 n=2: main R -> False, R' -> True
+ell=79 s=1 n=2: main R -> False, R' -> True
+ell=79 s=1 n=4: main R -> False, R' -> True
+ell=79 s=1 n=10: main R -> False, R' -> True
+ell=131 s=1 n=10: main R -> False, R' -> True
+ell=443 s=1 n=10: main R -> False, R' -> True
+ell=443 s=1 n=12: main R -> False, R' -> True
+ell=521 s=1 n=15: main R -> False, R' -> True
+ell=911 s=1 n=7: main R -> False, R' -> True
+ell=2029 s=2 n=4: main R -> False, R' -> True
+ell=2029 s=2 n=17: main R -> False, R' -> True
+entries 13, with (main R fails, R' passes): 13

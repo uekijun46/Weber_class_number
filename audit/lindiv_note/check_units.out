@@ -1,0 +1,44 @@
+(A) layers k_{p^n}
+   p=3 n=1 l=7 (s,f)=(1,1) r=1: gcd condition for 6 primes R: [1, 1, 1, 1, 1, 1], Lemma 2.3 condition: [1, 1, 1, 1, 1, 1]
+   p=3 n=2 l=7 (s,f)=(1,1) r=1: gcd condition for 6 primes R: [1, 0, 1, 1, 1, 1], Lemma 2.3 condition: [1, 0, 1, 1, 1, 1]
+   p=3 n=3 l=7 (s,f)=(1,1) r=1: gcd condition for 6 primes R: [0, 0, 1, 0, 1, 1], Lemma 2.3 condition: [0, 0, 1, 0, 1, 1]
+   p=3 n=2 l=19 (s,f)=(2,1) r=2: gcd condition for 6 primes R: [1, 1, 1, 1, 1, 1], Lemma 2.3 condition: [1, 1, 1, 1, 1, 1]
+   p=3 n=3 l=19 (s,f)=(2,1) r=2: gcd condition for 6 primes R: [1, 1, 0, 1, 0, 1], Lemma 2.3 condition: [1, 1, 0, 1, 0, 1]
+   p=3 n=2 l=5 (s,f)=(1,2) r=1: gcd condition for 6 primes R: [1, 1, 1, 1, 1, 1], Lemma 2.3 condition: [1, 1, 0, 1, 1, 1]
+   p=3 n=3 l=17 (s,f)=(2,2) r=2: gcd condition for 6 primes R: [1, 1, 1, 1, 1, 1], Lemma 2.3 condition: [1, 0, 1, 0, 1, 1]
+   p=5 n=1 l=11 (s,f)=(1,1) r=1: gcd condition for 6 primes R: [1, 0, 0, 1, 1, 1], Lemma 2.3 condition: [1, 0, 0, 1, 1, 1]
+   p=5 n=2 l=11 (s,f)=(1,1) r=1: gcd condition for 6 primes R: [1, 1, 1, 1, 1, 1], Lemma 2.3 condition: [1, 1, 1, 1, 1, 1]
+   p=5 n=1 l=3 (s,f)=(1,4) r=1: gcd condition for 6 primes R: [1, 1, 1, 1, 1, 1], Lemma 2.3 condition: [1, 1, 1, 1, 1, 1]
+   p=5 n=2 l=7 (s,f)=(2,4) r=2: gcd condition for 6 primes R: [1, 1, 1, 1, 1, 1], Lemma 2.3 condition: [1, 1, 1, 0, 1, 0]
+   p=5 n=2 l=101 (s,f)=(2,1) r=2: gcd condition for 6 primes R: [1, 1, 1, 1, 1, 0], Lemma 2.3 condition: [1, 1, 1, 1, 1, 0]
+   p=5 n=2 l=31 (s,f)=(1,1) r=1: gcd condition for 6 primes R: [0, 1, 1, 1, 1, 1], Lemma 2.3 condition: [0, 1, 1, 1, 1, 1]
+   p=7 n=1 l=29 (s,f)=(1,1) r=1: gcd condition for 6 primes R: [1, 1, 1, 1, 1, 1], Lemma 2.3 condition: [1, 1, 1, 1, 1, 1]
+   p=7 n=1 l=3 (s,f)=(1,6) r=1: gcd condition for 6 primes R: [1, 1, 1, 1, 1, 1], Lemma 2.3 condition: [1, 1, 1, 1, 0, 0]
+   p=7 n=1 l=13 (s,f)=(1,2) r=1: gcd condition for 6 primes R: [1, 1, 1, 1, 1, 1], Lemma 2.3 condition: [0, 1, 1, 1, 1, 1]
+   p=7 n=1 l=197 (s,f)=(2,1) r=1: gcd condition for 6 primes R: [1, 1, 1, 1, 1, 1], Lemma 2.3 condition: [1, 1, 1, 1, 1, 1]
+   p=5 n=2 l=251 (s,f)=(3,1) r=2: gcd condition for 6 primes R: [1, 0, 1, 1, 1, 1], Lemma 2.3 condition: [1, 0, 1, 1, 1, 1]
+   p=3 n=3 l=163 (s,f)=(4,1) r=3: gcd condition for 6 primes R: [1, 1, 1, 1, 1, 1], Lemma 2.3 condition: [1, 1, 1, 1, 1, 1]
+(B) prime conductor, l | h (class numbers from tables)
+   conductor 313, degree 3, l=7 (s,f)=(1,1): gcd condition for 8 primes R: [0, 0, 0, 0, 0, 0, 0, 0]; number of chi with S(chi)=0: 2 of 2; chi(2)=1: False
+   conductor 877, degree 3, l=7 (s,f)=(1,1): gcd condition for 8 primes R: [0, 0, 0, 0, 0, 0, 0, 0]; number of chi with S(chi)=0: 1 of 2; chi(2)=1: False
+   conductor 191, degree 5, l=11 (s,f)=(1,1): gcd condition for 8 primes R: [0, 0, 0, 0, 0, 0, 0, 0]; number of chi with S(chi)=0: 1 of 4; chi(2)=1: False
+   controls (h prime to l according to the tables; nothing is required here):
+   conductor 13, degree 3, l=7 (s,f)=(1,1): gcd condition for 8 primes R: [1, 1, 1, 0, 0, 0, 1, 0]; number of chi with S(chi)=0: 0 of 2; chi(2)=1: False
+   conductor 19, degree 3, l=7 (s,f)=(1,1): gcd condition for 8 primes R: [1, 0, 1, 1, 0, 1, 0, 1]; number of chi with S(chi)=0: 0 of 2; chi(2)=1: False
+   conductor 37, degree 3, l=7 (s,f)=(1,1): gcd condition for 8 primes R: [0, 1, 1, 0, 0, 1, 0, 0]; number of chi with S(chi)=0: 0 of 2; chi(2)=1: False
+   conductor 61, degree 3, l=7 (s,f)=(1,1): gcd condition for 8 primes R: [0, 1, 1, 0, 1, 1, 0, 1]; number of chi with S(chi)=0: 0 of 2; chi(2)=1: False
+   conductor 73, degree 3, l=7 (s,f)=(1,1): gcd condition for 8 primes R: [0, 1, 1, 1, 1, 1, 0, 1]; number of chi with S(chi)=0: 1 of 2; chi(2)=1: False
+   conductor 11, degree 5, l=11 (s,f)=(1,1): gcd condition for 8 primes R: [1, 1, 1, 1, 1, 0, 0, 1]; number of chi with S(chi)=0: 0 of 4; chi(2)=1: False
+   conductor 31, degree 5, l=11 (s,f)=(1,1): gcd condition for 8 primes R: [0, 1, 0, 1, 1, 1, 1, 1]; number of chi with S(chi)=0: 2 of 4; chi(2)=1: False
+   conductor 41, degree 5, l=11 (s,f)=(1,1): gcd condition for 8 primes R: [1, 1, 1, 1, 1, 1, 1, 1]; number of chi with S(chi)=0: 1 of 4; chi(2)=1: False
+   conductor 163, degree 3, l=7 (s,f)=(1,1): gcd condition for 8 primes R: [0, 0, 1, 1, 1, 0, 0, 1]; number of chi with S(chi)=0: 1 of 2; chi(2)=1: False
+(C) regulator identity
+   p=3 n=1: |det| = 3.39714980258477, product over chi = 3.39714980258477, ratio = 1.0; product / 2^(p^n-1) = 0.849287450646 (= h R if the class number formula is applied)
+   p=3 n=2: |det| = 40934.0329443119, product over chi = 40934.0329443119, ratio = 1.0; product / 2^(p^n-1) = 159.898566189 (= h R if the class number formula is applied)
+   p=5 n=1: |det| = 257.113789168885, product over chi = 257.113789168885, ratio = 1.0; product / 2^(p^n-1) = 16.0696118231 (= h R if the class number formula is applied)
+   p=7 n=1: |det| = 35256.6897369379, product over chi = 35256.6897369379, ratio = 1.0; product / 2^(p^n-1) = 550.88577714 (= h R if the class number formula is applied)
+problems: 0
+
+real	0m0.492s
+user	0m0.211s
+sys	0m0.024s

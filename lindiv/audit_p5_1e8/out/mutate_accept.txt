@@ -1,0 +1,6 @@
+ell=10001687 n=10 (d,rho0,K)=(237,399955,42): mylib True, author's cfg_check True, brute force True
+ell=10001687 n=10 (d,rho0,K)=(237,399956,40): mylib True, author's cfg_check True, brute force True
+ell=10001687 n=11 (d,rho0,K)=(19,9514960,12): mylib True, author's cfg_check True, brute force True
+ell=10001687 n=12 (d,rho0,K)=(2,18571329,2): mylib True, author's cfg_check True, brute force True
+ell=10001687 n=12 (d,rho0,K)=(3,18571328,2): mylib True, author's cfg_check True, brute force True
+all three agree that the 5 mutated configurations are valid: True

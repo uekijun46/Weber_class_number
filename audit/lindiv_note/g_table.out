@@ -1,0 +1,31 @@
+p = 5  K_p = 2.812192209
+   G(5,1,1) = 375.25911801868
+   G(5,1,2) = 19.371605974175
+   G(5,1,4) = 4.4013186631025
+   G(5,2,4) = 13980.217671209
+   G(5,2,2) = 195446486.13438
+p = 7  K_p = 4.251354596
+   G(7,1,1) = 141701.75265526
+   G(7,1,2) = 376.4329324797
+   G(7,1,3) = 52.134483338654
+   G(7,1,6) = 7.2204212715502
+   G(7,2,6) = 80937988.875903
+p = 11  K_p = 7.124648991
+   G(11,1,2) = 492587.7561279
+   G(11,1,5) = 189.23150572519
+   G(11,1,10) = 13.756144289923
+p = 13  K_p = 8.577527924
+   G(13,1,3) = 92809.423393633
+   G(13,1,4) = 5317.3354101416
+   G(13,1,6) = 304.64639074447
+   G(13,1,12) = 17.454122457015
+classes not used: G(5,2,1)=3.8199e+16 G(7,2,3)=6.551e+15 G(11,1,1)=2.4264e+11 G(11,2,10)=7.3381e+16 G(13,1,2)=2.8274e+7 G(13,1,1)=7.9942e+14
+p=5 with the general formula (exponent 6/25 instead of 31/125), for comparison: K = 2.843800778
+p=5: residues mod p^5 prime to p: 2500, condition of Theorem B holds for 2300, density 23/25; disagreements with the (s,f) form: 0
+p=7: residues mod p^5 prime to p: 14406, condition of Theorem B holds for 12936, density 44/49; disagreements with the (s,f) form: 0
+p=11: residues mod p^5 prime to p: 146410, condition of Theorem B holds for 119790, density 9/11; disagreements with the (s,f) form: 0
+p=13: residues mod p^5 prime to p: 342732, condition of Theorem B holds for 263640, density 10/13; disagreements with the (s,f) form: 0
+p=5: modulo 125: 92 of 100 classes, density 23/25
+p=7: modulo 343: 264 of 294 classes, density 44/49
+p=11: modulo 121: 90 of 110 classes, density 9/11
+p=13: modulo 169: 120 of 156 classes, density 10/13

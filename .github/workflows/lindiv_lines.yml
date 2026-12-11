@@ -2,13 +2,20 @@ name: lindiv-verify-lines
 # Recomputes the unit condition for single lines of the certificates of an earlier run of lindiv.yml, with the
 # independent verifier audit_p7/h_verify.py.  Meant for the lines with p^s > dmax, which lindiv.yml lists as not
 # recomputed (unverified_*.txt).  The lines are taken from the artifacts of that run (not regenerated).
-# One job per prime.  Manual start only.
+# One job per prime, or (layers_per_job > 0, from 2026-12-07) one job per range of layers of a prime: the job checks
+# the layers a <= n < b of the line (h_verify.py ... layers:a:b) and requires that exactly the layers of
+# [a, b) intersected with [1, top) were checked.  p = 11, 13: the certificate line is the input of h_verify.py.
+# Manual start only.
 on:
   workflow_dispatch:
     inputs:
-      p: {description: 'p (5 or 7)', default: '5'}
+      p: {description: 'p (5, 7, 11 or 13)', default: '5'}
       run_id: {description: 'id of the run of lindiv.yml whose certificates are used', default: ''}
       primes: {description: 'primes ell, separated by spaces', default: ''}
+      layers_per_job: {description: '0 = whole line in one job; k > 0 = k layers per job (p = 11, 13 only)', default: '0'}
+      lo: {description: 'lo of the lindiv.yml run (with block: download only the artifact that holds the line)', default: ''}
+      block: {description: 'block of the lindiv.yml run', default: ''}
+      only: {description: 'optional: only these ranges, as ell:a separated by spaces', default: ''}
 permissions:
   actions: read
   contents: read
@@ -18,17 +25,46 @@ jobs:
     outputs:
       list: ${{ steps.m.outputs.list }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: lindiv
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install python-flint==0.9.0 gmpy2==2.3.2 sympy==1.14.0
       - id: m
         env:
           P: ${{ inputs.p }}
           PRIMES: ${{ inputs.primes }}
+          K: ${{ inputs.layers_per_job }}
+          LO: ${{ inputs.lo }}
+          BLOCK: ${{ inputs.block }}
+          ONLY: ${{ inputs.only }}
         run: |
+          cd lindiv
           python3 - <<'EOF' >> "$GITHUB_OUTPUT"
           import os, json, sys
-          p = int(os.environ["P"]); t = os.environ["PRIMES"].split()
-          if p not in (5, 7) or not t or len(t) > 100 or not all(x.isdigit() for x in t):
+          p = int(os.environ["P"]); t = os.environ["PRIMES"].split(); k = int(os.environ["K"])
+          if p not in (5, 7, 11, 13) or not t or not all(x.isdigit() for x in t) or k < 0 or (k > 0 and p < 11):
               sys.exit("bad input")
-          print("list=" + json.dumps(sorted({int(x) for x in t})))
+          lo, blk = os.environ["LO"].strip(), os.environ["BLOCK"].strip()
+          only = set(os.environ["ONLY"].split())
+          def art(ell):
+              # one artifact (cert-p-i holds [lo + i*block, lo + (i+1)*block)); '' = download all (API-heavy)
+              return f"cert-{p}-{(ell - int(lo)) // int(blk)}" if lo and blk else ""
+          jobs = []
+          for ell in sorted({int(x) for x in t}):
+              if k == 0:
+                  jobs.append({"ell": ell, "a": 0, "b": 0, "art": art(ell)})
+              else:
+                  from units3 import params, bound
+                  s, f = params(p, ell); top = bound(p, ell, s)
+                  for a in range(1, top, k):
+                      if not only or f"{ell}:{a}" in only:
+                          jobs.append({"ell": ell, "a": a, "b": min(a + k, top), "art": art(ell)})
+          if len(jobs) > 250:
+              sys.exit("more than 250 jobs")
+          print("list=" + json.dumps(jobs))
           EOF
   verify:
     needs: plan
@@ -37,7 +73,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ell: ${{ fromJson(needs.plan.outputs.list) }}
+        job: ${{ fromJson(needs.plan.outputs.list) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -49,14 +85,17 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: certs
-          pattern: cert-${{ inputs.p }}-*
+          name: ${{ matrix.job.art }}
+          pattern: ${{ matrix.job.art == '' && format('cert-{0}-*', inputs.p) || '' }}
           merge-multiple: true
           run-id: ${{ inputs.run_id }}
           github-token: ${{ github.token }}
       - name: Verify the line
         env:
           P: ${{ inputs.p }}
-          ELL: ${{ matrix.ell }}
+          ELL: ${{ matrix.job.ell }}
+          LA: ${{ matrix.job.a }}
+          LB: ${{ matrix.job.b }}
         shell: bash
         run: |
           set -euo pipefail
@@ -66,23 +105,32 @@ jobs:
           for f in certs/c*.txt.gz; do if zcat "$f" | awk -v l="$ELL" '$1 == l {found = 1} END {exit !found}'; then echo "$(zcat "$f" | sha256sum | cut -d' ' -f1)  $(basename "$f" .gz)" | tee "out/file_sha256_${ELL}.txt"; fi; done
           if [ "$(wc -l < "out/line_${ELL}.txt")" != 1 ]; then echo "the prime does not occur exactly once in the certificates"; exit 1; fi
           sha256sum "out/line_${ELL}.txt"
-          awk '{printf "%s %s %s %s", $1, $2, $3, $5; for (i = 6; i <= NF && $i != "|"; i++) printf " %s", $i; print ""}' "out/line_${ELL}.txt" > out/view.txt
+          if [ "$P" -ge 11 ]; then
+            cp "out/line_${ELL}.txt" out/view.txt
+          else
+            awk '{printf "%s %s %s %s", $1, $2, $3, $5; for (i = 6; i <= NF && $i != "|"; i++) printf " %s", $i; print ""}' "out/line_${ELL}.txt" > out/view.txt
+          fi
           cat out/view.txt
-          (cd lindiv/audit_p7 && python3 h_verify.py "$P" "lt:$((ELL + 1))" ../../out/view.txt) | tee "out/verify_${ELL}.txt"
-          python3 - "out/verify_${ELL}.txt" <<'EOF' | tee -a "$GITHUB_STEP_SUMMARY"
+          LAY=""; if [ "$LB" != 0 ]; then LAY="layers:$LA:$LB"; fi
+          export LINDIV_PROCS=$(nproc)
+          (cd lindiv/audit_p7 && python3 h_verify.py "$P" "lt:$((ELL + 1))" ../../out/view.txt $LAY) | tee "out/verify_${ELL}_${LA}.txt"
+          python3 - "out/verify_${ELL}_${LA}.txt" <<'EOF' | tee -a "$GITHUB_STEP_SUMMARY"
           import os, re, sys
           lines = layers = bad = 0
           for ln in open(sys.argv[1]):
               m = re.search(r"lines checked: (\d+) .*layers checked: (\d+);.*FAILED layers: (\d+); layers that needed a conjugate zeta: (\d+);", ln)
               if m:
                   lines += int(m.group(1)); layers += int(m.group(2)); bad += int(m.group(3)) + int(m.group(4))
-          print(f"ell = {os.environ['ELL']}: lines {lines}, layers {layers}, failed or needing another zeta: {bad}")
-          if lines != 1 or bad:
+          a, b = int(os.environ["LA"]), int(os.environ["LB"])
+          top = int(open("out/view.txt").read().split()[3])
+          want = (min(b, top) - a) if b else None
+          print(f"ell = {os.environ['ELL']}, layers [{a},{b}): lines {lines}, layers {layers} (expected {want}), failed or needing another zeta: {bad}")
+          if lines != 1 or bad or (want is not None and layers != want):
               sys.exit(1)
           EOF
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: verify-${{ inputs.p }}-${{ matrix.ell }}
+          name: verify-${{ inputs.p }}-${{ matrix.job.ell }}-${{ matrix.job.a }}
           path: out/*.txt
           if-no-files-found: ignore

@@ -1,0 +1,1 @@
+configurations and mutations judged: 148746 (accepted by mylib: 82753); disagreements with the author's cfg_check.check_cfg: 0; compared with the brute-force version: 0, disagreements: 0

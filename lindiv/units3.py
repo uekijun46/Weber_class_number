@@ -12,9 +12,14 @@ certificate in the sense of units2.py (with the same rule for zeta), and can be 
 of the gcd condition.  (The test here is stronger than the gcd condition; it may reject an R that the gcd
 condition accepts, in which case the next prime R is tried for that layer.)
 
+For p >= 11 a layer that fails this componentwise test is decided by the gcd condition of Lemma U itself, with the
+same R and the same zeta (layer_ok_gcd); such lines are certificates in the same sense.  p = 5, 7: unchanged.
+
 zeta rule (as in units2.py): x = 2,3,... first with z = x^((R-1)/p^n0) of exact order p^n0; zeta = z^(p^(n0-n-1)).
 
 usage: units3.py p lo hi residue modulus [class24|class26]
+  p = 11, 13: layers n < n1(ell) (README_p11.md, README_p13.md); for p >= 11 a layer that fails the componentwise test is retried
+  with the gcd condition (same R, same zeta).
   p = 5: layers n < n0(ell) (README section 1);   p = 7: layers n < n1(ell) (README_p7.md).
   class24 (p = 5 only): only primes ell = 24 mod 25 with s = 2.
   class26 (p = 7 only): only primes ell = 19, 31 mod 49 (order 6 mod 49) with s = 2, i.e. ell^6 != 1 mod 343.
@@ -51,11 +56,31 @@ def n1_p7(ell, s):
     return n
 
 
+def n1_p11(ell, s):
+    """least n >= 5s-1 with 10^8 * 11^(n+1-5s) >= 1621^4 * ell^4   (11^(n+1-5s) >= (16.21 ell)^4, README_p11.md)"""
+    n = 5 * s - 1
+    while 10 ** 8 * 11 ** (n + 1 - 5 * s) < 1621 ** 4 * ell ** 4:
+        n += 1
+    return n
+
+
+def n1_p13(ell, s):
+    """least n >= 5s-1 with 10^8 * 13^(n+1-5s) >= 1573^4 * ell^4   (13^(n+1-5s) >= (15.73 ell)^4, README_p13.md)"""
+    n = 5 * s - 1
+    while 10 ** 8 * 13 ** (n + 1 - 5 * s) < 1573 ** 4 * ell ** 4:
+        n += 1
+    return n
+
+
 def bound(p, ell, s):
     if p == 5:
         return n0_p5(ell, s)
     if p == 7:
         return n1_p7(ell, s)
+    if p == 11:
+        return n1_p11(ell, s)
+    if p == 13:
+        return n1_p13(ell, s)
     raise ValueError("p")
 
 
@@ -247,6 +272,7 @@ def certify(p, ell, maxR=80, top=None):
                 break
             x += 1
         rest = []
+        dl = None
         if use_gcd:
             dl = Dlog2(R, ell, sum(p ** min(n, s) for n in todo))
         for n in todo:
@@ -260,6 +286,13 @@ def certify(p, ell, maxR=80, top=None):
                 ok = layer_ok_gcd(p, R, ell, s, n, z, top, dl)
             else:
                 ok = layer_ok(p, R, ell, s, n, z, top, cof)
+                if not ok and p >= 11:
+                    # p >= 11 only (the files for p = 5, 7 are unchanged): when the componentwise test fails, try
+                    # the gcd condition itself for the same R and zeta (for small ell, e.g. ell = 3 with 22 factors
+                    # of Phi_121, the componentwise test almost never passes)
+                    if dl is None:
+                        dl = Dlog2(R, ell, sum(p ** min(m, s) for m in todo))
+                    ok = layer_ok_gcd(p, R, ell, s, n, z, top, dl)
             if ok:
                 used[n] = int(R)
             else:

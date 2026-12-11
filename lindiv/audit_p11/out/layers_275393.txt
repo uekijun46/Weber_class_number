@@ -1,0 +1,8 @@
+275393 layer 1 R=main ok=True 0s
+275393 layer 4 R=main ok=True 2s
+275393 layer 5 R=main ok=True 25s
+275393 layer 6 R=main ok=True 47s
+275393 layer 12 R=main ok=True 79s
+275393 layer 24 R=main ok=True 130s
+275393 layer 36 R=main ok=True 197s
+275393 layer 47 R=main ok=True 282s

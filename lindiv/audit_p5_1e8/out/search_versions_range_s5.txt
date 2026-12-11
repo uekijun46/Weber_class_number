@@ -1,0 +1,3 @@
+primes in [10^7, 10^8) with s >= 5: 8091; version 2 differs from version 1 for 1 of them
+(ell, s, f, nc version 1, nc version 2, index of the interval): [(23437499, 9, 2, 30, 28, 6)]
+intervals affected: [6]

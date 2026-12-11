@@ -1,0 +1,1 @@
+c5_10000000_12000000.txt: lines 123481; lines whose configurations differ from the search of version 1: 0; lines where version 2 gives another result: 0 (ell, s, nc version 1, nc version 2): []

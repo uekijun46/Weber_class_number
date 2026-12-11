@@ -1,0 +1,5 @@
+216829 s=4 n1=45 exc=0 ok=True 143.0s
+292819 s=4 n1=45 exc=0 ok=True 125.6s
+548533 s=4 n1=46 exc=0 ok=True 144.2s
+995587 s=4 n1=47 exc=0 ok=True 147.0s
+lines 4, layers 179, failures 0 [], time 560s

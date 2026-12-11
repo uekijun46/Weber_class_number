@@ -1,0 +1,9 @@
+ok   sieve [10^7, 10^7+20000) = trial division (1242 primes)
+ok   sieve [99990000, 10^8) = trial division (533 primes)
+ok   pi(10^5) = 9592 
+ok   row_terms = brute force (768 rows)
+ok   W_1 = definition, V_1 = 2 W_1 (342 comparisons)
+   Theorem 1' on small primes: {3: (True, 1), 7: (True, 1), 11: (True, 6), 13: (True, 1), 19: (True, 1), 101: (True, 3), 443: (True, 1), 1249: (True, 1), 31249: (True, 1)}
+ok   unit condition: component form = literal form = direct gcd on synthetic data (2/3 of them failing) (84 cases)
+ok   real lines: component form and literal form both hold (120 lines, 1117 layers, 2.3 s)
+SELFTEST PASSED

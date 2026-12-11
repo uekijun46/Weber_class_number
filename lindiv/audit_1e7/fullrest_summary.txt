@@ -1,0 +1,2 @@
+p=11: partial lines 22, fully recomputed 19 (layers 939), not ok 0; not done: ['5019797 s=5', '5097031 s=5', '9851327 s=5']
+p=13: partial lines 12, fully recomputed 11 (layers 503), not ok 0; not done: ['9996589 s=4']

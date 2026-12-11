@@ -1,0 +1,4 @@
+c13_1000000_1200000.txt exit=0 seconds=954
+c11_5000000_5200000.txt exit=0 seconds=1327
+c11_9800000_10000000.txt exit=0 seconds=1684
+c13_9800000_10000000.txt exit=0 seconds=1929

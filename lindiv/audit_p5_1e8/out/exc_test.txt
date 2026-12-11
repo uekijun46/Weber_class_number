@@ -1,0 +1,6 @@
+ell=10937501 s=8 f=1 nc=26 layer 14: main R: literal False, components None;  R': literal True, components None
+ell=10937501 s=8 f=1 nc=26 layer 16: main R: literal False, components None;  R': literal True, components None
+ell=11531251 s=6 f=1 nc=21 layer 16: main R: literal False, components None;  R': literal True, components None
+ell=50781251 s=9 f=1 nc=29 layer 25: main R: literal False, components None;  R': literal True, components None
+ell=62500001 s=9 f=1 nc=29 layer 8: main R: literal False, components None;  R': literal True, components None
+exceptional entries 5: gcd condition fails with the main R for 5, holds with R' for 5

@@ -1,0 +1,47 @@
+p=5 l=3 n=2 (s,f)=(1,4): 25 alpha, mismatches 0
+p=5 l=3 n=3 (s,f)=(1,4): 125 alpha, mismatches 0
+p=5 l=7 n=3 (s,f)=(2,4): 125 alpha, mismatches 0
+p=5 l=7 n=4 (s,f)=(2,4): 200 alpha, mismatches 0
+p=5 l=11 n=2 (s,f)=(1,1): 25 alpha, mismatches 0
+p=5 l=11 n=3 (s,f)=(1,1): 125 alpha, mismatches 0
+p=5 l=19 n=2 (s,f)=(1,2): 25 alpha, mismatches 0
+p=5 l=101 n=3 (s,f)=(2,1): 125 alpha, mismatches 0
+p=5 l=43 n=3 (s,f)=(2,4): 125 alpha, mismatches 0
+p=7 l=3 n=2 (s,f)=(1,6): 49 alpha, mismatches 0
+p=7 l=3 n=3 (s,f)=(1,6): 343 alpha, mismatches 0
+p=7 l=5 n=2 (s,f)=(1,6): 49 alpha, mismatches 0
+p=7 l=13 n=2 (s,f)=(1,2): 49 alpha, mismatches 0
+skip 7 19 3 n < 2s-1
+p=7 l=29 n=2 (s,f)=(1,1): 49 alpha, mismatches 0
+p=7 l=97 n=3 (s,f)=(2,2): 343 alpha, mismatches 0
+p=11 l=3 n=3 (s,f)=(2,5): 200 alpha, mismatches 0
+p=11 l=5 n=2 (s,f)=(1,5): 121 alpha, mismatches 0
+p=11 l=23 n=2 (s,f)=(1,1): 121 alpha, mismatches 0
+p=11 l=43 n=2 (s,f)=(1,2): 121 alpha, mismatches 0
+p=13 l=3 n=2 (s,f)=(1,3): 169 alpha, mismatches 0
+p=13 l=5 n=2 (s,f)=(1,4): 169 alpha, mismatches 0
+p=13 l=17 n=2 (s,f)=(1,6): 169 alpha, mismatches 0
+p=13 l=53 n=2 (s,f)=(1,1): 169 alpha, mismatches 0
+p=3 l=7 n=3 (s,f)=(1,1): 27 alpha, mismatches 0
+p=3 l=19 n=3 (s,f)=(2,1): 27 alpha, mismatches 0
+p=3 l=5 n=3 (s,f)=(1,2): 27 alpha, mismatches 0
+Proposition 3.2: total alpha 3102 mismatches 0
+Lemma 3.3: p=5 l=3 n=3 (s,f)=(1,4): pairs satisfying the hypotheses 0, wrong differences 0
+Lemma 3.3: p=5 l=3 n=4 (s,f)=(1,4): pairs satisfying the hypotheses 40, wrong differences 0
+Lemma 3.3: p=5 l=7 n=4 (s,f)=(2,4): pairs satisfying the hypotheses 0, wrong differences 0
+Lemma 3.3: p=5 l=11 n=3 (s,f)=(1,1): pairs satisfying the hypotheses 0, wrong differences 0
+Lemma 3.3: p=7 l=3 n=3 (s,f)=(1,6): pairs satisfying the hypotheses 0, wrong differences 0
+Lemma 3.3: p=7 l=3 n=4 (s,f)=(1,6): pairs satisfying the hypotheses 40, wrong differences 0
+Lemma 3.3: p=7 l=5 n=4 (s,f)=(1,6): pairs satisfying the hypotheses 0, wrong differences 0
+Lemma 3.3: p=7 l=13 n=3 (s,f)=(1,2): pairs satisfying the hypotheses 0, wrong differences 0
+Lemma 3.3: p=11 l=3 n=4 (s,f)=(2,5): pairs satisfying the hypotheses 0, wrong differences 0
+Lemma 3.3: p=11 l=5 n=3 (s,f)=(1,5): pairs satisfying the hypotheses 0, wrong differences 0
+Lemma 3.3: p=13 l=3 n=3 (s,f)=(1,3): pairs satisfying the hypotheses 0, wrong differences 0
+Lemma 3.3: p=13 l=5 n=3 (s,f)=(1,4): pairs satisfying the hypotheses 0, wrong differences 0
+Lemma 3.3: p=3 l=7 n=5 (s,f)=(1,1): pairs satisfying the hypotheses 18, wrong differences 0
+Lemma 3.3: p=3 l=5 n=5 (s,f)=(1,2): pairs satisfying the hypotheses 12, wrong differences 0
+Lemma 3.3 total wrong: 0
+
+real	0m3.928s
+user	0m1.928s
+sys	0m0.021s

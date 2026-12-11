@@ -1,0 +1,2 @@
+RESULT struct lines5_rebuilt.txt [10000000,100000000) part 0/1: lines 12, primes of the interval 5096876, per-line checks on 12 lines, configurations checked 141, primes that need Theorem 1' (among the checked lines) 12; whole file: layers below n0 479, layers below nc 338, exceptional entries 2, max nc 31, max bits of R 102; problems 0; time 6 s
+exit 0

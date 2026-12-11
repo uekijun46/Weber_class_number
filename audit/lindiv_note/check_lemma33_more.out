@@ -1,0 +1,16 @@
+Lemma 3.3: p=5 l=7 n=5 (s,f)=(2,4): pairs 0, wrong differences 0
+Lemma 3.3: p=5 l=7 n=6 (s,f)=(2,4): pairs 0, wrong differences 0
+Lemma 3.3: p=5 l=11 n=4 (s,f)=(1,1): pairs 0, wrong differences 0
+Lemma 3.3: p=5 l=11 n=5 (s,f)=(1,1): pairs 0, wrong differences 0
+Lemma 3.3: p=5 l=19 n=5 (s,f)=(1,2): pairs 0, wrong differences 0
+Lemma 3.3: p=7 l=5 n=5 (s,f)=(1,6): pairs 25, wrong differences 0
+Lemma 3.3: p=7 l=13 n=4 (s,f)=(1,2): pairs 0, wrong differences 0
+Lemma 3.3: p=7 l=13 n=5 (s,f)=(1,2): pairs 25, wrong differences 0
+Lemma 3.3: p=7 l=29 n=5 (s,f)=(1,1): pairs 0, wrong differences 0
+Lemma 3.3: p=11 l=5 n=4 (s,f)=(1,5): pairs 0, wrong differences 0
+Lemma 3.3: p=11 l=5 n=5 (s,f)=(1,5): pairs 0, wrong differences 0
+Lemma 3.3: p=11 l=23 n=5 (s,f)=(1,1): pairs 0, wrong differences 0
+Lemma 3.3: p=13 l=3 n=4 (s,f)=(1,3): pairs 0, wrong differences 0
+Lemma 3.3: p=13 l=3 n=5 (s,f)=(1,3): pairs 0, wrong differences 0
+Lemma 3.3: p=13 l=5 n=4 (s,f)=(1,4): pairs 0, wrong differences 0
+total wrong: 0

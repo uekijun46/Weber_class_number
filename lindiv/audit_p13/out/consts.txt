@@ -1,0 +1,17 @@
+== exact constants ==
+tau preserves Gamma, tau^4 = tau^2 - 1 on Gamma: True
+matrix O -> (D0..D3): [[1, 0, 0, 0], [0, 0, 0, -1], [0, 0, -1, 0], [0, -1, 0, -1]] det 1
+lambda(zeta^k), k=0..6: [1, 0, 0, 0, -1, 0, -1]
+iota(zeta z) = tau(iota z): True
+Gram of Gamma in basis e(x0..x3): [[2, 0, -1, 0], [0, 2, 0, -1], [-1, 0, 2, 0], [0, -1, 0, 2]]
+even part basis (1,0,-1),(0,1,1) Gram [[2,-1],[-1,2]] = A2; odd part the same
+|P_V e_i|^2: ['2/3', '2/3', '2/3', '2/3', '2/3', '2/3']
+A2 rounding: max squared error over vertices = 2/3
+N(1+zeta) = 1  inverse: (0, 0, 1, -1)
+|s1(1+z)| = 1.93185165257814 =2cos(pi/12) 1.93185165257814  |s5(1+z)| = 0.517638090205042 =2cos(5pi/12) 0.517638090205042  ratio 3.73205080756888 2+sqrt3 3.73205080756888
+kappa0 = 1.3104203405618914693  12 kappa0 = 15.725044086742697632
+12 kappa0 < 15.73 (exact): Q - 2 = 1.7367578126470948 > 0 and (Q-2)^2 > 3: True
+(15.73/6)^4 = 47.24  log13 of it 1.50305
+4 log13(15.73*3) = 6.010538952  exact: 10^8 13^6 < 1573^4 3^4: True
+2^12 mod 169 = 40
+Cor B13 classes mod 169: 120 / 156

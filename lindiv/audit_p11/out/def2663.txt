@@ -1,0 +1,2 @@
+2663 32 diff from definition = RHS: True gcd(S1,S2,Phi)=1: True
+2663 33 diff from definition = RHS: True gcd(S1,S2,Phi)=1: True

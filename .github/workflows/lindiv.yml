@@ -13,12 +13,16 @@ name: lindiv-certificates
 # tile [lo, hi), adds the counts, and fails if any job failed.
 # A passing run therefore does NOT mean that the unit condition of every line was recomputed: see all_unverified.txt
 # (lindiv_lines.yml recomputes single lines of a finished run).
+# p = 11, 13 (from 2026-12-07; lindiv/README_p11.md, README_p13.md): no smaller threshold and no configurations;
+#   units3.py writes a unit certificate for every layer n < n1(ell); check_complete3.py checks every line (parameters,
+#   n1, primality proofs of R, no prime missing; it does NOT recompute the unit condition) and writes the summary;
+#   the independent verifier step is the same as for p = 5, 7 (its input is the certificate file itself).
 # Manual start only.  Public repository: no cost.  Nothing is committed; certificates and summaries are artifacts.
 # The generation is deterministic: the same commit gives the same files (sha256 in the summaries).
 on:
   workflow_dispatch:
     inputs:
-      p: {description: 'p (5 or 7)', default: '5'}
+      p: {description: 'p (5, 7, 11 or 13)', default: '5'}
       lo: {description: 'lower end of the range of ell', default: '10000000'}
       hi: {description: 'upper end of the range of ell (exclusive)', default: '100000000'}
       block: {description: 'length of the interval of one job', default: '2000000'}
@@ -39,7 +43,7 @@ jobs:
           python3 - <<'EOF' >> "$GITHUB_OUTPUT"
           import os, json, sys
           p, lo, hi, b = (int(os.environ[k]) for k in ("P", "LO", "HI", "BLOCK"))
-          if p not in (5, 7) or not (3 <= lo < hi) or b < 1000:
+          if p not in (5, 7, 11, 13) or not (3 <= lo < hi) or b < 1000:
               sys.exit("bad input")
           n = -(-(hi - lo) // b)
           if n > 250:
@@ -81,7 +85,11 @@ jobs:
           for k in $(seq 0 $((nc - 1))); do
             x=$((a + k * step)); y=$((x + step)); if [ "$y" -gt "$b" ]; then y=$b; fi
             if [ "$x" -lt "$y" ]; then
-              python3 cert_gen.py "$P" "$x" "$y" > "ci/part_$k.txt" & pids+=($!); parts+=("ci/part_$k.txt")
+              if [ "$P" -ge 11 ]; then
+                python3 units3.py "$P" "$x" "$y" 0 1 > "ci/part_$k.txt" & pids+=($!); parts+=("ci/part_$k.txt")
+              else
+                python3 cert_gen.py "$P" "$x" "$y" > "ci/part_$k.txt" & pids+=($!); parts+=("ci/part_$k.txt")
+              fi
             fi
           done
           for pid in "${pids[@]}"; do wait "$pid"; done
@@ -116,8 +124,14 @@ jobs:
           set -euo pipefail
           cd lindiv
           f="ci/c${P}_${A}_${B}.txt"
-          gzip -9 "$f"
-          python3 cert_check.py "$P" "$A" "$B" "$f.gz" --small "ci/small_${A}.txt" --view ci/view.txt --summary ci/pre_summary.txt | tee "ci/check_${A}.txt"
+          if [ "$P" -ge 11 ]; then
+            cp "$f" ci/view.txt
+            gzip -9 "$f"
+            python3 check_complete3.py "$P" "$A" "$B" "$f.gz" --summary ci/pre_summary.txt | tee "ci/check_${A}.txt"
+          else
+            gzip -9 "$f"
+            python3 cert_check.py "$P" "$A" "$B" "$f.gz" --small "ci/small_${A}.txt" --view ci/view.txt --summary ci/pre_summary.txt | tee "ci/check_${A}.txt"
+          fi
           tail -4 "ci/check_${A}.txt" >> "$GITHUB_STEP_SUMMARY"
       - name: Independent verifier (unit condition, every line with p^s <= dmax)
         env:

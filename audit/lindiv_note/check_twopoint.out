@@ -1,0 +1,45 @@
+p=7 l=3 n_p=7 (s,f)=(1,6) n=7: dev(D)/kappa=0.74 dev(x)/kappa=0.19 OK
+p=7 l=3 n_p=7 (s,f)=(1,6) n=8: dev(D)/kappa=0.31 dev(x)/kappa=0.18 OK
+p=7 l=5 n_p=7 (s,f)=(1,6) n=7: dev(D)/kappa=0.74 dev(x)/kappa=0.30 OK
+p=7 l=5 n_p=7 (s,f)=(1,6) n=8: dev(D)/kappa=0.31 dev(x)/kappa=0.28 OK
+p=7 l=13 n_p=8 (s,f)=(1,2) n=8: dev(D)/kappa=0.31 dev(x)/kappa=0.66 OK
+p=7 l=13 n_p=8 (s,f)=(1,2) n=9: dev(D)/kappa=0.45 dev(x)/kappa=0.73 OK
+p=7 l=29 n_p=9 (s,f)=(1,1) n=9: dev(D)/kappa=0.45 dev(x)/kappa=0.80 OK
+p=7 l=29 n_p=9 (s,f)=(1,1) n=10: dev(D)/kappa=0.60 dev(x)/kappa=0.48 OK
+p=7 l=43 n_p=9 (s,f)=(1,1) n=9: dev(D)/kappa=0.45 dev(x)/kappa=0.28 OK
+p=7 l=43 n_p=9 (s,f)=(1,1) n=10: dev(D)/kappa=0.60 dev(x)/kappa=0.77 OK
+p=7 l=97 n_p=13 (s,f)=(2,2) n=13: dev(D)/kappa=0.58 dev(x)/kappa=0.33 OK
+p=7 l=97 n_p=13 (s,f)=(2,2) n=14: dev(D)/kappa=0.47 dev(x)/kappa=0.65 OK
+p=7 l=19 n_p=15 (s,f)=(3,6) n=15: dev(D)/kappa=0.47 dev(x)/kappa=0.78 OK
+p=7 l=19 n_p=15 (s,f)=(3,6) n=16: dev(D)/kappa=0.31 dev(x)/kappa=0.61 OK
+p=11 l=3 n_p=16 (s,f)=(2,5) n=16: dev(D)/kappa=0.41 dev(x)/kappa=0.52 OK
+p=11 l=3 n_p=16 (s,f)=(2,5) n=17: dev(D)/kappa=0.28 dev(x)/kappa=0.42 OK
+p=11 l=5 n_p=12 (s,f)=(1,5) n=12: dev(D)/kappa=0.44 dev(x)/kappa=0.37 OK
+p=11 l=5 n_p=12 (s,f)=(1,5) n=13: dev(D)/kappa=0.41 dev(x)/kappa=0.36 OK
+p=11 l=7 n_p=12 (s,f)=(1,10) n=12: dev(D)/kappa=0.38 dev(x)/kappa=0.33 OK
+p=11 l=7 n_p=12 (s,f)=(1,10) n=13: dev(D)/kappa=0.43 dev(x)/kappa=0.43 OK
+p=11 l=23 n_p=14 (s,f)=(1,1) n=14: dev(D)/kappa=0.31 dev(x)/kappa=0.28 OK
+p=11 l=23 n_p=14 (s,f)=(1,1) n=15: dev(D)/kappa=0.45 dev(x)/kappa=0.43 OK
+p=11 l=43 n_p=15 (s,f)=(1,2) n=15: dev(D)/kappa=0.36 dev(x)/kappa=0.40 OK
+p=11 l=43 n_p=15 (s,f)=(1,2) n=16: dev(D)/kappa=0.28 dev(x)/kappa=0.41 OK
+p=11 l=241 n_p=23 (s,f)=(2,2) n=23: dev(D)/kappa=0.36 dev(x)/kappa=0.41 OK
+p=11 l=241 n_p=23 (s,f)=(2,2) n=24: dev(D)/kappa=0.28 dev(x)/kappa=0.31 OK
+p=13 l=3 n_p=11 (s,f)=(1,3) n=11: dev(D)/kappa=0.48 dev(x)/kappa=0.17 OK
+p=13 l=3 n_p=11 (s,f)=(1,3) n=12: dev(D)/kappa=0.32 dev(x)/kappa=0.42 OK
+p=13 l=5 n_p=11 (s,f)=(1,4) n=11: dev(D)/kappa=0.40 dev(x)/kappa=0.36 OK
+p=13 l=5 n_p=11 (s,f)=(1,4) n=12: dev(D)/kappa=0.43 dev(x)/kappa=0.22 OK
+p=13 l=7 n_p=12 (s,f)=(1,12) n=12: dev(D)/kappa=0.39 dev(x)/kappa=0.30 OK
+p=13 l=7 n_p=12 (s,f)=(1,12) n=13: dev(D)/kappa=0.29 dev(x)/kappa=0.43 OK
+p=13 l=17 n_p=13 (s,f)=(1,6) n=13: dev(D)/kappa=0.27 dev(x)/kappa=0.30 OK
+p=13 l=17 n_p=13 (s,f)=(1,6) n=14: dev(D)/kappa=0.49 dev(x)/kappa=0.47 OK
+p=13 l=53 n_p=15 (s,f)=(1,1) n=15: dev(D)/kappa=0.37 dev(x)/kappa=0.43 OK
+p=13 l=53 n_p=15 (s,f)=(1,1) n=16: dev(D)/kappa=0.42 dev(x)/kappa=0.33 OK
+p=13 l=79 n_p=16 (s,f)=(1,1) n=16: dev(D)/kappa=0.35 dev(x)/kappa=0.38 OK
+p=13 l=79 n_p=16 (s,f)=(1,1) n=17: dev(D)/kappa=0.40 dev(x)/kappa=0.36 OK
+p=13 l=677 n_p=24 (s,f)=(2,1) n=24: dev(D)/kappa=0.38 dev(x)/kappa=0.27 OK
+p=13 l=677 n_p=24 (s,f)=(2,1) n=25: dev(D)/kappa=0.25 dev(x)/kappa=0.44 OK
+problems: 0
+
+real	0m6.884s
+user	0m3.419s
+sys	0m0.016s

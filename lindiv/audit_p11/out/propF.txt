@@ -1,0 +1,31 @@
+propF ell=3 n=3 (s,f)=(2,5): 20/20 agree
+propF ell=3 n=4 (s,f)=(2,5): 20/20 agree
+propF ell=3 n=8 (s,f)=(2,5): 20/20 agree
+propF ell=3 n=16 (s,f)=(2,5): 20/20 agree
+propF ell=5 n=1 (s,f)=(1,5): 20/20 agree
+propF ell=5 n=2 (s,f)=(1,5): 20/20 agree
+propF ell=5 n=7 (s,f)=(1,5): 20/20 agree
+propF ell=5 n=15 (s,f)=(1,5): 20/20 agree
+propF ell=7 n=1 (s,f)=(1,10): 20/20 agree
+propF ell=7 n=3 (s,f)=(1,10): 20/20 agree
+propF ell=7 n=20 (s,f)=(1,10): 20/20 agree
+propF ell=13 n=2 (s,f)=(1,10): 20/20 agree
+propF ell=13 n=9 (s,f)=(1,10): 20/20 agree
+propF ell=23 n=1 (s,f)=(1,1): 20/20 agree
+propF ell=23 n=2 (s,f)=(1,1): 20/20 agree
+propF ell=23 n=12 (s,f)=(1,1): 20/20 agree
+propF ell=43 n=5 (s,f)=(1,2): 20/20 agree
+propF ell=43 n=18 (s,f)=(1,2): 20/20 agree
+propF ell=89 n=4 (s,f)=(1,1): 20/20 agree
+propF ell=233 n=3 (s,f)=(2,10): 20/20 agree
+propF ell=233 n=20 (s,f)=(2,10): 20/20 agree
+propF ell=727 n=3 (s,f)=(2,1): 3/3 agree
+propF ell=727 n=10 (s,f)=(2,1): 3/3 agree
+propF ell=2663 n=5 (s,f)=(3,1): 3/3 agree
+propF ell=2663 n=25 (s,f)=(3,1): 3/3 agree
+propF ell=1999 n=6 (s,f)=(1,10): 20/20 agree
+propF ell=10007 n=19 (s,f)=(1,10): 3/3 agree
+outside hypothesis: ell=3 n=2 s=2: 20/20 disagree
+outside hypothesis: ell=233 n=2 s=2: 20/20 disagree
+outside hypothesis: ell=727 n=2 s=2: 20/20 disagree
+propF all agree: True

@@ -1,0 +1,7 @@
+failures: 0 []
+s=1: lines 72454, fully rechecked 72454, layers 2001247, rechecked layers 2001247
+s=2: lines 5578, fully rechecked 614, layers 181975, rechecked layers 19934
+s=3: lines 433, fully rechecked 70, layers 16349, rechecked layers 2635
+s=4: lines 30, fully rechecked 2, layers 1275, rechecked layers 100
+s=5: lines 1, fully rechecked 0, layers 47, rechecked layers 15
+total: lines fully rechecked 73140 / 78496 (93.2 %), layers 2023931 / 2200893 (92.0 %), exception entries 74/74

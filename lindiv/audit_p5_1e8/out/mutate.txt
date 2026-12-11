@@ -1,0 +1,47 @@
+unchanged file: accepted 
+a line removed: reported [('the primes of the file are not the primes of the interval, in order', 2999, 3000, [10000867], [])]
+a line duplicated: reported [('the primes of the file are not the primes of the interval, in order', 3001, 3000, [], [])]
+two lines swapped: reported [('the primes of the file are not the primes of the interval, in order', 3000, 3000, [], [])]
+a composite ell inserted: reported [('the primes of the file are not the primes of the interval, in order', 3001, 3000, [], [10000869]), ('s, f',
+s changed: reported [('s, f', 10001687)]
+f changed: reported [('s, f', 10001687)]
+nold + 1 (one more configuration copied): reported [('nold or nc', 10001687)]
+nold - 1 (last configuration dropped): reported [('nold or nc', 10001687)]
+nc + 1 without changing R and the configurations: reported [('number of configurations', 10001687)]
+nc + 1, first configuration dropped, R unchanged (congruence must fail or hold by accident): reported [('congruence of R', 10001687, 3125527187500001)]
+nc - 1, first configuration repeated (layer nc - 1 has no valid configuration): reported [('configuration: 1: rows outside [0, 5^u)', 10001687, 9)]
+a configuration dropped: reported [('number of configurations', 10001687)]
+R replaced by a composite of the same form: reported [('R not proved prime', 10001687, 3320872636718751)]
+R + 2 ell (wrong congruence): reported [('congruence of R', 10001687, 3125527207503375)]
+R replaced by another prime of the same form (NOT detectable by struct; the unit condition is a separate check): accepted 
+exceptional layer nc added: reported [('exceptional layers', 10001687)]
+exceptional layer with a composite R': reported [('R not proved prime', 10001687, 3320872636718751)]
+leading zero: reported [('unreadable line', 101, 'number'), ('the primes of the file are not the primes of the interval, in order', 2
+double space: reported [('unreadable line', 101, 'format'), ('the primes of the file are not the primes of the interval, in order', 2
+configuration 0: K + 2: accepted (the mutated value happens to satisfy the conditions) 
+configuration 0: K - 1: reported [('configuration: 3: K < 2c or c = 0', 10001687, 10)]
+configuration 0: rho0 + 1: accepted (the mutated value happens to satisfy the conditions) 
+configuration 0: d + 1: reported [('configuration: 2: rows not translates', 10001687, 10)]
+configuration 0: d * ell: reported [('configuration: 1: ell | d', 10001687, 10)]
+configuration 1: K + 2: accepted (the mutated value happens to satisfy the conditions) 
+configuration 1: K - 1: reported [('configuration: 3: K < 2c or c = 0', 10001687, 11)]
+configuration 1: rho0 + 1: reported [('configuration: 2: rows not translates', 10001687, 11)]
+configuration 1: d + 1: reported [('configuration: 2: rows not translates', 10001687, 11)]
+configuration 1: d * ell: reported [('configuration: 1: ell | d', 10001687, 11)]
+configuration 2: K + 2: reported [('configuration: 2: rows not translates', 10001687, 12)]
+configuration 2: K - 1: reported [('configuration: 3: K < 2c or c = 0', 10001687, 12)]
+configuration 2: rho0 + 1: accepted (the mutated value happens to satisfy the conditions) 
+configuration 2: d + 1: accepted (the mutated value happens to satisfy the conditions) 
+configuration 2: d * ell: reported [('configuration: 1: ell | d', 10001687, 12)]
+configuration 3: K = 1: reported [('configuration: 3: K < 2c or c = 0', 10001687, 13)]
+configuration 4: K = 1: reported [('configuration: 3: K < 2c or c = 0', 10001687, 14)]
+configuration 5: K = 1: reported [('configuration: 3: K < 2c or c = 0', 10001687, 15)]
+configuration 6: K = 1: reported [('configuration: 3: K < 2c or c = 0', 10001687, 16)]
+configuration 7: K = 1: reported [('configuration: 3: K < 2c or c = 0', 10001687, 17)]
+configuration 8: K = 1: reported [('configuration: 3: K < 2c or c = 0', 10001687, 18)]
+configuration 9: K = 1: reported [('configuration: 3: K < 2c or c = 0', 10001687, 19)]
+configuration 10: K = 1: reported [('configuration: 3: K < 2c or c = 0', 10001687, 20)]
+configuration 11: K = 1: reported [('configuration: 3: K < 2c or c = 0', 10001687, 21)]
+configuration 12: K = 1: reported [('configuration: 3: K < 2c or c = 0', 10001687, 22)]
+configurations 0 and 1 exchanged: reported [('configuration: 1: rows outside [0, 5^u)', 10001687, 10), ('configuration: 2: rows not translates', 10001687
+MUTATIONS: 46; unexpected outcomes 0; mutations of a configuration that are still valid configurations: 5

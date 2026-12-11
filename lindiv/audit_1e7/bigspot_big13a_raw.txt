@@ -1,0 +1,6 @@
+completeness: expected 1, lines 0, distinct 0
+part (0, 1): lines 0, layers 0, exceptional entries 0, max bits of R 0, unit condition failed 0 [], structure problems 1 [('set of primes', 1, 0, 0)], time 0s
+lines with only some layers recomputed (p^s > maxfull): 0, layers left out: 0
+RESULT NOT OK
+1256923 5 4 51 structure ok layers [(4, True, 3), (5, True, 59), (50, True, 255)]
+RESULT OK

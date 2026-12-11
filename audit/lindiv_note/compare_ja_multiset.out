@@ -1,0 +1,31 @@
+
+multiset of math segments: only/more in en:
+    2 x \ell<10^8
+    1 x \ell<10^7
+    4 x \ell\nep
+    1 x \ell<X
+    1 x \gcd\Bigl(\sum_{j<p^r}d_jX^j,\\Phi_{p^r}(X)\Bigr)=1\quad\text{}\mathbb{F}_\ell[X]
+    1 x K'\ni\zeta_\ell
+    1 x \label{eq:equivalence}S(\chi)\ne0\text{}\chi\iff\text{}i\text{}\tilde\alpha\text{}\tildeS(\tilde\alpha)\not\equiv0\pmod{P_i}
+    1 x \Lambda=\bigl\{D\in\mathbb{Z}^5_0:\D_i\equiv\omega^iD_0\(\mathrm{mod}\M)\text{}i,\11^s\ell\midD_0,\\ell\midD_i\text{}i\bigr\}
+    1 x 1.5
+    1 x \ell<2.2\cdot10^8
+    1 x p\ge7
+    1 x K_p=\frac{\sqrt\pi\,(p-1)\sqrt{p+1}}{2\sqrt6\,p^{(p-2)/(2(p-1))}\log\bigl((p^{(p+1)/p^2}+\sqrt{p^{2(p+1)/p^2}+4})/2\bigr)},\qquadG(p,s,f)=\Bigl(K_p^{\,c}\,\Bigl(\frac{c+2}2\Bigr)!\Bigr)^{1/f}
+multiset of math segments: only/more in ja:
+    5 x p
+    4 x n
+    2 x 10^8
+    9 x \ell
+    1 x 10^7
+    1 x X
+    9 x 0
+    1 x R
+    3 x \tau
+    1 x \mathbb{F}_\ell[X]
+    1 x \gcd\Bigl(\sum_{j<p^r}d_jX^j,\\Phi_{p^r}(X)\Bigr)=1
+    1 x \zeta_\ell\inK'
+    1 x \label{eq:equivalence}\text{}\chi\text{}S(\chi)\ne0\iff\text{}i\text{}\tildeS(\tilde\alpha)\not\equiv0\pmod{P_i}\text{}\tilde\alpha\text{}．
+    1 x \Lambda=\bigl\{D\in\mathbb{Z}^5_0:\\text{}i\text{}D_i\equiv\omega^iD_0\(\mathrm{mod}\M),\11^s\ell\midD_0,\\text{}i\text{}\ell\midD_i\bigr\}
+    1 x \beta
+    1 x 2.2\cdot10^8

@@ -1,0 +1,18 @@
+odd primes below 10^6, in [10^6,10^7), in [10^7,10^8): 78497 586081 5096876
+p=5 [3e+00,1e+06): primes 78496, layers below n_p: 1423020, max n_p 32, max s 7, primes with l-1 <= 5^s(5^s-1): 417
+p=5 [1e+06,1e+07): primes 586081, layers below n_p: 12535856, max n_p 39, max s 9, primes with l-1 <= 5^s(5^s-1): 926
+p=5 [1e+07,1e+08): primes 5096876, layers below n_p: 123487386, max n_p 43, max s 10, primes with l-1 <= 5^s(5^s-1): 1596
+p=5 class (s,f)=(2,2), 10^6<l<2.2e8: primes 481719 (below 1.955e8: 430634), layers 12706751, max n_5 29; of them l>=10^8: 254352 primes, l in [1e8, G=195446486]: 203144
+   same class below 10^6: 3143
+p=7 [3e+00,1e+06): primes 78496, layers below n_p: 1422038, max n_p 34, max s 6
+p=7 [1e+06,1e+07): primes 586081, layers below n_p: 12214352, max n_p 42, max s 8
+p=7 [1e+07,1e+08): primes 5096876, layers below n_p: 117763237, max n_p 45, max s 8
+p=7 class (s,f)=(2,6), 10^6<l<10^8: primes 232011, layers 5886388, max n_7 27; below G(7,2,6)=80937988: 189535
+p=11 [3e+00,1e+06): primes 78496, layers below n_p: 2345114, max n_p 52, max s 5
+p=11 [1e+06,1e+07): primes 586081, layers below n_p: 20089113, max n_p 60, max s 6
+p=13 [3e+00,1e+06): primes 78496, layers below n_p: 2200893, max n_p 48, max s 5
+p=13 [1e+06,1e+07): primes 586081, layers below n_p: 18861055, max n_p 59, max s 6
+
+real	0m8.931s
+user	0m5.399s
+sys	0m0.220s

@@ -1,0 +1,43 @@
+completeness: expected 12894, lines 12894, distinct 12894
+  0/12894 ell=5000011 0s
+  500/12894 ell=5007791 111s
+  1000/12894 ell=5015723 257s
+  1500/12894 ell=5023547 482s
+  2000/12894 ell=5031023 611s
+  2500/12894 ell=5038931 769s
+  3000/12894 ell=5046737 906s
+  3500/12894 ell=5054383 1090s
+  4000/12894 ell=5062181 1226s
+  4500/12894 ell=5069879 1392s
+  5000/12894 ell=5077607 1516s
+  5500/12894 ell=5085251 1640s
+  6000/12894 ell=5092891 1758s
+  6500/12894 ell=5100749 1940s
+  7000/12894 ell=5108573 2047s
+  7500/12894 ell=5116427 2161s
+  8000/12894 ell=5123927 2286s
+  8500/12894 ell=5131801 2422s
+  9000/12894 ell=5139383 2528s
+  9500/12894 ell=5146957 2647s
+  10000/12894 ell=5154817 2775s
+  10500/12894 ell=5162569 2895s
+  11000/12894 ell=5170393 3044s
+  11500/12894 ell=5178191 3158s
+  12000/12894 ell=5186087 3278s
+  12500/12894 ell=5194001 3360s
+part (0, 1): lines 12894, layers 444479, exceptional entries 0, max bits of R 221, unit condition failed 0 [], structure problems 0 [], time 3432s
+lines with only some layers recomputed (p^s > maxfull): 13, layers left out: 567
+   partial: 5019797 s = 5 n1 = 55 layers [1, 2, 3, 4, 5, 6, 54]
+   partial: 5034541 s = 4 n1 = 50 layers [1, 2, 3, 4, 5, 49]
+   partial: 5036503 s = 4 n1 = 50 layers [1, 2, 3, 4, 5, 49]
+   partial: 5048359 s = 4 n1 = 50 layers [1, 2, 3, 4, 5, 49]
+   partial: 5053211 s = 4 n1 = 50 layers [1, 2, 3, 4, 5, 49]
+   partial: 5083213 s = 4 n1 = 50 layers [1, 2, 3, 4, 5, 49]
+   partial: 5097031 s = 5 n1 = 55 layers [1, 2, 3, 4, 5, 6, 54]
+   partial: 5107643 s = 4 n1 = 50 layers [1, 2, 3, 4, 5, 49]
+   partial: 5122387 s = 4 n1 = 50 layers [1, 2, 3, 4, 5, 49]
+   partial: 5124349 s = 4 n1 = 50 layers [1, 2, 3, 4, 5, 49]
+   partial: 5170339 s = 4 n1 = 50 layers [1, 2, 3, 4, 5, 49]
+   partial: 5182913 s = 4 n1 = 50 layers [1, 2, 3, 4, 5, 49]
+   partial: 5184877 s = 4 n1 = 50 layers [1, 2, 3, 4, 5, 49]
+RESULT OK

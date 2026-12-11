@@ -22,3 +22,4 @@ lindiv/audit_cert_p7/tmp/
 lindiv/out7d/c_*.txt
 lindiv/out7d/*.log
 lindiv/audit_big/tmp/
+paper/*.toc

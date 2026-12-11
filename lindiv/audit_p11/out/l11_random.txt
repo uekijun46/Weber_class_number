@@ -1,0 +1,1 @@
+random ells: 306 (s counts [200, 60, 30, 10, 6]), failures 0, worst sup/kappa 0.558
