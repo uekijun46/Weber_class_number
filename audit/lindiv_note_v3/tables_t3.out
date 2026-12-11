@@ -1,0 +1,25 @@
+== Table 3 ==
+G(5,1,1) = 375.259118019; table 375.3; rounded up correctly: True; < X: True
+G(5,1,2) = 19.3716059742; table 19.4; rounded up correctly: True; < X: True
+G(5,1,4) = 4.4013186631; table 4.5; rounded up correctly: True; < X: True
+G(5,2,4) = 13980.2176712; table 13980.3; rounded up correctly: True; < X: True
+G(5,2,2) = 195446486.134; table 1.9545e8; rounded up correctly: True; < X: False
+G(7,1,1) = 141701.752655; table 141701.8; rounded up correctly: True; < X: True
+G(7,1,2) = 376.43293248; table 376.5; rounded up correctly: True; < X: True
+G(7,1,3) = 52.1344833387; table 52.2; rounded up correctly: True; < X: True
+G(7,1,6) = 7.22042127155; table 7.3; rounded up correctly: True; < X: True
+G(7,2,6) = 80937988.8759; table 8.0938e7; rounded up correctly: True; < X: True
+G(11,1,2) = 492587.756128; table 492587.8; rounded up correctly: True; < X: True
+G(11,1,5) = 189.231505725; table 189.3; rounded up correctly: True; < X: True
+G(11,1,10) = 13.7561442899; table 13.8; rounded up correctly: True; < X: True
+G(13,1,3) = 92809.4233936; table 92809.5; rounded up correctly: True; < X: True
+G(13,1,4) = 5317.33541014; table 5317.4; rounded up correctly: True; < X: True
+G(13,1,6) = 304.646390744; table 304.7; rounded up correctly: True; < X: True
+G(13,1,12) = 17.454122457; table 17.5; rounded up correctly: True; < X: True
+== Theorem B: conditions vs (s,f), densities ==
+p=5: residues mod p^4 where the condition and the (s,f) form differ: 0; density 23/25
+p=7: residues mod p^4 where the condition and the (s,f) form differ: 0; density 44/49
+p=11: residues mod p^4 where the condition and the (s,f) form differ: 0; density 9/11
+p=13: residues mod p^4 where the condition and the (s,f) form differ: 0; density 10/13
+elements of order 6 mod 49 that are primitive mod 7: [19, 31]
+problems: 0

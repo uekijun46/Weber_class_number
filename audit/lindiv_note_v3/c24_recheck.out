@@ -1,0 +1,8 @@
+files: ['lindiv/out/c24_0.txt.gz', 'lindiv/out/c24_1.txt.gz', 'lindiv/out/c24x_0.txt.gz', 'lindiv/out/c24x_1.txt.gz']
+total lines 481719, total layers sum(top-1) = 12706751, duplicate ell: 0, lines with a second prime: 2
+sample: 9531 lines (fraction 0.02, seed 20261211, part None); dlog sub-sample: 204 lines
+lines checked: 9531; layers checked by method S: 251404; by method D: 5395
+method S: layers where k = 0 did not suffice: 0; largest k: 0
+disagreements S vs D: 0
+problems: 0
+time 331s

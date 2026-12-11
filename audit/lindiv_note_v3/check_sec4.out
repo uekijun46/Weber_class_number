@@ -1,0 +1,82 @@
+kappa_0(11) = 1.24631963364  (2/sqrt5)sqrt(rho)sqrt(6/5) = 1.24631963364
+13*kappa_0(11) = 16.20215524 < 16.21: True
+kappa_0(13) = 1.31042034056 ; 12*kappa_0(13) = 15.72504409 < 15.73: True
+Step 3 rounding, n=5: largest squared distance in 20000 random points = 1.0999 (bound 1.2000)
+Step 3 rounding, n=3: largest squared distance in 20000 random points = 0.6622 (bound 0.6667)
+Lemma 4.2: ell=3 N=3 s=1: assumption False, combinations without x: 11
+Lemma 4.2: ell=3 N=4 s=1: assumption True, combinations without x: 0
+Lemma 4.2: ell=7 N=5 s=2: assumption False, combinations without x: 355
+Lemma 4.2: ell=7 N=6 s=2: assumption True, combinations without x: 0
+Lemma 4.2: ell=11 N=4 s=1: assumption False, combinations without x: 359
+Lemma 4.2: ell=11 N=5 s=1: assumption False, combinations without x: 5
+Lemma 4.2: ell=13 N=4 s=1: assumption False, combinations without x: 551
+Lemma 4.2: ell=13 N=5 s=1: assumption False, combinations without x: 53
+Lemma 4.2: ell=19 N=5 s=1: assumption False, combinations without x: 819
+Lemma 4.2: ell=3 N=6 s=3: assumption True, combinations without x: 0
+Lemma 4.3(2)/Thm 4.5: ell=3 (s,f)=(1,4) ell-1>5^s(5^s-1): False; map non-constant for all i: True; gcd criterion: True
+Lemma 4.3(2)/Thm 4.5: ell=7 (s,f)=(2,4) ell-1>5^s(5^s-1): False; map non-constant for all i: True; gcd criterion: True
+Lemma 4.3(2)/Thm 4.5: ell=11 (s,f)=(1,1) ell-1>5^s(5^s-1): False; map non-constant for all i: True; gcd criterion: True
+Lemma 4.3(2)/Thm 4.5: ell=13 (s,f)=(1,4) ell-1>5^s(5^s-1): False; map non-constant for all i: True; gcd criterion: True
+Lemma 4.3(2)/Thm 4.5: ell=19 (s,f)=(1,2) ell-1>5^s(5^s-1): False; map non-constant for all i: True; gcd criterion: True
+Lemma 4.3(2)/Thm 4.5: ell=31 (s,f)=(1,1) ell-1>5^s(5^s-1): True; map non-constant for all i: True; gcd criterion: True
+Lemma 4.3(2)/Thm 4.5: ell=41 (s,f)=(1,1) ell-1>5^s(5^s-1): True; map non-constant for all i: True; gcd criterion: True
+Lemma 4.3(2)/Thm 4.5: ell=43 (s,f)=(2,4) ell-1>5^s(5^s-1): False; map non-constant for all i: True; gcd criterion: True
+Lemma 4.3(2)/Thm 4.5: ell=101 (s,f)=(2,1) ell-1>5^s(5^s-1): False; map non-constant for all i: True; gcd criterion: True
+Lemma 4.3(2)/Thm 4.5: ell=149 (s,f)=(2,2) ell-1>5^s(5^s-1): False; map non-constant for all i: True; gcd criterion: True
+Thm 4.4/4.5 conclusion: p=5 ell=3 n=4 (n_5=4): right side of (2) holds: True (k up to 0)
+Thm 4.4/4.5 conclusion: p=5 ell=3 n=5 (n_5=4): right side of (2) holds: True (k up to 0)
+Thm 4.4/4.5 conclusion: p=5 ell=7 n=7 (n_5=7): right side of (2) holds: True (k up to 0)
+Thm 4.4/4.5 conclusion: p=5 ell=7 n=8 (n_5=7): right side of (2) holds: True (k up to 0)
+Thm 4.4/4.5 conclusion: p=5 ell=11 n=6 (n_5=6): right side of (2) holds: True (k up to 0)
+Thm 4.4/4.5 conclusion: p=5 ell=11 n=7 (n_5=6): right side of (2) holds: True (k up to 0)
+Thm 4.4/4.5 conclusion: p=5 ell=13 n=6 (n_5=6): right side of (2) holds: True (k up to 0)
+Thm 4.4/4.5 conclusion: p=5 ell=13 n=7 (n_5=6): right side of (2) holds: True (k up to 0)
+Thm 4.4/4.5 conclusion: p=5 ell=19 n=6 (n_5=6): right side of (2) holds: True (k up to 0)
+Thm 4.4/4.5 conclusion: p=5 ell=19 n=7 (n_5=6): right side of (2) holds: True (k up to 0)
+Thm 4.4/4.5 conclusion: p=5 ell=29 n=7 (n_5=7): right side of (2) holds: True (k up to 0)
+Thm 4.4/4.5 conclusion: p=5 ell=29 n=8 (n_5=7): right side of (2) holds: True (k up to 0)
+Thm 4.4/4.5 conclusion: p=5 ell=31 n=7 (n_5=7): right side of (2) holds: True (k up to 0)
+Thm 4.4/4.5 conclusion: p=5 ell=31 n=8 (n_5=7): right side of (2) holds: True (k up to 0)
+p=7 ell=3 (s,f)=(1,6) n=7 (n_p=7): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=7 ell=3 (s,f)=(1,6) n=8 (n_p=7): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=7 ell=5 (s,f)=(1,6) n=7 (n_p=7): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=7 ell=5 (s,f)=(1,6) n=8 (n_p=7): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=7 ell=13 (s,f)=(1,2) n=8 (n_p=8): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=7 ell=13 (s,f)=(1,2) n=9 (n_p=8): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=7 ell=29 (s,f)=(1,1) n=9 (n_p=9): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=7 ell=29 (s,f)=(1,1) n=10 (n_p=9): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=7 ell=43 (s,f)=(1,1) n=9 (n_p=9): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=7 ell=43 (s,f)=(1,1) n=10 (n_p=9): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=7 ell=19 (s,f)=(3,6) n=15 (n_p=15): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=7 ell=19 (s,f)=(3,6) n=16 (n_p=15): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=7 ell=31 (s,f)=(2,6) n=12 (n_p=12): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=7 ell=31 (s,f)=(2,6) n=13 (n_p=12): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=7 ell=97 (s,f)=(2,2) n=13 (n_p=13): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=7 ell=97 (s,f)=(2,2) n=14 (n_p=13): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=11 ell=3 (s,f)=(2,5) n=16 (n_p=16): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=11 ell=3 (s,f)=(2,5) n=17 (n_p=16): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=11 ell=5 (s,f)=(1,5) n=12 (n_p=12): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=11 ell=5 (s,f)=(1,5) n=13 (n_p=12): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=11 ell=7 (s,f)=(1,10) n=12 (n_p=12): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=11 ell=7 (s,f)=(1,10) n=13 (n_p=12): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=11 ell=23 (s,f)=(1,1) n=14 (n_p=14): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=11 ell=23 (s,f)=(1,1) n=15 (n_p=14): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=11 ell=43 (s,f)=(1,2) n=15 (n_p=15): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=11 ell=43 (s,f)=(1,2) n=16 (n_p=15): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=11 ell=241 (s,f)=(2,2) n=23 (n_p=23): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=11 ell=241 (s,f)=(2,2) n=24 (n_p=23): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=13 ell=3 (s,f)=(1,3) n=11 (n_p=11): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=13 ell=3 (s,f)=(1,3) n=12 (n_p=11): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=13 ell=5 (s,f)=(1,4) n=11 (n_p=11): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=13 ell=5 (s,f)=(1,4) n=12 (n_p=11): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=13 ell=7 (s,f)=(1,12) n=12 (n_p=12): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=13 ell=7 (s,f)=(1,12) n=13 (n_p=12): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=13 ell=17 (s,f)=(1,6) n=13 (n_p=13): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=13 ell=17 (s,f)=(1,6) n=14 (n_p=13): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=13 ell=53 (s,f)=(1,1) n=15 (n_p=15): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=13 ell=53 (s,f)=(1,1) n=16 (n_p=15): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=13 ell=79 (s,f)=(1,1) n=16 (n_p=16): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=13 ell=79 (s,f)=(1,1) n=17 (n_p=16): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=13 ell=677 (s,f)=(2,1) n=24 (n_p=24): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+p=13 ell=677 (s,f)=(2,1) n=25 (n_p=24): Lemma 3.4 assumptions True, difference formula True, gcd(S~,S~',Phi)=1 True
+problems: 0
