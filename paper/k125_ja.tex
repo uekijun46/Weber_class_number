@@ -1,0 +1,844 @@
+% 日本語版．英語版 k125.tex（第 1 稿，2026-12-11）の訳．
+% 数式，数値，番号は英語版と同じ．内容を変えるときは英語版を先に変える．
+% コンパイル：lualatex k125_ja.tex （2 回）
+\documentclass[11pt,a4paper]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,allcolors=blue,linktoc=page]{hyperref}
+\usepackage{cleveref}   % オプション nameinlink をつけないので，番号だけがリンクになる
+
+\crefformat{theorem}{定理#2#1#3}
+\crefformat{proposition}{命題#2#1#3}
+\crefformat{lemma}{補題#2#1#3}
+\crefformat{corollary}{系#2#1#3}
+\crefformat{definition}{定義#2#1#3}
+\crefformat{remark}{注意#2#1#3}
+\crefformat{section}{第#2#1#3節}
+\crefformat{equation}{(#2#1#3)}
+\crefmultiformat{lemma}{補題#2#1#3}{，#2#1#3}{，#2#1#3}{，#2#1#3}
+\crefmultiformat{corollary}{系#2#1#3}{，#2#1#3}{，#2#1#3}{，#2#1#3}
+\crefmultiformat{proposition}{命題#2#1#3}{，#2#1#3}{，#2#1#3}{，#2#1#3}
+\newcommand{\crefpairgroupconjunction}{，}
+\newcommand{\crefmiddlegroupconjunction}{，}
+\newcommand{\creflastgroupconjunction}{，}
+
+\newtheoremstyle{ja}{}{}{\normalfont}{}{\bfseries}{}{1\zw}{\thmname{#1}\thmnumber{#2}\thmnote{（#3）}}
+\theoremstyle{ja}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{remark}[theorem]{注意}
+
+\makeatletter
+\renewenvironment{proof}[1][証明]{\par
+  \pushQED{\qed}\normalfont \topsep6\p@\@plus6\p@\relax
+  \trivlist
+  \item[\hskip\labelsep\bfseries #1]\hspace{1\zw}\ignorespaces
+}{\popQED\endtrivlist\@endpefalse}
+\makeatother
+
+\title{$\mathbb{Q}$の円分$\mathbb{Z}_5$拡大の3番目のlayerの類数は$1$である}
+\author{}   % 著者欄は未記入
+\date{2026年12月11日（第1稿の日本語版．人による確認はまだ）}
+
+\renewcommand{\labelenumi}{(\theenumi)}
+
+\emergencystretch=1.5em
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+$\mathbb{Q}(e^{2\pi i/625})$の$125$次の部分体の類数が$1$であることを証明する．
+この体は$\mathbb{Q}$の円分$\mathbb{Z}_5$拡大の3番目のlayerである．
+証明は一般Riemann予想を仮定しない．
+証明は既知の3つの方法を組み合わせる．
+第一に，$407525$個の元を使う$\mathbb{Z}[e^{2\pi i/125}]$上の線形代数によって，完全分解する$251373$個の素数の上の素イデアルが単項であることを示す；これらの素数は，$3 \cdot 10^7$より小さく完全分解する素数をすべて含む．
+第二に，核を取り替えたFriedmanの恒等式が，類数の上界$9.5691 \cdot 10^9$を与える．
+第三に，この上界のもとで類数を割りうる素数を，円単数による判定法ですべて除く．
+\end{abstract}
+
+\tableofcontents
+
+\section{序} \label{sec:intro}
+
+正の整数$m$に対して，$\mathbb{Q}$の円分$\hat{\mathbb{Z}}$拡大の$m$次の唯一の部分体を$k_m$で表す．
+$p$が奇素数で$n$が正の整数ならば，$k_{p^n}$は$\mathbb{Q}$の円分$\mathbb{Z}_p$拡大の$n$番目のlayerであり，$\mathbb{Q}(e^{2\pi i/p^{n+1}})$の$p^n$次の部分体である．
+代数体$L$に対して，$L$の類数を$h(L)$で表す．
+
+\begin{theorem} \label{thm:main}
+$k_{5^3}$の類数は$1$である．
+\end{theorem}
+
+証明は一般Riemann予想を仮定しない．
+等式$h(k_5) = 1$と$h(k_{5^2}) = 1$は仮説なしに知られている（\cref{prop:sub}を見よ）．
+我々の知る限り，$k_{5^3}$の類数は，一般Riemann予想のもとでも知られていなかった；確認した文献は\cref{sec:literature}で述べる．
+$p = 5$については，ある種の素数$\ell$がどの$n$に対しても$h(k_{5^n})$を割らないことを示す結果がいくつかある；\cite{Ho05}，\cite[Theorem 2]{HH09}，\cite{lindiv}を見よ．
+
+証明は既知の3つの方法を組み合わせる．
+そのどれについても新しいとは主張しない．
+$K = k_{5^3}$とおく．
+\begin{enumerate}
+\item 多くの素イデアルが単項であることを示す（\cref{prop:principal}）．
+ノルムが小さい素数の積になる$O_K$の元を見つけ，環$\mathbb{Z}[x]/(\Phi_{125}(x))$上の厳密な線形代数によって，完全分解する$251373$個の素数の上の素イデアルの類が自明であることを示す．
+これは1番目のlayerに対する\cite[Section 8]{Ue}と\cite[Section 5]{k53}の方法である．
+3番目のlayerでは，加群の構造に$h(k_{5^2}) = 1$が必要であり，この環は$\mathbb{Z}$上の階数が$100$である．
+\item Friedmanの恒等式\cite{Fr89}は単数規準の下界を与え，したがって類数の上界を与える．
+GranthamとSmith \cite{GS26}の方法にもとづく\cite[Section 3]{k53}の取り替えた核を使う．
+$10^7$より小さく完全分解するすべての素数の上の素イデアルが単項ならば，$h(K) < 9.5691 \cdot 10^9$である（\cref{prop:bound}）．
+\item $\ell$を$h(K)$を割る素数とし，$125$を法とする$\ell$の位数を$f$で表す．
+このとき$\ell \ne 5$であり，$\ell^f$は$h(K)$を割るので，$\ell^f < 9.5691 \cdot 10^9$である．
+このような$\ell$をすべて，円単数による判定法\cite[Lemma 2.2]{lindiv}で除く；対象は$\ell \equiv 1 \pmod{125}$をみたす$4549954$個の素数と，その他の$89$個の素数である（\cref{prop:ell}）．
+\end{enumerate}
+
+証明のすべての計算は，厳密な整数演算，素数を法とする厳密な演算，またはArb \cite{Jo17, Jo18}の球算術を使う．
+浮動小数はパラメータを選ぶためだけに使い，不等式には一度も使っていない．
+プログラム，関係式，証明書，および監査の報告は
+\begin{center}
+\url{https://github.com/uekijun46/Weber_class_number}
+\end{center}
+のブランチ\texttt{k53-search}（プログラム，記録\texttt{k125/RESULT.md}，監査）と\texttt{k125-data}（関係式，証明書，計算のログ）にある．
+\cref{sec:record}は計算をチェックサムとともに列挙し，\cref{sec:verification}は何を誰が確かめたかを述べる．
+
+\section{体と既知の結果} \label{sec:field}
+
+\subsection{記号}
+
+$p = 5$，$N = 5^3 = 125$，$M = 5^4 = 625$とおく．
+$\zeta = e^{2\pi i/M}$とし，$\mathbb{Q}(\zeta)$の$N$次の部分体を$K$で表す；$K = k_{5^3}$である．
+$K$の整数環を$O_K$で表す．
+$(\mathbb{Z}/M\mathbb{Z})^\times$の位数$4$の部分群を$H$で表す；このとき$K$は，$h \in H$に対する自己同型$\zeta \mapsto \zeta^h$で固定される$\mathbb{Q}(\zeta)$の部分体である．
+整数$2$は$M$を法とする原始根である．
+$i \in \mathbb{Z}/N\mathbb{Z}$に対して，Gauss周期
+\[
+\eta_i = \sum_{h \in H} \zeta^{2^i h}
+\]
+は$O_K$の元である．
+$\mathbb{Q}(\zeta)$の自己同型$\zeta \mapsto \zeta^2$の$K$への制限を$\tau$で表す．
+このとき$\tau$は位数$N$の巡回群$G = \operatorname{Gal}(K/\mathbb{Q})$を生成し，すべての$i \in \mathbb{Z}/N\mathbb{Z}$に対して$\tau(\eta_i) = \eta_{i+1}$である．
+
+\begin{lemma} \label{lem:field}
+\begin{enumerate}
+\item $q \ne 5$を素数とする．
+$K$における$q$の剰余次数は，$(\mathbb{Z}/M\mathbb{Z})^\times/H$における$q$の類の位数であり，$1$，$5$，$25$，$125$のいずれかである．
+特に，$q$が$K$で完全分解するための必要十分条件は$q^4 \equiv 1 \pmod{M}$である．
+\item 素数$5$は$K$で完全分岐し，$5$の上の$K$の素イデアル$\mathfrak{p}$は，$\mathbb{Q}(\zeta)$から$K$への$1 - \zeta$のノルムで生成される．
+\item 体$K$は総実であり，$K$に含まれる1の冪根は$\pm 1$だけである．
+$K$の共役差積は$\mathfrak{p}$の冪なので，単項である．
+\item $K$の判別式は$D = 5^{468}$である．
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1)，(2)，(3)は円分体の部分体についての標準的な事実である；\cite[Chapters 2 and 3]{Wa97}を見よ．
+(4)について：$G$には位数$5$，$25$，$125$の指標がそれぞれ$4$個，$20$個，$100$個あり，それらの導手は$25$，$125$，$625$である．
+導手判別式公式により，$D = 25^4 \cdot 125^{20} \cdot 625^{100} = 5^{468}$である．
+\end{proof}
+
+素数$q \ne 5$で$q^4 \equiv 1 \pmod{M}$をみたすものを，$K$で\emph{完全分解する素数}という．
+$10^6$より小さく完全分解する素数は$619$個，$10^7$より小さく完全分解する素数は$5333$個あり，小さいものから$443$，$1249$，$1693$である．
+$10^7$より大きく完全分解する最小の素数は$10002943$である．
+解析的類数公式は
+\begin{equation} \label{eq:cnf}
+h(K) R(K) = \frac{\sqrt{D}}{2^{N-1}} \prod_\chi L(1, \chi)
+\end{equation}
+である．ここで$R(K)$は$K$の単数規準を表し，$\chi$は$G$の$124$個の自明でない指標（原始的なDirichlet指標とみなす）をわたる．
+Arbの球算術により，$h(K)R(K) = 2.37076309246444\ldots \cdot 10^{125}$であり，誤差は$5 \cdot 10^{110}$より小さい．
+
+\subsection{既知の結果}
+
+\begin{proposition} \label{prop:sub}
+体$k_5$と$k_{5^2}$の類数は$1$である．
+\end{proposition}
+
+\begin{proof}
+等式$h(k_5) = 1$はBauer \cite{Ba69}による；\cite[Table 1]{Mi15b}を見よ．
+これはvan der Lindenの定理\cite[Theorem 1]{vdL82}からも従う：導手が$\varphi(q) \le 66$をみたす素数冪$q$である実アーベル体の類数はすべて$1$であり，$k_5$の導手は$25$である．
+
+Millerは$\mathbb{Q}(e^{2\pi i/125})^+$の類数が$1$であることを証明した\cite{Mi14b}．
+詳しく言えば，\cite[Theorem 1.1, p.~404]{Mi14b}は，$m \not\equiv 2 \pmod{4}$，$\varphi(m) \le 116$，$m \notin \{136, 145, 212\}$をみたす合成数$m$すべてについて$h(\mathbb{Q}(e^{2\pi i/m})^+) = 1$と述べている．
+$m = 125$については，同論文のTable~1（p.~411，$m = 125$，$c = 22$の行）が上界$h \le 2$を与え，Section~7（p.~411）が類数が奇数であることを示す．
+体$\mathbb{Q}(e^{2\pi i/125})^+$は$k_{5^2}$を含み，拡大$\mathbb{Q}(e^{2\pi i/125})^+/k_{5^2}$は2次で，$5$の上の素イデアルで分岐する．
+したがってこの拡大と$k_{5^2}$のHilbert類体は$k_{5^2}$上で線形無関連であり，類体論により，$\mathbb{Q}(e^{2\pi i/125})^+$の類群から$k_{5^2}$の類群へのノルム写像は全射である．
+よって$h(k_{5^2})$は$1$を割る．
+\end{proof}
+
+\begin{remark} \label{rem:k5}
+等式$h(k_5) = 1$はリポジトリのプログラムでも確かめられる：スクリプト\texttt{relations/subfields.py}は，素イデアルの空集合に対するMillerの不等式\cite[Lemma 1]{Mi15b}によって$h(k_5) < 2.1314$を与え，下の\cref{prop:masley}と\cref{prop:iwasawa}から$h(k_5) = 1$が従う．$5$を法とする$\ell$の位数を$f$とすると，$5$以外のすべての素数$\ell$に対して$\ell^f \ge 11$だからである．
+$h(k_{5^2}) = 1$についてはリポジトリにこのような確認がないので，\cref{thm:main}の証明は\cite{Mi14b}に依存する．
+\end{remark}
+
+\begin{proposition}[岩澤] \label{prop:iwasawa}
+すべての正の整数$n$に対して，素数$5$は$h(k_{5^n})$を割らない．
+\end{proposition}
+
+\begin{proof}
+拡大$k_{5^n}/\mathbb{Q}$は$5^n$次の巡回拡大であり，そこで分岐する素数は$5$だけである．
+したがって主張は岩澤の定理\cite{Iw56}から従う；\cite[Theorem 10.4]{Wa97}を見よ．
+\end{proof}
+
+次は\cite[Theorems 6 and 8]{vdL82}の帰結であり，Masleyの階数の系\cite[Corollary 2.15]{Ma78}の一般形である．
+読者の便宜のため，\cite{Ue}の証明を載せる．
+
+\begin{proposition}[Masley，van der Linden] \label{prop:masley}
+$E/F$を$n$次の代数体の巡回拡大とし，$\ell$を$n$を割らない素数とする．
+$F \subseteq L \subsetneq E$をみたすどの体$L$の類数も$\ell$で割れないと仮定する．
+$(\mathbb{Z}/n\mathbb{Z})^\times$における$\ell$の位数を$f$で表す．
+$\ell$が$E$の類数を割るならば，$\ell^f$が$E$の類数を割る．
+\end{proposition}
+
+\begin{proof}
+$E/F$のGalois群を$\Gamma$で表し，$\gamma$を$\Gamma$の生成元とし，$E$のイデアル類群の$\ell$部分を$B$で表す．
+$\ell$は$n$を割らないので，環$\mathbb{Z}_\ell[\Gamma]$は，$d$が$n$の正の約数をわたるときの環$\mathbb{Z}_\ell[x]/(\Phi_d(x))$の積である；ここで$\Phi_d$は$d$次の円分多項式を表す．
+これに応じて，$B$は部分加群$B_d$の直和であり，$\gamma$は$B_d$に$\mathbb{Z}_\ell[x]/(\Phi_d(x))$を通して作用する．
+
+$d$を$d < n$をみたす$n$の正の約数とし，$\gamma^d$で固定される$E$の部分体を$L$で表す．
+このとき$F \subseteq L \subsetneq E$である．
+$\mathbb{Z}_\ell[\Gamma]$の元$\nu = \sum_{j=0}^{n/d-1} \gamma^{dj}$は，$L$の類群の$\ell$部分へのノルム写像と，イデアルの延長が引き起こす写像との合成として$B$に作用する．
+仮定により$L$の類群の$\ell$部分は自明なので，$\nu$は$B$に零として作用する．
+一方，$\gamma^d$は$B_d$に恒等写像として作用するので，$\nu$は$B_d$に$n/d$倍として作用し，$n/d$は$\mathbb{Z}_\ell$の単数である．
+よって$B_d = 0$である．
+
+したがって$B = B_n$は$\mathbb{Z}_\ell[x]/(\Phi_n(x))$上の加群である．
+この環は，$\mathbb{Q}_\ell$の$f$次不分岐拡大の整数環のいくつかのコピーの積である．
+この環上の有限加群の位数はすべて$\ell^f$の冪である．
+\end{proof}
+
+\cref{prop:masley}を$E = K$，$F = \mathbb{Q}$に適用する．
+$\mathbb{Q} \subseteq L \subsetneq K$をみたす体$L$は$\mathbb{Q}$，$k_5$，$k_{5^2}$であり，\cref{prop:sub}によりそれらの類数は$1$である．
+
+\begin{corollary} \label{cor:rank}
+$\ell \ne 5$を素数とし，$(\mathbb{Z}/125\mathbb{Z})^\times$における$\ell$の位数を$f$で表す．
+$\ell$が$h(K)$を割るならば，$\ell^f$が$h(K)$を割る．
+\end{corollary}
+
+\begin{lemma} \label{lem:nonsplit}
+$r \ne 5$を，$K$で完全分解しない素数とする．
+このとき，$r$の上の$O_K$の素イデアルはすべて単項である．
+\end{lemma}
+
+\begin{proof}
+$K$における$r$の分解体を$D_r$で表す．
+$r$は$K$で完全分解しないので，$D_r$は$K$の真部分体であり，$D_r$は$\mathbb{Q}$，$k_5$，$k_{5^2}$のいずれかである．
+素数$r$は$K$で不分岐であり，$r$の上の$D_r$の素イデアルはどれも$K/D_r$で惰性である．
+したがって$r$の上の$O_K$の素イデアルはどれも$D_r$の素イデアルで生成される．
+\cref{prop:sub}により，この素イデアルは単項である．
+\end{proof}
+
+\section{単項な素イデアル} \label{sec:principal}
+
+この節では，\cite[Section 8]{Ue}の線形代数を1番目のlayerから体$K$に広げる．
+$s = \tau^{-1}$とおき，
+\[
+A = \mathbb{Z}[x]/(\Phi_{125}(x)) , \qquad \Phi_{125}(x) = 1 + x^{25} + x^{50} + x^{75} + x^{100}
+\]
+とおく．
+複素数$e^{2\pi i/125}$を$\omega$で表す．
+$x$を$\omega$に送る環準同型$A \to \mathbb{Z}[\omega]$は同型であり，$A$は階数$100$の自由$\mathbb{Z}$加群である．
+$a \in A$に対して，$a$の像の$\mathbb{Q}(\omega)/\mathbb{Q}$に関するノルムを$\operatorname{Nm}(a)$で表す；これは整数である．
+有限集合$T$に対して，基底$(e_q)_{q \in T}$をもつ自由$A$加群を$A^T$で表す．
+完全分解する素数は，その上の$O_K$の素イデアルが単項であるとき\emph{解決済み}であるという．
+
+\subsection{加群としての類群}
+
+$K$のイデアル類群を加法的に書いて$\operatorname{Cl}$で表し，$O_K$の$0$でないイデアル$\mathfrak{a}$の類を$[\mathfrak{a}]$で表す．
+
+\begin{lemma} \label{lem:module}
+$O_K$の$0$でないすべてのイデアル$\mathfrak{a}$に対して$x \cdot [\mathfrak{a}] = [s(\mathfrak{a})]$となる$A$加群の構造が，$\operatorname{Cl}$上にただ1つ存在する．
+\end{lemma}
+
+\begin{proof}
+群$G$は位数$125$の巡回群で$s$で生成されるので，$\operatorname{Cl}$は$x$が$s$として作用する$\mathbb{Z}[x]/(x^{125} - 1)$上の加群である．
+$G$の位数$5$の部分群は$s^{25}$で生成され，その固定体は$k_{5^2}$である．
+$O_K$の$0$でないすべてのイデアル$\mathfrak{a}$に対して，イデアル$\prod_{i=0}^{4} s^{25i}(\mathfrak{a})$は$\mathfrak{a}$の$k_{5^2}$へのノルムで生成され，\cref{prop:sub}によりこれは$k_{5^2}$の単項イデアルである．
+したがって$\sum_{i=0}^{4} x^{25i} = \Phi_{125}(x)$は$\operatorname{Cl}$に零として作用する．
+\end{proof}
+
+完全分解する各素数$q$に対して，$q$の上の$K$の素イデアル$\mathfrak{q}_q$を1つ固定する．
+$q$の上の$K$の素イデアルは，$j \in \mathbb{Z}/N\mathbb{Z}$に対するイデアル$s^j(\mathfrak{q}_q)$であり，それらは互いに異なる．
+
+\begin{lemma} \label{lem:vector}
+$\alpha$を$O_K$の$0$でない元とする．
+\[
+|N_{K/\mathbb{Q}}(\alpha)| = 5^a \prod_{q \in Q} q^{k_q} \prod_{r \in Q'} r^{e_r}
+\]
+と仮定する．ここで$a$は非負整数，$Q$は完全分解する素数の有限集合，$Q'$は完全分解しない$5$以外の素数$r$の有限集合であり，$k_q$と$e_r$は正の整数である．
+$q \in Q$に対して
+\[
+J_q = \{ j \in \mathbb{Z}/N\mathbb{Z} \mid \alpha \in s^j(\mathfrak{q}_q) \}
+\]
+とおく．
+すべての$q \in Q$に対して集合$J_q$がちょうど$k_q$個の元をもつならば，
+\[
+\sum_{q \in Q} \Bigl( \sum_{j \in J_q} x^j \Bigr) \cdot [\mathfrak{q}_q] = 0 \ \text{ in } \operatorname{Cl}
+\]
+である．
+\end{lemma}
+
+\begin{proof}
+$q \in Q$とし，$j \in \mathbb{Z}/N\mathbb{Z}$に対して，$\alpha O_K$の分解における$s^j(\mathfrak{q}_q)$の指数を$v_j$で表す．
+$q$の上の素イデアルのノルムはどれも$q$なので，$\sum_j v_j = k_q$である．
+$j \in J_q$ならば$v_j \ge 1$であり，そうでなければ$v_j = 0$である．
+$J_q$は$k_q$個の元をもつので，すべての$j \in J_q$に対して$v_j = 1$となる．
+$\alpha$を含む素イデアルは，$\mathfrak{p}$，$Q'$の素数の上の素イデアル，$Q$の素数の上の素イデアルだけである．
+よって
+\[
+\alpha O_K = \mathfrak{p}^a \, \mathfrak{b} \prod_{q \in Q} \prod_{j \in J_q} s^j(\mathfrak{q}_q)
+\]
+である．ここで$\mathfrak{b}$は$Q'$の素数の上の素イデアルの積である．
+\cref{lem:field}と\cref{lem:nonsplit}により，イデアル$\alpha O_K$，$\mathfrak{p}$，$\mathfrak{b}$は単項である．
+主張は\cref{lem:module}から従う．
+\end{proof}
+
+\begin{definition} \label{def:vector}
+$T$を完全分解する素数の有限集合とする．
+元$\alpha \in O_K$が，ある集合$Q \subseteq T$について\cref{lem:vector}の仮定をみたすとき，$\alpha$は\emph{$T$に対して許容的}であるという．
+このとき，$A^T$の元
+\[
+v(\alpha) = \sum_{q \in Q} \Bigl( \sum_{j \in J_q} x^j \Bigr) e_q
+\]
+を\emph{$\alpha$のベクトル}という．
+\end{definition}
+
+\begin{proposition} \label{prop:span}
+$T$を完全分解する素数の有限集合とし，$\alpha_1, \dots, \alpha_m$を$T$に対して許容的な$O_K$の元とする．
+ベクトル$v(\alpha_1), \dots, v(\alpha_m)$が$A$加群$A^T$を生成するならば，$T$のすべての素数は解決済みである．
+\end{proposition}
+
+\begin{proof}
+すべての$q \in T$に対して$e_q$を$[\mathfrak{q}_q]$に送る$A$加群の準同型$A^T \to \operatorname{Cl}$を$\phi$で表す．
+\cref{lem:vector}により，すべての$i$に対して$\phi(v(\alpha_i)) = 0$である．
+ベクトルが$A^T$を生成するならば$\phi = 0$であり，すべての$q \in T$に対して$\mathfrak{q}_q$は単項である．
+このとき$\mathfrak{q}_q$の共役も単項である．
+\end{proof}
+
+\subsection{部分加群についての3つの補題}
+
+\begin{lemma} \label{lem:pivot}
+$T$を有限集合，$V$を$A^T$の有限部分集合とし，$q_0 \in T$，$v_0 \in V$とする．
+$v_0$における$e_{q_0}$の係数$u$が$A$の単数であると仮定する．
+$v \ne v_0$をみたす各$v \in V$に対して，$v$における$e_{q_0}$の係数を$b_v$で表し，$v' = v - b_v u^{-1} v_0$とおく；$v'$における$e_{q_0}$の係数は$0$であり，$v'$を$A^{T \setminus \{q_0\}}$の元とみなす．
+$V$で生成される$A^T$の部分加群を$\Lambda$で表し，元$v'$で生成される$A^{T \setminus \{q_0\}}$の部分加群を$\Lambda'$で表す．
+このとき$A$加群$A^T/\Lambda$と$A^{T \setminus \{q_0\}}/\Lambda'$は同型である．
+\end{lemma}
+
+\begin{proof}
+包含が引き起こす準同型$A^{T \setminus \{q_0\}} \to A^T/\Lambda$を考える．
+これは全射である：$u$は単数で$v_0 \in \Lambda$なので，$e_{q_0}$の類は，$q \ne q_0$をみたす元$e_q$の類の線形結合である．
+加群$\Lambda$は$v_0$と元$v'$で生成される．
+$b, b'_v \in A$として，$y = b v_0 + \sum_{v} b'_v v'$を$\Lambda$の元とする．
+$y$における$e_{q_0}$の係数は$bu$なので，$y$が$A^{T \setminus \{q_0\}}$に属するための必要十分条件は$b = 0$である．
+よってこの準同型の核は$\Lambda'$である．
+\end{proof}
+
+$A$の元$\pm x^j$は単数であり，\cref{lem:pivot}は$u$がこの形のときだけ使う．
+$V$の部分集合が$A^T$で有限指数の部分加群を生成するならば，$V$で生成される部分加群の指数はこの指数を割る；したがって$V$の元はどの段階で捨ててもよい．
+
+\begin{lemma} \label{lem:det}
+$n$を正の整数，$\Lambda$を$A^n$の部分加群とし，$C_1, \dots, C_k$を，成分が$A$に属し行が$\Lambda$に属する大きさ$n$の正方行列とする．
+整数$\operatorname{Nm}(\det C_1), \dots, \operatorname{Nm}(\det C_k)$の最大公約数を$d$で表す．
+$d \ne 0$ならば，$A^n$における$\Lambda$の指数は有限で$d$を割る．
+特に$d = 1$ならば$\Lambda = A^n$である．
+\end{lemma}
+
+\begin{proof}
+群$A^n$は階数$100n$の自由$\mathbb{Z}$加群である．
+$C$を行列$C_i$の1つとし，$A^n$から$A^n$への$\mathbb{Z}$線形写像$y \mapsto yC$を考える．
+係数を$\mathbb{C}$に拡大すると，この写像は，$\iota$が$\mathbb{Q}(\omega)$から$\mathbb{C}$への$100$個の埋め込みをわたるときの行列$\iota(C)$が与える写像の直和である．
+したがってその行列式は$\prod_\iota \det \iota(C) = \operatorname{Nm}(\det C)$である．
+この整数が$0$でなければ，写像の像の$A^n$における指数は$|\operatorname{Nm}(\det C)|$である．
+像は$\Lambda$に含まれるので，$A^n$における$\Lambda$の指数は有限で$\operatorname{Nm}(\det C)$を割る．
+$d \ne 0$ならば，整数$\operatorname{Nm}(\det C_i)$の少なくとも1つは$0$でなく，$\Lambda$の指数は$0$でないものそれぞれを割る．
+よって指数は$d$を割る．
+\end{proof}
+
+整数$\operatorname{Nm}(\det C)$は素数を法とする剰余から計算するので，上界が必要である．
+$a \in A$に対して，整数$c_b$を使って$a = \sum_{b=0}^{99} c_b x^b$と書く；これらの整数は一意的である．
+$r \in \mathbb{Z}/25\mathbb{Z}$に対して$S_r(a) = \sum_{b \equiv r} c_b$とおく．ここで$b$は$b \equiv r \pmod{25}$をみたす$[0, 99]$の整数をわたる．さらに
+\[
+t(a) = 125 \sum_{b} c_b^2 - 25 \sum_{r \in \mathbb{Z}/25\mathbb{Z}} S_r(a)^2 , \qquad L_1(a) = \sum_b |c_b|
+\]
+とおく．
+
+\begin{lemma} \label{lem:hadamard}
+\begin{enumerate}
+\item すべての$a \in A$に対して，整数$t(a)$は$|a|^2$の$\mathbb{Q}(\omega)/\mathbb{Q}$に関するトレースであり，$t(a) \ge 25 \sum_b c_b^2$である．
+\item $C = (c_{ij})$を成分が$A$に属する大きさ$n$の正方行列とし，$t_i = \sum_{j} t(c_{ij})$，$U = \prod_{i=1}^n \sum_j L_1(c_{ij})^2$とおく．
+このとき
+\[
+\operatorname{Nm}(\det C)^2 \le \prod_{i=1}^{n} \Bigl( \frac{t_i}{100} \Bigr)^{100}
+\]
+であり，$\det C = \sum_{b=0}^{99} c_b x^b$の係数$c$はどれも$c^2 \le 4U$をみたす．
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $\omega^m$のトレースは，$125$が$m$を割るとき$100$，$25$が$m$を割り$125$が$m$を割らないとき$-25$，それ以外のとき$0$である．
+$0 \le b, b' \le 99$に対して，差$b - b'$が$125$で割れるのは$b = b'$のときだけである．
+よって$|a|^2 = \sum_{b,b'} c_b c_{b'} \omega^{b - b'}$のトレースは$100 \sum_b c_b^2 - 25 \sum_r (S_r(a)^2 - \sum_{b \equiv r} c_b^2) = t(a)$である．
+各類$r \in \mathbb{Z}/25\mathbb{Z}$はちょうど$4$個の整数$b \in [0, 99]$を含むので，Cauchy--Schwarzの不等式により$S_r(a)^2 \le 4 \sum_{b \equiv r} c_b^2$である．
+よって$t(a) \ge (125 - 100) \sum_b c_b^2$である．
+
+(2) $\iota$は$\mathbb{Q}(\omega)$から$\mathbb{C}$への埋め込みをわたるとする．
+Hadamardの不等式により，$|\det \iota(C)|^2 \le \prod_i \sum_j |\iota(c_{ij})|^2$である．
+1つ目の不等式は，$\iota$について積をとり，各$i$について幾何平均と算術平均の不等式を使えば得られる；(1)により$\sum_\iota \sum_j |\iota(c_{ij})|^2 = t_i$である．
+2つ目の不等式について：$|\iota(c_{ij})| \le L_1(c_{ij})$なので，すべての$\iota$に対して$|\iota(\det C)|^2 \le U$である．
+(1)により$25 \sum_b c_b^2 \le t(\det C) = \sum_\iota |\iota(\det C)|^2 \le 100 U$である．
+\end{proof}
+
+\subsection{元と結果}
+
+$q$を完全分解する素数とする．
+素イデアル$\mathfrak{q}_q$と，条件$\alpha \in s^j(\mathfrak{q}_q)$の判定を述べる．
+$(\mathbb{Z}/M\mathbb{Z})^\times$における$q$の位数を$f'$で表す；これは$4$を割る．
+$m \in \mathbb{F}_q[t]$を$f'$次のモニック既約多項式とし，$z$を体$\mathbb{F}_q[t]/(m)$の位数$M$の元とする．
+$\zeta$を$z$に送る環準同型$\mathbb{Z}[\zeta] \to \mathbb{F}_q[t]/(m)$がある．
+その核は$q$の上の$\mathbb{Z}[\zeta]$の素イデアルであり，この核と$O_K$の共通部分を$\mathfrak{q}_q$とする．
+$q$は$K$で完全分解するので，Gauss周期の像
+\[
+\rho_i = \sum_{h \in H} z^{2^i h} \qquad (i \in \mathbb{Z}/N\mathbb{Z})
+\]
+は$\mathbb{F}_q$に属する．
+整数$c$と$a_i$によって$\alpha = c + \sum_i a_i \eta_i$とする．
+$s^j(\mathfrak{q}_q) = \tau^{-j}(\mathfrak{q}_q)$，$\tau^j(\alpha) = c + \sum_i a_i \eta_{i+j}$なので，
+\begin{equation} \label{eq:test}
+\alpha \in s^j(\mathfrak{q}_q) \iff c + \sum_i a_i \rho_{i+j} = 0 \ \text{ in } \mathbb{F}_q
+\end{equation}
+である．
+
+\begin{proposition} \label{prop:principal}
+最小の元が$443$，最大の元が$9999822499$である完全分解する素数$251373$個の集合$T$と，$407525$個の元
+\[
+\alpha_j = c_j + \sum_{i \in \mathbb{Z}/N\mathbb{Z}} a_{ij} \eta_i \in O_K
+\]
+があって，次の性質をもつ．ここで$c_j \in \{-2, \dots, 2\}$，$a_{ij} \in \{-1, 0, 1\}$であり，$a_{ij} \ne 0$となる添字$i$の個数は$4$以上$7$以下である．
+これらの元は$T$に対して許容的であり，それらのベクトルは$A^T$を生成する．
+したがって，$T$のすべての素数は解決済みである．
+集合$T$は，$31620443$より小さく完全分解する$15677$個の素数をすべて含み，特に$10^7$より小さく完全分解する$5333$個の素数をすべて含む．
+\end{proposition}
+
+\begin{proof}
+元はファイル，すなわち\cref{sec:record}の証明書に列挙してある．
+検証は\cite[Proposition 8.8]{Ue}と\cite[Proposition 5.1]{k53}に従う．
+各元について，プログラムはノルムを厳密に計算し，記された素因数分解を確かめ，そこに現れる各素数が，$5$，完全分解する素数，または完全分解せず指数が剰余次数の倍数である素数$r$のいずれかであることを確かめる．
+分解に現れる完全分解する各素数$q$について，\eqref{eq:test}で集合$J_q$を決め，$J_q$が$k_q$個の元をもつことを確かめる；これによってベクトル$v(\alpha_j)$が得られる．
+各$q$について，素イデアル$\mathfrak{q}_q$を1つ，計算全体を通して固定する．
+
+\cref{lem:pivot}の手順を$251060$回行うと（各回は$\pm x^k$の形のピボットを使う），$T$の元が$313$個と$A^{313}$のベクトルが$1655$個残る．
+プログラムは，これらのベクトルの互いに素な部分集合から大きさ$313$の正方行列を作る．
+そのうち最初の2つの行列$C_0$，$C_1$について，整数$|\operatorname{Nm}(\det C_0)|$と$|\operatorname{Nm}(\det C_1)|$はそれぞれ$16956$桁と$22268$桁であり，それらの最大公約数は$1$である．
+\cref{lem:det}により，ピボットの手順のあとのベクトルは$A^{313}$を生成する．
+\cref{lem:pivot}により，ベクトル$v(\alpha_j)$は$A^T$を生成し，\cref{prop:span}により$T$のすべての素数は解決済みである．
+最大公約数が$1$なので，ここでは\cref{prop:iwasawa}は必要ない．
+最後の主張は直接確かめた．
+\end{proof}
+
+\begin{remark} \label{rem:det}
+整数$\operatorname{Nm}(\det C_i)$は次のように計算する．
+$l$を$l \equiv 1 \pmod{125}$をみたす素数とし，$w \in \mathbb{F}_l$を位数$125$の元とする．
+$k \in (\mathbb{Z}/125\mathbb{Z})^\times$に対して，写像$x \mapsto w^k$は環準同型$A \to \mathbb{F}_l$である．
+プログラムは，これらの準同型による$C_i$の像の，$\mathbb{F}_l$上の大きさ$313$の行列式$100$個を計算する．
+$100$個の元$w^k$は互いに異なるので，これらの値から$\det C_i \in A$の係数の$l$を法とする値が決まる．
+\cref{lem:hadamard}(2)により，係数$c$はどれも$c^2 \le 4U$をみたす．
+プログラムは，固定した表にある$2^{47}$より小さい素数$l$を，積がこの上界の2倍を超えるのに必要な個数だけ使う；それは$C_0$では$37$個，$C_1$では$46$個である．
+中国剰余定理で係数を求め，係数が上界をみたすことを確かめ，$\Phi_{125}$と$100$次未満の多項式との終結式として$\operatorname{Nm}(\det C_i)$を厳密に計算する．
+確認として，結果を，他の剰余と一緒に計算したさらに$4$個の素数$l$に対する剰余と，プログラム自身が行列から計算するさらに$2$個の剰余と比べる．
+これらの確認はすべて通った．
+\end{remark}
+
+\begin{remark} \label{rem:search}
+元は，証明の一部ではない探索で見つけた．
+$c \in \{-2, \dots, 2\}$とし，$4$個，$5$個，$6$個，$7$個の添字からなる台の上で$a_i \in \{\pm 1\}$とした元$c + \sum_i a_i \eta_i$を調べた；$7$個の添字については台の一部だけを調べた．
+そのうち，ノルムが$5$の冪，$10^7$より小さく完全分解する素数，$10^7$と$10^{10}$の間で完全分解する高々3個の素数，および完全分解しない素数の積であるような$1333955$個の元を残した．
+次にプログラムが，残した他のどの元にも現れない素数を含む元を除く操作をくり返し，素イデアル分解に$1$より大きい指数が現れる元を除いた；$407530$個の元が残った．
+これらの元では，ピボットの手順のあとで完全分解する素数$4789839557$の列に$0$でない成分がなくなり，証明のような正方行列の行列式はどれも$0$になって，プログラムは結果を出さなかった．
+ノルムが$4789839557$で割れる$5$個の元を除いて，\cref{prop:principal}の$407525$個の元を得た．
+探索にはGitHub Actionsの計算機で約$25$コア時間，検証には$1$時間未満を要した．
+\end{remark}
+
+\section{上界} \label{sec:bound}
+
+\subsection{恒等式の族}
+
+\cite[Section 3]{k53}の恒等式の族を思い出す．
+正の整数$n$，整関数$\psi$，実数$x > 0$に対して
+\[
+g_n^\psi(x) = \frac{1}{2^n} \cdot \frac{1}{2\pi i} \int_{c - i\infty}^{c + i\infty} (\pi^n x)^{-z} (4z - 1) \, \psi(2z) \, \Gamma(z)^n \, dz
+\]
+とおく．ここで$c > 0$である．
+本稿では，$\psi$はつねに$s - 1/2$の有理数係数の偶多項式である．
+このとき被積分関数は$|\operatorname{Im} z| \to \infty$で指数的に減衰し，積分は$c > 0$によらない．
+
+\begin{proposition}[{\cite[Proposition 3.1]{k53}}] \label{prop:family}
+$L$を$n$次で判別式$D_L$の総実代数体とする．
+$L$に含まれる1の冪根は$\pm 1$だけであり，$L$の共役差積は単項イデアルであると仮定する．
+$\psi$を$s - 1/2$の実係数の偶多項式とする；$\psi(1 - s) = \psi(s)$である．
+このとき
+\[
+\psi(1) \, R(L) = 4 \sum_{\mathfrak{a}} g_n^\psi\bigl( N(\mathfrak{a})^2 / D_L \bigr)
+\]
+である．ここで$\mathfrak{a}$は$O_L$の$0$でない単項イデアルをわたり，級数は絶対収束する．
+\end{proposition}
+
+\begin{proof}
+単項イデアルの類を$C$で表し，$\operatorname{Re} s > 1$に対して$\zeta_C(s) = \sum_{\mathfrak{a} \in C} N(\mathfrak{a})^{-s}$とし，
+\[
+\Lambda_C(s) = \bigl( \sqrt{D_L} \, \pi^{-n/2} \bigr)^s \, \Gamma(s/2)^n \, \zeta_C(s)
+\]
+とおく．
+イデアル類の部分ゼータ関数についてのHeckeの定理（\cite[Chapter VII, Corollary 5.11]{Ne99}を見よ）により，関数$\Lambda_C$は$\mathbb{C}$上の有理型関数に延長され，その極は$s = 0$と$s = 1$での1位の極だけであり，$\Lambda_C(s) = \Lambda_{C'}(1 - s)$である．ここで$C'$は$\mathfrak{a} \in C$に対する$(\mathfrak{d}\mathfrak{a})^{-1}$の類であり，$\mathfrak{d}$は共役差積を表す．
+$\mathfrak{d}$は単項なので$C' = C$である．
+$s = 1$での$\zeta_C$の留数は$2^n R(L)/(2\sqrt{D_L})$であり，$\Gamma(1/2)^n = \pi^{n/2}$なので，$s = 1$での$\Lambda_C$の留数は$2^{n-1} R(L)$である．
+関数等式により，$s = 0$での留数は$-2^{n-1} R(L)$である．
+
+$\phi(s) = (2s - 1)\psi(s)$とおく；$\phi(1 - s) = -\phi(s)$，$\phi(1) = \psi(1)$，$\phi(0) = -\psi(1)$である．
+$c' > 1$とし，$I = \frac{1}{2\pi i} \int_{\operatorname{Re} s = c'} \Lambda_C(s) \phi(s) \, ds$とおく．
+積分路を$\operatorname{Re} s = 1 - c'$に移す．
+$\Gamma(s/2)^n$は縦の帯で$|\operatorname{Im} s|$について指数的に減衰し，$\zeta_C(s)$と$\phi(s)$はそこで高々多項式的にしか増大しないので，これは許される．
+$s = 1$と$s = 0$での留数は$2^{n-1} R(L) \phi(1)$と$-2^{n-1} R(L) \phi(0)$であり，どちらも$2^{n-1} R(L) \psi(1)$に等しい．
+新しい積分路で$s \mapsto 1 - s$と置換し，$\Lambda_C(1 - s)\phi(1 - s) = -\Lambda_C(s)\phi(s)$を使うと，新しい積分路上の積分は$-I$になる．
+よって$I = 2^n R(L)\psi(1) - I$であり，$I = 2^{n-1} R(L) \psi(1)$である．
+
+直線$\operatorname{Re} s = c' > 1$上では$\zeta_C$のDirichlet級数は絶対収束し，項別に積分してよい．
+置換$s = 2z$により，$\mathfrak{a}$の項は
+\[
+\frac{1}{2\pi i} \int_{\operatorname{Re} s = c'} \Bigl( \frac{\sqrt{D_L}\,\pi^{-n/2}}{N(\mathfrak{a})} \Bigr)^s \Gamma(s/2)^n \phi(s) \, ds = 2^{n+1} g_n^\psi\bigl( N(\mathfrak{a})^2 / D_L \bigr)
+\]
+である．
+$2^{n-1}$で割ると主張を得る．
+\end{proof}
+
+$\psi = 1$のとき，これはFriedmanの恒等式\cite[Theorem A]{Fr89}である．
+
+以下，$n = N = 125$，$g = g_{125}^\psi$とする．
+$\mathcal{P}$を$O_K$の単項な素イデアルの有限集合とし，$\mathcal{P}$の元のすべての積の集合を$\mathcal{M}$で表し，
+\[
+G_{\mathcal{M}}^\psi = \sum_{\mathfrak{a} \in \mathcal{M}} g\bigl( N(\mathfrak{a})^2/D \bigr)
+\]
+とおく．
+\cite[Section 3]{k53}と同様に，すべての$c > 0$に対して
+\begin{equation} \label{eq:mellin}
+G_{\mathcal{M}}^\psi = \frac{1}{2^N \pi} \operatorname{Re} \int_0^\infty \Bigl( \frac{\pi^N}{D} \Bigr)^{-z} (4z - 1)\psi(2z)\Gamma(z)^N \prod_{\mathfrak{q} \in \mathcal{P}} \bigl( 1 - N(\mathfrak{q})^{-2z} \bigr)^{-1} dt
+\end{equation}
+である．ここで$z = c + it$である．
+
+\begin{proposition}[{\cite[Proposition 3.2]{k53}}] \label{prop:lower}
+$Y_0 \ge 1$を，ノルムが$Y_0$より小さい$O_K$の$0$でない素イデアルがすべて$\mathcal{P}$に属するような実数とする．
+$N_{\mathrm{far}} > Y_0$とし，$\sigma, \sigma' > 1/2$とする．
+\begin{align*}
+A_1 &= \sup \bigl\{ \max(0, -g(x^2/D)) \, x^{2\sigma} \bigm| x \in [Y_0, N_{\mathrm{far}}) \bigr\} , \\
+A_2 &= \sup \bigl\{ |g(x^2/D)| \, x^{2\sigma'} \bigm| x \in [N_{\mathrm{far}}, \infty) \bigr\}
+\end{align*}
+とおく．
+$\psi(1) > 0$ならば，
+\[
+\psi(1) \, R(K) \ge 4 \bigl( G_{\mathcal{M}}^\psi - A_1 \zeta_K(2\sigma) - A_2 \zeta_K(2\sigma') \bigr)
+\]
+である．
+\end{proposition}
+
+\begin{proof}
+\cref{prop:family}と\cref{lem:field}により，左辺は，$0$でない単項イデアル$\mathfrak{a}$にわたる$g(N(\mathfrak{a})^2/D)$の和の$4$倍である．
+$\mathcal{M}$のイデアルの寄与は$G_{\mathcal{M}}^\psi$である；素イデアル分解の一意性により，$\mathcal{M}$のイデアルはどれも1回ずつ現れる．
+$\mathfrak{a}$を$\mathcal{M}$に属さない単項イデアルとする．
+このとき$\mathfrak{a}$は$\mathcal{P}$に属さない素因子をもつので，$N(\mathfrak{a}) \ge Y_0$である．
+$N(\mathfrak{a}) < N_{\mathrm{far}}$ならば$g(N(\mathfrak{a})^2/D) \ge -A_1 N(\mathfrak{a})^{-2\sigma}$である．
+$N(\mathfrak{a}) \ge N_{\mathrm{far}}$ならば$g(N(\mathfrak{a})^2/D) \ge -A_2 N(\mathfrak{a})^{-2\sigma'}$である．
+$0$でないすべてのイデアルにわたって和をとると主張を得る．
+\end{proof}
+
+\subsection{上界}
+
+$10^7$より小さく完全分解する$5333$個の素数の集合を$T_7$で表す．
+
+\begin{proposition} \label{prop:bound}
+$T_7$のすべての素数が解決済みであると仮定する．
+このとき$h(k_{5^3}) < 9.5691 \cdot 10^9$である．
+\end{proposition}
+
+\begin{proof}
+$\mathcal{P}$を次の素イデアルからなる集合とする：
+素イデアル$\mathfrak{p}$；
+$T_7$の素数の上の素イデアル；
+剰余次数$5$の$297$個の素数$q < 10^5$の上の素イデアル；
+剰余次数$25$の$199$個の素数$q < 10^4$の上の素イデアル；
+剰余次数$125$の$244$個の素数$q < 2000$に対するイデアル$qO_K$．
+仮定，\cref{lem:field}，\cref{lem:nonsplit}により，$\mathcal{P}$の元はすべて単項である．
+$Y_0 = 10002943$とおく；これは$10^7$より大きく完全分解する最小の素数である．
+ノルムが$Y_0$より小さい素イデアルはすべて$\mathcal{P}$に属する．
+実際，そのような素イデアルは，$\mathfrak{p}$であるか，$10^7$より小さく完全分解する素数の上にあるか，そのノルムが$q^5 < Y_0$をみたす素数$q$に対する$q^5$であって$q < 10^5$となるかのいずれかである；すべての素数$q$に対して，ノルム$q^{25}$と$q^{125}$は$Y_0$より大きい．
+
+$u = s - 1/2$として$\psi(s) = \sum_{k=0}^{6} b_k u^{2k}$とし，
+\begin{gather*}
+b_0 = \frac{183881567}{1250000} , \quad
+b_1 = -\frac{1195938079}{500000} , \quad
+b_2 = \frac{853604753}{50000} , \\
+b_3 = -\frac{6857090559}{100000} , \quad
+b_4 = \frac{102518291}{625} , \\
+b_5 = -\frac{1113212989}{5000} , \quad
+b_6 = \frac{1350178311}{10000}
+\end{gather*}
+とする；$\psi(1) = 5120000067/5120000000$である．
+\eqref{eq:mellin}で直線$c = 0.392578125$をとると，Arbにより$G_{\mathcal{M}}^\psi = 6.19380474943\ldots \cdot 10^{114}$であり，誤差は$3.1 \cdot 10^{102}$より小さい．
+$\sigma = \sigma' = 51/100$，$N_{\mathrm{far}} = 10^{135.908}$とすると，$A_1 \zeta_K(2\sigma) \le 4.6305 \cdot 10^{106}$，$A_2 \zeta_K(2\sigma') \le 3.9702 \cdot 10^{94}$を得る；\cref{rem:neg}を見よ．
+よって\cref{prop:lower}の右辺は正であり，$R(K) \ge 2.4775 \cdot 10^{115}$である．
+\eqref{eq:cnf}と合わせて，
+\[
+h(K) = \frac{h(K)R(K)}{R(K)} \le \frac{\psi(1) \, h(K)R(K)}{4\bigl( G_{\mathcal{M}}^\psi - A_1\zeta_K(2\sigma) - A_2\zeta_K(2\sigma') \bigr)} < 9.5691 \cdot 10^9
+\]
+を得る．
+すべての量はArbで囲まれており，最後の囲みの上端は$9.569090556 \cdot 10^9$である．
+\end{proof}
+
+\begin{remark} \label{rem:neg}
+$A_1$と$A_2$は\cite[Remark 4.2]{k53}の方法で上から評価する；プログラムは，体のデータの計算を除いて同じである．
+プログラムは$[Y_0, N_{\mathrm{far}})$を$\log_{10} x$で幅$1/64$の区間で覆い（必要なところは細分する），各区間で$g(x^2/D)$を厳密に囲む．
+$g(x^2/D)$が負になりうる区間は$1514$個見つかり，それらの区間の右端は$10^{18.6076}$以下である．
+$x \ge N_{\mathrm{far}}$に対しては，プログラムは$|g|$の粗い評価を使う．
+負の項は小さい：その和は$G_{\mathcal{M}}^\psi$の$10^{-8}$倍より小さい．
+\end{remark}
+
+\begin{remark} \label{rem:psi}
+多項式$\psi$は浮動小数の線形計画法で選んだ；この選び方は証明の一部ではない．
+同じ集合$\mathcal{P}$で，もとの核$\psi = 1$は，我々の浮動小数の計算で約$10^{11.55}$の上界を与え，$u$の4次の偶多項式は約$10^{10.82}$の上界を与える．
+\cref{prop:bound}の上界は\cref{prop:ell}で使い，上界が大きければそこで確かめる素数$\ell$の個数が増えるだけである．
+\end{remark}
+
+\section{可除性} \label{sec:ell}
+
+$\mathbb{Q}(\zeta)$の自己同型$\zeta \mapsto \zeta^6$の$K$への制限を$\sigma$で表す；これは$G$を生成する．
+\[
+\eta = \prod_{\delta \in H} \frac{1 - \zeta^{6\delta}}{1 - \zeta^\delta}
+\]
+とおく；これは$K$の単数である．
+次は，$\ell^4 \equiv 1 \pmod{125}$の場合の，$p = 5$，$n = 3$に対する\cite[Lemma 2.2]{lindiv}である；この場合，\cite{lindiv}の整数$r$は$3$であり，\cite{lindiv}の$\tau$は$\sigma$である．
+証明は\cite[Lemma 2.1]{lindiv}を使う；これは円単数についての事実を\cite[Chapters 4 and 8]{Wa97}からまとめたものである．
+
+\begin{lemma} \label{lem:U}
+$\ell \ne 5$を$\ell^4 \equiv 1 \pmod{125}$をみたす奇素数とする．
+$R$を$R \equiv 1 \pmod{2\ell M}$をみたす素数とし，$\mathfrak{r}$を$R$の上の$K$の素イデアルとし，$\beta \in \mathbb{F}_R^\times$を位数$\ell$の元とする．
+$0 \le j < 125$をみたす整数$j$に対して，$d_j \in \mathbb{Z}/\ell\mathbb{Z}$を$(\sigma^j(\eta) \bmod \mathfrak{r})^{(R-1)/\ell} = \beta^{d_j}$で定める．
+\[
+\gcd\Bigl( \sum_{j=0}^{124} d_j X^j , \ \Phi_{125}(X) \Bigr) = 1 \quad \text{in } \mathbb{F}_\ell[X]
+\]
+ならば，$\ell$は$h(K)/h(k_{5^2})$を割らない．
+\end{lemma}
+
+\cref{prop:sub}により，\cref{lem:U}の結論は，$\ell$が$h(K)$を割らないことを意味する．
+$\ell \equiv 1 \pmod{125}$に対しては，\cite[Lemma 6.3]{k53}と同様に，判定は離散対数なしで行える．
+
+\begin{lemma} \label{lem:split}
+\cref{lem:U}の状況で，$\ell \equiv 1 \pmod{125}$と仮定する．
+$\theta \in \mathbb{F}_\ell$を位数$125$の元とし，$v_j = (\sigma^j(\eta) \bmod \mathfrak{r})^{(R-1)/\ell} \in \mathbb{F}_R^\times$とおく．
+$k \in \mathbb{Z}$と$0 \le j < 125$に対して，$\theta^{kj}$の代表元$t_{kj} \in \{0, \dots, \ell - 1\}$をとる．
+このとき，\cref{lem:U}のgcdの条件が成り立つための必要十分条件は，$5 \nmid k$をみたすすべての$k \in \{1, \dots, 124\}$に対して
+\[
+W_k = \prod_{j=0}^{124} v_j^{\,t_{kj}} \ne 1
+\]
+となることである．
+\end{lemma}
+
+\begin{proof}
+$\ell \equiv 1 \pmod{125}$なので，$\mathbb{F}_\ell[X]$で$\Phi_{125}(X) = \prod_k (X - \theta^k)$である．ここで$k$は$5$で割れない$[1, 124]$の整数をわたる．
+よって2つの多項式が互いに素であるための必要十分条件は，そのようなすべての$k$に対して$\mathbb{F}_\ell$で$\sum_j d_j \theta^{kj} \ne 0$となることである．
+$v_j = \beta^{d_j}$なので$W_k = \beta^{\sum_j d_j t_{kj}}$であり，$W_k = 1$となるための必要十分条件は$\mathbb{F}_\ell$で$\sum_j d_j \theta^{kj} = 0$となることである．
+\end{proof}
+
+\begin{proposition} \label{prop:ell}
+$\ell \ne 5$を素数とし，$125$を法とする$\ell$の位数を$f$で表す．
+\begin{enumerate}
+\item $\ell \equiv 1 \pmod{125}$かつ$\ell < 10^{10}$ならば，$\ell$は$h(k_{5^3})$を割らない．
+\item $f \ge 2$かつ$\ell^f < 9.5691 \cdot 10^9$ならば，$\ell$は$h(k_{5^3})$を割らない．
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $\ell \equiv 1 \pmod{125}$をみたす素数は，$10^8$より小さいものが$57641$個，$10^8$と$10^{10}$の間に$4492313$個ある．
+そのそれぞれについて，プログラムは\cref{lem:U}を\cref{lem:split}の形で適用する．
+プログラムは$R \equiv 1 \pmod{2\ell M}$をみたす最小の素数$R$をとり，Pocklingtonの判定法で$R$が素数であることを証明する．
+$\mathfrak{r}$は，\cite[Definition 2.4]{lindiv}と同様に，位数$M$の元$z \in \mathbb{F}_R$で選ぶ：$\mathfrak{r}$は，$\zeta - z$を含む$\mathbb{Z}[\zeta]$の素イデアルと$O_K$との共通部分である．
+このとき$\sigma^j(\eta) \bmod \mathfrak{r} = \prod_{\delta \in H} (1 - z^{6^{j+1}\delta})/(1 - z^{6^j\delta})$である．
+判定はすべての$\ell$について最初の$R$で通った．
+
+(2) 素数$2$の$125$を法とする位数は$100$であり，$2^{100} > 9.5691 \cdot 10^9$である．
+よって$\ell$は奇数である．
+このような素数は$89$個ある：$\ell \le 97499$で$\ell \equiv 124 \pmod{125}$をみたす$87$個の素数では$f = 2$であり，$\ell = 193$と$\ell = 307$では$f = 4$である．
+どの場合も$\ell^4 \equiv 1 \pmod{125}$である．
+そのそれぞれについて，PARIを使うプログラムが\cref{lem:U}を直接適用する：離散対数で整数$d_j$を計算し，$\mathbb{F}_\ell[X]$でgcdを計算する．
+判定はすべての$\ell$について通った．
+\end{proof}
+
+\begin{remark} \label{rem:lindiv}
+\cite[Theorem A]{lindiv}により，$10^8$より小さい素数$\ell$はどの$n$に対しても$h(k_{5^n})$を割らない．
+これは\cref{prop:ell}(2)の素数と，\cref{prop:ell}(1)の$10^8$より小さい素数を含む．
+\cref{thm:main}の証明は\cite[Theorem A]{lindiv}を使わない．
+\end{remark}
+
+\section{定理の証明} \label{sec:proof}
+
+\begin{proof}[\cref{thm:main}の証明]
+\cref{prop:principal}により，$10^7$より小さく完全分解する素数はすべて解決済みである．
+\cref{prop:bound}により，$h(k_{5^3}) < 9.5691 \cdot 10^9$である．
+素数$\ell$が$h(k_{5^3})$を割ると仮定し，$125$を法とする$\ell$の位数を$f$で表す．
+\cref{prop:iwasawa}により$\ell \ne 5$である．
+\cref{cor:rank}により$\ell^f \le h(k_{5^3}) < 9.5691 \cdot 10^9$である．
+$f = 1$ならば$\ell \equiv 1 \pmod{125}$かつ$\ell < 10^{10}$であり，これは\cref{prop:ell}(1)に反する．
+$f \ge 2$ならば，これは\cref{prop:ell}(2)に反する．
+よって$h(k_{5^3}) = 1$である．
+\end{proof}
+
+証明は，他の著者による次の結果を使う：$h(k_5) = 1$と$h(k_{5^2}) = 1$（\cref{prop:sub}），岩澤の定理，Masleyとvan der Lindenの階数定理，部分ゼータ関数についてのHeckeの定理，\cite[Lemma 2.1]{lindiv}の円単数についての事実．
+等式$h(k_{5^2}) = 1$は3か所で使う：\cref{lem:nonsplit}と\cref{lem:module}，\cref{prop:bound}での$\mathcal{P}$の選び方，\cref{cor:rank}と\cref{lem:U}である．
+
+\section{計算の記録} \label{sec:record}
+\begingroup\raggedright
+
+ファイルはすべて\cref{sec:intro}に記したリポジトリにある．
+ここで\emph{証明書}とは，$O_K$の元をそのノルムの分解とともに列挙したファイルであり，\emph{検証器}とは，証明書を確かめて\cref{prop:principal}の証明の手順を実行するプログラムである．
+プログラムはブランチ\texttt{k53-search}に，データはブランチ\texttt{k125-data}のディレクトリ\texttt{k125data}にある．
+チェックサムはSHA-256である．
+
+\subsection*{単項な素イデアル}
+\begin{itemize}
+\item 探索：$4$個，$5$個，$6$個，$7$個の添字からなる台に対するGitHub Actionsのrun $47673104697$，$47673107282$，$47673109378$，$47673111759$．これらのrunはそれぞれ$4484$個，$37968$個，$339853$個，$951650$個，合わせて$1333955$個の元を与えた（ファイル\texttt{rels\_w4.pkl.gz}，\texttt{rels\_w5.pkl.gz}，\texttt{rels\_w6.pkl.gz}，\texttt{rels\_w7a.pkl.gz}）．
+\item プログラム\texttt{relations/span\_export\_n.py}は，これらの元から$407530$個の元をもつ証明書を作る．そのチェックサムは
+\begin{center}\footnotesize\texttt{d45d93ef6ff72d770abddcc68415652071a51ade91f58d5f8995cc0f230a8a4c}\end{center}
+である．\cref{rem:search}の除去のあとの証明書\texttt{cert\_k125\_407525.txt.gz}（展開したもの）のチェックサムは
+\begin{center}\footnotesize\texttt{7c55f2cd0ce485fb6414e9b582e5d976fd806c4b5a4812224d029a07e4fbc7fb}\end{center}
+である．
+\item 検証器：\texttt{k125v/span\_fast\_n.py}（行列の選択までの手順）と\texttt{k125v/det\_np\_n.py}（行列式）．チェックサムはそれぞれ\texttt{a8039a71}と\texttt{c1345412}で始まる．
+1つ目のプログラムは残りの行列をファイルに書き出し，そのチェックサムは
+\begin{center}\footnotesize\texttt{fe0628b599e0e739e6dee02ef27b1c43a526da07038683b77ee24525bc3bc977}\end{center}
+である．下のrunで書き出された$T$の元の一覧のチェックサムは
+\begin{center}\footnotesize\texttt{d76f5cb77baec794e28c0f5df3566afd1bcb539ec0b68bfbbac195beb2ea7505}\end{center}
+である．
+\item GitHub Actionsのrun $47698608508$（ワークフロー\texttt{k125\_verify.yml}）は，探索で得た元から証明書を作り直し，証明書の2つのチェックサムと行列のファイルのチェックサムを上の値と比べ，検証器を実行し，$31620443$より小さく完全分解する素数がすべて$T$に含まれることを確かめた．
+検証器は最大公約数が$1$であると報告した．
+同じ計算はそれ以前に手元の計算機でも行っており，証明書と行列のファイルのチェックサムは同じであった（\texttt{k125data/CERT\_README.md}）．
+\end{itemize}
+
+\subsection*{上界}
+\begin{itemize}
+\item \texttt{k125/kernel2/}のプログラム：\texttt{bound.py}，\texttt{field125.py}，\texttt{gpsi.py}，\texttt{scan.py}．チェックサムはそれぞれ\texttt{4f979a6c}，\texttt{c6045500}，\texttt{9a7b96ac}，\texttt{cd5825c8}で始まる．
+\item 出力：\texttt{k125/kernel2/out/R\_k125\_1e7\_deg12\_rerun.txt}．コマンド行，4つのプログラムの完全なチェックサム，\cref{prop:bound}の証明のすべての数値を含む．
+計算には約$200$秒を要した．
+\end{itemize}
+
+\subsection*{可除性}
+\begin{itemize}
+\item (1)：プログラム\texttt{k125/luf3.c}．
+$10^8 \le \ell < 10^{10}$には，チェックサムが\texttt{1dff4446}で始まる版を使った（\texttt{luf\_a.txt}と\texttt{luf\_b.txt}：$2246737$個と$2245576$個の素数，失敗なし）．
+$\ell < 10^8$には，チェックサムが\texttt{8eddcc31}で始まる版を使った（\texttt{luf\_0.txt}：$57641$個の素数，失敗なし）．
+2つ目の版と1つ目の版の違いは，引数の検査，$R$の大きさの検査，素数を1つも調べなかった実行の終了コードだけである（\cref{sec:verification}）．
+出力ファイルには，計算した数$R$のチェックサムも含まれる．
+計算には約$20$コア分を要した．
+\item (2)：プログラム\texttt{audit/k125b/fge2\_check.py}を著者側で実行した（\texttt{fge2.txt}：$89$個の素数，失敗なし）．
+\end{itemize}
+
+\par\endgroup
+
+\section{文献との比較} \label{sec:literature}
+
+2026年12月に，$h(k_{5^3})$が以前に（仮説なしに，または一般Riemann予想のもとで）決定されていないかを，次の文献で確認した．
+\begin{itemize}
+\item Miller \cite{Mi15b}のTable 1とTable 2：等式$h(k_{5^n}) = 1$は$n \le 2$について仮説なしに挙げられており，$k_{5^3}$は一般Riemann予想のもとでも現れない．
+\item Grasの概説\cite{Gr}：計算された体として$k_{2^7}$，$k_{3^4}$，$k_{5^2}$，$k_{11}, \dots, k_{31}$を挙げ，$k_{5^3}$は挙げていない．
+\item 概説\cite{Yo}：$p = 5$については，素数$\ell$による可除性の結果だけを扱っている．
+\item GranthamとSmithのプレプリント\cite{GS26}．
+\cite[Section 4]{GS26}で彼らは，準備中の原稿で，次数が$128$より小さい円分体の最大実部分体の類数をすべて確かめたか決定したと述べている．
+$k_{5^3}$の導手は$625$で，$\mathbb{Q}(e^{2\pi i/625})^+$の次数は$250$なので，$k_{5^3}$は円分体の最大実部分体ではない．
+その原稿が$k_{5^3}$を扱っているかどうかは分からない．
+\item 2026年12月のウェブ検索2回．
+\end{itemize}
+これらのどれにも$h(k_{5^3})$の値は見つからなかった．
+この問いについてMathSciNetとzbMATHは確認していない．
+
+方法は既知である．
+多くの関係式を同時に使うことは，HafnerとMcCurley \cite{HM89}やBuchmann \cite{Bu90}のような，関係式から類群を計算するアルゴリズムの原理である；ここでは\cite[Section 8]{Ue}と\cite{k53}のように適用した．
+上界はFriedman \cite{Fr89}とGrantham--Smith \cite{GS26}に従い，\cite{k53}の取り替えた核を使う．
+円単数による判定法は，FukudaとKomatsu \cite{FK3}，Morisawa \cite{Mo12}が使ったのと同じ型のものである；ここでは\cite[Lemma 2.2]{lindiv}の形で使う．
+
+\section{検証} \label{sec:verification}
+
+議論，プログラム，本稿はClaude（Anthropic）を使って書いた．
+対象のプログラムを書いていない別のClaudeのインスタンスが，プログラムとその背後の数学を確かめた．
+このような確認を\emph{監査}と呼ぶ．
+報告はブランチ\texttt{k53-search}のディレクトリ\texttt{docs}に，監査者のプログラムはディレクトリ\texttt{audit}にある．
+各監査で，指摘は，証明を壊す誤り，修正が要る点，軽い注意に分けた．
+証明を壊す誤りを見つけた監査はなかった．
+\begin{itemize}
+\item \emph{\cref{sec:principal}の検証器}（\texttt{docs/audit\_k125v.md}）．
+監査者は，layer $n > 1$に対する検証器の数学を確かめた：\cref{lem:nonsplit}，Galois作用の向き，\cref{lem:vector}と\cref{lem:module}，\cref{prop:principal}の証明の手順，$\operatorname{Nm}$の計算，トレース形式，\cref{lem:hadamard}の評価．
+監査者は独立な検証器を書き，$k_{3^3}$，$k_{3^4}$，$k_{5^2}$，$k_{7^2}$の証明書について同じ結果を得た．
+$k_{5^3}$について見つけた元の2つの部分集合（$1447$個と$479$個）について，独立なプログラムと検証器が計算したベクトルは，各素数ごとに単数倍の違いを除いて一致する．
+監査者は$9$組の行列について$|\operatorname{Nm}(\det C)|$をPARIと比べた；その中には$A$上の大きさ$100$の行列（$75663$桁の整数）が含まれる；すべての値が一致する．
+監査は修正が要る点を2つ見つけ，どちらも\cref{prop:principal}の計算の前に修正した：剰余を組み合わせるプログラムが自分では剰余を1つも計算していなかったことと，行列のファイルと証明書の結び付きを確かめていなかったことである．
+\cref{prop:principal}の証明書の全体は独立なプログラムでは確かめていない；この証明書については，結果は\cref{sec:record}で述べた監査済みの検証器の実行に依る．
+\item \emph{上界と可除性}（\texttt{docs/audit\_k125b.md}）．
+監査者は$h(K)R(K)$をmpmathで（$15$桁一致），$G_{\mathcal{M}}^\psi$を独立なプログラムで（$12$桁一致）計算し直し，\cref{prop:bound}の証明の素イデアルの集合を数え直した．
+監査者は\texttt{bound.py}を再実行して同じ出力を得た．
+\cref{prop:ell}(1)について，監査者は$10^8 \le \ell < 10^{10}$でプログラムを再実行し，同じ素数の個数，失敗なし，同じチェックサムを得た；PARIを使う独立なプログラムは$98$個の素数$\ell$で一致する．
+監査者は陰性対照を2つ行った：同じ型の判定法は，導手$191$の巡回5次体の類数$11$を割る素数$11$を検出し，偽の単数を入れたプログラムの写しは，試した$157$個の素数すべてで失敗する．
+\cref{prop:ell}(2)のプログラムは監査者が書いた．
+監査は修正が要る点を5つ見つけた．
+プログラム\texttt{scan.py}は囲みが有限でないときに停止しなかった（計算ではこれは起きていない）．プログラム\texttt{luf3.c}は引数と$R$の大きさを検査していなかった；これらのプログラムは修正し，上界は再計算して同じ出力を得た．
+証明の最初の版は$\ell < 10^8$の素数に\cite[Theorem A]{lindiv}を使っていた；今の証明はこれを使わない．
+監査は$h(k_{5^2}) = 1$の引用の確認を求めた；その後，\cref{prop:sub}で引用した\cite{Mi14b}の記述を論文で読んだ．
+\end{itemize}
+本稿そのものはまだ監査を受けていない．
+人による証明と計算の確認はまだ行っていない．
+
+\begin{thebibliography}{99}
+
+\bibitem{Ba69} H.~Bauer, Numerische Bestimmung von Klassenzahlen reeller zyklischer Zahlk\"orper, J. Number Theory \textbf{1} (1969), 161--162.
+
+\bibitem{Bu90} J.~Buchmann, A subexponential algorithm for the determination of class groups and regulators of algebraic number fields, in: S\'eminaire de Th\'eorie des Nombres, Paris 1988--1989, Progr. Math. \textbf{91}, Birkh\"auser, Boston, 1990, pp.~27--41.
+
+\bibitem{FK3} T.~Fukuda and K.~Komatsu, Weber's class number problem in the cyclotomic $\mathbb{Z}_2$-extension of $\mathbb{Q}$, III, Int. J. Number Theory \textbf{7} (2011), 1627--1635.
+
+\bibitem{Fr89} E.~Friedman, Analytic formulas for the regulator of a number field, Invent. Math. \textbf{98} (1989), 599--622.
+
+\bibitem{GS26} J.~Grantham and M.~J.~Smith, The class number of $\mathbb{Q}(\zeta_{512})^+$, preprint, arXiv:2612.04342, 2026.
+
+\bibitem{Gr} G.~Gras, survey on Weber's class number problem, HAL preprint hal-02935539.
+
+\bibitem{HM89} J.~L.~Hafner and K.~S.~McCurley, A rigorous subexponential algorithm for computation of class groups, J. Amer. Math. Soc. \textbf{2} (1989), 837--850.
+
+\bibitem{Ho05} K.~Horie, Primary components of the ideal class group of the $\mathbb{Z}_p$-extension over $\mathbb{Q}$ for typical inert primes, Proc. Japan Acad. Ser. A Math. Sci. \textbf{81} (2005), 40--43.
+
+\bibitem{HH09} K.~Horie and M.~Horie, The ideal class group of the $\mathbb{Z}_p$-extension over the rationals, Tohoku Math. J. (2) \textbf{61} (2009), 551--570.
+
+\bibitem{Iw56} K.~Iwasawa, A note on class numbers of algebraic number fields, Abh. Math. Sem. Univ. Hamburg \textbf{20} (1956), 257--258.
+
+\bibitem{Jo17} F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, IEEE Trans. Comput. \textbf{66} (2017), 1281--1292.
+
+\bibitem{Jo18} F.~Johansson, Numerical integration in arbitrary-precision ball arithmetic, in: Mathematical Software -- ICMS 2018, Lecture Notes in Comput. Sci. \textbf{10931}, Springer, Cham, 2018, pp.~255--263.
+
+\bibitem{k53} The first layer of the cyclotomic $\mathbb{Z}_{53}$-extension of $\mathbb{Q}$ has class number one, draft, December 6, 2026; file \texttt{paper/k53.tex} on the branch \texttt{k53-search} of the repository given in \cref{sec:intro}.
+
+\bibitem{lindiv} Small primes do not divide the class numbers of the layers of the cyclotomic $\mathbb{Z}_p$-extensions of $\mathbb{Q}$ for $p = 5, 7, 11, 13$, draft, December 9, 2026 (third draft); file \texttt{paper/lindiv.tex} on the branch \texttt{main} of the repository given in \cref{sec:intro}.
+
+\bibitem{Ma78} J.~M.~Masley, Class numbers of real cyclic number fields with small conductor, Compositio Math. \textbf{37} (1978), 297--319.
+
+\bibitem{Mi14b} J.~C.~Miller, Class numbers of real cyclotomic fields of composite conductor, LMS J. Comput. Math. \textbf{17} (2014), suppl. A, 404--417.
+
+\bibitem{Mi15b} J.~C.~Miller, Class numbers in cyclotomic $\mathbb{Z}_p$-extensions, J. Number Theory \textbf{150} (2015), 47--73.
+
+\bibitem{Mo12} T.~Morisawa, Mahler measure of the Horie unit and Weber's class number problem in the cyclotomic $\mathbb{Z}_3$-extension of $\mathbb{Q}$, Acta Arith. \textbf{153} (2012), 35--49.
+
+\bibitem{Ne99} J.~Neukirch, Algebraic Number Theory, Grundlehren Math. Wiss. \textbf{322}, Springer, Berlin, 1999.
+
+\bibitem{Ue} J.~Ueki, On the class numbers of some layers of cyclotomic $\mathbb{Z}_p$-extensions of $\mathbb{Q}$, draft, 2026; file \texttt{paper/k49\_k81.tex} in the repository given in \cref{sec:intro}.
+
+\bibitem{vdL82} F.~J.~van der Linden, Class number computations of real abelian number fields, Math. Comp. \textbf{39} (1982), 693--707.
+
+\bibitem{Wa97} L.~C.~Washington, Introduction to Cyclotomic Fields, 2nd ed., Grad. Texts in Math. \textbf{83}, Springer, New York, 1997.
+
+\bibitem{Yo} Survey on Weber's class number problem, arXiv:2211.15201.
+
+\end{thebibliography}
+
+\end{document}
