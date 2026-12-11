@@ -67,7 +67,7 @@ Claude Code（Opus 5.5）のセッションに 1 個ずつ渡す想定。渡し�
 
 
 **作業 C（2026-12-11、ブランチ `weekend/literature`）**
-- Horie–Horie の 2 本（Tohoku Math. J. 61 (2009), 551–570 と Proc. Japan Acad. 85 (2009), 155–159）を、利用者の PDF で全ページ読んだ。ほかの文献（Horie 2007、Horie–Horie 2012、Fukuda–Komatsu、Morisawa）は読めなかった（J-STAGE などはプロキシが 403 で拒否）。記録は `docs/literature.md` の 2026-12-11 の追記。
-- 問い 1：Lemma 3（p. 557）の仮定は $\ell\mid h_n/h_{n-1}$ と $n\ge2s-1$ だけ。$\ell-1>5^s(5^s-1)$ に当たる条件はない（ただし証明が引く Horie 2002、2005 の補題は未読）。閾値は、原典の $M$ と、定義どおりに計算した $|S^*|$ で比べた（`lindiv/hh09_compare/`）。$p=5$ ではノートの $n_5(\ell)$ が $s\ge2$ で良く、$s=1$ で同じか 1 悪い。$p=7,11,13$ では Horie–Horie が 2〜7 layer 良い。2026-11-30 の記録は原典と合っていた。
-- 問い 2、3 は PDF がなく未回答。ノートの変更案（Remark 4.13 の書き直しなど）は同じ節にある。ノートは直していない。
-- 利用者の判断が要る点：(i) 定理 4.5 と $\ell-1\le5^s(5^s-1)$ の計算を Horie–Horie の Lemma 3 で置き換えるか（外部補題を読むまでは自前の証明を残す案）。(ii) PJA の論文を文献表に加えるか。(iii) Horie 2007 と Horie–Horie 2012 の PDF を渡すか、J-STAGE を許可するか。
+- 全ページ読んだもの：Horie–Horie の Tohoku Math. J. 61 (2009) と Proc. Japan Acad. 85 (2009)（利用者のアップロード）、Horie–Horie, J. Math. Soc. Japan 64 (2012) と Fukuda–Komatsu, Experiment. Math. 18 (2009)（利用者の Dropbox、`fetch` のテキスト）。読めなかったもの：Horie 2007、Fukuda–Komatsu 2010、Morisawa（J-STAGE などはプロキシが 403 で拒否）。記録は `docs/literature.md` の 2026-12-11 の追記、計算は `lindiv/hh09_compare/`。
+- 問い 1：Lemma 3（Tohoku 2009、p. 557）の仮定は $\ell\mid h_n/h_{n-1}$ と $n\ge2s-1$ だけで、$\ell-1>5^s(5^s-1)$ に当たる条件はない（証明が引く Horie 2002、2005 の補題は未読）。閾値：$p=5$ ではノートの $n_5(\ell)$ が $s\ge2$ で良く、$s=1$ で同じか 1 悪い。$p=7,11,13$ では Horie–Horie が 2〜7 layer 良い。$|S^*|$ の計算は 2012 の Lemma 4（$\nu=1$ で $|S^*|=p+1-f$、$f=(p-1)/[F:\mathbb{Q}]$）と一致し、比較は直さなくてよい。
+- 問い 2：Horie–Horie 2012 にも PJA 2009 にも、$p=11,13$ の $f\ne p-1$ の類の結果はない（2012 は $\ell\le13$ の個別の結果、Proposition 1〜5）。Horie 2007 は未読。問い 3：Fukuda–Komatsu 2009 は $p=2$ だけ（Corollary 1.3、$\ell<10^7$）で、$p\ge5$ の主張はない。2010 と Morisawa は未確認。
+- 利用者の判断が要る点：(i) 定理 4.5 と $\ell-1\le5^s(5^s-1)$ の計算を Lemma 3 で置き換えるか。(ii) PJA 2009、Fukuda–Komatsu 2009 を文献表に加えるか。(iii) Horie 2007 を入手するか。ノートの変更案は `docs/literature.md` の同じ節。ノートは直していない。

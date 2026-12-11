@@ -267,10 +267,12 @@ VPN 経由。対象は「GRH 下で $h(k_{37})=h(k_{41})=h(k_{43})=1$」と、�
 
 **読めたもの、読めなかったもの（このセッション）**
 
-- 読めた（全ページ、利用者がアップロードした PDF。PDF はリポジトリに置かない）：
+- 読めた（全ページ。PDF や本文のテキストはリポジトリに置かない）。最初の 2 本は利用者がアップロードした PDF、残りの 2 本は利用者の Dropbox：
   - K. Horie, M. Horie, The ideal class group of the $\mathbb{Z}_p$-extension over the rationals, Tohoku Math. J. 61 (2009), 551–570（受理 2008-11-04、改訂 2009-07-27。書誌は p. 551 で確認。全 20 ページ）。
   - K. Horie, M. Horie, The ideal class group of the $\mathbb{Z}_{23}$-extension over the rational field, Proc. Japan Acad. Ser. A 85 (2009), no. 10, 155–159, doi:10.3792/pjaa.85.155（全 5 ページ）。
-- 読めなかった：Horie, Tohoku Math. J. 59 (2007), 259–291、Horie–Horie, J. Math. Soc. Japan 64 (2012)、Fukuda–Komatsu (2009、2010)、Morisawa の $p=3$ の論文。リポジトリ内（全ブランチ）に PDF も本文の抜き書きもない。ネットワークでの取得は拒否された（下の「取得の試み」）。
+  - Horie–Horie, The $l$-class group of the $\mathbb{Z}_p$-extension over the rational field, J. Math. Soc. Japan 64 (2012), no. 4, 1071–1089, doi:10.2969/jmsj/06441071（受理 2010-07-02、改訂 2011-03-01）。利用者の Dropbox（研究資料のフォルダ）の PDF を、Dropbox の MCP ツール `fetch` で取り出した本文のテキストで全ページ読んだ。数式は文字の抽出なので、添字や分数の形は文脈で読んだ。
+  - T. Fukuda, K. Komatsu, Weber's class number problem in the cyclotomic $\mathbb{Z}_2$-extension of $\mathbb{Q}$, Experiment. Math. 18 (2009), no. 2, 213–222（受理 2008-04-05、改訂 2008-09-25）。同じく Dropbox の `fetch` で全ページ。
+- 読めなかった：Horie, Tohoku Math. J. 59 (2007), 259–291、Fukuda–Komatsu (2010)、Morisawa の $p=3$ の論文。リポジトリ内（全ブランチ）に PDF も本文の抜き書きもない。ネットワークでの取得は拒否された（下の「取得の試み」）。
 
 ### 取得の試み（最初に行ったもの）
 
@@ -325,14 +327,45 @@ VPN 経由。対象は「GRH 下で $h(k_{37})=h(k_{41})=h(k_{43})=1$」と、�
   - Lemma 1 の形（p. 554）。
   - Theorem 2、3 の類と、どの類が [4] で既知か（p. 553）。$n\le14$、$\ell\le26959$（p. 565）、$n\le13$、$\ell\le44543$（p. 568）。
   - Proposition 1〜3（pp. 552–553）、序文の Fukuda–Komatsu への言及（p. 553）。
-- 原典にないのは「$s=1$ なら $|S^*|=p+1-f$」で、記録でも出典は 2012 年の論文の Lemma 4 になっている（この件は確かめていない）。こちらの計算では、$s=1$ の全部の $(p,f)$ で $|S^*|=p+1-f$ だった。
+- 2009 年の論文にないのは「$s=1$ なら $|S^*|=p+1-f$」で、記録でも出典は 2012 年の論文の Lemma 4 になっている。これは 2012 年の論文の Lemma 4（p. 1081）で確かめ、一致した（$f=(p-1)/[F:\mathbb{Q}]$、上の 2012 年の項）。
+- 2026-11-30 の記録にある Horie–Horie (2012) の内容（Lemma 1 が類数公式、Lemma 2 が鏡映定理、Theorem 1 と Theorem 3 が判定法、閾値は 2009 年の Lemma 3 を引く、$\ell=3,5,7,11,13$ の $p$ の範囲、$(7,3)$、$(11,5)$ の扱い）も原典と合っていた。記録にない点として、$\nu=2$ の 3 組を扱う Lemma 5（p. 1085）がある。
 - ノート監査（`docs/audit_lindiv_note.md`）の「原論文は今回読めなかった」は、監査のセッションが自分で取得できなかったという意味で、記録の内容と矛盾するものではない。ただし、記録には Lemma 3 の仮定の一覧と $S^*$ の定義がなかった。今回、それを原典で確かめた（上記）。
 - ノートの Remark 4.13 の式（$n\ge2s-1$ なら $p^{n+1-s}<((p-1)|S^*|\ell/2)^{\varphi(p-1)}$、$|S^*|\le p^s$）は原典と合う。
 
-### 問い 2、3（PDF がなく、前回のまま）
+### Horie–Horie, J. Math. Soc. Japan 64 (2012), 1071–1089
 
-- 問い 2：Horie (2007) は全文を確認できなかった。Horie–Horie (2012) はこのセッションでは読めなかった（2026-11-30 に利用者の PDF で読んだ記録はあるが、PDF はリポジトリにない）。$p=11,13$ で $f\ne p-1$ の類に当たる結果があるかは、答えられない。上の PJA の論文は $f=p-1$ だけを扱う。
-- 問い 3：Fukuda–Komatsu (2009、2010)、Morisawa（$p=3$）は、このセッションでは読めなかった。過去の記録の範囲では、$p\ge5$ で定理 A のような主張は見つかっていない。
+- **設定（pp. 1072–1073）。** $\nu$ の定義は 2009 年と同じ（$F\subseteq\mathbb{Q}(\xi_\nu)$、$[\mathbb{Q}(\xi_\nu):F]\mid p-1$）。言い換えとして「$\ell^{p-1}\equiv1\pmod{p^\nu}$、$\ell^{p-1}\not\equiv1\pmod{p^{\nu+1}}$」が書かれている（p. 1072）。これはノートの $s$ と同じ（$\ell^{p-1}-1$ と $\ell^f-1$ の $p$ 進付値は等しい）。$S$、$S^*$ の定義（pp. 1072–1073）と $M$ の定義（p. 1073。$\Phi$ は $V$ から $\{0,\dots,\ell|S^*|\}$ への写像全体）は 2009 年の論文と同じ。
+- **Theorem 1（p. 1074）。** $n\ge2\nu-1$ とする。$\ell-1$ と素な正の整数 $j\le\ell-2$ のそれぞれについて、$p\nmid c$ を満たすある整数 $c$ で、ある指数和（$\xi_\nu$ の冪の和で、係数は $(z_{n-\nu+1}(bc)+p^{n-\nu+1}r)^j$）が $\ell$ と素なら、$\ell\nmid h_n/h_{n-1}$。証明（pp. 1078–1079）は Lemma 1（相対類数の類数公式、p. 1076）、Lemma 2（Leopoldt の鏡映定理、p. 1077）、Washington, Math. Ann. 214 (1975) の §IV の計算による。§4（p. 1084）で、判定は $\mathbb{F}_\ell[X]$ での $\gcd(P_{n,j,c}(X),\Phi_{p^\nu}(X))=1$ に言い換えられる。
+- **Theorem 2（p. 1074）。** 直前に「[4, Lemma 3]（= Tohoku 2009 の Lemma 3）は、$n'\ge2\nu-1$ かつ $p^{n'-\nu+1}>M$ なら $\ell\nmid h_{n'}/h_{n'-1}$ を意味する」とある。Theorem 2：$n_0\ge2\nu-2$、$\ell\nmid h_{n_0}$ で、$n_0<n$、$p^{n-\nu+1}\le M$ の全部の $n$ で Theorem 1 の仮定が成り立てば、$\ell$ 類群は自明。
+- **Theorem 3（p. 1075）。** $\nu$ によらない、任意の $n\ge1$ での判定法。小さい $n$（$n\le2\nu-2$）用。
+- **Lemma 3（pp. 1080–1081）。** $M<((p-1)\ell|S^*|/2)^{\varphi(p-1)}$（2009 年の Theorem 1 の証明の評価と同じ）。
+- **Lemma 4（p. 1081、証明は pp. 1081–1084）。** $\nu=1$ なら $|S^*|=p+1-\frac{p-1}{[F:\mathbb{Q}]}=|S|+1$。直前（p. 1081）に、$d=[F:\mathbb{Q}]$ とおくと「$(p-1)/d$ は $\ell$ の $\bmod p$ での位数」とある。つまり $\nu=1$ では $f=(p-1)/[F:\mathbb{Q}]$ で、Lemma 4 は $|S^*|=p+1-f$、$|S|=p-f$（p. 1081）。
+  - 照合：こちらの計算（`lindiv/hh09_compare/sstar_out.txt`）の $s=1$ の全部の $(p,f)$（$p=5,7,11,13$）で $|S^*|=p+1-f$、$|S|=p-f$ となり、Lemma 4 と一致した。2026-11-30 の記録の「$s=1$ なら $|S^*|=p+1-f$（2012 の Lemma 4）」も原典と一致した。$s\ge2$ の値（観察 $|S^*|=p^s-f+1$）は Lemma 4 の範囲外で、原典には対応する主張がない。
+  - 一般の $s$ での $[F:\mathbb{Q}]$ と $f$ の関係：$F$ は $\mathbb{Q}(\zeta_{p^s})$ の位数 $f$ の部分群の固定体なので $[F:\mathbb{Q}]=p^{s-1}(p-1)/f$（こちらの確認。原典は $\nu=1$ の場合だけ書く）。
+  - 前回の閾値の比較への影響：なし。前回は $|S^*|$ を定義どおりに計算した値を使っていて、それが Lemma 4 と一致したため。
+- **§4 の計算（pp. 1084–1088）。** $(\ell,p)\in\{(3,11),(7,5),(11,71)\}$（$\nu=2$）は Lemma 5（p. 1085）。それ以外は $\nu=1$ で、$p^n<(\ell(p-1)(p+1-\frac{p-1}{[F:\mathbb{Q}]})/2)^{\varphi(p-1)}$ の $n$ を調べる（p. 1086。Lemma 3 と Lemma 4 による閾値）。結果は次のとおり。どれも「$\ell$ を固定して $p$ を動かす」形で、$p=11$ では $\ell=3,5,7,13$、$p=13$ では $\ell=3,5,7,11$ が入る。
+  - Proposition 1（p. 1086）：$\ell=3$、$p\le173$。
+  - Proposition 2（p. 1087）：$\ell=5$、$p\le137$。
+  - Proposition 3（p. 1087）：$\ell=7$、$p\le131$。$(7,3)$ は $n=1$ で判定が使えず、$h_1=1$ を使う（Remark 3）。
+  - Proposition 4（p. 1088）：$\ell=11$、$p\le109$。$(11,5)$ は $h_1=1$（Bauer、Masley）を使う（Remark 4）。
+  - Proposition 5（p. 1088）：$\ell=13$、$p\le101$。
+- **問い 2 の答え。** Horie–Horie (2012) には、$p=11,13$ で $f\ne p-1$ の合同類（定理 B の (3)、(4)）に当たる結果はない。あるのは個別の $\ell\le13$ についての結果（Proposition 1〜5）で、これらはノートの定理 A に含まれる。Theorem 1〜3 は判定法で、合同類についての主張ではない。Horie (2007) は読めていないので、文献全体としての問い 2 は未解決のまま。
+- **ノートとの関係。** Theorem 1 の型（鏡映定理と類数公式で、$\mathbb{F}_\ell$ 上の指数和が $\Phi_{p^\nu}$ と素であることに帰着し、$\gcd$ で判定する）は、ノートの §3 の大きい layer の議論（鏡映定理と Stickelberger の定理で $\bar{\mathbb{F}}_\ell$ の指標和に帰着する）と同じ型。ノートの本文の式と項ごとの対応までは比べていない。
+
+### Fukuda–Komatsu, Experiment. Math. 18 (2009), 213–222
+
+- **扱う範囲。** $p=2$ だけ（$\Omega_n=\mathbb{Q}(2\cos(2\pi/2^{n+2}))$）。
+- **Theorem 1.2（p. 214）。** $\ell$ 奇素数、$2^c$ を $\ell-1$（$\ell\equiv1\pmod4$ のとき）または $\ell^2-1$ を割る 2 の最大冪とし、$m=3c-1+2[\log_2(\ell-1)]-2\delta_\ell$。$\ell\nmid h(\Omega_m)$ なら、すべての $n$ で $\ell\nmid h(\Omega_n)$。証明（pp. 214–215）は Sinnott–Washington の方法（有理関数 $f_1(T)$、Lemma 2.1）、類数公式による相対類数の評価、Washington の本の Theorem 10.8、10.11（Lemma 2.3：$\ell$ 階数の下界 $2^{n-c+\delta_\ell}$）。
+- **Corollary 1.3（p. 214）。** $\ell<10^7$ なら、すべての $n$ で $\ell\nmid h(\Omega_n)$。
+- **§3（pp. 215–219）。** Lemma 3.1（p. 216。Aoki–Fukuda の Lemma 1 の特別な場合）：$p\equiv1\pmod{2^{n+2}\ell}$ の素数 $p$ で、円単数 $\xi_n^{e_{\chi,\ell}}$ の $(p-1)/\ell$ 乗が $1$ でなければ $|A_{n,\chi}|=1$。Lemma 3.2、3.7（pp. 216–217）がその具体形、Lemma 3.8（p. 218）が離散対数による版、§3.5 が FFT による高速化。
+- **§4（pp. 219–221）。** Theorem 4.1（p. 219）：$h_6>1$ なら $h_6>10^{11}$。Theorem 4.2（p. 219）：閾値を $m_1=3c+[\log_2(\ell-1)]+[\frac12\log_2(\ell-1)]-\delta_\ell$ に改良。証明は Mazur–Wiles、鏡映定理と、Lemma 4.5（p. 220、Cauchy 型の行列式が $0$ でない）、Corollary 4.6、Proposition 4.7（p. 220）。
+- **問い 3（この論文の分）の答え。** $p\ge5$ についての主張はない。定理 A のような「小さい $\ell$ の全部」の主張は $p=2$ についての Corollary 1.3（$\ell<10^7$）だけ。
+- **ノートとの関係。** 組み立ては、(i) 明示的な閾値（Theorem 1.2、4.2）と、(ii) 閾値までの layer を円単数の補助素数での還元で確かめる（Lemma 3.1）、の 2 段で、ノートの「大きい layer」と「小さい layer」（補題 U）と同じ型。ノートの補題 U は Lemma 3.1 と同じ判定（2026-11-30 の Morisawa の学位論文の項でも、Aoki–Fukuda の Lemma 1 として同じ指摘がある）。Lemma 4.5 の Cauchy 型の行列式は、`lindiv/README_cauchy.md` の閾値の改良と同じ種類の道具。ノートの §1（171 行）と §3（874 行）は $p=2$ について Fukuda–Komatsu III だけを引いている。
+
+### 問い 2、3 の残り
+
+- 問い 2：Horie (2007) は全文を確認できなかった。上の PJA の論文と Horie–Horie (2012) には、$p=11,13$ の $f\ne p-1$ の類の結果はない。
+- 問い 3：Fukuda–Komatsu (2010)、Morisawa（$p=3$）は、このセッションでは読んでいない（未確認）。読んだ Fukuda–Komatsu (2009) には $p\ge5$ の主張はない。過去の記録の範囲でも、$p\ge5$ で定理 A のような主張は見つかっていない。
 
 ### ノートに入れる変更の案（ノートは直していない）
 
@@ -345,5 +378,8 @@ VPN 経由。対象は「GRH 下で $h(k_{37})=h(k_{41})=h(k_{43})=1$」と、�
   - $S^*$ の定義を 1 文で入れる（pp. 551–552 の定義。監査の C12 の残り）。
 - 定理 4.5（`thm:large5prime`）と、それに当たる計算（$\ell-1\le5^s(5^s-1)$ の素数）：Horie–Horie の Lemma 3 を引けば不要になる。ただし、上の外部補題を読んでいないので、今の自前の証明と計算を残し、Remark で「Lemma 3 of [HH09] would also cover these primes」と注意するだけにするのが安全。
 - §8（`sec:literature`）の $f=p-1$ の類の帰属（1227 行付近）に、Horie–Horie, Proc. Japan Acad. Ser. A 85 (2009), 155–159 の序文（p. 155）を加えられる。そこには「$\bmod p^2$ の原始根かつ $p\le19$ なら自明」が [1–4] の結果として書かれている。
-- §8 の $p=11,13$ の $f\ne p-1$ の類：Horie (2007) を読んでいないことを明記し、「to our knowledge」を外さない（前回の案のまま）。
+- §8 の $p=11,13$ の $f\ne p-1$ の類：「we do not know whether the conclusion is known」の根拠に、Horie–Horie (2012) と Horie–Horie (PJA 2009) を読んだがこの類の結果はなかったことを加えられる。Horie (2007) を読んでいないことは今のまま明記し、「to our knowledge」を外さない。
+- §8 の (2)「for $3\le\ell\le13$ and all $p\le101$ \cite{HH12}」は原典（Proposition 1〜5、pp. 1086–1088）と合う。
+- §1（171 行）、§3（874 行）：$p=2$ の三段の方法と補題 U に当たる判定の典拠として、Fukuda–Komatsu (2009) の Theorem 1.2、Lemma 3.1（と、その元の Aoki–Fukuda (2006) の Lemma 1。後者は未読）を加えられる。
+- 大きい layer の議論（§3、§4）：Horie–Horie (2012) の Theorem 1（鏡映定理と類数公式で指数和の $\gcd$ の判定に帰着する）が同じ型であることを、Remark 4.13 か §8 の (1) で一言書く案。ノートの式との項ごとの対応は確かめていない（書くなら確かめてから）。
 - 文献表に [HH09PJA] を加えるかは、上の帰属を入れるかによる（利用者の判断）。
