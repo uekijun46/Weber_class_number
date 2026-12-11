@@ -259,3 +259,40 @@ VPN 経由。対象は「GRH 下で $h(k_{37})=h(k_{41})=h(k_{43})=1$」と、�
   - ヒューリスティクス：Miller, Class numbers in cyclotomic $\mathbb{Z}_p$-extensions（arXiv:1410.2921v4）の §3（総実巡回体の Cohen–Lenstra）、§4（$\mathbb{B}_{p,n}$ への特殊化：$\prod_{q\ne p}\prod_{j\le n}\prod_{k\ge2}(1-q^{-fk})^{\varphi(p^j)/f}$、$f$ は $q$ の $\bmod p^j$ の位数）、§13 の表（$p>31$ の第 1 layer の寄与が約 0.2858、全体の上界が約 0.3012）を、要約の取得と独立監査（`docs/audit_lindiv_note.md` の §1.5、§1.6）で確かめた。同じ論文の Table 1 で類数 1 が既知とされているのは $\mathbb{B}_{5,1}$、$\mathbb{B}_{5,2}$、$\mathbb{B}_{7,1}$、$\mathbb{B}_{11,1}$、$\mathbb{B}_{13,1}$（$\mathbb{B}_{5,3}$、$\mathbb{B}_{7,2}$ は表にない）。
   - 書誌：Washington, Invent. Math. 49 (1978), 87–97（EuDML は 87–98 と表示。Miller と Sinnott の引用は 87–97）、Iwasawa, Abh. Math. Sem. Univ. Hamburg 20 (1956), 257–258、Buhler–Pomerance–Robertson (Fields Inst. Commun. 41, 2004, 149–157)、Cohen–Lenstra (LNM 1068, 1984, 33–62)、Ichimura–Nakajima, Abh. Math. Semin. Univ. Hambg. 80 (2010), 175–182（Miller の文献表）、Morisawa, Acta Arith. 153 (2012), 35–49（IMPAN のページ）。
   - 訂正：$f=(p-1)/2$ の類（$p=5,7$）の典拠は Horie–Horie (2009) の Theorem 2、3。Horie (2005) は原始根（$f=p-1$）の場合。MathSciNet で題名を見たのは Morisawa–Okazaki 2013、同 2016、Fukuda–Komatsu III、Fukuda–Komatsu–Morisawa 2014、Horie–Horie 2009 のどれかを引用する 23 件（Horie–Horie 2012 を引用する論文は見ていない）。
+
+## 追記（2026-12-11）：作業 C（週末の文献確認）
+
+対象は `docs/weekend_tasks.md` の作業 C の 3 項目。**結論：このセッションでは、どの文献の全文も読めなかった。** したがって、下の問いには原典に基づく答えを出していない。記憶や要旨で定理の内容を補うことはしていない。
+
+### 取得の試み
+
+- リポジトリ内：`docs/`、`lindiv/`、全ブランチ（`first-layers`、`k53-search`、`k59-feas`、`note-fifth-draft`、`k125-data`、`k53-data`）を探した。対象の論文の PDF も本文の抜き書きもない。あるのは過去のセッションの要約（この文書の 2026-11-30 の追記、`lindiv/README.md` の §8.1、`lindiv/README_p7.md`、`README_p11.md`、`README_p13.md`）だけ。
+- curl（エージェントのプロキシ経由）：次の 4 個のホストは接続の段階で拒否された。文言は `CONNECT tunnel failed, response 403`、プロキシの説明は「connect_rejected, HTTP 403 (this session's network settings don't allow this host)」。
+  - `www.jstage.jst.go.jp`（Horie–Horie 2009 の `tmj/61/4/61_4_551/_pdf`、Horie 2007 の `tmj/59/2/59_2_259/_pdf`）
+  - `projecteuclid.org`（Horie–Horie 2009 の Project Euclid の頁）
+  - `arxiv.org`、`www.numdam.org`
+- WebFetch：`www.jstage.jst.go.jp` は「getaddrinfo ENOTFOUND（このセッションで許可されていないホスト）」で失敗。案内に従い、別のホストで同じものを探すことはしなかった（プロキシの回避もしていない）。WebSearch は本文を返さないので使っていない。
+- 読むには、利用者が PDF をリポジトリ外から渡すか、`www.jstage.jst.go.jp`（Tohoku Math. J. と J. Math. Soc. Japan は J-STAGE にある）をこのセッションのネットワーク設定で許可する必要がある。
+
+### 問いごとの状況
+
+1. **Horie–Horie, Tohoku Math. J. 61 (2009), 551–570**：全文を確認できなかった。Lemma 3 の仮定の全部、$S^*$ の定義、Theorem 1 の証明での使い方は、このセッションでは確かめていない。
+   - 記録の食い違い：`lindiv/README.md` の §8.1 とこの文書の 2026-11-30 の追記は「J-STAGE の PDF、全 20 ページ」を読んだとするが、ノートの監査（`docs/audit_lindiv_note.md` の Remark 4.13 の項と §6）は「原論文は今回読めなかった」とし、ノートの Remark 4.13（`rem:HH`）も「we have not checked all assumptions of their lemma」と書く。2026-11-30 の記録にも、Lemma 3 の仮定の一覧と $S^*$ の定義は書かれていない（あるのは結論の形 $p^{n+1-s}\le M$、$n\ge2s-1$、$M<((p-1)|S^*|\ell/2)^{\varphi(p-1)}$、$|S^*|\le p^s$、$s=1$ なら $|S^*|=p+1-f$（2012 の Lemma 4）だけ）。
+   - $p=5$ で $\ell-1>5^s(5^s-1)$ なしに使えるか：**答えられない**（仮定の全部を見ていないため）。
+   - 閾値の比較（条件つき）：2026-11-30 の記録の形がそのまま正しく、ほかに仮定がないと**仮定した場合**の計算を、スクリプト（作業用、リポジトリには置かない）で $\ell<2\cdot10^5$ の全素数について行った。比べたのは、ノートの $n_p(\ell)$（定理 4.4 の前の定義、$p=7,11,13$ は §4 の定義）と、「$n\ge2s-1$ かつ $2^{\varphi(p-1)}p^{n+1-s}\ge((p-1)|S^*|\ell)^{\varphi(p-1)}$ を満たす最小の $n$」（$|S^*|\le p^s$ を使う）。
+     - $p=5$：差 $n_5(\ell)-n_{HH}(\ell)$ は $0$ または負（$0$：約 7,300 個、$-1$：約 5,800 個、$-2$：約 1,700 個、$-3$：約 360 個）。つまり $|S^*|\le5^s$ だけを使うなら、ノートの閾値は同じか良い。$s=1$ で $|S^*|=6-f$ を使うと、差は $-1$〜$+1$。
+     - $p=7$：差は $+1$ または $+2$（Horie–Horie の側が 1〜2 layer 良い）。
+     - $p=11$：差は主に $+2$、一部 $+1$。$p=13$：$+1$ または $+2$。
+     - これはノートの Remark 4.13 の記述（$p=7,11$ で約 2 layer、$p=13$ で約 1.5 layer）と合う。ただし前提の形を原典で確かめていないので、条件つきの計算にすぎない。
+2. **Horie, Tohoku Math. J. 59 (2007), 259–291**：全文を確認できなかった（J-STAGE は拒否）。**Horie–Horie, J. Math. Soc. Japan 64 (2012), 1071–1089**：このセッションでは読めなかった。2026-11-30 の追記に、利用者の PDF で全ページを読んだ記録がある（$\ell$ を固定して $p$ を動かす結果で、計算は $\ell\le13$。合同類の結果の記録はない）。ただしその PDF はリポジトリにない。
+   - $p=11,13$ の $f\ne p-1$ の類（定理 B の (3)、(4)）に当たる結果があるか：**答えられない**。特に Horie (2007) は、2026-12-09 の追記で「$p=11,13$ の原始根以外の類がありうる場所」とした文献で、未読のまま。
+3. **Fukuda–Komatsu (2009、2010)、Morisawa（$p=3$）**：このセッションでは読めなかった。過去の記録（2026-11-30 の追記）では、Fukuda–Komatsu II（J. Théor. Nombres Bordeaux 22 (2010)）を公開 PDF で、Morisawa の学位論文（Acta Arith. 153 (2012) の内容を含む）を利用者の PDF で読み、どちらも $p=2$ または $p=3$ だけを扱うとしている。Fukuda–Komatsu の第 1 論文（Experiment. Math. 18 (2009)）は読めていない。
+   - $p\ge5$ で定理 A のような主張があるか：このセッションでは**原典では確かめていない**。過去の記録の範囲では見つかっていない（Fukuda–Komatsu–Morisawa 2014 の本文、Morisawa–Okazaki 2016 の Remark 1.7 の記録を含む）。
+
+### ノートに入れる変更の案（ノートは直していない）
+
+- Remark 4.13（`rem:HH`）の「we have not checked all assumptions of their lemma」は今のまま残す。今回も原典で確かめられなかった。
+- Remark 4.13 の「For $p=5$ and $s=1$, the two bounds are close」は、$s\ge2$ も含めて言うなら「$|S^*|\le5^s$ だけを使うと、$p=5$ では our bound が同じか 1〜3 layer 良い」と書ける（上の条件つきの計算による。採るなら、Lemma 3 の形を原典で確かめてから）。
+- 「As far as we see, their bound needs no condition like $\ell-1>5^s(5^s-1)$」は、原典で仮定の全部を確かめるまで、根拠が過去の記録だけであることに注意。弱めるなら「We have not found such a condition in their statement, but …」の程度、または削る。
+- §8（`sec:literature`）の $p=11,13$ の $f\ne p-1$ の類の記述：Horie (2007) を読んでいないことを明記する（今の「Web 検索 1 回」の記述に加えて）。新しさの主張（「have not appeared in the literature」）は、Horie (2007) を確かめるまで「to our knowledge」を外さない。
+- 文献の確認を進めるには、J-STAGE の許可か、利用者からの PDF（Horie–Horie 2009、Horie 2007、Horie–Horie 2012、Fukuda–Komatsu 2009）が要る。
