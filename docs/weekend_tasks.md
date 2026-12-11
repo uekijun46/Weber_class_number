@@ -65,3 +65,10 @@ Claude Code（Opus 5.5）のセッションに 1 個ずつ渡す想定。渡し�
 
 ## 結果（各セッションがここに書き足す）
 
+
+### 作業 E（2026-12-11、ブランチ `weekend/status`）
+
+- `docs/branches.md`：6 個のブランチの中身、大きさ、`git merge-tree` による `main` との衝突の有無の表。衝突は `first-layers`（`README.md` の 1 行）、`k53-search`（`docs/literature.md` の末尾）、`k59-feas`（ワークフロー `k53.yml`、`k53_collect.yml` の add/add。$k_{59}$ 用に書き換えた版）。`note-fifth-draft` は衝突なし。`k53-data`、`k125-data` は共通の祖先のない orphan ブランチ（96.8 MB、71.3 MB）で、`--allow-unrelated-histories` なら衝突なし。
+- `README.md`（状態の行、§2 に $k_{53}$、$k_{5^3}$ の節、構成の表）と `CLAUDE.md`（「次の作業」に 5、6 を追加し、以下を繰り下げ）の変更案を、このブランチの commit として書いた。内容は `k53/RESULT.md`、`k125/RESULT.md`、監査報告から写した。
+- 気づいた点：`k53/lu_small_f.py` が `first-layers` の `first_layers/lu1.py` に依存する。`docs/audit_span_fast.md` の B2 の対応は記録に見当たらない。`main` の `k53_verify.yml` の既定の `tags` に w10d がない（観察のみ）。
+- 利用者の判断：各ブランチを取り込むか、その順番、データのブランチの扱い（取り込む、別に残す、記録だけ写す）、`k59-feas` のワークフロー 2 個の扱い。マージはしていない。
