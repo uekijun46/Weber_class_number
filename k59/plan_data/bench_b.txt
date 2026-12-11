@@ -1,0 +1,3 @@
+k53s w=9 part 17/6000: elements 39936000 (supports 12000), survivors 101984 (0.00255), candidates 990, relations 7 (LP 0/1/2/3: 0 1 0 6), rho give-ups 363; 16.8s = 0.421 us/elt (norms 0.221, stage1 0.171, stage2 0.021 incl. cofactor 0.009 us/elt)
+k53s w=9 part 17/6000: elements 39936000 (supports 12000), survivors 101984 (0.00255), candidates 990, relations 7 (LP 0/1/2/3: 0 1 0 6), rho give-ups 363; 21.6s = 0.541 us/elt (norms 0.223, stage1 0.287, stage2 0.023 incl. cofactor 0.009 us/elt)
+k53s w=10 part 0/1: elements 118130688 (supports 17748), survivors 159680 (0.00135), candidates 1453, relations 14 (LP 0/1/2/3: 0 0 2 12), rho give-ups 473; 46.4s = 0.393 us/elt (norms 0.209, stage1 0.170, stage2 0.013 incl. cofactor 0.004 us/elt)

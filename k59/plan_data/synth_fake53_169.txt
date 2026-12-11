@@ -1,0 +1,12 @@
+[    0.1 s,    69 MB] loaded 24451 relations
+[   28.1 s,   681 MB] fake relations 1690000 (templates of weight >= 0)
+[   46.0 s,  1156 MB] core S: rows 161149, primes 124987, split primes < 1e6 in S: 1457 of 1457
+[   50.6 s,  1161 MB] rows built: 161149
+(a) T: 124987 primes (smallest 521, largest 10213274333); rows: 161149
+(b) pivots: 124560; remaining: 427 primes, 2108 rows
+(c) not computed here: remaining matrix written to dense/fake53_169.pkl (span_fast2.py; determinants by det_np.py)
+  T: 124987 primes, 1457 of them below 10^6
+[ 1763.9 s,  4235 MB] RESULT p=53 fake R=1690000: T 124987 primes; remainder 427 primes x 2108 rows
+   [pivots 124551: 436 primes, 2147 rows, 903757 entries (420.9 per row), 1611 s]
+   [pivots 124555: 432 primes, 2131 rows, 890253 entries (417.8 per row), 1641 s]
+   [pivots 124559: 428 primes, 2115 rows, 876937 entries (414.6 per row), 1674 s]

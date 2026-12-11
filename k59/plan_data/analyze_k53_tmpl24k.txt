@@ -1,0 +1,13 @@
+relations 24451: by number of large primes {0: 2, 1: 101, 2: 2534, 3: 21814}
+distinct large primes 64419, occurring >=2: 4426, >=3: 1184; large-prime incidences 70611
+factor-base primes hit: 1457 of 1457 (hit >= 2: 1457); mean primes per relation 9.01
+actual data after singleton removal: rows 0, cols 0, split primes < 1e6 covered 0 of 1457 (with peeling 0)
+   [model R=1000000: distinct primes >= 1e6: 1530027, occurring >= 2: 380618]
+   [model R=1000000: labels in the core per band (band start: in core / split primes in the band): 8.82e+05:187/232 1.05e+06:265/273 1.25e+06:306/321 1.48e+06:348/377 1.76e+06:376/443 2.10e+06:453/520 2.49e+06:513/612 2.97e+06:503/719 3.53e+06:464/846 4.19e+06:538/994 4.99e+06:601/1169 5.93e+06:511/1375 7.05e+06:611/1618 8.39e+06:622/1903 9.98e+06:522/2239 1.19e+07:507/2635 1.41e+07:634/3101 1.68e+07:508/3649 2.00e+07:438/4295 2.37e+07:472/5056 2.82e+07:549/5953]
+model R=1000000: after singleton removal rows 14129, cols 15430 (excess -1301), split primes < 1e6 covered 1457 of 1457 (with peeling 1457)
+   [model R=1090000: distinct primes >= 1e6: 1632300, occurring >= 2: 417602]
+   [model R=1090000: labels in the core per band (band start: in core / split primes in the band): 8.82e+05:228/232 1.05e+06:271/273 1.25e+06:319/321 1.48e+06:376/377 1.76e+06:434/443 2.10e+06:513/520 2.49e+06:590/612 2.97e+06:647/719 3.53e+06:700/846 4.19e+06:770/994 4.99e+06:889/1169 5.93e+06:859/1375 7.05e+06:986/1618 8.39e+06:999/1903 9.98e+06:984/2239 1.19e+07:949/2635 1.41e+07:1209/3101 1.68e+07:1088/3649 2.00e+07:936/4295 2.37e+07:1039/5056 2.82e+07:1102/5953]
+model R=1090000: after singleton removal rows 27257, cols 26829 (excess 428), split primes < 1e6 covered 1457 of 1457 (with peeling 1457)
+   [model R=1690000: distinct primes >= 1e6: 2243498, occurring >= 2: 665881]
+   [model R=1690000: labels in the core per band (band start: in core / split primes in the band): 8.82e+05:232/232 1.05e+06:273/273 1.25e+06:321/321 1.48e+06:377/377 1.76e+06:443/443 2.10e+06:520/520 2.49e+06:612/612 2.97e+06:718/719 3.53e+06:846/846 4.19e+06:994/994 4.99e+06:1169/1169 5.93e+06:1370/1375 7.05e+06:1615/1618 8.39e+06:1889/1903 9.98e+06:2200/2239 1.19e+07:2514/2635 1.41e+07:2979/3101 1.68e+07:3342/3649 2.00e+07:3587/4295 2.37e+07:4143/5056 2.82e+07:4526/5953]
+model R=1690000: after singleton removal rows 161644, cols 125140 (excess 36504), split primes < 1e6 covered 1457 of 1457 (with peeling 1457)

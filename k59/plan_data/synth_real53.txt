@@ -1,0 +1,8 @@
+[   11.1 s,  1839 MB] loaded 1685352 relations
+[   29.8 s,  2300 MB] core S: rows 167767, primes 129264, split primes < 1e6 in S: 1457 of 1457
+[   34.6 s,  2310 MB] rows built: 167767
+(a) T: 129264 primes (smallest 521, largest 9999872683); rows: 167767
+   [pivots 128404: 860 primes, 3843 rows, 3302434 entries (859.3 per row), 1946 s]
+   [pivots 128405: 859 primes, 3839 rows, 3296005 entries (858.6 per row), 1982 s]
+   [pivots 128406: 858 primes, 3835 rows, 3289584 entries (857.8 per row), 2017 s]
+(stopped by hand at 2,000 s; still pivoting)

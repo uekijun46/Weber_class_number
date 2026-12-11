@@ -1,0 +1,8 @@
+primes in cert 126761
+[1e+00,1e+06): split 1457, in cert 1457 (100.0%)
+[1e+06,2e+06): split 1350, in cert 1350 (100.0%)
+[2e+06,3e+06): split 1282, in cert 1282 (100.0%)
+[3e+06,5e+06): split 2415, in cert 2415 (100.0%)
+[5e+06,1e+07): split 5923, in cert 5901 (99.6%)
+[1e+07,3e+07): split 22556, in cert 19922 (88.3%)
+smallest missing split primes: [6835883, 7467307, 7748563, 7904527, 8126099] count below 1e7 22
