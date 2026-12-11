@@ -260,39 +260,90 @@ VPN 経由。対象は「GRH 下で $h(k_{37})=h(k_{41})=h(k_{43})=1$」と、�
   - 書誌：Washington, Invent. Math. 49 (1978), 87–97（EuDML は 87–98 と表示。Miller と Sinnott の引用は 87–97）、Iwasawa, Abh. Math. Sem. Univ. Hamburg 20 (1956), 257–258、Buhler–Pomerance–Robertson (Fields Inst. Commun. 41, 2004, 149–157)、Cohen–Lenstra (LNM 1068, 1984, 33–62)、Ichimura–Nakajima, Abh. Math. Semin. Univ. Hambg. 80 (2010), 175–182（Miller の文献表）、Morisawa, Acta Arith. 153 (2012), 35–49（IMPAN のページ）。
   - 訂正：$f=(p-1)/2$ の類（$p=5,7$）の典拠は Horie–Horie (2009) の Theorem 2、3。Horie (2005) は原始根（$f=p-1$）の場合。MathSciNet で題名を見たのは Morisawa–Okazaki 2013、同 2016、Fukuda–Komatsu III、Fukuda–Komatsu–Morisawa 2014、Horie–Horie 2009 のどれかを引用する 23 件（Horie–Horie 2012 を引用する論文は見ていない）。
 
+
 ## 追記（2026-12-11）：作業 C（週末の文献確認）
 
-対象は `docs/weekend_tasks.md` の作業 C の 3 項目。**結論：このセッションでは、どの文献の全文も読めなかった。** したがって、下の問いには原典に基づく答えを出していない。記憶や要旨で定理の内容を補うことはしていない。
+対象は `docs/weekend_tasks.md` の作業 C の 3 項目。
 
-### 取得の試み
+**読めたもの、読めなかったもの（このセッション）**
 
-- リポジトリ内：`docs/`、`lindiv/`、全ブランチ（`first-layers`、`k53-search`、`k59-feas`、`note-fifth-draft`、`k125-data`、`k53-data`）を探した。対象の論文の PDF も本文の抜き書きもない。あるのは過去のセッションの要約（この文書の 2026-11-30 の追記、`lindiv/README.md` の §8.1、`lindiv/README_p7.md`、`README_p11.md`、`README_p13.md`）だけ。
-- curl（エージェントのプロキシ経由）：次の 4 個のホストは接続の段階で拒否された。文言は `CONNECT tunnel failed, response 403`、プロキシの説明は「connect_rejected, HTTP 403 (this session's network settings don't allow this host)」。
-  - `www.jstage.jst.go.jp`（Horie–Horie 2009 の `tmj/61/4/61_4_551/_pdf`、Horie 2007 の `tmj/59/2/59_2_259/_pdf`）
-  - `projecteuclid.org`（Horie–Horie 2009 の Project Euclid の頁）
-  - `arxiv.org`、`www.numdam.org`
-- WebFetch：`www.jstage.jst.go.jp` は「getaddrinfo ENOTFOUND（このセッションで許可されていないホスト）」で失敗。案内に従い、別のホストで同じものを探すことはしなかった（プロキシの回避もしていない）。WebSearch は本文を返さないので使っていない。
-- 読むには、利用者が PDF をリポジトリ外から渡すか、`www.jstage.jst.go.jp`（Tohoku Math. J. と J. Math. Soc. Japan は J-STAGE にある）をこのセッションのネットワーク設定で許可する必要がある。
+- 読めた（全ページ、利用者がアップロードした PDF。PDF はリポジトリに置かない）：
+  - K. Horie, M. Horie, The ideal class group of the $\mathbb{Z}_p$-extension over the rationals, Tohoku Math. J. 61 (2009), 551–570（受理 2008-11-04、改訂 2009-07-27。書誌は p. 551 で確認。全 20 ページ）。
+  - K. Horie, M. Horie, The ideal class group of the $\mathbb{Z}_{23}$-extension over the rational field, Proc. Japan Acad. Ser. A 85 (2009), no. 10, 155–159, doi:10.3792/pjaa.85.155（全 5 ページ）。
+- 読めなかった：Horie, Tohoku Math. J. 59 (2007), 259–291、Horie–Horie, J. Math. Soc. Japan 64 (2012)、Fukuda–Komatsu (2009、2010)、Morisawa の $p=3$ の論文。リポジトリ内（全ブランチ）に PDF も本文の抜き書きもない。ネットワークでの取得は拒否された（下の「取得の試み」）。
 
-### 問いごとの状況
+### 取得の試み（最初に行ったもの）
 
-1. **Horie–Horie, Tohoku Math. J. 61 (2009), 551–570**：全文を確認できなかった。Lemma 3 の仮定の全部、$S^*$ の定義、Theorem 1 の証明での使い方は、このセッションでは確かめていない。
-   - 記録の食い違い：`lindiv/README.md` の §8.1 とこの文書の 2026-11-30 の追記は「J-STAGE の PDF、全 20 ページ」を読んだとするが、ノートの監査（`docs/audit_lindiv_note.md` の Remark 4.13 の項と §6）は「原論文は今回読めなかった」とし、ノートの Remark 4.13（`rem:HH`）も「we have not checked all assumptions of their lemma」と書く。2026-11-30 の記録にも、Lemma 3 の仮定の一覧と $S^*$ の定義は書かれていない（あるのは結論の形 $p^{n+1-s}\le M$、$n\ge2s-1$、$M<((p-1)|S^*|\ell/2)^{\varphi(p-1)}$、$|S^*|\le p^s$、$s=1$ なら $|S^*|=p+1-f$（2012 の Lemma 4）だけ）。
-   - $p=5$ で $\ell-1>5^s(5^s-1)$ なしに使えるか：**答えられない**（仮定の全部を見ていないため）。
-   - 閾値の比較（条件つき）：2026-11-30 の記録の形がそのまま正しく、ほかに仮定がないと**仮定した場合**の計算を、スクリプト（作業用、リポジトリには置かない）で $\ell<2\cdot10^5$ の全素数について行った。比べたのは、ノートの $n_p(\ell)$（定理 4.4 の前の定義、$p=7,11,13$ は §4 の定義）と、「$n\ge2s-1$ かつ $2^{\varphi(p-1)}p^{n+1-s}\ge((p-1)|S^*|\ell)^{\varphi(p-1)}$ を満たす最小の $n$」（$|S^*|\le p^s$ を使う）。
-     - $p=5$：差 $n_5(\ell)-n_{HH}(\ell)$ は $0$ または負（$0$：約 7,300 個、$-1$：約 5,800 個、$-2$：約 1,700 個、$-3$：約 360 個）。つまり $|S^*|\le5^s$ だけを使うなら、ノートの閾値は同じか良い。$s=1$ で $|S^*|=6-f$ を使うと、差は $-1$〜$+1$。
-     - $p=7$：差は $+1$ または $+2$（Horie–Horie の側が 1〜2 layer 良い）。
-     - $p=11$：差は主に $+2$、一部 $+1$。$p=13$：$+1$ または $+2$。
-     - これはノートの Remark 4.13 の記述（$p=7,11$ で約 2 layer、$p=13$ で約 1.5 layer）と合う。ただし前提の形を原典で確かめていないので、条件つきの計算にすぎない。
-2. **Horie, Tohoku Math. J. 59 (2007), 259–291**：全文を確認できなかった（J-STAGE は拒否）。**Horie–Horie, J. Math. Soc. Japan 64 (2012), 1071–1089**：このセッションでは読めなかった。2026-11-30 の追記に、利用者の PDF で全ページを読んだ記録がある（$\ell$ を固定して $p$ を動かす結果で、計算は $\ell\le13$。合同類の結果の記録はない）。ただしその PDF はリポジトリにない。
-   - $p=11,13$ の $f\ne p-1$ の類（定理 B の (3)、(4)）に当たる結果があるか：**答えられない**。特に Horie (2007) は、2026-12-09 の追記で「$p=11,13$ の原始根以外の類がありうる場所」とした文献で、未読のまま。
-3. **Fukuda–Komatsu (2009、2010)、Morisawa（$p=3$）**：このセッションでは読めなかった。過去の記録（2026-11-30 の追記）では、Fukuda–Komatsu II（J. Théor. Nombres Bordeaux 22 (2010)）を公開 PDF で、Morisawa の学位論文（Acta Arith. 153 (2012) の内容を含む）を利用者の PDF で読み、どちらも $p=2$ または $p=3$ だけを扱うとしている。Fukuda–Komatsu の第 1 論文（Experiment. Math. 18 (2009)）は読めていない。
-   - $p\ge5$ で定理 A のような主張があるか：このセッションでは**原典では確かめていない**。過去の記録の範囲では見つかっていない（Fukuda–Komatsu–Morisawa 2014 の本文、Morisawa–Okazaki 2016 の Remark 1.7 の記録を含む）。
+- curl（エージェントのプロキシ経由）：`www.jstage.jst.go.jp`、`projecteuclid.org`、`arxiv.org`、`www.numdam.org` は、どれも `CONNECT tunnel failed, response 403`（プロキシの説明は「connect_rejected, HTTP 403 (this session's network settings don't allow this host)」）。
+- WebFetch：`www.jstage.jst.go.jp` は「getaddrinfo ENOTFOUND（このセッションで許可されていないホスト）」。案内に従い、別のホストで同じものを探すことはしなかった。プロキシの回避もしていない。
+
+### Horie–Horie, Tohoku Math. J. 61 (2009)
+
+記号：$q=p$（$p$ 奇素数）、$\xi_b=e^{2\pi i/p^b}$、$\boldsymbol{B}_n=k_{p^n}$、$h_n$ はその類数、$F$ は $\ell$ の $\boldsymbol{P}_\infty=\mathbb{Q}(\zeta_{p^\infty})$ での分解体（p. 551）。
+
+- **$\nu$ の定義（p. 551）。** $F\subseteq\mathbb{Q}(\xi_\nu)$ かつ $[\mathbb{Q}(\xi_\nu):F]\mid\varphi(q)$ を満たす唯一の正の整数。$p$ 奇素数では $\nu=s$（$s$ はノートの $s$）。理由（こちらの確認）：$\ell$ の分解群は $\overline{\langle\ell\rangle}=\mu_f\times(1+p^s\mathbb{Z}_p)$ なので $F$ は $\mathbb{Q}(\zeta_{p^s})$ の位数 $f$ の部分群の固定体で、$[\mathbb{Q}(\xi_s):F]=f\mid p-1$。論文の例（p. 562 で $p=3$、$\ell\equiv8\pmod{27}$ に $\nu=2$、p. 565、568 で $s=1$ の類に $\nu=1$）とも合う。
+- **$S$、$S^*$ の定義（pp. 551–552）。** $\mathfrak{O}$ を $F$ の整数環とする。$S$ は $\varphi(p^\nu)$ 未満の非負整数の最小の集合で、$\mathfrak{O}\subseteq\sum_{m\in S}\mathbb{Z}\xi_\nu^m$ を満たすもの。$\Gamma=\langle\gamma\rangle$ を位数 $p^\nu$ の巡回群とし、$S^*$ は $p^\nu$ 未満の非負整数の最小の集合で、$\sum_{m\in S}b_m\xi_\nu^m\in\mathfrak{O}$ を満たすすべての整数列 $(b_m)$ について $(1-\gamma^{p^{\nu-1}})\sum_{m\in S}b_m\gamma^m\in\sum_{w\in S^*}\mathbb{Z}\gamma^w$ となるもの。$0<|S^*|\le p^\nu$（p. 552）。
+- **$M$ の定義（p. 556）。** $(p-1)/2=g_1\cdots g_v$（$g_i$ は相異なる素数の冪）とし、$V$ は $e^{\pi iz_1/g_1}\cdots e^{\pi iz_v/g_v}$（$0\le z_i<g_i$）全体（$\langle e^{2\pi i/(p-1)}\rangle/\langle-1\rangle$ の代表系）。$\Phi$ を $V$ から $\{0,1,\dots,|S^*|\ell\}$ への写像全体、$\mathfrak{N}$ を $\mathbb{Q}(e^{2\pi i/(p-1)})$ から $\mathbb{Q}$ へのノルムとして、$M=\max_{\psi\in\Phi}|\mathfrak{N}(\sum_{\delta\in V}\psi(\delta)\delta-1)|$。
+- **Lemma 2（p. 556）。** $M<qp^{n-\nu}$ かつ $n\ge\nu$ のもとで、ある合同式の解が特定の形に限られることを述べる補題。ノルムが $M$ 以下で $\mathfrak{p}^{n-\nu}$（$\mathfrak{p}$ は $p$ の上の素イデアル）で割れる元は $0$、という議論（p. 557）と、外部の [3, Lemma 7]（Horie, J. London Math. Soc. 66 (2002)）を使う。
+- **Lemma 3（p. 557）の仮定の全部。** 文に書かれた仮定は「$\ell$ が $h_n/h_{n-1}$ を割る」と「$p^{2\nu}$ が $qp^n$ を割る」の 2 個だけ。結論は $qp^{n-\nu}\le M$。ほかに全体を通した設定として、$p$ は素数、$\ell$ は $p$ と異なる素数（p. 551）、$n$ は正の整数（§1 の冒頭、p. 553）。$p$ 奇素数では、2 番目の仮定は $n\ge2\nu-1$ と同値で、結論は $p^{n+1-\nu}\le M$。**$\ell-1>5^s(5^s-1)$ に当たる条件はない。**$\ell=2$ は証明の中で別に扱われている（式 (6)、p. 558）。
+  - 証明（pp. 557–559）は外部の補題を使う：[5, Lemma 2]（Horie, Tohoku Math. J. 57 (2005)。$\eta^{\beta\sigma}$ が $\ell$ 乗になる素イデアル $\mathfrak{l}$ の存在）、[3, Lemma 5]（$\bmod\ \ell^2$ の合同式）、[3, Lemma 6]（部分和が $\bmod\ \ell$ で $0$）、および上の Lemma 2。[3]（Horie 2002）と [5] は読んでいないので、それらの補題の仮定がほかの制約を持ち込まないかは確かめていない。Lemma 3 の文にはそのような仮定は現れない。
+- **Theorem 1 の証明での使い方（pp. 559–560）。** 各 $\psi\in\Phi$ について共役ごとに $|\sum_\delta\psi(\delta)\delta^\rho-1|<\frac{\varphi(q)}{2}|S^*|\ell$。したがって $M<\bigl(\frac{\varphi(q)|S^*|\ell}{2}\bigr)^{\varphi(p-1)}$。$\ell\mid h_{n'}/h_{n'-1}$、$p^{n'}\ge p^{2\nu}/q$ なら、Lemma 3 と合わせて $qp^{n'-\nu}<\bigl(\frac{\varphi(q)|S^*|\ell}{2}\bigr)^{\varphi(p-1)}$。これを Lemma 1（p. 554：$n\ge\nu$ かつ $\ell\mid h_n/h_{n-1}$ なら $\ell<\Theta(\cdots)^{[F:\mathbb{Q}]}$）と合わせて、$n'$ が有限集合 $N$ に入ることを示す。Theorem 1（p. 552）自体は「$\ell\nmid h_{\nu-1}$」を仮定する。
+- **$p=5,7$ での使い方（Theorem 2、3 の証明）。** $p=5$、$\ell\equiv4,9,14,19\pmod{25}$（$F=\mathbb{Q}(\sqrt5)$、$\nu=1$）：$S^*$ を計算して $|S^*|=4$、$V=\{1,i\}$、$\mathfrak{N}(\cdots)=(\psi(1)-1)^2+\psi(i)^2$ から $M<32\ell^2$、「Lemma 3（または [6, Lemma 8]）から $5^n<32\ell^2$」（p. 565）。追加の条件は置いていない。$p=7$、$F=\mathbb{Q}(\sqrt{-7})$：$|S^*|=5$、$M<100\ell^2$、$7^n<100\ell^2$（p. 568）。
+
+**問い 1 の答え。**
+
+- **$p=5$ で $\ell-1>5^s(5^s-1)$ なしに使えるか：** Lemma 3 の文の仮定は $\ell\mid h_n/h_{n-1}$ と $n\ge2s-1$ だけで、$\ell-1>5^s(5^s-1)$ に当たる条件はない（p. 557）。論文自身も $p=5$ に追加の条件なしで使っている（p. 565）。したがって、文に書かれたとおりに引用するなら、ノートの定理 4.4 の仮定 $\ell-1>5^s(5^s-1)$ も定理 4.5（`thm:large5prime`）の計算も、閾値の部分には要らない。ただし、証明が引く [3]（Horie 2002）の Lemma 5、6 と [5]（Horie 2005）の Lemma 2 は読んでいない。
+- **閾値の比較。** Lemma 3 から「$n\ge2s-1$ かつ $p^{n+1-s}>U$ なら $\ell\nmid h_n/h_{n-1}$」が出る。ここで $U$ は $M$ の上界。比べた $U$ は次の 2 通り。
+  - (a) Theorem 1 の証明の上界 $((p-1)|S^*|\ell/2)^{\varphi(p-1)}$。
+  - (b) $M$ の定義（p. 556）から直接求めた値。$p=5,7$ では $\mathfrak{N}=|\cdot|^2$ が $\psi$ の値について凸なので、最大値は箱 $[0,|S^*|\ell]^V$ の頂点でとる。そこで $M$ そのものを整数の計算で求めた（$p=5$ では $M=(T-1)^2+T^2$、$T=|S^*|\ell$）。$p=11,13$ では、共役の対ごとの最大値の積を上界とし、mpmath の区間演算（120 ビット）で評価した。
+  - $|S^*|$ は定義どおりに計算した（`lindiv/hh09_compare/sstar.py`。$F$ の整数環を $\mathbb{Z}[\zeta_{p^s}]$ の不変部分として PARI の `matkerint` で求める）。結果は論文の 3 個の例、$p=3,\ \nu=2$ の $S^*=\{0,1,2,3,4,5,7,8\}$（p. 562）、$p=5,\ f=2$ の $|S^*|=4$（p. 565）、$p=7,\ f=3$ の $S^*=\{0,1,3,4,5\}$（p. 568、p. 570 の Remark 4）と一致した。計算した範囲（$s\le2$、$p=5$ は $s\le3$）では $|S^*|=p^s-f+1$ だった（この式は観察で、証明していない）。$s$ がこれより大きいところでは $|S^*|\le p^s$ を使った。
+  - $\ell<2\cdot10^5$ の全素数で、ノートの $n_p(\ell)$ との差 $n_p(\ell)-n_{\mathrm{HH}}(\ell)$ を (b) で数えた（`lindiv/hh09_compare/thr2_out.txt`）。正なら Horie–Horie の閾値のほうが小さい。$p=5,7$ は整数の計算。$p=11,13$ は区間演算で、判定が曖昧な場合は 0 件だった。
+    - $p=5$：$-5$〜$+1$。$(s,f)=(1,4)$ は全部 $+1$。$(1,2)$ は $0$ または $+1$、$(1,1)$ は $-1$ または $0$、$(2,4)$ は $-1$ または $0$、$(2,1)$、$(2,2)$ は $-1$ または $-2$、$s\ge3$ は $-2$〜$-5$。つまり、ノートの $n_5(\ell)$ は $s\ge2$ では良く、$s=1$ では同じか 1 layer 悪い。
+    - $p=7$：$+2$〜$+4$（$(1,6)$ が $+3$、$+4$）。
+    - $p=11$：$+2$〜$+6$（$(1,10)$ が $+5$、$+6$）。
+    - $p=13$：$+3$〜$+7$（$(1,12)$ が $+6$、$+7$）。
+    - (a) では差は 1 小さめになる。$p=5$ は $-5$〜$+1$、$p=7$ は $+1$〜$+4$、$p=11$ は $+1$〜$+5$、$p=13$ は $+1$〜$+5$。
+    - ノートの Remark 4.13（`rem:HH`）の「$p=7,11$ で約 2 layer、$p=13$ で約 1.5 layer」は、$|S^*|\le p^s$ と (a) を使った場合の値。$|S^*|$ の実際の値を使うと、差はもっと大きい。
+  - 「$p=5$、$s=1$ で $5^n\ge100\ell^2$」は、(a) で $|S^*|=5$（$f=1$）のときの値。(b) では $M=(5\ell-1)^2+25\ell^2<50\ell^2$ なので $5^n\ge50\ell^2$ で足りる。$f=2$ では $5^n\ge32\ell^2$（論文 p. 565）、$f=4$ では $5^n\ge8\ell^2$ で足りる。
+  - これらの数値は計算機による比較で、整数の計算と区間演算によるが、独立の確認は受けていない。
+
+### Horie–Horie, Proc. Japan Acad. Ser. A 85 (2009), 155–159
+
+- **主結果（Theorem、p. 155）。** $p=23$ で、$\ell$ が $\bmod 23^2$ の原始根なら、$\boldsymbol{B}_\infty$ の $\ell$ 類群は自明。
+- **序文（p. 155）。** 先行研究 [1–4]（Horie 2002 JLMS、Horie 2005 PJA、Horie–Horie 2008 Acta Arith. 135、Horie–Horie の $\mathbb{Z}_{17}$、$\mathbb{Z}_{19}$ の論文（Abh. Hamburg、印刷中））で、次が示されているとする：$\ell$ が $\bmod p^2$ の原始根で、$p\le19$ または $\ell>\frac32(p-1)\varphi(p-1)\log_2(p\log p)$ なら自明。どの文献が $p=11,13$ を扱うかは、この論文には書かれていない。
+- **§1（pp. 155–156）。** $\ell>2$ を仮定する。$M$ を別の形で定義する（$z:V\to\{0,\dots,2\ell\}$ で、ちょうど 1 個の値が $\ell$ で割れない写像の上の最大）。Lemma 1（p. 156）：$H(u)=\{\psi_u\}$ が $n=n_0$ で成り立てば、すべての $n\ge n_0$ で成り立つ。Lemma 2（p. 156）：$u\in\{1,\dots,2\ell-1\}\setminus\{\ell\}$ が $p\nmid u$（$u<\ell$ のとき）または $p\nmid2\ell-u$（$u>\ell$ のとき）を満たし、$H(u)=\{\psi_u\}$ なら、すべての $n'\ge n$ で $\ell\nmid h_{n'}/h_{n'-1}$。証明は [3, Lemma 2]（Horie–Horie 2008、読んでいない）に帰着する。その補題の仮定（原始根の条件などがあるか）は分からない。
+- **§2（pp. 156–158）。** $p=23$ に特化する。$M<50412966(2\ell)^{10}$（p. 157）、$n'\le31$、$\ell'\le1523$。$n\le5$、$n=6$、$n\ge7$ に分けて計算する（Table I〜III、p. 158）。
+- **ノートとの関係。**
+  - 定理 A：$p=23$ だけなので直接の関係はない。
+  - 定理 B の (3)、(4)：$f=p-1$ の類（$p=11,13$）が既知であることの典拠として、序文の記述を使える（ただし証明はこの論文にはなく、[1–4] の引用）。$f\ne p-1$ の類には触れていない。
+  - 定理 4.4：Lemma 2 は、ある layer での有限の判定がそれより上のすべての layer に伝わる、という形の判定法。ノートの閾値（$n\ge n_p(\ell)$）とは別の型。
+
+### 2026-11-30 の記録とノート監査の食い違いについて
+
+- 2026-11-30 の記録（この文書と `lindiv/README.md` の §8.1）に書かれた Horie–Horie (2009) の内容は、原典と合っていた。具体的には次の項目。
+  - Lemma 3 の結論の形（p. 557）、$M<((p-1)|S^*|\ell/2)^{\varphi(p-1)}$（p. 560）、$|S^*|\le p^\nu$（p. 552）。
+  - Lemma 1 の形（p. 554）。
+  - Theorem 2、3 の類と、どの類が [4] で既知か（p. 553）。$n\le14$、$\ell\le26959$（p. 565）、$n\le13$、$\ell\le44543$（p. 568）。
+  - Proposition 1〜3（pp. 552–553）、序文の Fukuda–Komatsu への言及（p. 553）。
+- 原典にないのは「$s=1$ なら $|S^*|=p+1-f$」で、記録でも出典は 2012 年の論文の Lemma 4 になっている（この件は確かめていない）。こちらの計算では、$s=1$ の全部の $(p,f)$ で $|S^*|=p+1-f$ だった。
+- ノート監査（`docs/audit_lindiv_note.md`）の「原論文は今回読めなかった」は、監査のセッションが自分で取得できなかったという意味で、記録の内容と矛盾するものではない。ただし、記録には Lemma 3 の仮定の一覧と $S^*$ の定義がなかった。今回、それを原典で確かめた（上記）。
+- ノートの Remark 4.13 の式（$n\ge2s-1$ なら $p^{n+1-s}<((p-1)|S^*|\ell/2)^{\varphi(p-1)}$、$|S^*|\le p^s$）は原典と合う。
+
+### 問い 2、3（PDF がなく、前回のまま）
+
+- 問い 2：Horie (2007) は全文を確認できなかった。Horie–Horie (2012) はこのセッションでは読めなかった（2026-11-30 に利用者の PDF で読んだ記録はあるが、PDF はリポジトリにない）。$p=11,13$ で $f\ne p-1$ の類に当たる結果があるかは、答えられない。上の PJA の論文は $f=p-1$ だけを扱う。
+- 問い 3：Fukuda–Komatsu (2009、2010)、Morisawa（$p=3$）は、このセッションでは読めなかった。過去の記録の範囲では、$p\ge5$ で定理 A のような主張は見つかっていない。
 
 ### ノートに入れる変更の案（ノートは直していない）
 
-- Remark 4.13（`rem:HH`）の「we have not checked all assumptions of their lemma」は今のまま残す。今回も原典で確かめられなかった。
-- Remark 4.13 の「For $p=5$ and $s=1$, the two bounds are close」は、$s\ge2$ も含めて言うなら「$|S^*|\le5^s$ だけを使うと、$p=5$ では our bound が同じか 1〜3 layer 良い」と書ける（上の条件つきの計算による。採るなら、Lemma 3 の形を原典で確かめてから）。
-- 「As far as we see, their bound needs no condition like $\ell-1>5^s(5^s-1)$」は、原典で仮定の全部を確かめるまで、根拠が過去の記録だけであることに注意。弱めるなら「We have not found such a condition in their statement, but …」の程度、または削る。
-- §8（`sec:literature`）の $p=11,13$ の $f\ne p-1$ の類の記述：Horie (2007) を読んでいないことを明記する（今の「Web 検索 1 回」の記述に加えて）。新しさの主張（「have not appeared in the literature」）は、Horie (2007) を確かめるまで「to our knowledge」を外さない。
-- 文献の確認を進めるには、J-STAGE の許可か、利用者からの PDF（Horie–Horie 2009、Horie 2007、Horie–Horie 2012、Fukuda–Komatsu 2009）が要る。
+- Remark 4.13（`rem:HH`）：
+  - 「we have not checked all assumptions of their lemma」は、次のように直せる：「The statement of their Lemma 3 assumes only that $\ell$ divides $h_n/h_{n-1}$ and that $n\ge2s-1$. Its proof uses lemmas of [Horie 2002] and [Horie 2005], which we have not checked.」。
+  - 「As far as we see, their bound needs no condition like $\ell-1>5^s(5^s-1)$」は、原典で確かめたので「as far as we see」を外せる。Horie–Horie 自身が $p=5$ に追加の条件なしで使っている（p. 565）ことも書ける。
+  - 「by about two layers for $p=7$ and $p=11$, and by about $1.5$ layers for $p=13$」は、$|S^*|\le p^s$ を使った場合の値。$|S^*|$ の実際の値と $M$ の定義を使うと、$p=7$ で 2〜4、$p=11$ で 2〜6、$p=13$ で 3〜7 layer になる（$\ell<2\cdot10^5$、計算機による）。「at least two layers」とするか、両方を書く。
+  - 「For $p=5$ and $s=1$, … $5^n\ge100\,\ell^2$」は、$f=1$ と Theorem 1 の上界の場合。$M$ の定義からは $50\ell^2$（$f=1$）、$32\ell^2$（$f=2$、論文 p. 565）、$8\ell^2$（$f=4$）。$p=5$ で $s\ge2$ ならこちらの閾値のほうが 1〜5 layer 小さい、と書ける。
+  - 「Both proofs use the geometry of a lattice」は、Horie–Horie の側については不正確。彼らの議論（Lemma 2、p. 557）は「ノルムが $M$ より小さく $\mathfrak{p}^{n-\nu}$ で割れる $\mathbb{Z}[e^{2\pi i/(p-1)}]$ の元は $0$」というノルムの評価で、格子の被覆半径は使わない。共通点はこの元を $0$ にする仕組み、と書き直す。
+  - $S^*$ の定義を 1 文で入れる（pp. 551–552 の定義。監査の C12 の残り）。
+- 定理 4.5（`thm:large5prime`）と、それに当たる計算（$\ell-1\le5^s(5^s-1)$ の素数）：Horie–Horie の Lemma 3 を引けば不要になる。ただし、上の外部補題を読んでいないので、今の自前の証明と計算を残し、Remark で「Lemma 3 of [HH09] would also cover these primes」と注意するだけにするのが安全。
+- §8（`sec:literature`）の $f=p-1$ の類の帰属（1227 行付近）に、Horie–Horie, Proc. Japan Acad. Ser. A 85 (2009), 155–159 の序文（p. 155）を加えられる。そこには「$\bmod p^2$ の原始根かつ $p\le19$ なら自明」が [1–4] の結果として書かれている。
+- §8 の $p=11,13$ の $f\ne p-1$ の類：Horie (2007) を読んでいないことを明記し、「to our knowledge」を外さない（前回の案のまま）。
+- 文献表に [HH09PJA] を加えるかは、上の帰属を入れるかによる（利用者の判断）。

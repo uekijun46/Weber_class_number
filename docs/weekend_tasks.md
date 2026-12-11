@@ -67,7 +67,7 @@ Claude Code（Opus 5.5）のセッションに 1 個ずつ渡す想定。渡し�
 
 
 **作業 C（2026-12-11、ブランチ `weekend/literature`）**
-- 対象の文献は、どれも全文を読めなかった（`www.jstage.jst.go.jp`、`projecteuclid.org`、`arxiv.org`、`www.numdam.org` はプロキシが 403 で拒否、WebFetch も J-STAGE を解決できず）。リポジトリ内にも PDF や本文の抜き書きはない。記録は `docs/literature.md` の 2026-12-11 の追記。
-- 問い 1〜3 には原典に基づく答えを出していない。Horie–Horie (2009) の Lemma 3 の仮定、$S^*$ の定義、Horie (2007) の $p=11,13$ の類は未確認のまま。過去の記録の間に食い違い（2026-11-30 は「J-STAGE で全ページ」、ノートの監査は「読めなかった」）があることを書いた。
-- 過去の記録の形を仮定した条件つきの閾値の比較：$p=5$ ではノートの $n_5(\ell)$ が同じか良く、$p=7,11,13$ では Horie–Horie 側が 1〜2 layer 良い（Remark 4.13 と整合）。
-- 利用者の判断が要る点：J-STAGE をネットワーク設定で許可するか、PDF を渡すか。ノートの変更案は `docs/literature.md` の同じ節（ノートは直していない）。
+- Horie–Horie の 2 本（Tohoku Math. J. 61 (2009), 551–570 と Proc. Japan Acad. 85 (2009), 155–159）を、利用者の PDF で全ページ読んだ。ほかの文献（Horie 2007、Horie–Horie 2012、Fukuda–Komatsu、Morisawa）は読めなかった（J-STAGE などはプロキシが 403 で拒否）。記録は `docs/literature.md` の 2026-12-11 の追記。
+- 問い 1：Lemma 3（p. 557）の仮定は $\ell\mid h_n/h_{n-1}$ と $n\ge2s-1$ だけ。$\ell-1>5^s(5^s-1)$ に当たる条件はない（ただし証明が引く Horie 2002、2005 の補題は未読）。閾値は、原典の $M$ と、定義どおりに計算した $|S^*|$ で比べた（`lindiv/hh09_compare/`）。$p=5$ ではノートの $n_5(\ell)$ が $s\ge2$ で良く、$s=1$ で同じか 1 悪い。$p=7,11,13$ では Horie–Horie が 2〜7 layer 良い。2026-11-30 の記録は原典と合っていた。
+- 問い 2、3 は PDF がなく未回答。ノートの変更案（Remark 4.13 の書き直しなど）は同じ節にある。ノートは直していない。
+- 利用者の判断が要る点：(i) 定理 4.5 と $\ell-1\le5^s(5^s-1)$ の計算を Horie–Horie の Lemma 3 で置き換えるか（外部補題を読むまでは自前の証明を残す案）。(ii) PJA の論文を文献表に加えるか。(iii) Horie 2007 と Horie–Horie 2012 の PDF を渡すか、J-STAGE を許可するか。
