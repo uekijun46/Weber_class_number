@@ -21,7 +21,7 @@ def Vexp(p):
     if p==5:  return [0,1]          # {1, i}
     if p==7:  return [0,1,2]        # {1, w, w^2}, w=e^{pi i/3}
     if p==11: return [0,1,2,3,4]    # e^{pi i z/5} = zeta_10^z
-    if p==13: return [0,3,4,7,8,11] # i^{z1} w^{z2}: zeta_12^{3 z1 + 2 z2}, z1<2, z2<3
+    if p==13: return [0,2,3,4,5,7]  # HH09 p.555: (p-1)/2=6=2*3, V={e^{pi i z1/2} e^{pi i z2/3}} = zeta_12^{3 z1 + 2 z2}, z1<2, z2<3 (corrected 2026-12-12)
 V = {p:Vexp(p) for p in (5,7,11,13)}
 emb = {5:[1],7:[1],11:[1,3],13:[1,5]}  # one embedding from each complex-conjugate pair
 _SA={}
