@@ -1,0 +1,23 @@
+OK  SHA-256 of the certificate
+OK  header '# field 5 3'
+OK  number of elements: 407525
+OK  c in {-2, ..., 2}
+OK  a_i in {-1, 1} for the indices listed
+OK  indices distinct, in [0, 125)
+OK  number of nonzero a_i: {4: 1828, 5: 12952, 6: 108509, 7: 284236}
+OK  every factor is a prime number (251375 distinct)
+OK  non-split primes r != 5 occur with exponent divisible by the residue degree (violations: 0)
+OK  T: 251373 split primes, least 443, largest 9999822499
+    non-split primes occurring: 1, largest 193, residue degrees [(5, 1)]
+OK  at most 3 distinct split primes in [1e7, 1e10) per element; all split primes < 1e10
+OK  4789839557 does not occur
+OK  T contains all 15677 split primes below 31620443
+OK  31620443 (a split prime) is not in T
+OK  in particular the 5333 split primes below 1e7
+OK  T.txt of the Actions run (header with 'cert_all_b.txt' + one prime per line): d76f5cb77baec794e28c0f5df3566afd1bcb539ec0b68bfbbac195beb2ea7505
+OK  T as int64 bytes (det_np_n.py's 'T sha256', also in CERT_README.md): e46857c68e72cd5e500b718ba8a3cd0c5bf77c65d5dcac70273f244ecb9e5e8e
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+OK  sample of 3000 elements: norms recomputed with PARI agree with the factorizations (disagreements: 0)
+OK  sample: 23700 (element, split prime) pairs, number of conjugate prime ideals containing alpha = stated exponent (disagreements: 0)
+
+NG count: 0

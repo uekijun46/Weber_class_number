@@ -1,0 +1,62 @@
+   [    7.1 s] certificate read: 407525 lines
+   [   35.0 s] norms checked (0 by verify.K.norm)
+relations verified (norms and prime ideal factorizations): 407525; split primes: 251373
+   [  384.5 s] periods: 320.8 s for 251373 primes
+(a) T: 251373 primes (smallest 443, largest 9999822499); rows: 407524
+   [  388.9 s] pivots 5000: 246373 primes, 402524 rows, 3200966 entries, 1 s
+   [  389.6 s] pivots 10000: 241373 primes, 397524 rows, 3188605 entries, 1 s
+   [  390.3 s] pivots 15000: 236373 primes, 392524 rows, 3176252 entries, 2 s
+   [  391.0 s] pivots 20000: 231373 primes, 387524 rows, 3163727 entries, 3 s
+   [  391.7 s] pivots 25000: 226373 primes, 382524 rows, 3151157 entries, 3 s
+   [  392.3 s] pivots 30000: 221373 primes, 377524 rows, 3138457 entries, 4 s
+   [  393.0 s] pivots 35000: 216373 primes, 372524 rows, 3125792 entries, 5 s
+   [  393.7 s] pivots 40000: 211373 primes, 367524 rows, 3113137 entries, 5 s
+   [  394.4 s] pivots 45000: 206373 primes, 362524 rows, 3100362 entries, 6 s
+   [  395.1 s] pivots 50000: 201373 primes, 357524 rows, 3087551 entries, 7 s
+   [  395.8 s] pivots 55000: 196373 primes, 352524 rows, 3074659 entries, 8 s
+   [  396.5 s] pivots 60000: 191373 primes, 347524 rows, 3061700 entries, 8 s
+   [  397.1 s] pivots 65000: 186373 primes, 342524 rows, 3048716 entries, 9 s
+   [  397.8 s] pivots 70000: 181373 primes, 337524 rows, 3035721 entries, 10 s
+   [  398.5 s] pivots 75000: 176373 primes, 332524 rows, 3022659 entries, 10 s
+   [  399.2 s] pivots 80000: 171373 primes, 327524 rows, 3009506 entries, 11 s
+   [  400.1 s] pivots 85000: 166373 primes, 322524 rows, 2996183 entries, 12 s
+   [  400.8 s] pivots 90000: 161373 primes, 317524 rows, 2982964 entries, 13 s
+   [  401.5 s] pivots 95000: 156373 primes, 312524 rows, 2969654 entries, 13 s
+   [  402.1 s] pivots 100000: 151373 primes, 307524 rows, 2956189 entries, 14 s
+   [  402.8 s] pivots 105000: 146373 primes, 302524 rows, 2942736 entries, 15 s
+   [  403.5 s] pivots 110000: 141373 primes, 297523 rows, 2929125 entries, 15 s
+   [  404.2 s] pivots 115000: 136373 primes, 292523 rows, 2915414 entries, 16 s
+   [  405.0 s] pivots 120000: 131373 primes, 287523 rows, 2901592 entries, 17 s
+   [  405.7 s] pivots 125000: 126373 primes, 282523 rows, 2887734 entries, 17 s
+   [  406.4 s] pivots 130000: 121373 primes, 277522 rows, 2873730 entries, 18 s
+   [  407.4 s] pivots 135000: 116373 primes, 272522 rows, 2883148 entries, 19 s
+   [  408.3 s] pivots 140000: 111373 primes, 267522 rows, 2894783 entries, 20 s
+   [  409.3 s] pivots 145000: 106373 primes, 262522 rows, 2906507 entries, 21 s
+   [  410.2 s] pivots 150000: 101373 primes, 257522 rows, 2918160 entries, 22 s
+   [  411.1 s] pivots 155000: 96373 primes, 252522 rows, 2929975 entries, 23 s
+   [  412.0 s] pivots 160000: 91373 primes, 247522 rows, 2941547 entries, 24 s
+   [  412.9 s] pivots 165000: 86373 primes, 242522 rows, 2953265 entries, 25 s
+   [  413.9 s] pivots 170000: 81373 primes, 237522 rows, 2973917 entries, 26 s
+   [  415.0 s] pivots 175000: 76373 primes, 232522 rows, 3010072 entries, 27 s
+   [  416.2 s] pivots 180000: 71373 primes, 227522 rows, 3046912 entries, 28 s
+   [  417.5 s] pivots 185000: 66373 primes, 222522 rows, 3085132 entries, 29 s
+   [  419.0 s] pivots 190000: 61373 primes, 217522 rows, 3143449 entries, 31 s
+   [  420.6 s] pivots 195000: 56373 primes, 212522 rows, 3208123 entries, 32 s
+   [  422.5 s] pivots 200000: 51373 primes, 205895 rows, 3192331 entries, 34 s
+   [  425.5 s] pivots 205000: 46373 primes, 185895 rows, 2694841 entries, 37 s
+   [  428.3 s] pivots 210000: 41373 primes, 165895 rows, 2314643 entries, 40 s
+   [  430.9 s] pivots 215000: 36373 primes, 145895 rows, 1981616 entries, 43 s
+   [  433.4 s] pivots 220000: 31373 primes, 125895 rows, 1676840 entries, 45 s
+   [  435.8 s] pivots 225000: 26373 primes, 105895 rows, 1391402 entries, 48 s
+   [  438.2 s] pivots 230000: 21373 primes, 85895 rows, 1121831 entries, 50 s
+   [  440.8 s] pivots 235000: 16373 primes, 65895 rows, 868405 entries, 53 s
+   [  443.5 s] pivots 240000: 11373 primes, 45895 rows, 624545 entries, 55 s
+   [  446.8 s] pivots 245000: 6373 primes, 25895 rows, 393112 entries, 59 s
+   [  453.6 s] pivots 250000: 1373 primes, 5895 rows, 174960 entries, 65 s
+(b) stopped by --stop-density 0.5 at 313 primes
+(b) pivots: 251060; remaining: 313 primes, 1655 rows
+   [  463.8 s] step (b) done
+(c) 5 sets of 313 rows that are independent modulo a prime above 126001
+   [  469.7 s] sets chosen
+(c) not computed here: remaining matrix (313 primes, 1655 rows, 5 sets) written to d_b.npz, sha256 fe0628b599e0e739e6dee02ef27b1c43a526da07038683b77ee24525bc3bc977
+  T: 251373 primes, 619 of them below 10^6

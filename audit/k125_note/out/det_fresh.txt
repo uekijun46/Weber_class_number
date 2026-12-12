@@ -1,0 +1,11 @@
+OK  dump SHA-256 = fe0628b5... (the value in Section 7)
+OK  remaining matrix: 313 columns, 5 sets
+OK  dump records the certificate SHA-256 7c55f2cd...
+OK  set 0: product of the 37 CRT primes (1739 bits) > 2 * 2 sqrt(U) (1714 bits)
+OK  set 0: reconstructed coefficients satisfy |c| <= 2 sqrt(U)
+OK  set 0: det C(w^k) mod l from the matrix = reconstructed det C at w^k, for 2 fresh primes l < 2^31 and all 100 k
+OK  set 1: product of the 46 CRT primes (2162 bits) > 2 * 2 sqrt(U) (2121 bits)
+OK  set 1: reconstructed coefficients satisfy |c| <= 2 sqrt(U)
+OK  set 1: det C(w^k) mod l from the matrix = reconstructed det C at w^k, for 2 fresh primes l < 2^31 and all 100 k
+
+NG count: 0

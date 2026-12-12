@@ -1,0 +1,9 @@
+OK  Phi_125 = 1 + x^25 + x^50 + x^75 + x^100
+OK  Lemma 3.7(1): t(a) = Tr(a conj a) for 300 random a
+OK  Lemma 3.7(1): t(a) >= 25 sum c_b^2 for 300 random a
+OK  the bound t(a) >= 25 sum c_b^2 is attained (a = 1 + x^25 + x^50 + x^75)
+OK  Lemma 3.7(2): Nm(det C)^2 <= prod (t_i/100)^100 for 30 random matrices (n <= 3)
+OK  Lemma 3.7(2): every coefficient c of det C has c^2 <= 4U
+OK  Lemma 3.6: Nm(det C) = det of the integer matrix of y -> yC (n <= 2), with sign
+
+NG count: 0

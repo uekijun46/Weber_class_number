@@ -1,0 +1,7 @@
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+OK  Proposition 5.3(2): 89 primes
+OK  Lemma U holds for all of them with an own choice of R and r (failures: []; R used other than the first: 0)
+OK  Proposition 5.3(1), sample of 160 primes l = 1 mod 125 (least 5, largest 5 below 1e10, 150 random): Lemma U holds (failures: []; R other than the first: 0)
+    least: [251, 751, 2251, 3001, 3251], largest: [9999999001, 9999995251, 9999994001, 9999990751, 9999988751]
+
+NG count: 0
