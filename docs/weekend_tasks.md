@@ -82,3 +82,10 @@ Claude Code（Opus 5.5）のセッションに 1 個ずつ渡す想定。渡し�
 > 4. 引用の番号（[k53] の Proposition 3.1、3.2、5.1、Remark 4.2、Lemma 6.3、[lindiv] の Lemma 2.1、2.2、Definition 2.4、Theorem A、[Ue] の Section 8、Proposition 8.8、Miller (LMS JCM 2014) の Theorem 1.1、Table 1、Section 7 とページ）と、第 8 節の確認範囲の記述を `docs/literature.md` と照合する。
 > 5. 日本語版との一致（数式、数値、番号）。訳が英語版より強い主張になっていないか。
 > 6. 英文の書き方（`docs/weekend_tasks.md` の「英文の書き方」）に反する箇所を (C) として挙げる。
+
+### 作業 B の第 2 稿の監査（2026-12-12、ブランチ `weekend/audit-k125-note-v2`）
+
+- `paper/k125.tex`、`k125_ja.tex` の第 2 稿（bf91f90）を独立に監査した：`docs/audit_k125_note_v2.md`、スクリプトと出力は `audit/k125_note_v2/`。結果は (A) 0、(B) 0、(C) 12。第 1 稿の監査の (B) 4 件はすべて正しく直っていた。(C) 19 件は C17（Neukirch の番号）を除いて直っていた。
+- 注意 3.10 の上界（$2^{34}$、$7.1\cdot10^{15}<2^{53}$）、ノルムの判定の書き直し、commit 938defbb と 3 個のプログラムの sha256 は、プログラムと Actions のログに合っていた。浮動小数で計算した 2 つの段階は、浮動小数を使わない自前の計算でやり直し、すべて一致した（ノルムは証明書の全 407525 個、行列式の剰余は保存された 91 個の素数の全部）。両方の版を組版し直すと 20 ページずつで、commit された PDF と本文が一致した。
+- (C) の主なもの：直しで入った語（order、parts、base）と記号 $b$ の衝突。注意 3.10 の「checks these bounds」と「base $2^{16}$」の言い方。英語版の目次に第 7 節の番号のない小見出しが載ること。第 7 節の dump と $T$ のチェックサムが証明書のファイル名（`cert_all_b.txt`）に依ること。[Ue] の著者名と [GS26] の書誌の出どころ。
+- 確かめられなかったこと：Neukirch、[Gr]、[Yo]、[GS26] の原典（arxiv.org と hal.science にこの環境から届かない）、ピボットの段階の独立な再実行。利用者の判断が要る点は報告の §7。

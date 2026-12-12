@@ -1,0 +1,62 @@
+OK  certificate sha256 7c55f2cd0ce485fb...
+OK  H = [1, 182, 443, 624]
+OK  2 is a primitive root mod 625
+OK  number of elements 407525
+OK  sum |a_i| between 4 and 7 (Remark 3.10 uses sum |a_i| <= 7)
+OK  |c| <= 2
+OK  P <= b^125 for every element (violations: 0)
+OK  23 primes l = 1 mod 625 in [1073518751, 1073733751], product 690 bits > 2 bmax^125 (615 bits, bmax 30)
+OK  all l < 2^30 (disjoint from the verifier's primes, which lie in (2^30, 2^31))
+OK  l = 1073733751: z of order 625
+    l = 1073733751 done, 4 s
+OK  l = 1073732501: z of order 625
+    l = 1073732501 done, 8 s
+OK  l = 1073728751: z of order 625
+    l = 1073728751 done, 12 s
+OK  l = 1073707501: z of order 625
+    l = 1073707501 done, 17 s
+OK  l = 1073706251: z of order 625
+    l = 1073706251 done, 21 s
+OK  l = 1073703751: z of order 625
+    l = 1073703751 done, 25 s
+OK  l = 1073702501: z of order 625
+    l = 1073702501 done, 29 s
+OK  l = 1073695001: z of order 625
+    l = 1073695001 done, 33 s
+OK  l = 1073681251: z of order 625
+    l = 1073681251 done, 37 s
+OK  l = 1073680001: z of order 625
+    l = 1073680001 done, 42 s
+OK  l = 1073668751: z of order 625
+    l = 1073668751 done, 45 s
+OK  l = 1073655001: z of order 625
+    l = 1073655001 done, 49 s
+OK  l = 1073643751: z of order 625
+    l = 1073643751 done, 53 s
+OK  l = 1073623751: z of order 625
+    l = 1073623751 done, 57 s
+OK  l = 1073621251: z of order 625
+    l = 1073621251 done, 61 s
+OK  l = 1073610001: z of order 625
+    l = 1073610001 done, 65 s
+OK  l = 1073608751: z of order 625
+    l = 1073608751 done, 69 s
+OK  l = 1073582501: z of order 625
+    l = 1073582501 done, 73 s
+OK  l = 1073541251: z of order 625
+    l = 1073541251 done, 78 s
+OK  l = 1073538751: z of order 625
+    l = 1073538751 done, 82 s
+OK  l = 1073537501: z of order 625
+    l = 1073537501 done, 86 s
+OK  l = 1073527501: z of order 625
+    l = 1073527501 done, 90 s
+OK  l = 1073518751: z of order 625
+    l = 1073518751 done, 94 s
+OK  N(alpha) = +P mod every l, or = -P mod every l, for every element (failures: 0; sign +: 204196, sign -: 203329)
+
+NG count: 0
+
+real	1m38.287s
+user	1m9.490s
+sys	0m28.490s

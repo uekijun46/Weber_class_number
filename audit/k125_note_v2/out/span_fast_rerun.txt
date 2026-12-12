@@ -1,0 +1,14 @@
+# python3 -O span_fast_n.py (938defbb) on the certificate, run twice: first as cert.txt, then as cert_all_b.txt (the name used by k125_verify.yml)
+## run 1 (file name cert.txt): dump and T.txt
+b518497e139eee6137ccb7fc9189bf9c55b891fe8f7abccf2f825da35d5bde3c  d_b.npz (meta: cert = cert.txt)
+41102124551237ba369d2c8b8b9c894c863564ce21fcaa2ba1064fe641a023d2  T.txt (header names cert.txt)
+## run 2 (file name cert_all_b.txt)
+relations verified (norms and prime ideal factorizations): 407525; split primes: 251373
+(a) T: 251373 primes (smallest 443, largest 9999822499); rows: 407524
+(b) stopped by --stop-density 0.5 at 313 primes
+(b) pivots: 251060; remaining: 313 primes, 1655 rows
+(c) 5 sets of 313 rows that are independent modulo a prime above 126001
+(c) not computed here: remaining matrix (313 primes, 1655 rows, 5 sets) written to d_b.npz, sha256 fe0628b599e0e739e6dee02ef27b1c43a526da07038683b77ee24525bc3bc977
+  T: 251373 primes, 619 of them below 10^6
+fe0628b599e0e739e6dee02ef27b1c43a526da07038683b77ee24525bc3bc977  d_b.npz
+d76f5cb77baec794e28c0f5df3566afd1bcb539ec0b68bfbbac195beb2ea7505  T.txt
