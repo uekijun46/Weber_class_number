@@ -65,3 +65,5 @@ Claude Code（Opus 5.5）のセッションに 1 個ずつ渡す想定。渡し�
 
 ## 結果（各セッションがここに書き足す）
 
+
+- **第 4 稿の監査（ブランチ `weekend/audit-lindiv-v4`、2026-12-12）**：`docs/audit_lindiv_note_v4.md`、スクリプトは `audit/lindiv_note_v4/`。(A) 0、(B) 1、(C) 9。B1：注意 4.17 の「$p=13$ で 3〜7 layer」は、`lindiv/hh09_compare/thr2.py` が HH09 と違う $V$ を使ったための誤りで、正しくは 2〜6（ノート、日本語版、`lindiv_v4_changes.md`、`literature.md`、`CLAUDE.md` の「2〜7」も）。第 3 稿の監査の (B) 3 件は正しく直っている。定理 4.5 を残す判断は正しい：$|S^*|=5^s-f+1$（監査側の導出）を使っても、2,939 個中 2,934 個で Lemma 3 の閾値は $n_5(\ell)$ より 1〜10 layer 大きい。残り：B1 と (C) の反映（利用者の判断）、Lemma 3 の証明が引く外部の補題は未確認のまま。
