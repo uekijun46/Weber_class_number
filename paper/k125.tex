@@ -15,7 +15,7 @@
 
 \title[The class number of $k_{5^3}$]{The third layer of the cyclotomic $\mathbb{Z}_5$-extension of $\mathbb{Q}$ has class number one}
 \author{}
-\date{December 11, 2026 (first draft; not yet checked by a person)}
+\date{December 12, 2026 (second draft; not yet checked by a person)}
 
 \emergencystretch=1.5em
 
@@ -27,7 +27,7 @@ This field is the third layer of the cyclotomic $\mathbb{Z}_5$-extension of $\ma
 The proof does not assume the generalized Riemann hypothesis.
 It combines three known methods.
 First, linear algebra over $\mathbb{Z}[e^{2\pi i/125}]$ with $407525$ elements shows that the prime ideals above $251373$ split prime numbers, among them all split prime numbers below $3 \cdot 10^7$, are principal.
-Second, an identity of Friedman with a modified kernel gives the upper bound $9.5691 \cdot 10^9$ for the class number.
+Second, a family of identities that generalizes an identity of Friedman gives the upper bound $9.5691 \cdot 10^9$ for the class number.
 Third, a criterion with cyclotomic units excludes every prime number that could divide the class number below this bound.
 \end{abstract}
 
@@ -46,7 +46,7 @@ The class number of $k_{5^3}$ is $1$.
 
 The proof does not assume the generalized Riemann hypothesis.
 The equalities $h(k_5) = 1$ and $h(k_{5^2}) = 1$ are known without any hypothesis; see \cref{prop:sub}.
-As far as we know, the class number of $k_{5^3}$ was not known before, even under the generalized Riemann hypothesis; \cref{sec:literature} describes the literature that we checked.
+As far as we know, the class number of $k_{5^3}$ was not known before, with or without the generalized Riemann hypothesis; \cref{sec:literature} describes the literature that we checked.
 For $p = 5$, several results show that certain prime numbers $\ell$ do not divide $h(k_{5^n})$ for any $n$; see \cite{Ho05}, \cite[Theorem 2]{HH09}, and \cite{lindiv}.
 
 The proof combines three known methods.
@@ -55,18 +55,20 @@ Let $K = k_{5^3}$.
 \begin{enumerate}
 \item We show that many prime ideals are principal (\cref{prop:principal}).
 We find elements of $O_K$ whose norms are products of small prime numbers, and we show by exact linear algebra over the ring $\mathbb{Z}[x]/(\Phi_{125}(x))$ that the classes of the prime ideals above $251373$ split prime numbers are trivial.
-This is the method of \cite[Section 8]{Ue} and \cite[Section 5]{k53} for first layers.
+This is the method of \cite[Section 8]{Ue} and \cite[Section 5]{k53} for first layers; we use only the parts of \cite[Section 8]{Ue} that do not assume the generalized Riemann hypothesis (see the beginning of \cref{sec:principal}).
 For the third layer, the module structure requires $h(k_{5^2}) = 1$, and this ring has rank $100$ over $\mathbb{Z}$.
 \item The identity of Friedman \cite{Fr89} gives a lower bound for the regulator, and hence an upper bound for the class number.
-We use the modified kernel of \cite[Section 3]{k53}, which is based on the method of Grantham and Smith \cite{GS26}.
+We use the family of identities of \cite[Section 3]{k53}, which contains the identity of Friedman and depends on a polynomial $\psi$; the way in which we use it is based on the method of Grantham and Smith \cite{GS26}.
 If the prime ideals above all split prime numbers below $10^7$ are principal, then $h(K) < 9.5691 \cdot 10^9$ (\cref{prop:bound}).
 \item Let $\ell$ be a prime number that divides $h(K)$, and let $f$ denote the order of $\ell$ modulo $125$.
 Then $\ell \ne 5$ and $\ell^f$ divides $h(K)$, so that $\ell^f < 9.5691 \cdot 10^9$.
 We exclude every such $\ell$ by a criterion with cyclotomic units \cite[Lemma 2.2]{lindiv}; this concerns $4549954$ prime numbers $\ell \equiv 1 \pmod{125}$ and $89$ other prime numbers (\cref{prop:ell}).
 \end{enumerate}
 
-All computations in the proof use exact integer arithmetic, exact arithmetic modulo prime numbers, or the ball arithmetic of Arb \cite{Jo17, Jo18}.
-Floating point numbers were used only to choose parameters, never in an inequality.
+The computations in the proof use exact integer arithmetic, exact arithmetic modulo prime numbers, and the ball arithmetic of Arb \cite{Jo17, Jo18}.
+In two steps, the verifier of \cref{sec:principal} computes products of matrices with integer entries in floating point numbers of double precision.
+We assume that the numerical library computes each entry of such a product as a sum of the products of the entries; under this assumption every partial sum in these two steps is an integer of absolute value less than $2^{53}$, and no rounding occurs (\cref{rem:float}).
+Apart from these two steps, floating point numbers were used only in the search for the elements and in the choice of parameters, and never in an inequality of the proof.
 The programs, the relations, the certificate, and the reports of the audits are available at
 \begin{center}
 \url{https://github.com/uekijun46/Weber_class_number}
@@ -81,11 +83,11 @@ on the branches \texttt{k53-search} (programs, the record \texttt{k125/RESULT.md
 Let $p = 5$, $N = 5^3 = 125$, and $M = 5^4 = 625$.
 Let $\zeta = e^{2\pi i/M}$, and let $K$ denote the subfield of degree $N$ of $\mathbb{Q}(\zeta)$, so that $K = k_{5^3}$.
 Let $O_K$ denote the ring of integers of $K$.
-Let $H$ denote the subgroup of order $4$ of $(\mathbb{Z}/M\mathbb{Z})^\times$; then $K$ is the subfield of $\mathbb{Q}(\zeta)$ fixed by the automorphisms $\zeta \mapsto \zeta^h$ with $h \in H$.
+Let $H$ denote the subgroup of order $4$ of $(\mathbb{Z}/M\mathbb{Z})^\times$; then $K$ is the subfield of $\mathbb{Q}(\zeta)$ fixed by the automorphisms $\zeta \mapsto \zeta^\delta$ with $\delta \in H$.
 The integer $2$ is a primitive root modulo $M$.
 For $i \in \mathbb{Z}/N\mathbb{Z}$, the Gaussian period
 \[
-\eta_i = \sum_{h \in H} \zeta^{2^i h}
+\eta_i = \sum_{\delta \in H} \zeta^{2^i \delta}
 \]
 is an element of $O_K$.
 Let $\tau$ denote the restriction to $K$ of the automorphism $\zeta \mapsto \zeta^2$ of $\mathbb{Q}(\zeta)$.
@@ -117,7 +119,7 @@ The analytic class number formula reads
 h(K) R(K) = \frac{\sqrt{D}}{2^{N-1}} \prod_\chi L(1, \chi) ,
 \end{equation}
 where $R(K)$ denotes the regulator of $K$ and $\chi$ runs over the $124$ nontrivial characters of $G$, regarded as primitive Dirichlet characters.
-The ball arithmetic of Arb gives $h(K)R(K) = 2.37076309246444\ldots \cdot 10^{125}$, with an error less than $5 \cdot 10^{110}$.
+The ball arithmetic of Arb gives a ball that contains $h(K)R(K)$; its midpoint is about $2.37076309246444 \cdot 10^{125}$, and its radius is less than $5 \cdot 10^{110}$.
 
 \subsection{Known results}
 
@@ -127,7 +129,7 @@ The fields $k_5$ and $k_{5^2}$ have class number $1$.
 
 \begin{proof}
 The equality $h(k_5) = 1$ is due to Bauer \cite{Ba69}; see \cite[Table 1]{Mi15b}.
-It also follows from a theorem of van der Linden \cite[Theorem 1]{vdL82}: every real abelian field whose conductor is a prime power $q$ with $\varphi(q) \le 66$ has class number $1$, and the conductor of $k_5$ is $25$.
+It also follows from a theorem of van der Linden \cite[Theorem 1, p.~694]{vdL82}: every real abelian field whose conductor is a prime power $q$ with $\varphi(q) \le 66$ has class number $1$, and the conductor of $k_5$ is $25$.
 
 Miller proved that $\mathbb{Q}(e^{2\pi i/125})^+$ has class number $1$ \cite{Mi14b}.
 More precisely, \cite[Theorem 1.1, p.~404]{Mi14b} states that $h(\mathbb{Q}(e^{2\pi i/m})^+) = 1$ for every composite integer $m \not\equiv 2 \pmod{4}$ with $\varphi(m) \le 116$ and $m \notin \{136, 145, 212\}$.
@@ -151,7 +153,7 @@ The extension $k_{5^n}/\mathbb{Q}$ is cyclic of degree $5^n$, and $5$ is the onl
 Hence the assertion follows from a theorem of Iwasawa \cite{Iw56}; see \cite[Theorem 10.4]{Wa97}.
 \end{proof}
 
-The following is a consequence of \cite[Theorems 6 and 8]{vdL82}; it is the general form of the rank corollary of Masley \cite[Corollary 2.15]{Ma78}.
+The following is a consequence of \cite[Theorems 6 and 8, p.~695]{vdL82}; it is the general form of the rank corollary of Masley \cite[Corollary 2.15]{Ma78}.
 We include the proof of \cite{Ue} for the convenience of the reader.
 
 \begin{proposition}[Masley, van der Linden] \label{prop:masley}
@@ -170,7 +172,7 @@ Let $d$ be a positive divisor of $n$ with $d < n$, and let $L$ denote the subfie
 Then $F \subseteq L \subsetneq E$.
 The element $\nu = \sum_{j=0}^{n/d-1} \gamma^{dj}$ of $\mathbb{Z}_\ell[\Gamma]$ acts on $B$ as the composite of the norm map to the $\ell$-part of the class group of $L$ and the map induced by extension of ideals.
 The $\ell$-part of the class group of $L$ is trivial by assumption, so that $\nu$ acts on $B$ as zero.
-On the other hand, $\gamma^d$ acts on $B_d$ as the identity, so that $\nu$ acts on $B_d$ as multiplication by $n/d$, which is a unit of $\mathbb{Z}_\ell$.
+On the other hand, $\gamma^d$ acts trivially on $B_d$, so that $\nu$ acts on $B_d$ as multiplication by $n/d$, which is a unit of $\mathbb{Z}_\ell$.
 Hence $B_d = 0$.
 
 Therefore $B = B_n$ is a module over $\mathbb{Z}_\ell[x]/(\Phi_n(x))$.
@@ -192,16 +194,18 @@ Then every prime ideal of $O_K$ above $r$ is principal.
 \end{lemma}
 
 \begin{proof}
-Let $D_r$ denote the decomposition field of $r$ in $K$.
-Since $r$ does not split completely in $K$, the field $D_r$ is a proper subfield of $K$, so that $D_r$ is $\mathbb{Q}$, $k_5$, or $k_{5^2}$.
-The prime number $r$ is unramified in $K$, and every prime ideal of $D_r$ above $r$ is inert in $K/D_r$.
-Hence every prime ideal of $O_K$ above $r$ is generated by a prime ideal of $D_r$.
+Let $Z_r$ denote the decomposition field of $r$ in $K$.
+Since $r$ does not split completely in $K$, the field $Z_r$ is a proper subfield of $K$, so that $Z_r$ is $\mathbb{Q}$, $k_5$, or $k_{5^2}$.
+The prime number $r$ is unramified in $K$, and every prime ideal of $Z_r$ above $r$ is inert in $K/Z_r$.
+Hence every prime ideal of $O_K$ above $r$ is generated by a prime ideal of $Z_r$.
 This prime ideal is principal by \cref{prop:sub}.
 \end{proof}
 
 \section{Principal prime ideals} \label{sec:principal}
 
 In this section we extend the linear algebra of \cite[Section 8]{Ue} from first layers to the field $K$.
+Section 8 of \cite{Ue} concerns four fields for which the upper bound for the class number assumes the generalized Riemann hypothesis.
+The linear algebra there (\cite[Lemma 8.1 to Lemma 8.7]{Ue}) and the verification of the lists of elements in \cite[Proposition 8.8]{Ue} do not use this hypothesis, and we use only these parts.
 Put $s = \tau^{-1}$ and
 \[
 A = \mathbb{Z}[x]/(\Phi_{125}(x)) , \qquad \Phi_{125}(x) = 1 + x^{25} + x^{50} + x^{75} + x^{100} .
@@ -227,7 +231,7 @@ For every nonzero ideal $\mathfrak{a}$ of $O_K$, the ideal $\prod_{i=0}^{4} s^{2
 Hence $\sum_{i=0}^{4} x^{25i} = \Phi_{125}(x)$ acts on $\operatorname{Cl}$ as zero.
 \end{proof}
 
-For each split prime $q$, we fix a prime ideal $\mathfrak{q}_q$ of $K$ above $q$.
+For each split prime $q$, we choose a prime ideal $\mathfrak{q}_q$ of $K$ above $q$, and we keep this choice.
 The prime ideals of $K$ above $q$ are the ideals $s^j(\mathfrak{q}_q)$ with $j \in \mathbb{Z}/N\mathbb{Z}$, and they are pairwise distinct.
 
 \begin{lemma} \label{lem:vector}
@@ -324,7 +328,7 @@ If $d \ne 0$, then at least one of the integers $\operatorname{Nm}(\det C_i)$ is
 Hence the index divides $d$.
 \end{proof}
 
-The integer $\operatorname{Nm}(\det C)$ is computed from residues modulo prime numbers, and for this purpose we need an upper bound.
+The integer $\operatorname{Nm}(\det C)$ is computed from the values of $\det C$ modulo prime numbers, and for this purpose we need an upper bound.
 For $a \in A$, write $a = \sum_{b=0}^{99} c_b x^b$ with integers $c_b$; these integers are unique.
 For $r \in \mathbb{Z}/25\mathbb{Z}$, put $S_r(a) = \sum_{b \equiv r} c_b$, where $b$ runs over the integers in $[0, 99]$ with $b \equiv r \pmod{25}$, and put
 \[
@@ -334,12 +338,8 @@ t(a) = 125 \sum_{b} c_b^2 - 25 \sum_{r \in \mathbb{Z}/25\mathbb{Z}} S_r(a)^2 , \
 \begin{lemma} \label{lem:hadamard}
 \begin{enumerate}
 \item For every $a \in A$, the integer $t(a)$ is the trace of $|a|^2$ with respect to $\mathbb{Q}(\omega)/\mathbb{Q}$, and $t(a) \ge 25 \sum_b c_b^2$.
-\item Let $C = (c_{ij})$ be a square matrix of size $n$ with entries in $A$, and put $t_i = \sum_{j} t(c_{ij})$ and $U = \prod_{i=1}^n \sum_j L_1(c_{ij})^2$.
-Then
-\[
-\operatorname{Nm}(\det C)^2 \le \prod_{i=1}^{n} \Bigl( \frac{t_i}{100} \Bigr)^{100} ,
-\]
-and every coefficient $c$ of $\det C = \sum_{b=0}^{99} c_b x^b$ satisfies $c^2 \le 4U$.
+\item Let $C = (\beta_{ij})$ be a square matrix of size $n$ with entries in $A$, and put $U = \prod_{i=1}^n \sum_j L_1(\beta_{ij})^2$.
+Then the coefficients of $\det C = \sum_{b=0}^{99} c_b x^b$ satisfy $c_b^2 \le 4U$ for $0 \le b \le 99$.
 \end{enumerate}
 \end{lemma}
 
@@ -351,10 +351,10 @@ Each class $r \in \mathbb{Z}/25\mathbb{Z}$ contains exactly $4$ integers $b \in 
 Hence $t(a) \ge (125 - 100) \sum_b c_b^2$.
 
 (2) Let $\iota$ run over the embeddings of $\mathbb{Q}(\omega)$ into $\mathbb{C}$.
-By the inequality of Hadamard, $|\det \iota(C)|^2 \le \prod_i \sum_j |\iota(c_{ij})|^2$.
-For the first inequality, we take the product over $\iota$ and apply the inequality between the geometric mean and the arithmetic mean to each $i$; we have $\sum_\iota \sum_j |\iota(c_{ij})|^2 = t_i$ by (1).
-For the second inequality, we have $|\iota(c_{ij})| \le L_1(c_{ij})$, so that $|\iota(\det C)|^2 \le U$ for every $\iota$.
+By the inequality of Hadamard, $|\det \iota(C)|^2 \le \prod_i \sum_j |\iota(\beta_{ij})|^2$.
+We have $|\iota(\beta_{ij})| \le L_1(\beta_{ij})$, so that $|\iota(\det C)|^2 \le U$ for every $\iota$.
 By (1), $25 \sum_b c_b^2 \le t(\det C) = \sum_\iota |\iota(\det C)|^2 \le 100 U$.
+Hence $c_b^2 \le 4U$ for every $b$.
 \end{proof}
 
 \subsection{The elements and the result}
@@ -362,12 +362,12 @@ By (1), $25 \sum_b c_b^2 \le t(\det C) = \sum_\iota |\iota(\det C)|^2 \le 100 U$
 Let $q$ be a split prime.
 We describe the prime ideal $\mathfrak{q}_q$ and the test for the condition $\alpha \in s^j(\mathfrak{q}_q)$.
 Let $f'$ denote the order of $q$ in $(\mathbb{Z}/M\mathbb{Z})^\times$; it divides $4$.
-Let $m \in \mathbb{F}_q[t]$ be an irreducible monic polynomial of degree $f'$, and let $z$ be an element of order $M$ of the field $\mathbb{F}_q[t]/(m)$.
-There is a ring homomorphism $\mathbb{Z}[\zeta] \to \mathbb{F}_q[t]/(m)$ that sends $\zeta$ to $z$.
+Let $\mu \in \mathbb{F}_q[X]$ be an irreducible monic polynomial of degree $f'$, and let $z$ be an element of order $M$ of the field $\mathbb{F}_q[X]/(\mu)$.
+There is a ring homomorphism $\mathbb{Z}[\zeta] \to \mathbb{F}_q[X]/(\mu)$ that sends $\zeta$ to $z$.
 Its kernel is a prime ideal of $\mathbb{Z}[\zeta]$ above $q$, and we let $\mathfrak{q}_q$ denote the intersection of this kernel with $O_K$.
 Since $q$ splits completely in $K$, the images
 \[
-\rho_i = \sum_{h \in H} z^{2^i h} \qquad (i \in \mathbb{Z}/N\mathbb{Z})
+\rho_i = \sum_{\delta \in H} z^{2^i \delta} \qquad (i \in \mathbb{Z}/N\mathbb{Z})
 \]
 of the Gaussian periods lie in $\mathbb{F}_q$.
 Let $\alpha = c + \sum_i a_i \eta_i$ with integers $c$ and $a_i$.
@@ -381,7 +381,7 @@ There are a set $T$ of $251373$ split primes, with least element $443$ and large
 \[
 \alpha_j = c_j + \sum_{i \in \mathbb{Z}/N\mathbb{Z}} a_{ij} \eta_i \in O_K ,
 \]
-where $c_j \in \{-2, \dots, 2\}$, $a_{ij} \in \{-1, 0, 1\}$, and the number of indices $i$ with $a_{ij} \ne 0$ is between $4$ and $7$, with the following properties.
+where $c_j \in \{-2, \dots, 2\}$, $a_{ij} \in \{-1, 0, 1\}$, and the set of all $i \in \mathbb{Z}/N\mathbb{Z}$ with $a_{ij} \ne 0$ has at least $4$ and at most $7$ elements, with the following properties.
 The elements are admissible for $T$, and their vectors generate $A^T$.
 Consequently, every prime in $T$ is settled.
 The set $T$ contains all $15677$ split primes below $31620443$, in particular all $5333$ split primes below $10^7$.
@@ -390,9 +390,18 @@ The set $T$ contains all $15677$ split primes below $31620443$, in particular al
 \begin{proof}
 The elements are listed in a file, the certificate of \cref{sec:record}.
 The verification follows \cite[Proposition 8.8]{Ue} and \cite[Proposition 5.1]{k53}.
-For every element, the program computes the norm exactly, checks the stated factorization into prime numbers, and checks that every prime number in it is $5$, a split prime, or a prime number $r$ that is not a split prime and whose exponent is a multiple of the residue degree of $r$.
-For every split prime $q$ in the factorization, it determines the set $J_q$ by \eqref{eq:test} and checks that $J_q$ has $k_q$ elements; this gives the vector $v(\alpha_j)$.
-For each $q$, one prime ideal $\mathfrak{q}_q$ is fixed for the whole computation.
+For every element $\alpha = c + \sum_i a_i \eta_i$ of the certificate, the certificate states a factorization $P_\alpha = \prod_r r^{e_r}$ of $|N_{K/\mathbb{Q}}(\alpha)|$.
+The program checks that every $r$ is a prime number, and that every $r$ is $5$, a split prime, or a prime number that is not a split prime and whose exponent $e_r$ is a multiple of the residue degree of $r$.
+It checks the equality $|N_{K/\mathbb{Q}}(\alpha)| = P_\alpha$ as follows, without computing the norm itself.
+Every conjugate of every $\eta_i$ has absolute value at most $4$, so that $|N_{K/\mathbb{Q}}(\alpha)| \le b^{125}$ with $b = |c| + 4 \sum_i |a_i|$.
+The program checks that $P_\alpha \le b^{125}$.
+It takes prime numbers $l \equiv 1 \pmod{M}$ with $l < 2^{31}$ whose product exceeds $2b^{125}$ for every element of the certificate.
+For each such $l$, it chooses an element of order $M$ of $\mathbb{F}_l$; this gives a ring homomorphism $\mathbb{Z}[\zeta] \to \mathbb{F}_l$, and we let $\bar{\eta}_i \in \mathbb{F}_l$ denote the image of $\eta_i$.
+The image of $N_{K/\mathbb{Q}}(\alpha) = \prod_{j \in \mathbb{Z}/N\mathbb{Z}} \tau^j(\alpha)$ is $\prod_{j} (c + \sum_i a_i \bar{\eta}_{i+j})$.
+The program checks that $N_{K/\mathbb{Q}}(\alpha) \equiv P_\alpha \pmod{l}$ for all these $l$, or that $N_{K/\mathbb{Q}}(\alpha) \equiv -P_\alpha \pmod{l}$ for all these $l$.
+Since $|N_{K/\mathbb{Q}}(\alpha)|$ and $P_\alpha$ are at most $b^{125}$, it follows that $|N_{K/\mathbb{Q}}(\alpha)| = P_\alpha$.
+For every split prime $q$ in the factorization, the program determines the set $J_q$ by \eqref{eq:test} and checks that $J_q$ has $k_q = e_q$ elements; this gives the vector $v(\alpha)$.
+For each $q$, the program uses one prime ideal $\mathfrak{q}_q$ for the whole computation.
 
 After $251060$ steps of \cref{lem:pivot}, each of which uses a pivot of the form $\pm x^k$, there remain $313$ elements of $T$ and $1655$ vectors in $A^{313}$.
 The program forms square matrices of size $313$ from disjoint sets of these vectors.
@@ -409,21 +418,38 @@ Let $l$ be a prime number with $l \equiv 1 \pmod{125}$, and let $w \in \mathbb{F
 For $k \in (\mathbb{Z}/125\mathbb{Z})^\times$, the map $x \mapsto w^k$ is a ring homomorphism $A \to \mathbb{F}_l$.
 The program computes the $100$ determinants of size $313$ over $\mathbb{F}_l$ of the images of $C_i$ under these homomorphisms.
 Since the $100$ elements $w^k$ are distinct, these values determine the coefficients of $\det C_i \in A$ modulo $l$.
-By \cref{lem:hadamard}(2), every coefficient $c$ satisfies $c^2 \le 4U$.
-The program uses prime numbers $l < 2^{47}$ from a fixed list, as many as are needed for their product to exceed twice this bound; these are $37$ prime numbers for $C_0$ and $46$ for $C_1$.
-It obtains the coefficients by the Chinese remainder theorem, checks that they satisfy the bound, and computes $\operatorname{Nm}(\det C_i)$ exactly as the resultant of $\Phi_{125}$ and a polynomial of degree less than $100$.
-As a check, it compares the result with the residues for $4$ further prime numbers $l$ that were computed with the other residues, and with $2$ further residues that it computes itself from the matrix.
+By \cref{lem:hadamard}(2), every coefficient $c_b$ of $\det C_i$ satisfies $|c_b| \le 2\sqrt{U}$.
+The program takes prime numbers $l < 2^{47}$ with $l \equiv 1 \pmod{125}$, always in the same order, until their product exceeds twice an upper bound for the numbers $|c_b|$; these are $37$ prime numbers for $C_0$ and $46$ for $C_1$.
+It obtains the coefficients by the Chinese remainder theorem, checks that they satisfy the bound, and computes $\operatorname{Nm}(\det C_i)$ in exact integer arithmetic as the resultant of $\Phi_{125}$ and a polynomial of degree less than $100$.
+As a check, it compares the result with the values modulo $4$ further prime numbers $l$, which were computed in the same way as the others, and with the values modulo $2$ further prime numbers $l$, which it computes itself from the matrix.
 All these checks passed.
 \end{remark}
 
+\begin{remark} \label{rem:float}
+The verifier uses floating point numbers of double precision in two steps: in the test of the norms in the proof of \cref{prop:principal}, and in the computation of the values modulo $l$ in \cref{rem:det}.
+In both steps it uses them only to multiply matrices whose entries are integers.
+A floating point number of double precision represents every integer of absolute value at most $2^{53}$ exactly.
+We assume that the numerical library computes each entry of a product of matrices as a sum of the products of the entries, in some order; this assumption is recorded in the audit of the verifier (\texttt{docs/audit\_k125v.md}, item C5).
+Then every partial sum is an integer, and its absolute value is at most the sum of the absolute values of the terms, whatever the order of summation.
+If this sum is less than $2^{53}$, then every partial sum is represented exactly, and the result is exact.
+In the test of the norms, the terms are $a_i \bar{\eta}_{i+j}$, where $a_i \in \{-1, 0, 1\}$ and $\bar{\eta}_{i+j}$ is represented by an integer in $[0, l)$ with $l < 2^{31}$, and $\sum_i |a_i| \le 7$; hence the sum of the absolute values is less than $2^{34}$.
+In the computation modulo $l$, the program writes the integers in base $2^{16}$ in such a way that each sum has $100$ terms and each term has absolute value at most $(2^{30} - 1)(2^{16} - 1)$, and it checks these bounds.
+Hence the sum of the absolute values is at most $100 \cdot (2^{30} - 1)(2^{16} - 1) < 7.1 \cdot 10^{15} < 2^{53}$.
+\end{remark}
+
 \begin{remark} \label{rem:search}
-The elements were found by a search that is not part of the proof.
-We examined elements $c + \sum_i a_i \eta_i$ with $c \in \{-2, \dots, 2\}$ and $a_i \in \{\pm 1\}$ on supports of $4$, $5$, $6$, and $7$ indices; for $7$ indices, only a part of the supports was examined.
+The elements were found by a search, which is not used in the proof.
+We examined elements $c + \sum_i a_i \eta_i$ with $c \in \{-2, \dots, 2\}$ and $a_i \in \{-1, 0, 1\}$, where the set of all $i$ with $a_i \ne 0$ has $4$, $5$, $6$, or $7$ elements; in the case of $7$ elements, only some of these sets were examined.
 We kept $1333955$ elements whose norm is a product of a power of $5$, of split primes below $10^7$, of at most three split primes between $10^7$ and $10^{10}$, and of prime numbers that are not split primes.
-A program then removed, repeatedly, every element containing a prime number that occurs in no other kept element, and the elements whose factorization into prime ideals contains an exponent greater than $1$; $407530$ elements remained.
+The program \texttt{span\_export\_n.py} then made the following selection.
+It removed every element with a split prime above $10^7$ that occurs in no other kept element, every element whose norm has no split prime factor, and every element whose factorization into prime ideals contains an exponent greater than $1$.
+Among elements for which the prime ideals above split primes that contain them agree up to an automorphism of $K$, it kept only one; such elements give the same vector up to a unit of $A$.
+Then it removed, repeatedly, every element with a split prime that occurs in no other remaining element, and every pair of elements that have two split primes in common which occur in no other remaining element.
+After this selection, $407530$ elements remained.
 With these elements, the pivot steps left the column of the split prime $4789839557$ without any nonzero entry, so that no square matrix as in the proof had a nonzero determinant, and the program reported no result.
 We removed the $5$ elements whose norm is divisible by $4789839557$ and obtained the $407525$ elements of \cref{prop:principal}.
 The search took about $25$ core hours on the machines of GitHub Actions, and the verification took less than $1$ hour.
+None of these steps is needed for the proof, since \cref{prop:principal} holds for any set of admissible elements whose vectors generate $A^T$.
 \end{remark}
 
 \section{The upper bound} \label{sec:bound}
@@ -478,14 +504,14 @@ Dividing by $2^{n-1}$ gives the assertion.
 
 For $\psi = 1$, this is the identity of Friedman \cite[Theorem A]{Fr89}.
 
-Now let $n = N = 125$ and $g = g_{125}^\psi$.
+Now let $n = 125$ and $g = g_{125}^\psi$.
 Let $\mathcal{P}$ be a finite set of principal prime ideals of $O_K$, let $\mathcal{M}$ denote the set of all products of elements of $\mathcal{P}$, and put
 \[
 G_{\mathcal{M}}^\psi = \sum_{\mathfrak{a} \in \mathcal{M}} g\bigl( N(\mathfrak{a})^2/D \bigr) .
 \]
 As in \cite[Section 3]{k53}, for every $c > 0$,
 \begin{equation} \label{eq:mellin}
-G_{\mathcal{M}}^\psi = \frac{1}{2^N \pi} \operatorname{Re} \int_0^\infty \Bigl( \frac{\pi^N}{D} \Bigr)^{-z} (4z - 1)\psi(2z)\Gamma(z)^N \prod_{\mathfrak{q} \in \mathcal{P}} \bigl( 1 - N(\mathfrak{q})^{-2z} \bigr)^{-1} dt ,
+G_{\mathcal{M}}^\psi = \frac{1}{2^{125} \pi} \operatorname{Re} \int_0^\infty \Bigl( \frac{\pi^{125}}{D} \Bigr)^{-z} (4z - 1)\psi(2z)\Gamma(z)^{125} \prod_{\mathfrak{q} \in \mathcal{P}} \bigl( 1 - N(\mathfrak{q})^{-2z} \bigr)^{-1} dt ,
 \end{equation}
 where $z = c + it$.
 
@@ -545,7 +571,7 @@ b_5 = -\frac{1113212989}{5000} , \quad
 b_6 = \frac{1350178311}{10000} ,
 \end{gather*}
 so that $\psi(1) = 5120000067/5120000000$.
-With the line $c = 0.392578125$ in \eqref{eq:mellin}, Arb gives $G_{\mathcal{M}}^\psi = 6.19380474943\ldots \cdot 10^{114}$ with an error less than $3.1 \cdot 10^{102}$.
+With the line $c = 0.392578125$ in \eqref{eq:mellin}, Arb gives a ball that contains $G_{\mathcal{M}}^\psi$; its midpoint is about $6.19380474943 \cdot 10^{114}$, and its radius is less than $3.1 \cdot 10^{102}$.
 With $\sigma = \sigma' = 51/100$ and $N_{\mathrm{far}} = 10^{135.908}$, we obtain $A_1 \zeta_K(2\sigma) \le 4.6305 \cdot 10^{106}$ and $A_2 \zeta_K(2\sigma') \le 3.9702 \cdot 10^{94}$; see \cref{rem:neg}.
 Hence the right side of \cref{prop:lower} is positive, and $R(K) \ge 2.4775 \cdot 10^{115}$.
 With \eqref{eq:cnf},
@@ -564,8 +590,9 @@ The negative terms are small: their sum is less than $10^{-8}$ times $G_{\mathca
 \end{remark}
 
 \begin{remark} \label{rem:psi}
-The polynomial $\psi$ was chosen by a linear program in floating point numbers; this choice is not part of the proof.
-With the same set $\mathcal{P}$, the original kernel $\psi = 1$ gives a bound of about $10^{11.55}$ in our floating point computation, and an even polynomial of degree $4$ in $u$ gives a bound of about $10^{10.82}$.
+The polynomial $\psi$ was chosen by a numerical optimization in floating point numbers; the proof does not depend on how it was chosen.
+With the same set $\mathcal{P}$, the choice $\psi = 1$, which gives the identity of Friedman, leads to a bound of about $10^{11.55}$ in our floating point computation.
+An even polynomial of degree $4$ in $u$ gives the bound $6.6770 \cdot 10^{10}$, about $10^{10.82}$, with Arb (the file \texttt{k125/kernel2/out/R\_k125\_1e7\_deg4.txt}).
 The bound of \cref{prop:bound} is used in \cref{prop:ell}, and every larger bound would only increase the number of prime numbers $\ell$ to be checked there.
 \end{remark}
 
@@ -591,7 +618,7 @@ If
 then $\ell$ does not divide $h(K)/h(k_{5^2})$.
 \end{lemma}
 
-By \cref{prop:sub}, the conclusion of \cref{lem:U} means that $\ell$ does not divide $h(K)$.
+By \cref{prop:sub}, the conclusion of \cref{lem:U} implies that $\ell$ does not divide $h(K)$.
 For $\ell \equiv 1 \pmod{125}$, the test can be done without discrete logarithms, as in \cite[Lemma 6.3]{k53}.
 
 \begin{lemma} \label{lem:split}
@@ -621,10 +648,10 @@ Let $\ell \ne 5$ be a prime number, and let $f$ denote the order of $\ell$ modul
 \begin{proof}
 (1) There are $57641$ prime numbers $\ell \equiv 1 \pmod{125}$ below $10^8$, and $4492313$ between $10^8$ and $10^{10}$.
 For each of them, a program applies \cref{lem:U} in the form of \cref{lem:split}.
-It takes the least prime number $R \equiv 1 \pmod{2\ell M}$, and it proves that $R$ is a prime number by the criterion of Pocklington.
+It goes through the integers $R \equiv 1 \pmod{2\ell M}$ from the smallest one, and it uses the first $R$ that it can prove to be a prime number by the criterion of Pocklington (with the bases $a < 200$); this $R$ need not be the least prime number with this congruence, but \cref{lem:U} holds for every such prime number.
 It chooses $\mathfrak{r}$ by an element $z \in \mathbb{F}_R$ of order $M$, as in \cite[Definition 2.4]{lindiv}: $\mathfrak{r}$ is the intersection with $O_K$ of the prime ideal of $\mathbb{Z}[\zeta]$ that contains $\zeta - z$.
 Then $\sigma^j(\eta) \bmod \mathfrak{r} = \prod_{\delta \in H} (1 - z^{6^{j+1}\delta})/(1 - z^{6^j\delta})$.
-The test succeeded for every $\ell$ with the first $R$.
+The test succeeded for every $\ell$ with the first $R$ used.
 
 (2) The prime number $2$ has order $100$ modulo $125$, and $2^{100} > 9.5691 \cdot 10^9$.
 Hence $\ell$ is odd.
@@ -636,7 +663,7 @@ The test succeeded for every $\ell$.
 
 \begin{remark} \label{rem:lindiv}
 By \cite[Theorem A]{lindiv}, no prime number $\ell < 10^8$ divides $h(k_{5^n})$ for any $n$.
-This covers the prime numbers in \cref{prop:ell}(2) and those below $10^8$ in \cref{prop:ell}(1).
+This includes the prime numbers in \cref{prop:ell}(2) and those below $10^8$ in \cref{prop:ell}(1).
 The proof of \cref{thm:main} does not use \cite[Theorem A]{lindiv}.
 \end{remark}
 
@@ -666,17 +693,20 @@ We give SHA-256 checksums.
 
 \subsection*{Principal prime ideals}
 \begin{itemize}
-\item Search: GitHub Actions runs $47673104697$, $47673107282$, $47673109378$, and $47673111759$ for supports of $4$, $5$, $6$, and $7$ indices; these runs gave $4484$, $37968$, $339853$, and $951650$ elements, together $1333955$ (files \texttt{rels\_w4.pkl.gz}, \texttt{rels\_w5.pkl.gz}, \texttt{rels\_w6.pkl.gz}, \texttt{rels\_w7a.pkl.gz}).
-\item The program \texttt{relations/span\_export\_n.py} produces from these elements a certificate with $407530$ elements, with checksum
+\item Search: GitHub Actions runs $47673104697$, $47673107282$, $47673109378$, and $47673111759$ for elements with $4$, $5$, $6$, and $7$ nonzero coefficients $a_i$; these runs gave $4484$, $37968$, $339853$, and $951650$ elements, together $1333955$ (files \texttt{rels\_w4.pkl.gz}, \texttt{rels\_w5.pkl.gz}, \texttt{rels\_w6.pkl.gz}, \texttt{rels\_w7a.pkl.gz}).
+\item The program \texttt{relations/span\_export\_n.py}, with checksum beginning with \texttt{a6011858}, produces from these elements a certificate with $407530$ elements, with checksum
 \begin{center}\scriptsize\texttt{d45d93ef6ff72d770abddcc68415652071a51ade91f58d5f8995cc0f230a8a4c}.\end{center}
 After the removal of \cref{rem:search}, the certificate \texttt{cert\_k125\_407525.txt.gz} (uncompressed) has the checksum
 \begin{center}\scriptsize\texttt{7c55f2cd0ce485fb6414e9b582e5d976fd806c4b5a4812224d029a07e4fbc7fb}.\end{center}
 \item Verifier: \texttt{k125v/span\_fast\_n.py} (steps up to the choice of the matrices) and \texttt{k125v/det\_np\_n.py} (the determinants), with checksums beginning with \texttt{a8039a71} and \texttt{c1345412}.
 The first program writes the remaining matrix to a file with checksum
 \begin{center}\scriptsize\texttt{fe0628b599e0e739e6dee02ef27b1c43a526da07038683b77ee24525bc3bc977},\end{center}
-and the list of the elements of $T$ that was written in the run below has checksum
+and the list of the elements of $T$ that was written in the run below, a text file with a heading followed by the prime numbers in decimal notation, has checksum
 \begin{center}\scriptsize\texttt{d76f5cb77baec794e28c0f5df3566afd1bcb539ec0b68bfbbac195beb2ea7505}.\end{center}
-\item GitHub Actions run $47698608508$ (workflow \texttt{k125\_verify.yml}) rebuilt the certificate from the elements of the search, compared both checksums of the certificate and the checksum of the matrix file with the values above, ran the verifier, and checked that $T$ contains all split primes below $31620443$.
+The program \texttt{det\_np\_n.py} prints the checksum of the same list in another representation, as a sequence of $64$-bit integers:
+\begin{center}\scriptsize\texttt{e46857c68e72cd5e500b718ba8a3cd0c5bf77c65d5dcac70273f244ecb9e5e8e}.\end{center}
+The audit of the first draft of this note computed both checksums from the same list (\cref{sec:verification}).
+\item GitHub Actions run $47698608508$ (workflow \texttt{k125\_verify.yml}, commit \texttt{938defbb} of the branch \texttt{k53-search}, which contains the versions of the three programs above) rebuilt the certificate from the elements of the search, compared both checksums of the certificate and the checksum of the matrix file with the values above, ran the verifier, and checked that $T$ contains all split primes below $31620443$.
 The verifier reported that the greatest common divisor is $1$.
 The same computation had been done before on our own machine, with the same checksums of the certificate and of the matrix file (\texttt{k125data/CERT\_README.md}).
 \end{itemize}
@@ -684,19 +714,19 @@ The same computation had been done before on our own machine, with the same chec
 \subsection*{The upper bound}
 \begin{itemize}
 \item Programs in \texttt{k125/kernel2/}: \texttt{bound.py}, \texttt{field125.py}, \texttt{gpsi.py}, and \texttt{scan.py}, with checksums beginning with \texttt{4f979a6c}, \texttt{c6045500}, \texttt{9a7b96ac}, and \texttt{cd5825c8}.
-\item Output: \texttt{k125/kernel2/out/R\_k125\_1e7\_deg12\_rerun.txt}, which contains the command line, the full checksums of the four programs, and all numbers of the proof of \cref{prop:bound}.
+\item Output: \texttt{k125/kernel2/out/R\_k125\_1e7\_deg12\_rerun.txt}, which contains the command that was run, the full checksums of the four programs, and all numbers of the proof of \cref{prop:bound}.
 The computation took about $200$ seconds.
 \end{itemize}
 
 \subsection*{Divisibility}
 \begin{itemize}
-\item Part (1): the program \texttt{k125/luf3.c}.
+\item \Cref{prop:ell}(1): the program \texttt{k125/luf3.c}.
 For $10^8 \le \ell < 10^{10}$, the version with checksum beginning with \texttt{1dff4446} was used (\texttt{luf\_a.txt} and \texttt{luf\_b.txt}: $2246737$ and $2245576$ prime numbers, no failure).
 For $\ell < 10^8$, the version with checksum beginning with \texttt{8eddcc31} was used (\texttt{luf\_0.txt}: $57641$ prime numbers, no failure).
-The second version differs from the first only by a check of the arguments, a check of the size of $R$, and the exit status of a run that checks no prime number (\cref{sec:verification}).
+The second version differs from the first only by a check of the input, a check of the size of $R$, the exit status of a run that checks no prime number (\cref{sec:verification}), and a comment.
 The output files also contain checksums of the computed numbers $R$.
-The computation took about $20$ core minutes.
-\item Part (2): the program \texttt{audit/k125b/fge2\_check.py}, run by the author (\texttt{fge2.txt}: $89$ prime numbers, no failure).
+The computation took about $20$ minutes on one core.
+\item \Cref{prop:ell}(2): the program \texttt{audit/k125b/fge2\_check.py}, run by the author (\texttt{fge2.txt}: $89$ prime numbers, no failure).
 \end{itemize}
 
 \par\endgroup
@@ -707,11 +737,8 @@ We checked the following sources for a previous determination of $h(k_{5^3})$, u
 \begin{itemize}
 \item Tables 1 and 2 of Miller \cite{Mi15b}: the equality $h(k_{5^n}) = 1$ is listed without any hypothesis for $n \le 2$, and $k_{5^3}$ does not appear, also not under the generalized Riemann hypothesis.
 \item The survey of Gras \cite{Gr}: it lists the layers $k_{2^7}$, $k_{3^4}$, $k_{5^2}$, $k_{11}, \dots, k_{31}$ among the computed fields, and not $k_{5^3}$.
-\item The survey \cite{Yo}: for $p = 5$, it treats only results on the divisibility by prime numbers $\ell$.
+\item The survey of Yoshizaki \cite{Yo}: for $p = 5$, it treats only results on the divisibility by prime numbers $\ell$.
 \item The preprint of Grantham and Smith \cite{GS26}.
-In \cite[Section 4]{GS26} they state that, in a manuscript in preparation, they have checked or determined the class numbers of all maximal real subfields of cyclotomic fields of degree less than $128$.
-The field $k_{5^3}$ is not a maximal real subfield of a cyclotomic field, since its conductor is $625$ and $\mathbb{Q}(e^{2\pi i/625})^+$ has degree $250$.
-We do not know whether that manuscript treats $k_{5^3}$.
 \item Two web searches in December 2026.
 \end{itemize}
 In none of these sources did we find the value of $h(k_{5^3})$.
@@ -719,25 +746,27 @@ We have not checked MathSciNet or zbMATH for this question.
 
 The methods are known.
 The use of many relations at once is the principle of the algorithms that compute class groups from relations, such as those of Hafner and McCurley \cite{HM89} and Buchmann \cite{Bu90}; here it is applied as in \cite[Section 8]{Ue} and \cite{k53}.
-The upper bound follows Friedman \cite{Fr89} and Grantham and Smith \cite{GS26}, with the modified kernel of \cite{k53}.
+The upper bound follows Friedman \cite{Fr89} and Grantham and Smith \cite{GS26}, with the family of identities of \cite{k53}.
 The criterion with cyclotomic units is of the type used by Fukuda and Komatsu \cite{FK3} and by Morisawa \cite{Mo12}; we use it in the form of \cite[Lemma 2.2]{lindiv}.
 
 \section{Verification} \label{sec:verification}
 
-The arguments, the programs, and this note were written with Claude (Anthropic).
+The proofs, the programs, and this note were written with Claude (Anthropic).
 Separate instances of Claude, which had not written the program in question, checked the programs and the mathematics behind them.
 We call such a check an \emph{audit}.
-The reports are in the directory \texttt{docs} of the branch \texttt{k53-search}, and the programs of the auditors are in the directory \texttt{audit}.
-In each audit, the findings were classified into errors that break the proof, points that need a correction, and minor remarks.
+The reports are in the directory \texttt{docs}, and the programs of the auditors are in the directory \texttt{audit}; for the first two audits below, this is on the branch \texttt{k53-search}, and for the third audit on the branch \texttt{weekend/audit-k125-note}.
+In each audit, the findings were divided into errors that break the proof, points that need a correction, and minor remarks.
 No audit found an error that breaks the proof.
 \begin{itemize}
 \item \emph{The verifier of \cref{sec:principal}} (\texttt{docs/audit\_k125v.md}).
-The auditor checked the mathematics of the verifier for layers $n > 1$: \cref{lem:nonsplit}, the direction of the Galois action, \cref{lem:vector,lem:module}, the steps of the proof of \cref{prop:principal}, the computation of $\operatorname{Nm}$, the trace form, and the bounds of \cref{lem:hadamard}.
+The auditor checked the mathematics of the verifier for layers $n > 1$: \cref{lem:nonsplit}, the direction of the Galois action, \cref{lem:vector,lem:module}, the steps of the proof of \cref{prop:principal}, the computation of $\operatorname{Nm}$, the formula for $t(a)$ and the bound of \cref{lem:hadamard}, and the bounds that make the computations with floating point numbers exact (\cref{rem:float}).
 The auditor wrote an independent verifier and obtained the same result for the certificates of $k_{3^3}$, $k_{3^4}$, $k_{5^2}$, and $k_{7^2}$.
 For two subsets of the elements found for $k_{5^3}$ ($1447$ and $479$ elements), the vectors computed by the independent program and by the verifier agree up to a unit for each prime.
-The auditor compared $|\operatorname{Nm}(\det C)|$ with PARI for $9$ pairs of matrices, among them a matrix of size $100$ over $A$ with an integer of $75663$ digits; all values agree.
-The audit found two points that needed a correction, and both were corrected before the computation of \cref{prop:principal}: the program that combines the residues did not compute any residue itself, and the connection between the matrix file and the certificate was not checked.
-The full certificate of \cref{prop:principal} was not checked with an independent program; for this certificate, the result rests on the runs of the audited verifier described in \cref{sec:record}.
+For $9$ matrices, the auditor compared the values of $|\operatorname{Nm}(\det C)|$ computed by the verifier with those computed by an independent program of the auditor, which uses PARI; all values agree.
+Among these matrices are a matrix of size $100$ over $A$, for which $|\operatorname{Nm}(\det C)|$ has $75663$ digits, and three matrices from the computation for $k_{3^4}$.
+The matrices $C_0$ and $C_1$ of size $313$ of \cref{prop:principal} are not among them.
+The audit found two points that needed a correction, and both were corrected before the computation of \cref{prop:principal}: the program that combines the values modulo the prime numbers $l$ did not compute any of these values itself, and the connection between the matrix file and the certificate was not checked.
+For the certificate of \cref{prop:principal}, the result of this audit rests on the runs of the audited verifier described in \cref{sec:record}; see also the third audit below.
 \item \emph{The upper bound and the divisibility} (\texttt{docs/audit\_k125b.md}).
 The auditor recomputed $h(K)R(K)$ with mpmath ($15$ digits agree) and $G_{\mathcal{M}}^\psi$ with an independent program ($12$ digits agree), and recounted the sets of prime ideals in the proof of \cref{prop:bound}.
 The auditor ran \texttt{bound.py} again and obtained the same output.
@@ -748,8 +777,18 @@ The audit found five points that needed a correction.
 The program \texttt{scan.py} did not stop when an enclosure was not finite (this did not happen in the computation), and the program \texttt{luf3.c} did not check its arguments and the size of $R$; these programs were corrected, and the bound was computed again with the same output.
 The first version of the proof used \cite[Theorem A]{lindiv} for the prime numbers $\ell < 10^8$; the present proof does not use it.
 The audit asked for a check of the citation for $h(k_{5^2}) = 1$; the statements of \cite{Mi14b} cited in \cref{prop:sub} were then read in the paper.
+\item \emph{The first draft of this note} (\texttt{docs/audit\_k125\_note.md}).
+The auditor read all statements and proofs, compared the numbers and the facts in \cref{sec:record,sec:verification} with the records, and checked that every inequality is rounded in the safe direction.
+With programs of the auditor, the following was checked.
+For the whole certificate: its checksum, its format, and that every factor of every stated norm is a prime number; for a sample of $3000$ elements: the norms, recomputed with PARI.
+The auditor rebuilt the matrix file with the audited verifier and obtained the checksum of \cref{sec:record}.
+For $C_0$ and $C_1$ and for $2$ new prime numbers $l$, the values $\det C_i(w^k)$ modulo $l$ computed from the matrix file agree with the values at $w^k$ of the polynomial $\det C_i$ that is reconstructed from the stored values modulo the other prime numbers $l$.
+From the stored values, an independent program recomputed $|\operatorname{Nm}(\det C_0)|$ and $|\operatorname{Nm}(\det C_1)|$ and their greatest common divisor $1$.
+The auditor applied \cref{lem:U} with an own program to the $89$ prime numbers of \cref{prop:ell}(2) and to $160$ of the prime numbers of \cref{prop:ell}(1); the test succeeded in all cases.
+The pivot steps for the full certificate were not repeated with an independent program.
+The audit found four points that needed a correction and nineteen minor remarks; the four points are corrected in this draft, and the changes are listed in \texttt{docs/k125\_note\_v2\_changes.md} on the branch \texttt{weekend/k125-note}.
 \end{itemize}
-This note itself has not been audited.
+This second draft has not been audited.
 No human has checked the proofs or the computations yet.
 
 \begin{thebibliography}{99}
@@ -764,7 +803,7 @@ No human has checked the proofs or the computations yet.
 
 \bibitem{GS26} J.~Grantham and M.~J.~Smith, The class number of $\mathbb{Q}(\zeta_{512})^+$, preprint, arXiv:2612.04342, 2026.
 
-\bibitem{Gr} G.~Gras, survey on Weber's class number problem, HAL preprint hal-02935539.
+\bibitem{Gr} G.~Gras, HAL preprint hal-02935539.
 
 \bibitem{HM89} J.~L.~Hafner and K.~S.~McCurley, A rigorous subexponential algorithm for computation of class groups, J. Amer. Math. Soc. \textbf{2} (1989), 837--850.
 
@@ -792,13 +831,13 @@ No human has checked the proofs or the computations yet.
 
 \bibitem{Ne99} J.~Neukirch, Algebraic Number Theory, Grundlehren Math. Wiss. \textbf{322}, Springer, Berlin, 1999.
 
-\bibitem{Ue} J.~Ueki, On the class numbers of some layers of cyclotomic $\mathbb{Z}_p$-extensions of $\mathbb{Q}$, draft, 2026; file \texttt{paper/k49\_k81.tex} in the repository given in \cref{sec:intro}.
+\bibitem{Ue} J.~Ueki, On the class numbers of some layers of cyclotomic $\mathbb{Z}_p$-extensions of $\mathbb{Q}$, draft, November 26, 2026 (fourth draft); file \texttt{paper/k49\_k81.tex} in the repository given in \cref{sec:intro}.
 
 \bibitem{vdL82} F.~J.~van der Linden, Class number computations of real abelian number fields, Math. Comp. \textbf{39} (1982), 693--707.
 
 \bibitem{Wa97} L.~C.~Washington, Introduction to Cyclotomic Fields, 2nd ed., Grad. Texts in Math. \textbf{83}, Springer, New York, 1997.
 
-\bibitem{Yo} Survey on Weber's class number problem, arXiv:2211.15201.
+\bibitem{Yo} Yoshizaki, preprint, arXiv:2211.15201.
 
 \end{thebibliography}
 

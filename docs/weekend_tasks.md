@@ -71,6 +71,7 @@ Claude Code（Opus 5.5）のセッションに 1 個ずつ渡す想定。渡し�
 - $h(k_{5^3})=1$ のノートの第 1 稿を書いた：英語版 `paper/k125.tex`（amsart、18 ページ）、日本語版 `paper/k125_ja.tex`（ltjsarticle、19 ページ）。構成は 1 序、2 体と既知の結果（$h(k_5)=h(k_{5^2})=1$ の典拠、岩澤、階数定理、完全分解しない素数）、3 単項な素イデアル（$A=\mathbb{Z}[x]/(\Phi_{125})$ 上の線形代数）、4 上界（Friedman の恒等式の族、$h<9.5691\cdot10^9$）、5 可除性（補題 U）、6 定理の証明、7 計算の記録（run 番号と SHA-256）、8 文献との比較（MathSciNet は未確認と明記）、9 検証。数値は `k125/RESULT.md`、`k125data/CERT_README.md`、`k125/kernel2/out/R_k125_1e7_deg12_rerun.txt`、2 つの監査報告から写した。著者欄は空欄。PDF は commit していない。
 - 両方とも警告なしでコンパイルできる（英語版 `latexmk -pdf`、日本語版 `lualatex` を 2〜3 回。日本語版のフォントの大きさの置き換えの警告は `k53_ja.tex` と同じもの）。
 - 残り：このノートの独立監査（下の依頼文の案）、利用者による推敲。利用者の判断が要る点：PDF を commit するか（既存の `paper/*.pdf` は commit されている）、Gras と arXiv:2211.15201 の概説の書誌（題名、著者名が記録になく、識別子だけで引いた）、van der Linden の Theorem 1 のページ番号（記録にない）、$T$ の一覧の SHA-256 が `RESULT.md`（Actions の `T.txt`、d76f5cb7…）と `CERT_README.md`（手元の実行、e46857c6…）で違う件（別のファイルと思われるが記録からは確定できない。ノートには前者だけを書いた）。
+- 第 2 稿（2026-12-12、同じブランチ）：監査 `docs/audit_k125_note.md`（ブランチ `weekend/audit-k125-note`、(A) 0、(B) 4、(C) 19）に従って直した。(B) は 4 件とも直し（浮動小数の厳密な使用を注意 3.10 に書き、ノルムの判定の実際の方法、第 9 節の 9 個の行列、Grantham–Smith の Section 4 の削除、[Yo]・[Gr] を記録にある識別子だけで引く）、$T$ の 2 個の SHA-256 と van der Linden の Theorem 1 の p. 694 を入れ、(C) は C17（Neukirch の番号、未確認）以外を直した。英語版、日本語版とも 20 ページ、PDF も commit。変更点は `docs/k125_note_v2_changes.md`。第 2 稿は未監査。
 
 **作業 B の監査の依頼文（案）**：
 
