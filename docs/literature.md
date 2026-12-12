@@ -272,7 +272,7 @@ VPN 経由。対象は「GRH 下で $h(k_{37})=h(k_{41})=h(k_{43})=1$」と、�
   - K. Horie, M. Horie, The ideal class group of the $\mathbb{Z}_{23}$-extension over the rational field, Proc. Japan Acad. Ser. A 85 (2009), no. 10, 155–159, doi:10.3792/pjaa.85.155（全 5 ページ）。
   - Horie–Horie, The $l$-class group of the $\mathbb{Z}_p$-extension over the rational field, J. Math. Soc. Japan 64 (2012), no. 4, 1071–1089, doi:10.2969/jmsj/06441071（受理 2010-07-02、改訂 2011-03-01）。利用者の Dropbox（研究資料のフォルダ）の PDF を、Dropbox の MCP ツール `fetch` で取り出した本文のテキストで全ページ読んだ。数式は文字の抽出なので、添字や分数の形は文脈で読んだ。
   - T. Fukuda, K. Komatsu, Weber's class number problem in the cyclotomic $\mathbb{Z}_2$-extension of $\mathbb{Q}$, Experiment. Math. 18 (2009), no. 2, 213–222（受理 2008-04-05、改訂 2008-09-25）。同じく Dropbox の `fetch` で全ページ。
-- 読めなかった：Horie, Tohoku Math. J. 59 (2007), 259–291、Fukuda–Komatsu (2010)、Morisawa の $p=3$ の論文。リポジトリ内（全ブランチ）に PDF も本文の抜き書きもない。ネットワークでの取得は拒否された（下の「取得の試み」）。
+- 読めなかった：Horie, Tohoku Math. J. 59 (2007), 259–291、Fukuda–Komatsu (2010)、Morisawa の $p=3$ の論文。リポジトリ内（全ブランチ）に PDF も本文の抜き書きもない。ネットワークでの取得は拒否された（下の「取得の試み」）。（2026-12-12 に Horie (2005, PJA) と Morisawa (2009, Tokyo J. Math.) を読んだ。この節の最後の「追記（2026-12-12）」を見よ。）
 
 ### 取得の試み（最初に行ったもの）
 
@@ -383,3 +383,57 @@ VPN 経由。対象は「GRH 下で $h(k_{37})=h(k_{41})=h(k_{43})=1$」と、�
 - §1（171 行）、§3（874 行）：$p=2$ の三段の方法と補題 U に当たる判定の典拠として、Fukuda–Komatsu (2009) の Theorem 1.2、Lemma 3.1（と、その元の Aoki–Fukuda (2006) の Lemma 1。後者は未読）を加えられる。
 - 大きい layer の議論（§3、§4）：Horie–Horie (2012) の Theorem 1（鏡映定理と類数公式で指数和の $\gcd$ の判定に帰着する）が同じ型であることを、Remark 4.13 か §8 の (1) で一言書く案。ノートの式との項ごとの対応は確かめていない（書くなら確かめてから）。
 - 文献表に [HH09PJA] を加えるかは、上の帰属を入れるかによる（利用者の判断）。
+
+### 追記（2026-12-12）：Horie (2005, PJA) と Morisawa (2009)
+
+どちらも利用者の Dropbox（研究資料のフォルダ）の PDF を、Dropbox の MCP ツール `fetch` で取り出した本文のテキストで全ページ読んだ。数式は文字の抽出で、分数や添字の形は文脈で読んだ。読めない部分はなかった。フォルダのほかのファイルは開いていない。
+
+**書誌**
+
+- K. Horie, Primary components of the ideal class group of the $\mathbb{Z}_p$-extension over $\mathbb{Q}$ for typical inert primes, Proc. Japan Acad. Ser. A Math. Sci. 81 (2005), no. 3, 40–43（2005-03-14 受付）。
+- T. Morisawa, A class number problem in the cyclotomic $\mathbb{Z}_3$-extension of $\mathbb{Q}$, Tokyo J. Math. 32 (2009), no. 2, 549–558（2008-11-27 受付、2009-02-09 と 2009-05-26 に改訂）。
+
+**Horie (2005, PJA) と Tohoku 2009 の Lemma 3 の関係**
+
+- Tohoku 2009 の文献表（p. 570）では、[4] が Horie, Proc. Japan Acad. Ser. A 81 (2005), 40–43（この論文）で、[5] は K. Horie, The ideal class group of the basic $\mathbb{Z}_p$-extension over an imaginary quadratic field, Tohoku Math. J. (2) 57 (2005), 375–394。
+- Lemma 3 の証明（p. 557）が引くのは「[5, Lemma 2]」なので、**この PJA の論文ではない**。PJA の論文 [4] は、Tohoku 2009 では Theorem 2、3 の既知の部分（p. 553、p. 565 の「[4, Proposition 1]」、p. 568 の「[4, Proposition 2]」）として引かれている。
+- Lemma 3 の証明が引く [3] は K. Horie, Ideal class groups of Iwasawa-theoretical abelian extensions over the rational field, J. London Math. Soc. (2) 66 (2002), 257–275（Lemma 5、6、7）。未読。
+- 参考のため、PJA の論文の Lemma 2 も記す（p. 41）。仮定は「$\ell$ が $\bmod p^{\min(2,n)}$ の原始根（つまり $\bmod p^n$ の原始根）」と「$p^n>M$ または $\ell\ge\log\|\eta\|/\log2$」で、結論は $\ell\nmid h_n/h_{n-1}$。証明は「[1]（Horie 2002）の Lemma 2、3、8 から従う」の 1 行。ここでの $M$ は、$V$ から $\{0,\dots,2\ell\}$ への写像のうち、ちょうど 1 個の値が $\ell$ で割れないもの（$\ell=2$ では正のもの）の上の最大（p. 40）で、Tohoku 2009 の $M$（$\{0,\dots,|S^*|\ell\}$ への写像全体）とは定義が違う。原始根の仮定があるので、$\ell-1>5^s(5^s-1)$ の問いとは別の状況（$s=1$、$f=p-1$ の場合だけ）を扱う補題である。
+- そのほかの内容：Lemma 3（p. 41。$\ell$ が $\bmod p^n$ の原始根で、$c\equiv d\pmod{p^n}$ かつ $s_2(c)-s_1(c)\not\equiv s_2(d)-s_1(d)\pmod\ell$ なら $\ell\nmid h_n/h_{n-1}$。証明は [1] の Lemma 6、8）、Lemma 4（p. 42）、Proposition 1（p. 42：$p=5$、$\ell$ が $\bmod 25$ の原始根なら自明。$M=8\ell^2-8\ell+4$（$\ell>2$）、残る $(n,\ell)$ は 8 個）、Proposition 2（p. 43：$p=7$、$\bmod 49$ の原始根。$M=16\ell^2-8\ell+4$、残る $(n,\ell)$ は 6 個）。2026-11-30 の記録（この文書と `lindiv/README.md` の §8.1 の表）の内容と合っていた。$\ell=2$ も含む（$p=5$ で $M=25$）。
+
+**判断事項 1（定理 4.5 と $\ell-1\le5^s(5^s-1)$ の素数の計算を、Tohoku 2009 の Lemma 3 の引用に置き換えられるか）について、今回言えること**
+
+- 今回読んだ PJA の論文は、Lemma 3 の証明が引く文献ではなかった。したがって、外部の補題の確認は前回から進んでいない。Lemma 3 の証明が引く外部の補題は、[5]（Tohoku 57 (2005)）の Lemma 2 と、[3]（J. London Math. Soc. 66 (2002)）の Lemma 5、6、7。どちらも未読。（Lemma 1 の証明は [5] の Lemma 2、3、4、6 も引くが、Lemma 3 には要らない。）
+- 言えるのは前回と同じ範囲：Lemma 3 の文の仮定は $\ell\mid h_n/h_{n-1}$ と $n\ge2\nu-1$ だけで、$p=5$ でも追加の条件はない（Tohoku 2009 の p. 557。Horie–Horie 自身が $p=5$、$f=2$ に使っている、p. 565）。Horie–Horie (2012) も、この Lemma 3 を条件なしの形で引いている（p. 1074）。
+- 置き換えを「原典の証明まで確かめた」と言うには、Horie, Tohoku Math. J. 57 (2005), 375–394 の Lemma 2 と、Horie, J. London Math. Soc. 66 (2002), 257–275 の Lemma 5〜7 が要る。それまでは、定理 4.5 と計算を残し、Remark で Lemma 3 を参照する案（前回の案）のままにする。
+- 引用として使うこと自体は、査読済みの論文の補題を文のとおりに使うことなので可能。その場合は、ノートの §9（検証）に「Lemma 3 の証明が引く補題は確かめていない」と書く。どちらにするかは利用者の判断。
+
+**Morisawa (2009) と問い 3**
+
+- **扱う範囲。** $p=3$ だけ（$\Omega_n=\mathbb{Q}(2\cos(2\pi/3^{n+1}))$）。
+- **Theorem 1（p. 549）。** Horie (2007) の結果として、$\ell\equiv2,4,5,7\pmod9$ なら、すべての $n$ で $\ell\nmid h_n$。
+- **Theorem 2（p. 549）。** $\ell\ge5$、$3^s\,\|\,\ell^2-1$ とし、$m_\ell=3s+2+[\log_3(\ell-1)]+[\log_3\frac{\ell-1}{2}]+[\log_3(2s+1+[\log_3(\ell-1)])]$ とおく。$\ell\nmid h_{m_\ell}$ なら、すべての $n$ で $\ell\nmid h_n$。
+  - 証明（pp. 550–552）は Sinnott–Washington の有理関数 $f_1(T)$（Lemma 1、Washington の本の p. 387）、次数の比較（Lemma 2）、Washington の本の Theorem 10.8、10.11 による $\ell$ 階数の評価（Lemma 3）、相対類数の上界（式 (1)）。Fukuda–Komatsu (2009) の Theorem 1.2 と同じ組み立て。
+- **Corollary 1（p. 550）。** $\ell<10^4$ なら、すべての $n$ で $\ell\nmid h_n$。
+- **§3（pp. 552–557）。** Lemma 4（p. 553。Aoki–Fukuda の Lemma 1 の特別な場合：$p\equiv1\pmod{3^{n+1}\ell}$ の素数 $p$ で、円単数 $\xi_n^{e_{\chi,\ell}}$ の $(p-1)/\ell$ 乗が $\bmod\mathfrak{p}$ で $1$ でなければ $|A_{n,\chi}|=1$）。$\ell\equiv\pm1\pmod3$ と $n\le s$、$n\ge s+1$ の 4 通りに分けた Criterion 1〜4（pp. 554–557）。
+- **問い 3 の答え（この論文の分）。**
+  - $p\ge5$ についての主張はない。定理 A のような主張は $p=3$ についての Corollary 1（$\ell<10^4$）だけ。
+  - 方法は、明示的な閾値（Theorem 2）と、閾値までの layer の円単数の判定（Lemma 4、Criterion 1〜4）の 2 段。ノートの「大きい layer」と「小さい layer」（補題 U）と同じ型。ノートの補題 U は Lemma 4 と同じ判定である。
+  - ノートの大きい layer の閾値は、この論文の Sinnott–Washington の次数の議論とは違う道（鏡映定理、Stickelberger の定理、$\mathbb{Z}[\zeta_{p-1}]$ の格子）による。
+- 記録との関係：2026-11-26 の表の「$p=3$、$\ell<4\cdot10^5$（Morisawa）」と、2026-11-30 の学位論文の項の「$\ell<4\cdot10^5$」は、学位論文（と Acta Arith. 153 (2012)）の値。この Tokyo J. Math. の論文の値は $\ell<10^4$。ノートは \cite{Mo12}（Acta Arith. 2012）と \cite{FKM} を引いていて、この論文は引いていない。
+
+**ノートに入れる変更の案（2026-12-12 の追加。ノートは直していない）**
+
+- §8 の (3)（1227 行付近）の「due to Horie \cite{Ho05} for $p\in\{5,7\}$」は、原典の Proposition 1（p. 42）、Proposition 2（p. 43）と合う。
+- §1（171 行）の「Morisawa used it for $p=3$ \cite{Mo12,FKM}」には、Morisawa, Tokyo J. Math. 32 (2009) の Theorem 2 と Lemma 4 を加えられる（Corollary 1 は $\ell<10^4$。Acta Arith. 2012 より前の論文）。
+- Remark 4.13：前回の案のうち「Its proof uses lemmas of [Horie 2002] and [Horie 2005]」は、[Horie 2005] を Tohoku Math. J. 57 (2005), 375–394 と特定して書く（同じ年の Proc. Japan Acad. の論文と紛れないように）。
+
+**残る未読の文献（2026-12-12 現在）**
+
+- K. Horie, Ideal class groups of Iwasawa-theoretical abelian extensions over the rational field, J. London Math. Soc. (2) 66 (2002), 257–275。Tohoku 2009 の Lemma 3 の証明が Lemma 5〜7 を引く。
+- K. Horie, The ideal class group of the basic $\mathbb{Z}_p$-extension over an imaginary quadratic field, Tohoku Math. J. (2) 57 (2005), 375–394。Tohoku 2009 の Lemma 3 の証明が Lemma 2 を引く。
+- K. Horie, Certain primary components of the ideal class group of the $\mathbb{Z}_p$-extension over the rationals, Tohoku Math. J. (2) 59 (2007), 259–291。問い 2（$p=11,13$ の $f\ne p-1$ の類）。
+- K. Horie, M. Horie, The narrow class groups of some $\mathbb{Z}_p$-extensions over the rationals, Acta Arith. 135 (2008), 159–180。PJA 2009 の Lemma 2 の証明が Lemma 2 を引く。
+- T. Fukuda, K. Komatsu, Weber's class number problem in the cyclotomic $\mathbb{Z}_2$-extension of $\mathbb{Q}$, II, J. Théor. Nombres Bordeaux 22 (2010), 359–368（2026-11-30 に別のセッションが公開 PDF で読んだ記録はある。このセッションでは未読）。
+- T. Morisawa, Mahler measure of the Horie unit and Weber's class number problem in the cyclotomic $\mathbb{Z}_3$-extension of $\mathbb{Q}$, Acta Arith. 153 (2012), 35–49（2026-11-30 に学位論文を読んだ記録はある。このセッションでは未読）。
+- M. Aoki, T. Fukuda, An algorithm for computing $p$-class groups of abelian number fields, in: ANTS VII, Lecture Notes in Comput. Sci. 4076, Springer, 2006, 56–71（補題 U に当たる判定の元）。
