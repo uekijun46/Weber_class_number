@@ -1,6 +1,7 @@
-% 日本語版．英語版 lindiv.tex（2026-12-09 の第 3 稿）の訳．
+% 日本語版．英語版 lindiv.tex（2026-12-12 の第 4 稿）の訳．
 % 数式，数値，番号は英語版と同じ．内容を変えるときは英語版を先に変える．
 % コンパイル：lualatex lindiv_ja.tex （2 回）
+\RequirePackage{fix-cm}
 \documentclass[11pt,a4paper]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs}
@@ -54,7 +55,7 @@
 
 \title{$p=5,7,11,13$に対する$\mathbb{Q}$の円分$\mathbb{Z}_p$拡大のlayerの類数を小さい素数は割らない}
 \author{}   % 著者欄は未記入
-\date{2026年12月9日（英語版の第3稿の日本語版）}
+\date{2026年12月12日（英語版の第4稿の日本語版）}
 
 \begin{document}
 
@@ -68,7 +69,7 @@ $p\in\{11,13\}$で$\ell<10^7$が素数ならば，同じ結論が成り立つ．
 この計算を森澤と岡崎の定理と組み合わせて，$\ell$がこれらの類数のどれも割らないための$\ell$の合同条件を得る．
 この条件をみたす素数の割合は，それぞれ$23/25$，$44/49$，$9/11$，$10/13$である．
 方法は既知のものである．
-各$\ell$に対して，$n\ge n_p(\ell)$ならば$\ell$が$h(k_{p^n})/h(k_{p^{n-1}})$を割らないような整数$n_p(\ell)$を明示的に与え，$n_p(\ell)$より下のlayerは円単数を使う計算で扱う．
+各$\ell$に対して，$n\ge n_p(\ell)$ならば$\ell$が$h(k_{p^n})/h(k_{p^{n-1}})$を割らないような整数$n_p(\ell)$を明示的に与え，$n_p(\ell)$より下のlayerは計算で扱う．
 \end{abstract}
 
 \tableofcontents
@@ -177,15 +178,16 @@ $n_p(\ell)$より下のlayerの大部分について，この判定条件の仮�
 残りの各layer $n$について，$k_{p^n}$の円単数についての条件を，補助の素数$R$を法として計算機で確かめる（\cref{lem:U}）．
 この条件から$\ell\nmid h_n/h_{n-1}$が従う．
 \end{enumerate}
-この3段階の方法は，$p=2$に対して福田と小松が\cite{FK3}，$p=3$に対して森澤が\cite{Mo12,FKM}使ったものである．
+福田と小松は，$p=2$に対してこの種の方法を使った：大きいlayerに対する明示的な限界\cite[Theorem~1.2]{FK09}と，ほかのlayerに対する円単数を使う計算\cite[Lemma~3.1]{FK09}である；\cite{FK3}も見よ．
+森澤は，$p=3$に対して同じ種類の方法を使った\cite[Theorem~2 and Lemma~4]{Mo09}；\cite{Mo12,FKM}も見よ．
 (1)の限界は，堀江と堀江\cite{HH09}のLemma~3に似ている；\cref{rem:HH}を見よ．
 方法が新しいとは主張しない．
-我々の知る限り，次の結果は文献に現れていない：$\ell>13$に対する\cref{thm:A}と，\cref{sec:literature}に挙げる\cref{thm:B}の場合．
+我々の知る限り，次の結果は文献に現れていない：$13$より大きいある限界までのすべての素数$\ell$を扱う\cref{thm:A}のような主張と，\cref{sec:literature}に挙げる\cref{thm:B}の場合．
 
 \subsection*{検証}
 本稿の議論とプログラムはすべて，AIシステム（Claude，Anthropic）の助けを借りて書いた．
-そのあと，同じシステムの別のインスタンスで，当の文章やプログラムを書いていないものが，数学と計算を確かめた．
-何を確かめ，何を確かめていないかは，\cref{sec:verification}に述べる．
+そのあと，同じシステムの別のインスタンスで，当の文章やプログラムを書いていないものが，\cref{sec:verification}に述べる範囲で，数学と計算を確かめた．
+何を確かめていないかも，同じ節に述べる．
 本稿はまだ人間の専門家による確認を受けていない．
 リポジトリ\cite{repo}には，プログラム，$\ell<10^6$に対する証明書，\cref{subsec:classes}の証明書，および$\ell$のより大きい範囲についての要約とSHA-256の値がある．
 
@@ -254,8 +256,10 @@ $\ell$は奇数であるから，(3)が従う．
 
 $r=\min(n,s)$，$\tau=\sigma^{p^{n-r}}$とおく；元$\tau$の位数は$p^r$である．
 $P_1,P_2,\dots$で$\ell$を法とする$\Phi_{p^r}$の既約因子を表す．
+$\Phi_{p^n}(X)=\Phi_{p^r}(X^{p^{n-r}})=\prod_iP_i(X^{p^{n-r}})$である．
 $p^n$を法とする$\ell$の位数は，$p^r$を法とする$\ell$の位数の$p^{n-r}$倍である．
-したがって，$\ell$を法とする$\Phi_{p^n}$の既約因子は，多項式$P_i(X^{p^{n-r}})$である．
+したがって，各多項式$P_i(X^{p^{n-r}})$は$\ell$を法として既約である．その根は$1$の原始$p^n$乗根であり，その次数$p^{n-r}\deg P_i$は$p^n$を法とする$\ell$の位数に等しいからである．
+よって，$\ell$を法とする$\Phi_{p^n}$の既約因子は，多項式$P_i(X^{p^{n-r}})$である．
 
 \begin{lemma}\label{lem:U}
 $R$を$R\equiv1\pmod{2\ell M}$をみたす素数，$\mathfrak r$を$R$の上にある$k_{p^n}$の素イデアル，$\beta\in\mathbb{F}_R^\times$を位数$\ell$の元とする．
@@ -277,9 +281,13 @@ $\ell$が$h_n/h_{n-1}$を割ると仮定する．
 多項式$X^{p^n}-1$は$\ell$を法として重複因子をもたない．
 したがって，環$\mathbb{Z}_\ell[X]/(\Phi_{p^n}(X))$は，極大イデアルが$\ell\mathcal{O}_i$である離散付値環$\mathcal{O}_i$の直積であり，$\mathcal{O}_i$の剰余体は$\mathbb{F}_\ell[X]/(P_i(X^{p^{n-r}}))$である．
 よって，$(E_n/C_n)\otimes_{\mathbb{Z}_\ell[G]}\mathcal{O}_i$が自明でないような$i$がある．
+\cref{lem:facts}(2)により，加群$(E_n/\{\pm1\})\otimes_{\mathbb{Z}_\ell[G]}\mathcal{O}_i$は$\mathcal{O}_i$上の階数1の自由加群である．
+この加群における$C_n$の像は真の$\mathcal{O}_i$部分加群であるから，この加群の$\ell$倍に含まれる．
+したがって，$(E_n/\{\pm1\})\otimes_{\mathbb{Z}_\ell[G]}\mathcal{O}_i/\ell\mathcal{O}_i$における$\eta_n$の像は$0$である．
 $q_i=(X^{p^r}-1)/P_i\in\mathbb{F}_\ell[X]$とおき，$\mathbb{F}_\ell[X]$において$q_i=\sum_ja_jX^j$となる整数$a_0,\dots,a_{p^r-1}$を選ぶ．
-$\mathbb{F}_\ell[G]$において，$q_i(\tau)$による掛け算は，$\mathbb{F}_\ell[X]/(X^{p^n}-1)$の因子のうち$\mathbb{F}_\ell[X]/(P_i(X^{p^{n-r}}))$以外のすべての上で$0$であり，この因子の上では全単射である．
-したがって，\cref{lem:facts}(2)により，元$q_i(\tau)\eta_n=\prod_j(\tau^j\eta_n)^{a_j}$は$\pm E_n^\ell$に属する．
+$\mathbb{F}_\ell[G]$において，$q_i(\tau)$による掛け算は，$\mathbb{F}_\ell[X]/(X^{p^n}-1)$の因子のうち$\mathbb{F}_\ell[X]/(P_i(X^{p^{n-r}}))=\mathcal{O}_i/\ell\mathcal{O}_i$以外のすべての上で$0$である．
+群$E_n/\pm E_n^\ell=(E_n/\{\pm1\})\otimes\mathbb{F}_\ell$は，これらの因子に対する成分の直和である．
+したがって，元$q_i(\tau)\eta_n=\prod_j(\tau^j\eta_n)^{a_j}$は$\pm E_n^\ell$に属する．
 よって，すべての整数$k$に対して$\vartheta(\tau^kq_i(\tau)\eta_n)=\sum_ja_jd_{j+k}=0$である．ここで添字$j+k$は$p^r$を法として読む．
 これは$q_i(X)\sum_jd_jX^{p^r-j}\equiv0\pmod{X^{p^r}-1}$，すなわち$P_i(X)$が$\sum_jd_jX^{p^r-j}$を割ることを意味する．
 $\xi\in\bar{\mathbb{F}}_\ell$を$P_i$の根とする．
@@ -298,8 +306,8 @@ $\xi\in\bar{\mathbb{F}}_\ell$を$P_i$の根とする．
 \end{proof}
 
 \cref{lem:Uprime}の条件は離散対数なしで確かめられるが，gcdの条件より強い．
-プログラムは，$\ell$の範囲に応じて，二つの条件のどちらかを使う．
-あるlayerが\cref{lem:Uprime}の条件をみたさないときは，プログラムはこのlayerについてgcdの条件を調べる；\cref{sec:computation}を見よ．
+プログラムは，$s$と$\ell$の範囲に応じて，二つの条件のどちらかを使う；\cref{subsec:programs}を見よ．
+同じ種類の判定条件が，$p=2$に対しては\cite[Lemma~3.1]{FK09}で，$p=3$に対しては\cite[Lemma~4]{Mo09}で使われている．
 
 \begin{definition}\label{def:certificate}
 $(\ell,n)$に対する\emph{単数の証明書}とは，次の性質をもつ組$(R,z)$をいう：$R$は$R\equiv1\pmod{2\ell p^{n+1}}$をみたす素数である；$z\in\mathbb{F}_R$は位数$p^{n+1}$の元である；そして，$\mathfrak r=\mathfrak R\cap k_{p^n}$に対して\cref{lem:U}のgcdの条件が成り立つ．ここで$\mathfrak R$は，$R$の上にある$\mathbb{Q}(\zeta)$の素イデアルで$\zeta\equiv z\pmod{\mathfrak R}$をみたすものを表す．
@@ -410,12 +418,12 @@ W_\Pi(y,h,e)=\sum_{\substack{0\le u\le U+h\\y+\Pi u\ne0}}\frac{Y^{eu}}{y+\Pi u}\
 
 \begin{proof}
 $j$を$\tilde\alpha\equiv g^j\pmod M$をみたす整数とする．
-$\beta=\delta\tilde\alpha$，$\gamma=g^{p^{n-s}}$とおく；このとき$\gamma\equiv1+p^Nv\pmod{M}$である．
-$0\le m<p^s$をみたす整数$m$に対し，$\delta g^{j+mp^{n-s}}\equiv\beta\gamma^m\pmod M$である．
+$\gamma=g^{p^{n-s}}$とおく；このとき$\gamma\equiv1+p^Nv\pmod{M}$である．
+$0\le m<p^s$をみたす整数$m$に対し，$\delta g^{j+mp^{n-s}}\equiv\delta\tilde\alpha\gamma^m\pmod M$である．
 $2N\ge n+1$であるから，$\gamma^m\equiv1+p^Nvm\pmod M$である．
-$N\ge s$であるから，$M$を法とする$\beta\gamma^m$の剰余は$x_\delta+p^ND$である．ここで$D$は，$0\le D<p^s$かつ$D\equiv E_\delta+vmx_\delta\pmod{p^s}$をみたす整数である．
+$N\ge s$であるから，$M$を法とする$\delta\tilde\alpha\gamma^m$の剰余は$x_\delta+p^ND$である．ここで$D$は，$0\le D<p^s$かつ$D\equiv E_\delta+vmx_\delta\pmod{p^s}$をみたす整数である．
 写像$m\mapsto D$は$\mathbb{Z}/p^s\mathbb{Z}$の全単射であり，その逆写像は$D\mapsto(D-E_\delta)e_\delta$である．
-$a\equiv\beta\gamma^m\pmod M$をみたす整数$a>0$は，$u\ge0$かつ$u\equiv D\pmod{p^s}$をみたす$u$による整数$a=x_\delta+p^Nu$である；これらに対して$Y^m=Y^{(u-E_\delta)e_\delta}$である．
+$a\equiv\delta\tilde\alpha\gamma^m\pmod M$をみたす整数$a>0$は，$u\ge0$かつ$u\equiv D\pmod{p^s}$をみたす$u$による整数$a=x_\delta+p^Nu$である；これらに対して$Y^m=Y^{(u-E_\delta)e_\delta}$である．
 条件$a<F/2$は$u+x_\delta/p^N<\ell p^s/2$を意味する．
 これが成り立つのは，$u\le U$であるか，または$u=U+1$かつ$x_\delta<p^N/2$であるとき，かつそのときに限る．
 \end{proof}
@@ -458,7 +466,7 @@ $p=5$では別の議論を使う；\cref{subsec:p5}を見よ．
 
 \section{大きいlayer}\label{sec:large}
 
-\subsection{$p=5$の場合}\label{subsec:p5}
+\subsection{\texorpdfstring{$p=5$}{p=5}の場合}\label{subsec:p5}
 
 この小節では$p=5$とする．
 $n_5(\ell)$で，$n\ge2s$かつ$8\ell^2\cdot5^{n+1}\le(5^{n-s+1}-4)^2$をみたす最小の整数$n$を表す．
@@ -538,13 +546,13 @@ $y_1,y_\iota\in\mathbb{F}_\ell$，$h_1,h_\iota\in\{0,1\}$とする．
 $bv\equiv1\pmod{5^s}$をみたす整数$b$に対して\cref{lem:L5}を使う；$v\equiv1\pmod5$であることに注意する．
 $x$を\cref{lem:L5}のとおりとし，$\tilde\alpha=x$とおく．
 すると，$\tilde\alpha$に対する\cref{prop:F}の量は，選んだ元$y_1,h_1,y_\iota,h_\iota$であり，$e_1=1$，$e_\iota=\iota^{-1}$である．
-したがって，整数$a$と$a'$で
+したがって，整数$k$と$k'$で
 \[
-Y^{a}\,V_1(y_1/\Pi,h_1;1)\equiv-Y^{a'}\,V_1(y_\iota/\Pi,h_\iota;\iota^{-1})\pmod{P_i}
+Y^{k}\,V_1(y_1/\Pi,h_1;1)\equiv-Y^{k'}\,V_1(y_\iota/\Pi,h_\iota;\iota^{-1})\pmod{P_i}
 \]
 をみたすものがある．
 両辺を$5^s$乗する．
-$Y^{5^s}=1$であるから，因子$Y^a$と$Y^{a'}$は消える．
+$Y^{5^s}=1$であるから，因子$Y^k$と$Y^{k'}$は消える．
 すると左辺は$(y_1,h_1)$だけに依存し，右辺は$(y_\iota,h_\iota)$だけに依存する．
 二つの組は別々に選んだものであるから，両辺は定数である．
 特に，写像$(y,h)\mapsto V_1(y,h;1)^{5^s}\bmod P_i$は定数である．
@@ -567,8 +575,9 @@ $n\ge n_5(\ell)$ならば，$\ell$は$h_n/h_{n-1}$を割らない．
 
 \cref{thm:large5prime}の2番目の仮定は，有限の計算で確かめられる：この仮定が成り立つのは，$\Phi_{5^s}$とすべての多項式$V_1(y,h;1)^{5^s}-V_1(0,0;1)^{5^s}$のgcdが$1$であるとき，かつそのときに限る．
 $\ell-1\le5^s(5^s-1)$をみたす$10^8$未満のすべての素数$\ell$について，この計算を行った；\cref{sec:computation}を見よ．
+堀江と堀江\cite{HH09}のLemma~3は仮定$\ell-1>5^s(5^s-1)$を必要としないが，これらの素数に対しては$n_5(\ell)$より大きい限界を与える；\cref{rem:HH}を見よ．
 
-\subsection{$p=7$の場合}\label{subsec:p7}
+\subsection{\texorpdfstring{$p=7$}{p=7}の場合}\label{subsec:p7}
 
 この小節では$p=7$とする．
 群$\Delta/\{\pm1\}$は3個の元からなり，\cref{subsec:p5}の議論は使えない．
@@ -642,7 +651,7 @@ $n\ge n_7(\ell)$とする．
 したがって\cref{lem:L7}が使え，主張は\cref{lem:D}，\eqref{eq:equivalence}，\cref{lem:R}から従う．
 \end{proof}
 
-\subsection{$p=11$の場合}\label{subsec:p11}
+\subsection{\texorpdfstring{$p=11$}{p=11}の場合}\label{subsec:p11}
 
 この小節では$p=11$とする．
 位数$5$の元$\omega\in\Delta$を固定する．
@@ -694,7 +703,8 @@ $t\in\mathbb{R}^5_0$とする．
 $m\in\mathbb{Z}^5$と，すべての$i$に対して$0\le r_i<1$をみたす$r$により，$t=m+r$と書く．
 すると$k=\sum_ir_i$は$0\le k\le4$をみたす整数である．
 $m$の座標のうち，$r_i$の値が大きいほうから$k$個に$1$を加えると，$\mathbb{Z}^5_0$の点が得られる．
-この点から$t$までの距離の2乗は，ある多面体の上の$r$の凸関数である．
+座標$r_i$の大小の順序を固定する．
+この順序をもち$\sum_ir_i=k$をみたすベクトル$r$の集合の上で，この点から$t$までの距離の2乗は$r$の凸関数であり，この集合の閉包は多面体である．
 この多面体の頂点を列挙すると，関数の最大値は$k(5-k)/5\le6/5$であることが分かる．
 
 \emph{第4段．}
@@ -756,7 +766,7 @@ $n\ge n_{11}(\ell)$とする．
 したがって\cref{lem:L11}が使え，主張は\cref{lem:D}，\eqref{eq:equivalence}，\cref{lem:R}から従う．
 \end{proof}
 
-\subsection{$p=13$の場合}\label{subsec:p13}
+\subsection{\texorpdfstring{$p=13$}{p=13}の場合}\label{subsec:p13}
 
 この小節では$p=13$とする．
 $\Delta$の生成元$\omega$を固定する；このとき$\omega^6=-1$かつ$\omega^4\equiv\omega^2-1\pmod M$である．
@@ -858,18 +868,45 @@ $10^8\cdot13^6<1573^4\cdot3^4$であるから，この不等式は$n\ge5s+6\ge2s
 \end{proof}
 
 \begin{remark}\label{rem:HH}
-堀江と堀江\cite[Lemma~3 and the proof of Theorem~1]{HH09}は，すべての奇素数$p$について次を証明している：$\ell$が$h_n/h_{n-1}$を割り，$n\ge2s-1$ならば，$p^{n+1-s}<((p-1)\,|S^*|\,\ell/2)^{\varphi(p-1)}$である．
-ここで$S^*$は\cite{HH09}で定義される整数の有限集合であり，$|S^*|\le p^s$である．
-$p\in\{7,11,13\}$では，彼らの限界は我々のものよりよい：$p=7$と$p=11$では約2 layer，$p=13$では約1.5 layerよい．
-$p=5$かつ$s=1$では，二つの限界は互いに近い：彼らの限界は$5^n\ge100\,\ell^2$のときに使え，我々の限界はおおよそ$5^n\ge40\,\ell^2$のときに使える．
-我々の見る限り，彼らの限界は$\ell-1>5^s(5^s-1)$のような条件を必要としない．
-我々が自前の限界を使うのは，彼らの補題の仮定をすべて確認してはいないからである．
+堀江と堀江\cite[Lemma~3]{HH09}は，すべての奇素数$p$とすべての素数$\ell\ne p$について次を証明している：$\ell$が$h_n/h_{n-1}$を割り，$n\ge2s-1$ならば，$p^{n+1-s}\le M$である．
+彼らの整数$\nu$は我々の$s$である\cite[p.~551]{HH09}，\cite[p.~1072]{HH12}．
+正の整数$M$は\cite[p.~556]{HH09}で整数の有限集合$S^*$を使って定義され，$S^*$は$\mathbb{Q}(\zeta_{p^s})$における$\ell$の分解体の整数環から定義される\cite[pp.~551--552]{HH09}．
+彼らは$|S^*|\le p^s$\cite[p.~552]{HH09}と$M<((p-1)\,|S^*|\,\ell/2)^{\varphi(p-1)}$\cite[proof of Theorem~1]{HH09}，\cite[Lemma~3]{HH12}を示している．
+$s=1$ならば$|S^*|=p+1-f$である\cite[Lemma~4]{HH12}．
+
+$p=5$では，$M$の定義から$M<2\,|S^*|^2\ell^2$が得られる．
+したがって彼らの補題により，$n\ge2s-1$かつ$5^{n+1-s}\ge2\,|S^*|^2\ell^2$ならば，$\ell$は$h_n/h_{n-1}$を割らない．
+堀江と堀江は，$p=5$，$f=2$に対して，追加の条件なしに彼らの補題をこのように使っている\cite[p.~565]{HH09}．
+$s=1$ならば，この条件は，$f=1$，$2$，$4$に対してそれぞれ$5^n\ge50\,\ell^2$，$5^n\ge32\,\ell^2$，$5^n\ge8\,\ell^2$である．
+我々の限界$n\ge n_5(\ell)$は，おおよそ$5^n\ge40\,\ell^2$のときに成り立つ．
+$s\ge2$で$|S^*|$を$5^s$で上から押さえると，彼らの条件は$5^{n+1-3s}\ge2\,\ell^2$から従い，一方，我々の限界はおおよそ$5^{n+1-2s}\ge8\,\ell^2$のときに成り立つ．
+この比較では，我々の限界のほうが約$s-1$ layer小さい．
+
+彼らの補題は$\ell-1>5^s(5^s-1)$のような条件を必要としない．
+しかし，これは\cref{thm:large5prime}の代わりにはならない．
+$\ell-1\le5^s(5^s-1)$をみたす$2{,}939$個の素数$\ell<10^8$のそれぞれについて，$5^{n+1-s}>(5^s\ell-1)^2+(5^s\ell)^2$をみたす最小の整数$n\ge2s-1$を計算した；これは，彼らの補題，$M$の定義，および$|S^*|\le5^s$から従う限界である．
+$\ell\in\{3,11,13,17\}$を除いて，この整数は$n_5(\ell)$より$1$から$10$ layer大きい．
+我々の計算はこれらの追加のlayerを覆っていないので，これらの素数には\cref{thm:large5prime}を使う．
+
+すべての素数$\ell<2\cdot10^5$についても，二つの限界を比べた．
+この比較では，$s\le2$に対して（$p=5$では$s\le3$に対して）$|S^*|$をその定義から計算した；ほかの場合には$|S^*|\le p^s$を使った．
+そのうえで，$M$をその定義から上から押さえ，彼らの補題が使える最小の整数$n\ge2s-1$を計算した．
+$p=5$かつ$s=1$では，この整数と$n_5(\ell)$の差は高々1である．
+$p=5$かつ$s\ge2$では，この整数は$n_5(\ell)$より$1$から$5$大きい．ただし$23$個の素数では二つの整数は等しい．
+$p\in\{7,11,13\}$では，彼らの限界のほうが我々のものよりよい：この整数は$n_p(\ell)$より，$p=7$では$2$から$4$，$p=11$では$2$から$6$，$p=13$では$3$から$7$小さい．
+$M$の定義の代わりに上界$M<((p-1)\,|S^*|\,\ell/2)^{\varphi(p-1)}$を使うと，これらの差はそれぞれ$1$から$4$，$1$から$5$，$1$から$5$である．
+この注意の計算は，整数と，$p\in\{11,13\}$では区間演算を使う．
+これらは独立な確認を受けていない．
+プログラムは\cite{repo}のディレクトリ\texttt{lindiv/hh09\_compare/}にある．
+
 我々の計算は，自前の限界より下のすべてのlayerを覆っている．
-したがって，\cref{thm:A}と\cref{thm:B}はこの選択によらない．
-どちらの証明も，$\mathbb{Z}[\zeta_{p-1}]$のイデアルが与える格子の幾何を使う；このイデアルは，$p$の上にある素イデアルの高い冪で割り切れる．
+したがって，\cref{thm:A,thm:B}は堀江と堀江の補題によらない．
+どちらの証明も，$p$の上にある素イデアルの高い冪で割り切れる$\mathbb{Z}[\zeta_{p-1}]$のイデアルを使う．
+我々の証明は，このようなイデアルが与える格子の被覆半径を使う．
+\cite{HH09}の証明は，このようなイデアルの$0$でない元のノルムが大きいことを使う\cite[Lemma~2]{HH09}．
 \end{remark}
 
-\section{$p=5$と$p=7$の中間のlayer}\label{sec:middle}
+\section{\texorpdfstring{$p=5$}{p=5}と\texorpdfstring{$p=7$}{p=7}の中間のlayer}\label{sec:middle}
 
 この節では$p\in\{5,7\}$とする．
 $n\ge2s-1$を整数とし，$M=p^{n+1}$と$N=n+1-s$はこれまでのとおりとする．
@@ -1070,12 +1107,12 @@ $(\ell,n)$に対する\emph{配置}とは，\cref{prop:C}の条件(1)--(4)をみ
 \cref{prop:C,thm:S}により，$(\ell,n)$に対する配置が存在すれば，$\ell$は$h_n/h_{n-1}$を割らない．
 計算では，探索のプログラムが配置を見つけ，別のプログラムが条件(1)--(4)を定義から確かめる；\cref{sec:computation}を見よ．
 各素数$\ell$に対し，$n_c(\ell)$で，$2s\le n_c(\ell)\le n_p(\ell)$をみたす整数のうち，$n_c(\ell)\le n<n_p(\ell)$をみたすすべての整数$n$について探索のプログラムが$(\ell,n)$に対する配置を見つけたような最小のものを表す．
-多くの場合，$n_c(\ell)$は$2s+7$に近い．
+$10^6\le\ell<10^7$では，計算の記録によれば，$p=7$の1個の素数を除くすべての素数$\ell$について$6\le n_c(\ell)-2s\le10$である．
 配置を使うと，単数の証明書が必要なlayerの個数は約$40\,\%$に減る．
 
 \section{計算}\label{sec:computation}
 
-\subsection{\cref{thm:A}の証明のまとめ}
+\subsection{\texorpdfstring{\cref{thm:A}}{定理A}の証明のまとめ}
 $(p,X)$を\cref{thm:A}のとおりとし，$\ell<X$を$p$と異なる奇素数とする．
 $p\in\{11,13\}$の場合と，$p\in\{5,7\}$かつ$\ell<10^6$の場合は，配置を使わず，$n_c(\ell)=n_p(\ell)$とおく．
 すべての整数$n\ge1$に対して$\ell\nmid h_n/h_{n-1}$を，次のように証明する．
@@ -1087,16 +1124,23 @@ $p=5$かつ$\ell-1\le5^s(5^s-1)$のときは，\cref{thm:large5}の代わりに\
 \end{itemize}
 $h_0=1$であるから，$\ell$はどの整数$n\ge0$に対しても$h_n$を割らない．
 
-\subsection{プログラム}
+\subsection{プログラム}\label{subsec:programs}
 プログラムはPythonで書かれており，ライブラリpython-flint（FLINT）とgmpy2を使う．
 
 \emph{生成プログラム}は，$\ell$の範囲ごとに証明書ファイルを書き出す．
 ファイルは，範囲の中の素数$\ell$ごとに1行を含む．
-行は，$\ell$，$s$，$f$，$n_p(\ell)$，$n_c(\ell)$，および素数$R\equiv1\pmod{2\ell p^{n_c(\ell)}}$を含む．
-$p\in\{5,7\}$かつ$\ell\ge10^6$のときは，行は$n_c(\ell)\le n<n_p(\ell)$をみたすlayer $n$に対する配置も含む．
+行は，$\ell$，$s$，$f$，$n_p(\ell)$，および素数$R\equiv1\pmod{2\ell p^{n_c(\ell)}}$を含む．
+$p\in\{5,7\}$かつ$\ell\ge10^6$のときは，行は$n_c(\ell)$と，$n_c(\ell)\le n<n_p(\ell)$をみたすlayer $n$に対する配置も含む．
 素数$R$は，すべてのlayer $n<n_c(\ell)$に使う．
-少数のlayerでは，\cref{lem:U}の条件が$R$では成り立たない；そのようなlayerについては，行は別の素数を含む．
 \cref{def:certificate}の元$z$は，$R$から決まった規則で定まり，保存しない．
+
+生成プログラムは，layerを次のように調べる．
+$s\ge3$ならば，\cref{lem:U}のgcdの条件を調べる．
+$s\le2$ならば，まず\cref{lem:Uprime}の条件を調べる．
+あるlayerでこの判定が成り立たなければ，$p\in\{11,13\}$のプログラムは同じ$R$でgcdの条件を調べ，$p\in\{5,7\}$のプログラムは次の素数$R'\equiv1\pmod{2\ell p^{n_c(\ell)}}$に進む．
+$p=5$かつ$\ell<10^6$では，以前のプログラムを使った；このプログラムはすべてのlayerでgcdの条件を調べる．
+少数のlayerでは，生成プログラムの判定が$R$では成り立たない．
+そのようなlayerについては，行は別の素数を含む；この素数は同じ合同式をみたし，$z$について同じ規則で使う．
 
 二種類のプログラムが証明書ファイルを検査する；これらを\emph{検査器}と\emph{検証器}と呼ぶ．
 
@@ -1107,6 +1151,7 @@ $p\in\{5,7\}$かつ$\ell\ge10^6$に対する検査器は，生成プログラム
 
 検証器は，\cref{lem:U}のgcdの条件を計算し直す．
 検証器は監査者の一人が書いたもので，生成プログラムのコードを一切使わない．
+のちに，生成プログラムを書いたインスタンスが，layerの範囲を選ぶオプションを検証器に加えた．
 \cref{tab:counts}は，どのlayerについてgcdの条件が，検証器または監査者の別のプログラムによって計算し直されたかを示す．
 
 \subsection{結果}
@@ -1238,23 +1283,24 @@ $h(\mathbb{Q}(\zeta_p))=1$である．
 \begin{enumerate}
 \item \emph{大きいlayer．}
 すべての奇素数$p$について，\cref{thm:large5,thm:large7,thm:large11,thm:large13}のような限界は，\cite{HH09}のLemma~3から従う；\cref{rem:HH}を見よ．
-我々の証明は\cite{HH09}の証明と形は違うが，同じ種類の格子の議論を使う．
+我々の証明は\cite{HH09}の証明とは異なる；\cref{rem:HH}の終わりを見よ．
 これらの定理を新しいとは考えていない．
 \item \emph{小さい素数$\ell$．}
 \cref{thm:A}の結論は，$\ell=2$に対して\cite{IN}，$3\le\ell\le13$とすべての$p\le101$に対して\cite{HH12}で知られていた．
 森澤と岡崎は，\cite[Remark~1.7]{MO}で，小さい素数は扱わないと述べている．
 $p=2$と$p=3$に対しては，福田，小松，森澤が，すべての素数$\ell<10^9$を扱っている\cite{FK3,FKM}．
-$p\ge5$かつ$\ell>13$に対しては，\cref{thm:A}のような主張は見つからなかった．
+$p\ge5$に対しては，$13$より大きいある限界までのすべての素数$\ell$を扱う\cref{thm:A}のような主張は見つからなかった．
 我々の調べ方は次のとおりである．
 MathSciNetで\cite{FK3,FKM,HH09,MO13,MO}のいずれかを引用している論文の題名を見た．
 また，2026年11月と12月にウェブ検索を行った．
 \item \emph{合同条件．}
 $(s,f)$で$\ell$の不変量を表す．
-$s=1$かつ$f=p-1$のとき，すなわち$\ell$が$p^2$を法とする原始根のとき，\cref{thm:B}の結論は，$p\in\{5,7\}$に対しては堀江\cite{Ho05}，$3\le p\le23$に対しては堀江と堀江による；\cite[Theorem~1.2(3)]{MO}を見よ．
+$s=1$かつ$f=p-1$のとき，すなわち$\ell$が$p^2$を法とする原始根のとき，\cref{thm:B}の結論は，$p\in\{5,7\}$に対しては堀江\cite[Propositions~1 and~2]{Ho05}，$3\le p\le23$に対しては堀江と堀江による；\cite[Theorem~1.2(3)]{MO}と\cite[p.~155]{HH09b}を見よ．
 $p\in\{5,7\}$，$s=1$，$f=(p-1)/2$に対しても，結論は知られている\cite[Theorems~2 and~3]{HH09}．
 次の場合は文献に見つからなかった：$p=5$で$(s,f)\in\{(1,1),(2,4),(2,2)\}$の場合と，$p=7$で$(s,f)\in\{(1,1),(1,2),(2,6)\}$の場合．
 $p\in\{11,13\}$かつ$f\ne p-1$に対しては，結論が知られているかどうかを我々は知らない．
 これらの場合は\cite[Theorem~1.2]{MO}に挙げられていない．
+\cite{HH12}と\cite{HH09b}を読んだが，そこにはこれらの場合についての結果はなかった．
 2026年12月の1回のウェブ検索では，$p^2$を法とする原始根についての結果しか得られなかった．
 \cite{Ho07}は読んでいない；そこにこのような結果が含まれている可能性がある．
 \end{enumerate}
@@ -1276,23 +1322,33 @@ Claudeの別のインスタンスで，当の文章やプログラムを書い�
 本稿の第2稿は，別に監査を受けた．
 監査者は，すべての証明を1行ずつ読み，定数を導き直した．
 監査者は次のものを計算し直した：例についての\cref{prop:F}，\cref{lem:D}，\cref{lem:L7,lem:L11,lem:L13}，\cref{thm:S}；\cref{tab:heuristic,tab:G}の値；\cref{thm:B}の同値と密度；および，\cref{tab:counts}の数のうち定義から決まるもの．
-現在の稿は，この監査が求めた訂正を含む．
-\cref{thm:S,prop:C}の証明の現在の形と，現在の稿での文章の推敲は，この監査のあとに書いたものである．
+\cref{thm:S,prop:C}の証明の現在の形と，文章を推敲した第3稿は，この監査のあとに書いたものである．
+第3稿は，別の監査者による監査を受けた．
+この監査者は，すべての証明をあらためて1行ずつ読み，数値の確認を新しいプログラムでやり直した．
+この監査は，数学的な主張に誤りを見つけず，計算とその検証についてのいくつかの記述の訂正を求めた．
+現在の稿は，これらの訂正を含む．
+第3稿から現在の稿への変更は，監査を受けていない．
 \item \emph{$\ell<10^6$の計算．}
 監査者は，証明書ファイルのすべての行を自前のプログラムで検査し，\cref{tab:counts}に示したlayerについて\cref{lem:U}のgcdの条件を計算し直した．
 \item \emph{$p\in\{5,7\}$かつ$10^6\le\ell<10^7$．}
-監査者は，すべての行とすべての配置を自前のプログラムで検査し，\cref{tab:counts}に注記した例外を除くすべてのlayerについて，\cref{lem:U}のgcdの条件を計算し直した．
+監査者は，すべての行とすべての配置を自前のプログラムで検査した．
+また，二つの例外を除くすべてのlayerについて，\cref{lem:U}のgcdの条件を計算し直した．
+$p=5$では，$s\ge7$の$35$行の$792$個のlayerは，プログラムを書いたインスタンスが実行した検証器だけが計算し直した．
+$p=7$の例外は\cref{tab:counts}に注記してある．
 $p=5$の最初の監査は，\cref{thm:large5}の仮定$\ell-1>5^s(5^s-1)$が考慮されていなかったことを見つけた．
 \cref{thm:large5prime}の確認は，この監査のあとに加えた．
 \item \emph{$p\in\{5,7\}$かつ$10^7\le\ell<10^8$；$p\in\{11,13\}$かつ$10^6\le\ell<10^7$．}
 これら4個の範囲のそれぞれは，GitHub Actionsで$45$個の区間に分けて計算した．
-各範囲について，監査者はいくつかの区間を生成し直し，SHA-256の値を比べ，そのあと，これらの区間のすべての行とすべてのlayerを新しいプログラムで検査した：$p=5$は$3$個の区間，$p=7$は$3$個の区間，$p=11$と$p=13$はそれぞれ$2$個の区間である．
+$p\in\{5,11,13\}$については，監査者がいくつかの区間を生成し直し，SHA-256の値を比べた：$p=5$は$3$個の区間，$p=11$と$p=13$はそれぞれ$2$個の区間である．
+$p=7$については，プログラムを書いたインスタンスが$3$個の区間を生成し直し，監査者がSHA-256の値を比べ，これらの区間の$250$行を生成し直した．
+そのあと監査者は，これらの区間のすべての行を新しいプログラムで検査し，$p\in\{11,13\}$の$184$個のlayerを除くすべてのlayerについて，\cref{lem:U}のgcdの条件を計算し直した．
 ほかの区間については，我々の主張は，検査器と検証器の実行の記録に基づき，$p=5$ではさらに，\cref{thm:large5prime}のための二つのプログラムの実行の記録に基づく．
 $p\in\{5,11,13\}$については，監査者がこれらすべての実行のログを読んだ．
 \item \emph{$p=5$かつ$(s,f)=(2,2)$．}
 二人の監査者が，$481{,}719$行のすべてを，\cref{lem:U}のgcdの条件を除いて，自前のプログラムで検査した．
-検証器は，$12{,}706{,}751$個のlayerのすべてについてgcdの条件を計算し直した．
-検証器のこの実行は，本稿の監査のあとに，本稿を書いたインスタンスが行ったもので，監査を受けていない．
+本稿を書いたインスタンスが実行した検証器が，$12{,}706{,}751$個のlayerのすべてについてgcdの条件を計算し直した．
+第3稿の監査者は，この実行の記録を読んだ．
+この監査者はさらに，無作為に選んだ$9{,}531$行（行の約$2\,\%$，$251{,}404$個のlayer）について，自前のプログラムでgcdの条件を計算し直し，成り立たないlayerはなかった．
 \end{itemize}
 証明と計算は，まだ人間による確認を受けていない．
 
@@ -1300,11 +1356,13 @@ $p\in\{5,11,13\}$については，監査者がこれらすべての実行のロ
 \bibitem{BPR04} J. Buhler, C. Pomerance, and L. Robertson, Heuristics for class numbers of prime-power real cyclotomic fields, in: High Primes and Misdemeanours, Fields Inst. Commun. \textbf{41}, Amer. Math. Soc., Providence, RI, 2004, 149--157.
 \bibitem{CL84} H. Cohen and H. W. Lenstra, Jr., Heuristics on class groups of number fields, in: Number Theory, Noordwijkerhout 1983, Lecture Notes in Math. \textbf{1068}, Springer, Berlin, 1984, 33--62.
 \bibitem{CS} J. H. Conway and N. J. A. Sloane, Sphere Packings, Lattices and Groups, 3rd ed., Grundlehren Math. Wiss. \textbf{290}, Springer, New York, 1999.
+\bibitem{FK09} T. Fukuda and K. Komatsu, Weber's class number problem in the cyclotomic $\mathbb{Z}_2$-extension of $\mathbb{Q}$, Experiment. Math. \textbf{18} (2009), 213--222.
 \bibitem{FK3} T. Fukuda and K. Komatsu, Weber's class number problem in the cyclotomic $\mathbb{Z}_2$-extension of $\mathbb{Q}$, III, Int. J. Number Theory \textbf{7} (2011), 1627--1635.
 \bibitem{FKM} T. Fukuda, K. Komatsu, and T. Morisawa, Weber's class number one problem, in: Iwasawa Theory 2012, Contrib. Math. Comput. Sci. \textbf{7}, Springer, 2014, 221--226.
 \bibitem{Ho05} K. Horie, Primary components of the ideal class group of the $\mathbb{Z}_p$-extension over $\mathbb{Q}$ for typical inert primes, Proc. Japan Acad. Ser. A Math. Sci. \textbf{81} (2005), 40--43.
 \bibitem{Ho07} K. Horie, Certain primary components of the ideal class group of the $\mathbb{Z}_p$-extension over the rationals, Tohoku Math. J. (2) \textbf{59} (2007), 259--291.
 \bibitem{HH09} K. Horie and M. Horie, The ideal class group of the $\mathbb{Z}_p$-extension over the rationals, Tohoku Math. J. (2) \textbf{61} (2009), 551--570.
+\bibitem{HH09b} K. Horie and M. Horie, The ideal class group of the $\mathbb{Z}_{23}$-extension over the rational field, Proc. Japan Acad. Ser. A Math. Sci. \textbf{85} (2009), 155--159.
 \bibitem{HH12} K. Horie and M. Horie, The $l$-class group of the $\mathbb{Z}_p$-extension over the rational field, J. Math. Soc. Japan \textbf{64} (2012), 1071--1089.
 \bibitem{IN10} H. Ichimura and S. Nakajima, On the 2-part of the ideal class group of the cyclotomic $\mathbb{Z}_p$-extension over the rationals, Abh. Math. Semin. Univ. Hambg. \textbf{80} (2010), 175--182.
 \bibitem{IN} H. Ichimura and S. Nakajima, On the 2-part of the class numbers of cyclotomic fields of prime power conductors, J. Math. Soc. Japan \textbf{64} (2012), 317--342.
@@ -1313,6 +1371,7 @@ $p\in\{5,11,13\}$については，監査者がこれらすべての実行のロ
 \bibitem{k49} J. Ueki, On the class numbers of some layers of cyclotomic $\mathbb{Z}_p$-extensions of $\mathbb{Q}$, 草稿，2026；\cite{repo}のファイル\texttt{paper/k49\_k81.tex}．
 \bibitem{MO13} T. Morisawa and R. Okazaki, Mahler measure and Weber's class number problem in the cyclotomic $\mathbb{Z}_p$-extension of $\mathbb{Q}$ for odd prime number $p$, Tohoku Math. J. (2) \textbf{65} (2013), 253--272.
 \bibitem{MO} T. Morisawa and R. Okazaki, Height and Weber's class number problem, J. Th\'eor. Nombres Bordeaux \textbf{28} (2016), 811--828.
+\bibitem{Mo09} T. Morisawa, A class number problem in the cyclotomic $\mathbb{Z}_3$-extension of $\mathbb{Q}$, Tokyo J. Math. \textbf{32} (2009), 549--558.
 \bibitem{Mo12} T. Morisawa, Mahler measure of the Horie unit and Weber's class number problem in the cyclotomic $\mathbb{Z}_3$-extension of $\mathbb{Q}$, Acta Arith. \textbf{153} (2012), 35--49.
 \bibitem{repo} Weber\_class\_number, GitHub repository \texttt{uekijun46/Weber\_class\_number}, directories \texttt{lindiv/}, \texttt{docs/}, and \texttt{paper/}.
 \bibitem{Wa78} L. C. Washington, The non-$p$-part of the class number in a cyclotomic $\mathbb{Z}_p$-extension, Invent. Math. \textbf{49} (1978), 87--97.
