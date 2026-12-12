@@ -168,7 +168,8 @@ A computer checks the hypotheses of the criterion for most layers below $n_p(\el
 For each remaining layer $n$, a computer checks a condition on the cyclotomic units of $k_{p^n}$ modulo an auxiliary prime $R$ (\cref{lem:U}).
 The condition implies $\ell\nmid h_n/h_{n-1}$.
 \end{enumerate}
-Fukuda and Komatsu used a method of this kind for $p=2$: an explicit bound for the large layers \cite[Theorem~1.2]{FK09} and a computation with cyclotomic units for the other layers \cite[Lemma~3.1]{FK09}; see also \cite{FK3}.
+Fukuda and Komatsu used a method of this kind for $p=2$.
+They combined an explicit bound for the large layers \cite[Theorem~1.2]{FK09} with a computation with cyclotomic units for the other layers \cite[Lemma~3.1]{FK09}; see also \cite{FK3}.
 Morisawa used the same kind of method for $p=3$ \cite[Theorem~2 and Lemma~4]{Mo09}; see also \cite{Mo12,FKM}.
 The bound in step~(1) is similar to Lemma~3 of Horie and Horie \cite{HH09}; see \cref{rem:HH}.
 We do not claim that the method is new.
@@ -271,7 +272,8 @@ The polynomial $X^{p^n}-1$ has no multiple factors modulo $\ell$.
 Hence the ring $\mathbb{Z}_\ell[X]/(\Phi_{p^n}(X))$ is the product of discrete valuation rings $\mathcal{O}_i$ with maximal ideal $\ell\mathcal{O}_i$, where the residue field of $\mathcal{O}_i$ is $\mathbb{F}_\ell[X]/(P_i(X^{p^{n-r}}))$.
 Therefore there is $i$ such that $(E_n/C_n)\otimes_{\mathbb{Z}_\ell[G]}\mathcal{O}_i$ is not trivial.
 By \cref{lem:facts}(2), the module $(E_n/\{\pm1\})\otimes_{\mathbb{Z}_\ell[G]}\mathcal{O}_i$ is free of rank one over $\mathcal{O}_i$.
-The image of $C_n$ in this module is a proper $\mathcal{O}_i$-submodule, so it is contained in $\ell$ times this module.
+The quotient of this module by the image of $C_n$ is $(E_n/C_n)\otimes_{\mathbb{Z}_\ell[G]}\mathcal{O}_i$, which is not trivial.
+Hence the image of $C_n$ is a proper $\mathcal{O}_i$-submodule, and it is contained in $\ell$ times this module.
 Hence the image of $\eta_n$ in $(E_n/\{\pm1\})\otimes_{\mathbb{Z}_\ell[G]}\mathcal{O}_i/\ell\mathcal{O}_i$ is zero.
 Put $q_i=(X^{p^r}-1)/P_i\in\mathbb{F}_\ell[X]$, and choose integers $a_0,\dots,a_{p^r-1}$ with $q_i=\sum_ja_jX^j$ in $\mathbb{F}_\ell[X]$.
 In $\mathbb{F}_\ell[G]$, multiplication by $q_i(\tau)$ is zero on all factors of $\mathbb{F}_\ell[X]/(X^{p^n}-1)$ except the factor $\mathbb{F}_\ell[X]/(P_i(X^{p^{n-r}}))=\mathcal{O}_i/\ell\mathcal{O}_i$.
@@ -558,7 +560,7 @@ Here the statement of \cref{lem:D5}(2) for $e=1$ is an assumption.
 
 The second assumption of \cref{thm:large5prime} can be checked by a finite computation: it holds if and only if the gcd of $\Phi_{5^s}$ and of all polynomials $V_1(y,h;1)^{5^s}-V_1(0,0;1)^{5^s}$ is $1$.
 We performed this computation for every prime $\ell<10^8$ with $\ell-1\le5^s(5^s-1)$; see \cref{sec:computation}.
-Lemma~3 of Horie and Horie \cite{HH09} does not need the assumption $\ell-1>5^s(5^s-1)$, but for these primes it gives a larger bound than $n_5(\ell)$; see \cref{rem:HH}.
+The statement of Lemma~3 of Horie and Horie \cite{HH09} contains no assumption like $\ell-1>5^s(5^s-1)$, but for all but four of these primes it gives a larger bound than $n_5(\ell)$; see \cref{rem:HH}.
 
 \subsection{The case \texorpdfstring{$p=7$}{p=7}}\label{subsec:p7}
 
@@ -686,8 +688,9 @@ Let $t\in\mathbb{R}^5_0$.
 Write $t=m+r$ with $m\in\mathbb{Z}^5$ and $0\le r_i<1$ for all $i$.
 Then $k=\sum_ir_i$ is an integer with $0\le k\le4$.
 We add $1$ to the $k$ coordinates of $m$ with the largest values $r_i$ and obtain a point of $\mathbb{Z}^5_0$.
-We fix the order of the coordinates $r_i$ by size.
-On the set of the vectors $r$ with this order and with $\sum_ir_i=k$, the square of the distance from $t$ to this point is a convex function of $r$, and the closure of this set is a polytope.
+We fix the order of the coordinates $r_i$ by size, and we let $I$ denote the set of the $k$ indices $i$ with the largest values $r_i$.
+Then the point is $m+\sum_{i\in I}e_i$, where $e_i$ denotes the $i$-th standard basis vector, and the square of its distance from $t$ is $\sum_{i\in I}(1-r_i)^2+\sum_{i\notin I}r_i^2$.
+This is a convex function of $r$ on the set of the vectors $r$ with $0\le r_i<1$, with this order, and with $\sum_ir_i=k$, and the closure of this set is a polytope.
 One lists the vertices of this polytope and finds that the maximum of the function is $k(5-k)/5\le6/5$.
 
 \emph{Step 4.}
@@ -853,7 +856,8 @@ Hence \cref{lem:L13} applies, and the claim follows from \cref{lem:D}, \eqref{eq
 Horie and Horie \cite[Lemma~3]{HH09} prove the following for every odd prime $p$ and every prime $\ell\ne p$: if $\ell$ divides $h_n/h_{n-1}$ and $n\ge2s-1$, then $p^{n+1-s}\le M$.
 Their integer $\nu$ is our $s$ \cite[p.~551]{HH09}, \cite[p.~1072]{HH12}.
 The positive integer $M$ is defined in \cite[p.~556]{HH09} with a finite set $S^*$ of integers, and $S^*$ is defined from the ring of integers of the decomposition field of $\ell$ in $\mathbb{Q}(\zeta_{p^s})$ \cite[pp.~551--552]{HH09}.
-They show $|S^*|\le p^s$ \cite[p.~552]{HH09} and $M<((p-1)\,|S^*|\,\ell/2)^{\varphi(p-1)}$ \cite[proof of Theorem~1]{HH09}, \cite[Lemma~3]{HH12}.
+They show $|S^*|\le p^s$ \cite[p.~552]{HH09}.
+They also show $M<((p-1)\,|S^*|\,\ell/2)^{\varphi(p-1)}$ \cite[proof of Theorem~1]{HH09}, \cite[Lemma~3]{HH12}.
 If $s=1$, then $|S^*|=p+1-f$ \cite[Lemma~4]{HH12}.
 
 For $p=5$, the definition of $M$ gives $M<2\,|S^*|^2\ell^2$.
@@ -864,8 +868,8 @@ Our bound $n\ge n_5(\ell)$ holds roughly for $5^n\ge40\,\ell^2$.
 If $s\ge2$ and we bound $|S^*|$ by $5^s$, then their condition follows from $5^{n+1-3s}\ge2\,\ell^2$, while our bound holds roughly for $5^{n+1-2s}\ge8\,\ell^2$.
 In this comparison, our bound is smaller by about $s-1$ layers.
 
-Their lemma needs no condition like $\ell-1>5^s(5^s-1)$.
-It does not replace \cref{thm:large5prime}, however.
+The statement of their lemma contains no condition like $\ell-1>5^s(5^s-1)$.
+However, it does not replace \cref{thm:large5prime}.
 For each of the $2{,}939$ primes $\ell<10^8$ with $\ell-1\le5^s(5^s-1)$, we computed the least integer $n\ge2s-1$ with $5^{n+1-s}>(5^s\ell-1)^2+(5^s\ell)^2$; this is the bound that follows from their lemma, from the definition of $M$, and from $|S^*|\le5^s$.
 Except for $\ell\in\{3,11,13,17\}$, this integer is larger than $n_5(\ell)$, by $1$ to $10$ layers.
 Our computations do not cover these additional layers, and hence we use \cref{thm:large5prime} for these primes.
@@ -875,7 +879,9 @@ For this comparison, we computed $|S^*|$ from its definition for $s\le2$, and fo
 We then bounded $M$ from its definition and computed the least integer $n\ge2s-1$ to which their lemma applies.
 For $p=5$ and $s=1$, this integer and $n_5(\ell)$ differ by at most one.
 For $p=5$ and $s\ge2$, this integer is larger than $n_5(\ell)$ by $1$ to $5$, except for $23$ primes, for which the two integers are equal.
-For $p\in\{7,11,13\}$, their bound is better than ours: the integer is smaller than $n_p(\ell)$ by $2$ to $4$ for $p=7$, by $2$ to $6$ for $p=11$, and by $3$ to $7$ for $p=13$.
+For $p\in\{7,11,13\}$, their bound is better than ours: the integer is smaller than $n_p(\ell)$ by $2$ to $4$ for $p=7$, by $2$ to $6$ for $p=11$, and by $2$ to $6$ for $p=13$.
+For $p\in\{11,13\}$, we used an upper bound for $M$.
+Hence, for these $p$, the integer is an upper bound for the least integer to which their lemma applies, and the true differences may be larger.
 If we use the bound $M<((p-1)\,|S^*|\,\ell/2)^{\varphi(p-1)}$ instead of the definition of $M$, then these differences are $1$ to $4$, $1$ to $5$, and $1$ to $5$.
 The computations in this remark use integers and, for $p\in\{11,13\}$, interval arithmetic.
 They have not been checked independently.
@@ -885,7 +891,7 @@ Our computations cover all layers below our bounds.
 Hence \cref{thm:A,thm:B} do not depend on the lemma of Horie and Horie.
 Both proofs use an ideal of $\mathbb{Z}[\zeta_{p-1}]$ that is divisible by a high power of a prime ideal above $p$.
 Our proofs use the covering radius of the lattice that is given by such an ideal.
-The proof in \cite{HH09} uses the fact that a nonzero element of such an ideal has a large norm \cite[Lemma~2]{HH09}.
+The proof in \cite{HH09} uses the fact that a nonzero element of such an ideal has a large norm \cite[proof of Lemma~2]{HH09}.
 \end{remark}
 
 \section{Middle layers for \texorpdfstring{$p=5$}{p=5} and \texorpdfstring{$p=7$}{p=7}}\label{sec:middle}
@@ -1268,7 +1274,7 @@ We looked at the titles of the papers that cite one of \cite{FK3,FKM,HH09,MO13,M
 We also made web searches in November and December 2026.
 \item \emph{Congruence conditions.}
 Let $(s,f)$ denote the invariants of $\ell$.
-For $s=1$ and $f=p-1$, that is, if $\ell$ is a primitive root modulo $p^2$, the conclusion of \cref{thm:B} is due to Horie \cite[Propositions~1 and~2]{Ho05} for $p\in\{5,7\}$ and to Horie and Horie for $3\le p\le23$; see \cite[Theorem~1.2(3)]{MO} and \cite[p.~155]{HH09b}.
+For $s=1$ and $f=p-1$, that is, if $\ell$ is a primitive root modulo $p^2$, the conclusion of \cref{thm:B} is due to Horie \cite[Propositions~1 and~2]{Ho05} for $p\in\{5,7\}$; for $3\le p\le23$, it follows from papers of Horie and of Horie and Horie; see \cite[Theorem~1.2(3)]{MO} and \cite[p.~155]{HH09b}.
 For $p\in\{5,7\}$, $s=1$, and $f=(p-1)/2$, the conclusion is also known \cite[Theorems~2 and~3]{HH09}.
 We did not find the following cases in the literature: $p=5$ with $(s,f)\in\{(1,1),(2,4),(2,2)\}$, and $p=7$ with $(s,f)\in\{(1,1),(1,2),(2,6)\}$.
 For $p\in\{11,13\}$ and $f\ne p-1$, we do not know whether the conclusion is known.

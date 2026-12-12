@@ -8,7 +8,7 @@
 - 文献の確認 `docs/literature.md`（ブランチ `weekend/literature`）の「追記（2026-12-11）：作業 C」と「追記（2026-12-12）」、`lindiv/hh09_compare/`（同じブランチ）。
 - 利用者の方針（2026-12-12）。
 
-ページ数：英語版 20 → 21 ページ、日本語版 27 → 28 ページ。
+ページ数：英語版 20 → 21 ページ、日本語版 27 → 28 ページ（第 4 稿の監査への対応のあとは 29 ページ。§9）。
 
 ## 0. 要点
 
@@ -81,11 +81,11 @@
 1. 今のまま（定理 4.5 と `small_ell.py` を残し、Lemma 3 は比較として引く）。
 2. $n_5(\ell)\le n<n_{\mathrm{HH}}(\ell)$ の layer（2,939 素数、合計で約 14,000 個の layer。$s$ は最大 10、$n$ は数十まで）の円単数の証明書を新しく計算し、独立に検証してから、定理 4.5 を Remark に格下げする。$p^s$ が大きい行は `units_big.py` の範囲で、計算と監査に手間がかかる。監査済みの `small_ell.py`（2 本の独立なプログラムで確認済み）を、未監査の新しい計算に置き換えることになる。
 
-ノートの本文では、定理 4.5 の直後に 1 文（「Lemma 3 of Horie and Horie does not need the assumption …, but for these primes it gives a larger bound than $n_5(\ell)$; see Remark 4.17.」）を加え、注意 4.17 に上の数値（2,939 個、$\{3,11,13,17\}$ を除いて 1〜10 layer 大きい）を書いた。
+ノートの本文では、定理 4.5 の直後に 1 文（「Lemma 3 of Horie and Horie does not need the assumption …, but for these primes it gives a larger bound than $n_5(\ell)$; see Remark 4.17.」。第 4 稿の監査の C2 を受けて「The statement of Lemma 3 … contains no assumption like …, but for all but four of these primes it gives a larger bound …」に直した。§9）を加え、注意 4.17 に上の数値（2,939 個、$\{3,11,13,17\}$ を除いて 1〜10 layer 大きい）を書いた。
 
 ## 4. 注意 4.17（`rem:HH`）の書き直し
 
-利用者の方針（原典に基づく比較、$S^*$ の定義を 1 文、$p=5$ の具体的な上界、$p=7,11,13$ では Lemma 3 の閾値が 2〜7 layer 良いこと、数値は計算機によるもので独立の確認を受けていないこと、「lattice geometry」を直す）に従った。§9 に「引かれている補題は確かめていない」とは書いていない。
+利用者の方針（原典に基づく比較、$S^*$ の定義を 1 文、$p=5$ の具体的な上界、$p=7,11,13$ では Lemma 3 の閾値が数 layer 良いこと、数値は計算機によるもので独立の確認を受けていないこと、「lattice geometry」を直す）に従った。§9 に「引かれている補題は確かめていない」とは書いていない。
 
 各文と典拠（すべて `docs/literature.md` の 2026-12-11 と 2026-12-12 の節の記録と照合した。利用者が示した事実と literature.md の記述に食い違いはなかった）：
 
@@ -101,13 +101,13 @@
 | $s=1$：$50\ell^2$、$32\ell^2$、$8\ell^2$ | 上の 2 行から（$|S^*|=5,4,2$） |
 | $s\ge2$：$5^{n+1-3s}\ge2\ell^2$ と $5^{n+1-2s}\ge8\ell^2$、約 $s-1$ layer | 式の比較 |
 | 2,939 個の素数で 1〜10 layer 大きい | `gap5.py`（§3） |
-| $\ell<2\cdot10^5$ の比較：$p=5$、$s=1$ で差は高々 1、$s\ge2$ で 1〜5（23 個は等しい）、$p=7$ で 2〜4、$p=11$ で 2〜6、$p=13$ で 3〜7。Theorem 1 の上界では 1〜4、1〜5、1〜5 | `lindiv/hh09_compare/thr2_out.txt`（ブランチ `weekend/literature` の作業 C の計算。$|S^*|$ は $s\le2$（$p=5$ は $s\le3$）で定義から計算、他は $p^s$。$M$ は $p=5,7$ で頂点での最大、$p=11,13$ で区間演算の上界） |
+| $\ell<2\cdot10^5$ の比較：$p=5$、$s=1$ で差は高々 1、$s\ge2$ で 1〜5（23 個は等しい）、$p=7$ で 2〜4、$p=11$ で 2〜6、$p=13$ で 2〜6（第 4 稿では 3〜7 と書いていたが、`thr2.py` の $p=13$ の $V$ の誤りによるもので、第 4 稿の監査の B1 で直した。§9）。Theorem 1 の上界では 1〜4、1〜5、1〜5 | `lindiv/hh09_compare/thr2_out.txt`（ブランチ `weekend/literature` の作業 C の計算。$|S^*|$ は $s\le2$（$p=5$ は $s\le3$）で定義から計算、他は $p^s$。$M$ は $p=5,7$ で頂点での最大、$p=11,13$ で区間演算の上界） |
 | 「独立の確認は受けていない」 | 事実 |
 | 証明の違い：どちらも $p$ の上の素イデアルの高い冪で割れる $\mathbb{Z}[\zeta_{p-1}]$ のイデアルを使う。こちらは格子の被覆半径、HH09 は「そのようなイデアルの 0 でない元のノルムは大きい」（Lemma 2） | literature.md の HH09 Lemma 2（p. 556–557）の記録 |
 
 第 3 稿にあった「by about two layers for $p=7$ and $p=11$, and by about 1.5 layers for $p=13$」（$|S^*|\le p^s$ と Theorem 1 の上界による見積もり）、「$5^n\ge100\ell^2$」、「As far as we see」、「we have not checked all assumptions of their lemma」は削った。
 
-`lindiv/hh09_compare/` の 4 個のファイル（`sstar.py`、`sstar_out.txt`、`thr2.py`、`thr2_out.txt`）はブランチ `weekend/literature` から内容を変えずに写した（ノートがこのディレクトリを参照するため。両方のブランチで同じ内容なので、マージで衝突しない）。`gap5.py` と `gap5_out.txt` を新しく加えた（リポジトリの根から `python3 lindiv/hh09_compare/gap5.py 100000000`、約 1 分）。`thr2.py` は `sstar_out.txt` を読むので、そのディレクトリで実行する。
+`lindiv/hh09_compare/` の 4 個のファイル（`sstar.py`、`sstar_out.txt`、`thr2.py`、`thr2_out.txt`）はブランチ `weekend/literature` から内容を変えずに写した（ノートがこのディレクトリを参照するため）。ただし第 4 稿の監査の B1 への対応で `thr2.py` の 1 行と `thr2_out.txt` を直したので（§9）、`weekend/literature` の同じファイルとはマージで衝突する。こちらの版が正しい。`gap5.py` と `gap5_out.txt` を新しく加えた（リポジトリの根から `python3 lindiv/hh09_compare/gap5.py 100000000`、約 1 分）。`thr2.py` は `sstar_out.txt` を読むので、そのディレクトリで実行する。
 
 ## 5. 文献の変更
 
@@ -144,3 +144,34 @@
 - §6.2 の生成プログラムの動作の記述が `units2.py`、`units3.py`、`cert_gen.py` と合うか。
 - §9 の記述が監査報告の記録と合うか（B3 の 3 か所と、「This note」「$(2,2)$」の更新）。
 - 日本語版が英語版より強い主張になっていないか（新しい段落：§2 の判定の典拠、注意 4.17、§6.2、§8、§9）。
+
+## 9. 第 4 稿の監査への対応（2026-12-12）
+
+監査報告は `docs/audit_lindiv_note_v4.md`（ブランチ `weekend/audit-lindiv-v4`）：(A) 0、(B) 1、(C) 9。英語版を先に直し、日本語版を合わせた。主定理の主張は変わらない。
+
+### B1（注意 4.17、$p=13$ の差）
+
+- 原因：`lindiv/hh09_compare/thr2.py` の $p=13$ の $V$ が HH09 p. 555 の定義と合っていなかった。p. 555 の $V$ は $i^{z_1}e^{\pi i z_2/3}$（$0\le z_1<2$、$0\le z_2<3$）で、$\zeta_{12}^{3z_1+2z_2}$ だから指数は $\{0,2,3,4,5,7\}$。`thr2.py` の該当の 1 行をこれに直し、`python3 thr2.py 200000`（`lindiv/hh09_compare/` で実行、約 95 秒）で `thr2_out.txt` を作り直した。
+- 新しい $p=13$ の差（$M$ の上界による）：$\{2: 3433, 3: 8473, 4: 527, 5: 3327, 6: 2222\}$。監査報告の $U$ による分布と完全に一致した。$p=5,7,11$ の行と「Theorem 1 の上界」の行（$p=13$ で 1〜5）は変わらない。どの $p$ でも `ambiguous=0`。
+- ノート：「by $3$ to $7$ for $p=13$」を「by $2$ to $6$ for $p=13$」にした（英語版、日本語版）。この文書の §4 の表、`CLAUDE.md` の「2〜7」も直した。
+- `weekend/literature` ブランチの `thr2.py`、`thr2_out.txt` は同じ誤りを含む（`docs/literature.md` とともに別に直される予定なので、ここでは触れていない）。
+
+### (C) への対応
+
+- C1（$p=11$ の「2〜6」）：直した。注意 4.17 に「For $p\in\{11,13\}$, we used an upper bound for $M$. Hence, for these $p$, the integer is an upper bound for the least integer to which their lemma applies, and the true differences may be larger.」を加えた（Horie–Horie の側に不利な、安全な向きの数であることの明記）。監査の観察（$M$ は下界 $L$ に等しいらしく、そのとき $p=11$ の差は 3〜7）は小さい $T$ と数値の探索によるものなので、数としては書かず「may be larger」にとどめた。
+- C2（「for these primes」と 4 個の例外）：直した。定理 4.5 の後の文を「The statement of Lemma 3 of Horie and Horie contains no assumption like $\ell-1>5^s(5^s-1)$, but for all but four of these primes it gives a larger bound than $n_5(\ell)$; see Remark 4.17.」にした。「4 個」は注意 4.17 と同じく $|S^*|\le5^s$ による比較（`gap5.py`）の数。監査の「正確な $|S^*|$ では 5 個（$\ell=19$ が加わる）」は C3 と同じ理由で本文には入れていない。
+- C3（$|S^*|=p^s-f+1$ をすべての $s$ で使う）：直していない。理由：この式は監査側の導出で、原典には $s=1$ の場合（HH12 Lemma 4）しかない。ノートは原典にある事実だけで比較を書く方針にしている（利用者の方針「原典に基づく比較」）。監査報告のとおり、替えても範囲は変わらない（$\ell<2\cdot10^5$ で差が 1 動く素数が数個あるだけ）。
+- C4、C9(a)（「Their lemma needs no condition」）：直した。「The statement of their lemma contains no condition like $\ell-1>5^s(5^s-1)$. However, it does not replace Theorem 4.5.」にした（文頭の However）。
+- C5：直した。「\cite[proof of Lemma~2]{HH09}」にした。
+- C6（§8 (3) の帰属）：直した。「due to Horie [Ho05, Propositions 1 and 2] for $p\in\{5,7\}$; for $3\le p\le23$, it follows from papers of Horie and of Horie and Horie; see [MO, Theorem 1.2(3)] and [HH09b, p. 155].」にした。
+- C7（補題 2.2 の証明）：一部直した。「proper」の理由を書いた：「The quotient of this module by the image of $C_n$ is $(E_n/C_n)\otimes_{\mathbb{Z}_\ell[G]}\mathcal{O}_i$, which is not trivial. Hence the image of $C_n$ is a proper $\mathcal{O}_i$-submodule, and it is contained in $\ell$ times this module.」（商がこの形になることの根拠であるテンソル積の右完全性は名前を書いていない。この加群は離散付値環 $\mathcal{O}_i$ 上の階数 1 の自由加群（直前の文）なので、真の部分加群は $\ell$ 倍に含まれる）。$\mathbb{Z}$ 加群を $\mathbb{Z}_\ell$ 倍してから $\mathbb{Z}_\ell[G]$ 上でテンソルするという暗黙の段は直していない。理由：第 3 稿からの書き方で、この分野の標準的な記法（監査も議論は正しいとしている）。書き足すと記号が増え、補題の読みやすさが下がる。
+- C8（補題 4.10 の第 3 段）：直した。$k$ 個の添字の集合 $I$ を固定し、点を $m+\sum_{i\in I}e_i$、距離の 2 乗を $\sum_{i\in I}(1-r_i)^2+\sum_{i\notin I}r_i^2$ と書いた。凸性を考える集合の条件に $0\le r_i<1$ を入れた。
+- C9(b)：直した。$|S^*|\le p^s$ と $M$ の上界を 2 文に分け、それぞれに典拠を付けた。
+- C9(c)：直した。§1 の Fukuda–Komatsu、Morisawa の文を 2 文に分けた（コロンとセミコロンをなくした）。
+- C9(d)：対応不要（指摘なし）。
+
+### 確かめたこと
+
+- コンパイル：英語版 `latexmk -pdf`（21 ページ）、日本語版 `lualatex` 3 回（29 ページ。C7、C8 の書き足しで 1 ページ増えた）。どちらも警告なし。
+- `audit/lindiv_note/compare_ja.py`：ラベル 49、`\cite` 66、`\cite` の注 34、文献 23 は同じ並び、`\cref` 169 は集合として同じ。数式の列の差は §7 と同じ種類（語順と地の文との書き分け）だけ。
+- 第 4 稿の監査への対応の部分は監査を受けていない。
