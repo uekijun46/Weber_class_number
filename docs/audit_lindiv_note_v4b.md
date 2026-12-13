@@ -145,3 +145,28 @@
 - literature.md が未読として挙げる文献（Horie–Horie, Acta Arith. 135 (2008) など）に、§8 (3) の類の結果があるかどうか。
 - [Ho07] の Theorem 1 の $\Lambda$ の式の読み方（上の §3 の注意。ノートには影響しない）。
 - 第 4 稿で変わっていない部分の読み直し。
+
+## 追記：110e3aa の確認（2026-12-13）
+
+- 対象：`git diff f995cca 110e3aa -- paper/ docs/lindiv_v4_changes.md CLAUDE.md` を 1 行ずつ読んだ（英語版、日本語版それぞれ 20 行、`lindiv_v4_changes.md` §9 の訂正と §11、`CLAUDE.md` の 1 段落）。
+- **(A) 0 件、(B) 0 件、(C) 0 件。** 上の B1 と (C) 1〜5 は、すべて正しく直っている。新しい誤りや、記録より強い記述は見つからなかった。
+
+### 各指摘の対応
+
+- **B1：直っている。**
+  - 定理 4.5 の後の文（英語版 l.563–564）は「for all but five of these primes, the bound that we obtain from Lemma 3 of [HH09] is larger than $n_5(\ell)$」になった。
+  - 注意 4.17（l.883–885）に、$\ell=19$ の計算が加わった：$(s,f)=(1,2)$、[HH12, Lemma 4] で $|S^*|=4$、$M=75^2+76^2=11401<5^6$、$n\ge6=n_5(19)$。これは `gap5_s1_out.txt` と一致する。
+  - 結論の 1 文「$\ell\in\{3,11,13,17,19\}$ を除いて大きい」も正しい。2,939 個のうち $s=1$ の素数はこの 5 個だけで、$s\ge2$ は $|S^*|\le5^s$ でも差が 1 以上だから。
+  - 「$\{3,11,13,17\}$ を除いて」（$|S^*|\le5^s$ による比較）との関係も、文の順で分かる。
+  - `CLAUDE.md` の「2,934 個（例外は $\ell=3,11,13,17,19$）」と、`lindiv_v4_changes.md` §9 の訂正、§11 も合っている。
+- **(C) 1：直っている。** 「[Ho02, Lemma 5] は $\ell\nmid u$ を仮定し、[HH09] では $u=p^{n+1}$ で使われる」は正しい。HH09 p. 558 で使うのは $\mathbb{Z}[\zeta]$、$\zeta=e^{2\pi i/(qp^n)}$、$q=p$。
+- **(C) 2〜4：直っている。** 「[Ho07, Proposition 1]」、「The cases above for $p\in\{11,13\}$」（日本語版「上に挙げた$p\in\{11,13\}$の場合は」）、「the conclusion was known earlier」。
+- **(C) 5：直っている。** 「Their proof of this lemma uses [HH09, Lemma 2]. The proofs of Lemmas 2 and 3 of [HH09] use …」は、HH09 pp. 556–559 の構成と合う。
+  - 定理 4.5 の後の文を「the statements of Lemmas 2 and 3 of [HH09]」に広げたことも正しい。HH09 の Lemma 2 の仮定は $M<qp^{n-\nu}$、$n\ge\nu$、$j\in H$ だけで、$\ell$ の条件はない。
+
+### 日本語版、コンパイル、PDF
+
+- 日本語版の差分は英語版と 1 文ずつ対応する。英語版より強い訳はない。「5個を除くすべて」「大きくないのは…だけ」は英語版と同じ内容。
+- 比較スクリプト（前回と同じ）の結果：ラベル 49、`\cref` 172、`\cite` 83、`\cite` の注 47、`\bibitem` 25 は英語版と日本語版で同じ。定理類の環境 45 個は同じ並びで、表 3 個の数も同じ。数式の列の差は以前と同じ種類（語順）だけ。
+- 110e3aa の `paper/` を `/tmp` に取り出し、commit された PDF を消してからコンパイルした。英語版 `latexmk -pdf` は 22 ページ、日本語版 `lualatex` を 3 回で 30 ページ。どちらも警告 0。
+- 作り直した PDF と commit された PDF の `pdftotext` の差は、英語版も日本語版も 0 行。ページ数も同じ。
