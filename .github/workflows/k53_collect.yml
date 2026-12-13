@@ -1,12 +1,14 @@
 name: k53-collect
-# Collect the relations of a finished k53-search run: download its artifacts, merge the pickles of all jobs, run analyze.py
-# (statistics and singleton removal on the actual data, no simulation) and commit the merged pickle (gzip) and the analysis
-# to the branch k53-data (created if missing; it holds only data files, so that they can be fetched with git).
+# Branch k59-run only (the k_53 workflow of this name is on main and is untouched).
+# Collect the relations of a finished k_59 search run (k53.yml on k59-run): download its artifacts, merge the pickles of all
+# jobs, run analyze.py --p 59 (statistics and singleton removal on the actual data, no simulation) and commit the merged
+# pickle (gzip), the logs and the analysis to the branch k59-data (orphan, created if missing; data files only, directory
+# k59data/).  The branches k53-data and k125-data are not touched.
 # Search output only: nothing here is rigorous (span_export.py / span.py check the relations later).  Manual start only.
 on:
   workflow_dispatch:
     inputs:
-      run_id: {description: 'id of the k53-search run', required: true}
+      run_id: {description: 'id of the k_59 search run (k53.yml on k59-run)', required: true}
       tag: {description: 'short name for the files (e.g. w9)', required: true}
 permissions:
   contents: write
@@ -17,14 +19,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: k53
+          sparse-checkout: k59
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install python-flint==0.9.0 numpy
       - uses: actions/download-artifact@v4
         with:
-          pattern: k53-job*
+          pattern: k59-job*
           path: art
           merge-multiple: true
           run-id: ${{ inputs.run_id }}
@@ -42,16 +44,19 @@ jobs:
           r=[]; fs=sorted(glob.glob('art/**/rels_job*.pkl',recursive=True))
           for f in fs: r+=pickle.load(open(f,'rb'))
           pickle.dump(r,open('data/rels_'+os.environ['TAG']+'.pkl','wb')); print('files',len(fs),'relations', len(r))"
-          for f in $(find art -name 'cand_job*.tar.gz'); do tar xzf "$f" -O --wildcards 'out/log_job*.txt'; done > data/log_${TAG}.txt
-          echo "parts with '# done': $(for f in $(find art -name 'cand_job*.tar.gz'); do tar xzf "$f" -O --wildcards 'out/w*.txt'; done | grep -c '^# done')"
-          cd k53
-          python3 analyze.py --LP 1e10 --NLP 3 ../data/rels_${TAG}.pkl | tee ../data/analyze_${TAG}_lp1e10.txt
-          python3 analyze.py --LP 1e9 --NLP 3 ../data/rels_${TAG}.pkl | tee ../data/analyze_${TAG}_lp1e9.txt
+          for f in $(find art -name 'cand_job*.tar.gz' | sort); do tar xzf "$f" -O --wildcards 'out/log_job*.txt' || true; done > data/log_${TAG}.txt
+          for f in $(find art -name 'cand_job*.tar.gz' | sort); do tar xzf "$f" -O --wildcards 'out/p59_*.txt' | grep '^# done' || true; done > data/done_${TAG}.txt
+          for f in $(find art -name 'cand_job*.tar.gz' | sort); do tar xzf "$f" -O --wildcards 'out/summary_job*.txt' 'out/cpu_job*.txt' || true; done > data/summary_${TAG}.txt
+          for f in $(find art -name 'cand_job*.tar.gz' | sort); do tar xzf "$f" -O --wildcards 'out/check53_job*.txt' 2>/dev/null || true; done > data/check53_${TAG}.txt
+          echo "parts with '# done': $(wc -l < data/done_${TAG}.txt), stopped by TLIMIT: $(grep -c 'stopped by TLIMIT' data/done_${TAG}.txt || true)"
+          cat data/summary_${TAG}.txt data/check53_${TAG}.txt
+          cd k59
+          python3 analyze.py --p 59 --LP 1e10 --NLP 3 ../data/rels_${TAG}.pkl | tee ../data/analyze_${TAG}_lp1e10.txt
           cd ..
           gzip -9 data/rels_${TAG}.pkl
           echo "run $RUN" > data/source_${TAG}.txt
           ls -la data
-      - name: Commit to k53-data
+      - name: Commit to k59-data
         env:
           TAG: ${{ inputs.tag }}
         run: |
@@ -59,10 +64,10 @@ jobs:
           git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
           mv data /tmp/data
           git sparse-checkout disable
-          if git ls-remote --exit-code origin k53-data >/dev/null; then
-            git fetch --depth=1 origin k53-data && git checkout -B k53-data FETCH_HEAD
+          if git ls-remote --exit-code origin k59-data >/dev/null; then
+            git fetch --depth=1 origin k59-data && git checkout -B k59-data FETCH_HEAD
           else
-            git checkout --orphan k53-data && git rm -rq --cached . && git clean -fdq
+            git checkout --orphan k59-data && git rm -rq --cached . && git clean -fdq
           fi
-          mkdir -p k53data && cp /tmp/data/* k53data/
-          git add k53data && git commit -qm "k53 relations: ${TAG} (run ${{ inputs.run_id }})" && git push origin k53-data
+          mkdir -p k59data && cp /tmp/data/* k59data/
+          git add k59data && git commit -qm "k59 relations: ${TAG} (run ${{ inputs.run_id }})" && git push origin k59-data
