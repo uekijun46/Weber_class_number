@@ -1,0 +1,12 @@
+(p,s,f)=(5, 1, 1): G=375.3: primes 13<l<=G with these invariants: 13; first: [31, 41, 61, 71, 131]
+(p,s,f)=(5, 2, 2): G=195450000.0: primes 13<l<=G with these invariants: 3143 (counted only below 1000000); first: [149, 199, 349, 449, 599]
+(p,s,f)=(5, 2, 4): G=13980.3: primes 13<l<=G with these invariants: 134; first: [43, 107, 157, 257, 293]
+(p,s,f)=(7, 1, 1): G=141701.8: primes 13<l<=G with these invariants: 1892; first: [29, 43, 71, 113, 127]
+(p,s,f)=(7, 1, 2): G=376.5: primes 13<l<=G with these invariants: 9; first: [41, 83, 139, 167, 181]
+(p,s,f)=(7, 2, 6): G=80938000.0: primes 13<l<=G with these invariants: 3217 (counted only below 1000000); first: [31, 227, 313, 509, 521]
+(p,s,f)=(11, 1, 2): G=492587.8: primes 13<l<=G with these invariants: 3735; first: [43, 109, 131, 197, 263]
+(p,s,f)=(11, 1, 5): G=189.3: primes 13<l<=G with these invariants: 14; first: [31, 37, 47, 53, 59]
+(p,s,f)=(13, 1, 3): G=92809.5: primes 13<l<=G with these invariants: 1374; first: [29, 61, 107, 113, 139]
+(p,s,f)=(13, 1, 4): G=5317.4: primes 13<l<=G with these invariants: 110; first: [31, 47, 73, 83, 109]
+(p,s,f)=(13, 1, 6): G=304.7: primes 13<l<=G with these invariants: 11; first: [17, 43, 101, 127, 173]
+classes with no prime in (13, G]: 0
