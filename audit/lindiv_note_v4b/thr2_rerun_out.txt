@@ -1,0 +1,5 @@
+Re-run of lindiv/hh09_compare/thr2.py at f995cca (copy extracted with git archive into /tmp/claude-0/Lx/v4b/hh/):
+  cd lindiv/hh09_compare && python3 thr2.py 200000 > thr2_rerun.txt   (87.8 s)
+  diff thr2_rerun.txt thr2_out.txt  ->  no difference (SAME)
+p=13 distribution in thr2_out.txt {2: 3433, 3: 8473, 4: 527, 5: 3327, 6: 2222} equals the U distribution of
+audit/lindiv_note_v4/thr_v4.out (auditor's own program, HH09 V = zeta_12^{0,2,3,4,5,7}).
