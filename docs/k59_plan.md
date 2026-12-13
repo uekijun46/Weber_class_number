@@ -235,3 +235,40 @@ python3 analyze.py --p 59 --LP 1e10 --NLP 3 --sim 8e5,9e5,1e6,1.2e6,1.5e6 --band
 OPENBLAS_NUM_THREADS=1 python3 -O dense/synth59.py 59 1.5e6 dump.pkl p59_all.pkl
 ```
 出力の記録は `k59/plan_data/`（収率の各部分のログ、模型の出力、速さの比較、$k_{53}$ の証明書の覆い方）。§3 の 568 本の関係式は `plan_data/rels_p59_local.pkl.gz`（`k53post.py` の形式、探索の出力で厳密ではない）。
+
+## 13. 実行の記録
+
+### 13.1 決めた判断（2026-12-13、利用者の許可をコーディネータ経由で受けた）
+
+- §9 の項目 1〜5 は許可済みとして進める。今回は準備と短い試行 1 回まで（本番の 1 回目はまだ起動しない）。
+- 目標の本数：§10 の (c)（§8 の基準 3 に従い、核ができて余りが十分になった時点で止める）を基本にし、(b) $1.5\times10^6$ 本・12 回を上限の目安にする。
+- run1 の関係式（23,883 本）：(a) 捨てる。新しい分割（`kparts.c`）で $w=7$ から全部探し直す。
+- $|c|\le6$ のまま。上界の $Y=10^6$。§8 の止める基準はそのまま。
+
+### 13.2 置いたもの（ブランチ `k59-run`、`weekend/k59-plan` から作成）
+
+- `.github/workflows/k53.yml`：$k_{59}$ の探索（`k59/workflow_draft/k59_search.yml` を元にした）。追加点：入力 `check`=1 のとき、各 job が探索の前に $k_{53}$ の $w=9$ の部分 800/1600（`kparts.c`）を `k59s.c` で探索し、`k53-data` の `k53data/rels_w9.pkl.gz` と `check_known.py` で比べて `MATCH`/`DIFFER` をログと artifact（`out/check53_job*.txt`）に残す。各 job は `summarize.py` の要約、CPU 名、部分ごとの `# done` 行（`done_job*.txt`）、渡された部分の一覧（`tasks_job*.txt`）も残す。
+- `.github/workflows/k53_collect.yml`：artifact（`k59-job*`）を集め、`analyze.py --p 59` を走らせ、orphan のブランチ `k59-data` の `k59data/` に commit する。`k53-data`、`k125-data` には触れない。
+- workflow_dispatch の条件：`main` に `k53.yml`、`k53_collect.yml` がある（2026-12-13 に `git ls-tree origin/main` で確認）。`main` の 2 個のファイルは変えていない。push で起動する `verify.yml` と `composite/` には触れていない（`k59-run` の push の後に `gh run list` で新しい run が無いことを確認）。
+- 手元での確かめ：workflow の 2 個の手順（$k_{53}$ の照合、探索）を YAML から取り出してこの機械で実行した。照合は `MATCH`（187 本）。探索は締め切り（TLIMIT）で 2 部分が止まり、`# done (stopped by TLIMIT)` が付くこと、要約と tar の中身を確かめた。
+- 注意：部分ごとの収率は位置で大きく違う（手元の試しでは、$w=10$ の部分 0（辞書式の最初で、小さい添字が並ぶ support）が 2.1e-7 と、平均の約 2 倍）。試行の収率は位置の偏りを含むので、基準 1 の判定は速さを主に使い、収率は §3 の幅と大きく外れないか（0.5〜2 倍）だけを見る。
+
+### 13.3 短い試行（run 49108088215）
+
+起動：`gh workflow run k53.yml -R uekijun46/Weber_class_number --ref k59-run -f plan="10:12000:5000:5008" -f jobs=2 -f minutes=25 -f cmax=6 -f lp=1e10 -f nlp=3 -f ycut=1e6 -f check=1`（commit e6f6b1e の workflow。この版は `done_job*.txt`、`tasks_job*.txt` をまだ書かない）。$w=10$ の部分 5000〜5007（1 部分 $5.9\times10^8$ 要素）、job 2 個（各 4 部分）。
+
+確かめる手順（結果はここに追記する）：
+1. `gh run view 49108088215 -R uekijun46/Weber_class_number` で 2 個の search job が成功したか。
+2. 各 job のログ（`gh run view --log --job <id>`）の「Check against known k_53 relations」の最後の行が `MATCH`（known 187, new 187, 過不足 0）か。AVX-512 か AVX2 か（「Search」の最初の行）も記録する。AVX2 の runner で `MATCH` なら §11 の未確認の項目が 1 個減る。`DIFFER` なら本番は起動しない。
+3. 「Search」の最後の `summarize.py` の行：$w=10$ の µs/要素。§8 の基準 1：runner の速さが 0.9 µs/要素を超えたら止めて計画を作り直す（§4 の中央は 0.625）。収率は 8 部分で 50 本前後の見込み（位置の偏りあり）。0.5〜2 倍の外なら報告。
+4. `k53post.py` の行の `inconsistent lines 0`。
+5. artifact が手元から取れないときはログだけで判定する（回避はしない）。
+
+### 13.4 本番の 1 回目（まだ起動していない）
+
+```
+gh workflow run k53.yml -R uekijun46/Weber_class_number --ref k59-run \
+  -f plan="7:40:0:40 8:600:0:600 9:1500:0:1500 10:12000:0:2400" \
+  -f jobs=20 -f minutes=320 -f cmax=6 -f lp=1e10 -f nlp=3 -f ycut=1e6 -f check=1
+```
+量の見込み（§4 の中央の速さ）：$w=7$ 約 1、$w=8$ 約 11、$w=9$ 約 123、$w=10$ の 2,400/12,000 部分 約 250、合計約 385 vCPU 時間（容量 20 × 4 × 320/60 ≒ 427）。終わったら `gh workflow run k53_collect.yml --ref k59-run -f run_id=<id> -f tag=r1`。締め切りで止まった部分（`stopped by TLIMIT`）と始まらなかった部分（`tasks_*.txt` にあって `done_*.txt` に無いもの）は、後の回で部分ごと探し直し、集めるときに $(c,\text{係数})$ で重複を除く。

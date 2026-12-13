@@ -45,10 +45,11 @@ jobs:
           for f in fs: r+=pickle.load(open(f,'rb'))
           pickle.dump(r,open('data/rels_'+os.environ['TAG']+'.pkl','wb')); print('files',len(fs),'relations', len(r))"
           for f in $(find art -name 'cand_job*.tar.gz' | sort); do tar xzf "$f" -O --wildcards 'out/log_job*.txt' || true; done > data/log_${TAG}.txt
-          for f in $(find art -name 'cand_job*.tar.gz' | sort); do tar xzf "$f" -O --wildcards 'out/p59_*.txt' | grep '^# done' || true; done > data/done_${TAG}.txt
+          for f in $(find art -name 'cand_job*.tar.gz' | sort); do tar xzf "$f" -O --wildcards 'out/done_job*.txt' || true; done > data/done_${TAG}.txt
+          for f in $(find art -name 'cand_job*.tar.gz' | sort); do tar xzf "$f" -O --wildcards 'out/tasks_job*.txt' || true; done > data/tasks_${TAG}.txt
           for f in $(find art -name 'cand_job*.tar.gz' | sort); do tar xzf "$f" -O --wildcards 'out/summary_job*.txt' 'out/cpu_job*.txt' || true; done > data/summary_${TAG}.txt
           for f in $(find art -name 'cand_job*.tar.gz' | sort); do tar xzf "$f" -O --wildcards 'out/check53_job*.txt' 2>/dev/null || true; done > data/check53_${TAG}.txt
-          echo "parts with '# done': $(wc -l < data/done_${TAG}.txt), stopped by TLIMIT: $(grep -c 'stopped by TLIMIT' data/done_${TAG}.txt || true)"
+          echo "parts given: $(wc -l < data/tasks_${TAG}.txt), files: $(wc -l < data/done_${TAG}.txt), with '# done': $(grep -c '# done' data/done_${TAG}.txt || true), stopped by TLIMIT: $(grep -c 'stopped by TLIMIT' data/done_${TAG}.txt || true)"
           cat data/summary_${TAG}.txt data/check53_${TAG}.txt
           cd k59
           python3 analyze.py --p 59 --LP 1e10 --NLP 3 ../data/rels_${TAG}.pkl | tee ../data/analyze_${TAG}_lp1e10.txt

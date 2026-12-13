@@ -103,9 +103,11 @@ jobs:
           echo "files: $(ls out/p59_*.txt | wc -l), done: $(grep -l '^# done' out/p59_*.txt | wc -l), stopped: $(grep -l 'stopped by TLIMIT' out/p59_*.txt | wc -l || true)"
           python3 k53post.py 59 "$YCUT" "$LP" "$NLP" out/rels_job${I}.pkl out/p59_*.txt
           python3 summarize.py 59 out | tee out/summary_job${I}.txt
+          for f in out/p59_*.txt; do echo "$(basename "$f") $(grep '^# done' "$f" || echo 'NO DONE')"; done > out/done_job${I}.txt
+          cp tasks.txt out/tasks_job${I}.txt     # parts given to this job (w J j start count); parts without a file were skipped
           lscpu | grep 'Model name' > out/cpu_job${I}.txt
           if [ -f check53.txt ]; then cp check53.txt out/check53_job${I}.txt; fi
-          tar czf cand_job${I}.tar.gz out/p59_*.txt out/log_job${I}.txt out/summary_job${I}.txt out/cpu_job${I}.txt $(ls out/check53_job${I}.txt 2>/dev/null || true)
+          tar czf cand_job${I}.tar.gz out/p59_*.txt out/log_job${I}.txt out/summary_job${I}.txt out/cpu_job${I}.txt out/done_job${I}.txt out/tasks_job${I}.txt $(ls out/check53_job${I}.txt 2>/dev/null || true)
       - uses: actions/upload-artifact@v4
         with:
           name: k59-job${{ matrix.i }}
