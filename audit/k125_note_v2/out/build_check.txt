@@ -1,0 +1,76 @@
+EN latexmk exit status 0
+ja lualatex run 1 exit status 0, warnings in log: 168
+ja lualatex run 2 exit status 0, warnings in log: 1
+ja lualatex run 3 exit status 0, warnings in log: 0
+ja_nofix lualatex run 1 exit status 0, warnings in log: 172
+ja_nofix lualatex run 2 exit status 0, warnings in log: 5
+ja_nofix lualatex run 3 exit status 0, warnings in log: 4
+--- EN log: warnings, overfull/underfull
+380:Underfull \vbox (badness 2005) has occurred while \output is active []
+390:Underfull \vbox (badness 10000) has occurred while \output is active []
+393:Underfull \hbox (badness 2521) in paragraph at lines 804--805
+--- JA log (with fix-cm): warnings, overfull/underfull
+--- JA log (without fix-cm): warnings
+781:LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <4.5> not available
+785:LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <4.5> not available
+789:LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <4.5> not available
+871:LaTeX Font Warning: Size substitutions with differences
+--- pages
+build_check/com_en.pdf: Pages: 20
+en/k125.pdf: Pages: 20
+build_check/com_ja.pdf: Pages: 20
+ja/k125_ja.pdf: Pages: 20
+ja_nofix/k125_ja.pdf: Pages: 20
+--- text of the committed PDF vs the rebuilt PDF (pdftotext -layout; empty diff = identical)
+EN: 0 differing lines
+JA: 0 differing lines
+--- table of contents of the rebuilt EN PDF
+                                   Contents
+1. Introduction                                                                     2
+2. The field and known results                                                      3
+2.1. Notation                                                                       3
+2.2. Known results                                                                  4
+3. Principal prime ideals                                                           5
+3.1. The class group as a module                                                    6
+3.2. Three lemmas on submodules                                                     7
+3.3. The elements and the result                                                    8
+4. The upper bound                                                                 11
+4.1. A family of identities                                                        11
+4.2. The bound                                                                     13
+5. Divisibility                                                                    14
+6. Proof of the theorem                                                            15
+7. The record of the computations                                                  16
+Principal prime ideals                                                             16
+The upper bound                                                                    17
+Divisibility                                                                       17
+8. Comparison with the literature                                                  17
+9. Verification                                                                    18
+References                                                                         20
+--- table of contents of the rebuilt JA PDF
+目次
+1          序                                                                                            2
+
+2          体と既知の結果                                                                                      3
+    2.1    記号    . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    3
+    2.2    既知の結果 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          4
+
+3          単項な素イデアル                                                                                     5
+    3.1    加群としての類群 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .               6
+    3.2    部分加群についての 3 つの補題 . . . . . . . . . . . . . . . . . . . . . . . . . . . .                     7
+    3.3    元と結果 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         8
+
+4          上界                                                                                          11
+    4.1    恒等式の族 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         11
+    4.2    上界    . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   12
+
+5          可除性                                                                                         14
+
+6          定理の証明                                                                                       15
+
+7          計算の記録                                                                                       15
+
+
+                                                    1
+8        文献との比較                                                            17
+--- JA with vs without fix-cm: pages and number of differing text lines
+356 differing lines (line breaks)

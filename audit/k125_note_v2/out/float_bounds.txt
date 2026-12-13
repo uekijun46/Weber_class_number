@@ -1,0 +1,29 @@
+OK  relations/span_export_n.py at 938defbb: sha256 a60118589c06ec7f (note: a6011858...)
+OK  k125v/span_fast_n.py at 938defbb: sha256 a8039a71711b5e9f (note: a8039a71...)
+OK  k125v/det_np_n.py at 938defbb: sha256 c1345412b9df492f (note: c1345412...)
+OK  k125_verify.yml runs relations/span_export_n.py
+OK  k125_verify.yml runs k125v/span_fast_n.py and k125v/det_np_n.py
+    span_fast_n.py:98: the dot products sum_i a_i R_(i+j) with R < 2^31 have partial sums < 2^21 2^31 = 2^52 (exact in float64); the values
+    span_fast_n.py:116: Dn = np.zeros((m_, N), dtype=np.float64); cvec = np.zeros(m_, dtype=np.int64)
+    span_fast_n.py:122: Circ = np.array([[R[(i + j) % N] for j in range(N)] for i in range(N)], dtype=np.float64)   # Circ[i, j] = R_(i+j)
+    span_fast_n.py:360: sd = float(opt["--stop-density"]) if "--stop-density" in opt else None
+    det_np_n.py:32: 16-bit limbs W = W0 + 2^16 W1 + 2^32 W2 (W0, W1 < 2^16, W2 < 2^15).  Two exact float64 paths (every partial sum of a dot
+    det_np_n.py:34: and float64 represents it exactly whatever the summation order or blocking of BLAS, with or without FMA):
+    det_np_n.py:161: W0, W1, W2 = [x.astype(np.float64) for x in _limbs16(W)]
+    det_np_n.py:168: Cf = M.co64[s0:s1].astype(np.float64)
+    det_np_n.py:177: Rl = [x.astype(np.float64) for x in _limbs16(R)]
+OK  span_fast_n.py: np.float64 only in check_norms (lines [116, 122])
+OK  det_np_n.py: np.float64 only in eval_entries (lines [161, 168, 177])
+OK  7 (2^31 - 1) = 15032385529 < 2^34 = 17179869184
+OK  2^34 < 2^53
+OK  check_norms: fast (float) path only if sum|a_i| <= 2^21 and |c| < 2^40
+OK  verifier's norm primes for bmax = 30: 20 primes in [2147235001, 2147482501], all = 1 mod 625 and in (2^30, 2^31)
+OK  SB computed as in det_np_n.Layer for phi = 100: 30
+OK  100 (2^30 - 1)(2^16 - 1) = 7036767037030500 < 7.1e15 < 2^53 = 9007199254740992
+OK  SB = 31 would not satisfy the bound (so 2^30 is the cut of the small path)
+OK  big path: 100 (2^16-1)^2 < 2^53, and (2^16-1)^2 <= (2^30-1)(2^16-1)
+OK  det_np_n.eval_entries: small path iff every |coefficient| < 2^SB (a branch, not a FAILED check)
+OK  det_np_n.eval_entries: W in [0, 2^47) is checked (need)
+OK  det_np_n.Layer: big path bound is checked (need); the small-path bound holds by the choice of SB
+
+NG count: 0

@@ -1,0 +1,198 @@
+OK  dump sha256 fe0628b599e0e739...
+OK  dump of k_{5^3} with int64 coefficients
+OK  phi = 100
+    max |coefficient| over all 5 sets of the dump: 8 (meta max_coef_bits 4)
+OK  R0.txt: header of dump fe0628b599e0e739, set 0
+OK  set 0: max |coefficient| = 4 (3 bits, as in the Actions log; small path of det_np_n.py)
+OK  set 0: 26647 nonzero entries (Actions log: 26647)
+OK  set 0 index 0: l = 140737488351751, w of order 125
+OK  set 0 index 0: the 100 stored values agree with the exact recomputation
+OK  set 0 index 1: l = 140737488342251, w of order 125
+OK  set 0 index 1: the 100 stored values agree with the exact recomputation
+OK  set 0 index 2: l = 140737488341501, w of order 125
+OK  set 0 index 2: the 100 stored values agree with the exact recomputation
+OK  set 0 index 3: l = 140737488340751, w of order 125
+OK  set 0 index 3: the 100 stored values agree with the exact recomputation
+OK  set 0 index 4: l = 140737488339751, w of order 125
+OK  set 0 index 4: the 100 stored values agree with the exact recomputation
+OK  set 0 index 5: l = 140737488331751, w of order 125
+OK  set 0 index 5: the 100 stored values agree with the exact recomputation
+OK  set 0 index 6: l = 140737488331501, w of order 125
+OK  set 0 index 6: the 100 stored values agree with the exact recomputation
+OK  set 0 index 7: l = 140737488328001, w of order 125
+OK  set 0 index 7: the 100 stored values agree with the exact recomputation
+OK  set 0 index 8: l = 140737488327001, w of order 125
+OK  set 0 index 8: the 100 stored values agree with the exact recomputation
+OK  set 0 index 9: l = 140737488323501, w of order 125
+OK  set 0 index 9: the 100 stored values agree with the exact recomputation
+OK  set 0 index 10: l = 140737488322751, w of order 125
+OK  set 0 index 10: the 100 stored values agree with the exact recomputation
+OK  set 0 index 11: l = 140737488320501, w of order 125
+OK  set 0 index 11: the 100 stored values agree with the exact recomputation
+OK  set 0 index 12: l = 140737488318001, w of order 125
+OK  set 0 index 12: the 100 stored values agree with the exact recomputation
+OK  set 0 index 13: l = 140737488316751, w of order 125
+OK  set 0 index 13: the 100 stored values agree with the exact recomputation
+OK  set 0 index 14: l = 140737488316501, w of order 125
+OK  set 0 index 14: the 100 stored values agree with the exact recomputation
+OK  set 0 index 15: l = 140737488316001, w of order 125
+OK  set 0 index 15: the 100 stored values agree with the exact recomputation
+OK  set 0 index 16: l = 140737488315751, w of order 125
+OK  set 0 index 16: the 100 stored values agree with the exact recomputation
+OK  set 0 index 17: l = 140737488315251, w of order 125
+OK  set 0 index 17: the 100 stored values agree with the exact recomputation
+OK  set 0 index 18: l = 140737488314251, w of order 125
+OK  set 0 index 18: the 100 stored values agree with the exact recomputation
+OK  set 0 index 19: l = 140737488312251, w of order 125
+OK  set 0 index 19: the 100 stored values agree with the exact recomputation
+OK  set 0 index 20: l = 140737488311501, w of order 125
+OK  set 0 index 20: the 100 stored values agree with the exact recomputation
+OK  set 0 index 21: l = 140737488310751, w of order 125
+OK  set 0 index 21: the 100 stored values agree with the exact recomputation
+OK  set 0 index 22: l = 140737488307001, w of order 125
+OK  set 0 index 22: the 100 stored values agree with the exact recomputation
+OK  set 0 index 23: l = 140737488305251, w of order 125
+OK  set 0 index 23: the 100 stored values agree with the exact recomputation
+OK  set 0 index 24: l = 140737488297251, w of order 125
+OK  set 0 index 24: the 100 stored values agree with the exact recomputation
+OK  set 0 index 25: l = 140737488297001, w of order 125
+OK  set 0 index 25: the 100 stored values agree with the exact recomputation
+OK  set 0 index 26: l = 140737488290251, w of order 125
+OK  set 0 index 26: the 100 stored values agree with the exact recomputation
+OK  set 0 index 27: l = 140737488289001, w of order 125
+OK  set 0 index 27: the 100 stored values agree with the exact recomputation
+OK  set 0 index 28: l = 140737488288751, w of order 125
+OK  set 0 index 28: the 100 stored values agree with the exact recomputation
+OK  set 0 index 29: l = 140737488284251, w of order 125
+OK  set 0 index 29: the 100 stored values agree with the exact recomputation
+OK  set 0 index 30: l = 140737488279251, w of order 125
+OK  set 0 index 30: the 100 stored values agree with the exact recomputation
+OK  set 0 index 31: l = 140737488270751, w of order 125
+OK  set 0 index 31: the 100 stored values agree with the exact recomputation
+OK  set 0 index 32: l = 140737488265501, w of order 125
+OK  set 0 index 32: the 100 stored values agree with the exact recomputation
+OK  set 0 index 33: l = 140737488261001, w of order 125
+OK  set 0 index 33: the 100 stored values agree with the exact recomputation
+OK  set 0 index 34: l = 140737488256751, w of order 125
+OK  set 0 index 34: the 100 stored values agree with the exact recomputation
+OK  set 0 index 35: l = 140737488253751, w of order 125
+OK  set 0 index 35: the 100 stored values agree with the exact recomputation
+OK  set 0 index 36: l = 140737488250001, w of order 125
+OK  set 0 index 36: the 100 stored values agree with the exact recomputation
+OK  set 0 index 37: l = 140737488242501, w of order 125
+OK  set 0 index 37: the 100 stored values agree with the exact recomputation
+OK  set 0 index 38: l = 140737488242251, w of order 125
+OK  set 0 index 38: the 100 stored values agree with the exact recomputation
+OK  set 0 index 39: l = 140737488241501, w of order 125
+OK  set 0 index 39: the 100 stored values agree with the exact recomputation
+OK  set 0 index 40: l = 140737488240751, w of order 125
+OK  set 0 index 40: the 100 stored values agree with the exact recomputation
+OK  R1.txt: header of dump fe0628b599e0e739, set 1
+OK  set 1: max |coefficient| = 6 (3 bits, as in the Actions log; small path of det_np_n.py)
+OK  set 1: 47865 nonzero entries (Actions log: 47865)
+OK  set 1 index 0: l = 140737488351751, w of order 125
+OK  set 1 index 0: the 100 stored values agree with the exact recomputation
+OK  set 1 index 1: l = 140737488342251, w of order 125
+OK  set 1 index 1: the 100 stored values agree with the exact recomputation
+OK  set 1 index 2: l = 140737488341501, w of order 125
+OK  set 1 index 2: the 100 stored values agree with the exact recomputation
+OK  set 1 index 3: l = 140737488340751, w of order 125
+OK  set 1 index 3: the 100 stored values agree with the exact recomputation
+OK  set 1 index 4: l = 140737488339751, w of order 125
+OK  set 1 index 4: the 100 stored values agree with the exact recomputation
+OK  set 1 index 5: l = 140737488331751, w of order 125
+OK  set 1 index 5: the 100 stored values agree with the exact recomputation
+OK  set 1 index 6: l = 140737488331501, w of order 125
+OK  set 1 index 6: the 100 stored values agree with the exact recomputation
+OK  set 1 index 7: l = 140737488328001, w of order 125
+OK  set 1 index 7: the 100 stored values agree with the exact recomputation
+OK  set 1 index 8: l = 140737488327001, w of order 125
+OK  set 1 index 8: the 100 stored values agree with the exact recomputation
+OK  set 1 index 9: l = 140737488323501, w of order 125
+OK  set 1 index 9: the 100 stored values agree with the exact recomputation
+OK  set 1 index 10: l = 140737488322751, w of order 125
+OK  set 1 index 10: the 100 stored values agree with the exact recomputation
+OK  set 1 index 11: l = 140737488320501, w of order 125
+OK  set 1 index 11: the 100 stored values agree with the exact recomputation
+OK  set 1 index 12: l = 140737488318001, w of order 125
+OK  set 1 index 12: the 100 stored values agree with the exact recomputation
+OK  set 1 index 13: l = 140737488316751, w of order 125
+OK  set 1 index 13: the 100 stored values agree with the exact recomputation
+OK  set 1 index 14: l = 140737488316501, w of order 125
+OK  set 1 index 14: the 100 stored values agree with the exact recomputation
+OK  set 1 index 15: l = 140737488316001, w of order 125
+OK  set 1 index 15: the 100 stored values agree with the exact recomputation
+OK  set 1 index 16: l = 140737488315751, w of order 125
+OK  set 1 index 16: the 100 stored values agree with the exact recomputation
+OK  set 1 index 17: l = 140737488315251, w of order 125
+OK  set 1 index 17: the 100 stored values agree with the exact recomputation
+OK  set 1 index 18: l = 140737488314251, w of order 125
+OK  set 1 index 18: the 100 stored values agree with the exact recomputation
+OK  set 1 index 19: l = 140737488312251, w of order 125
+OK  set 1 index 19: the 100 stored values agree with the exact recomputation
+OK  set 1 index 20: l = 140737488311501, w of order 125
+OK  set 1 index 20: the 100 stored values agree with the exact recomputation
+OK  set 1 index 21: l = 140737488310751, w of order 125
+OK  set 1 index 21: the 100 stored values agree with the exact recomputation
+OK  set 1 index 22: l = 140737488307001, w of order 125
+OK  set 1 index 22: the 100 stored values agree with the exact recomputation
+OK  set 1 index 23: l = 140737488305251, w of order 125
+OK  set 1 index 23: the 100 stored values agree with the exact recomputation
+OK  set 1 index 24: l = 140737488297251, w of order 125
+OK  set 1 index 24: the 100 stored values agree with the exact recomputation
+OK  set 1 index 25: l = 140737488297001, w of order 125
+OK  set 1 index 25: the 100 stored values agree with the exact recomputation
+OK  set 1 index 26: l = 140737488290251, w of order 125
+OK  set 1 index 26: the 100 stored values agree with the exact recomputation
+OK  set 1 index 27: l = 140737488289001, w of order 125
+OK  set 1 index 27: the 100 stored values agree with the exact recomputation
+OK  set 1 index 28: l = 140737488288751, w of order 125
+OK  set 1 index 28: the 100 stored values agree with the exact recomputation
+OK  set 1 index 29: l = 140737488284251, w of order 125
+OK  set 1 index 29: the 100 stored values agree with the exact recomputation
+OK  set 1 index 30: l = 140737488279251, w of order 125
+OK  set 1 index 30: the 100 stored values agree with the exact recomputation
+OK  set 1 index 31: l = 140737488270751, w of order 125
+OK  set 1 index 31: the 100 stored values agree with the exact recomputation
+OK  set 1 index 32: l = 140737488265501, w of order 125
+OK  set 1 index 32: the 100 stored values agree with the exact recomputation
+OK  set 1 index 33: l = 140737488261001, w of order 125
+OK  set 1 index 33: the 100 stored values agree with the exact recomputation
+OK  set 1 index 34: l = 140737488256751, w of order 125
+OK  set 1 index 34: the 100 stored values agree with the exact recomputation
+OK  set 1 index 35: l = 140737488253751, w of order 125
+OK  set 1 index 35: the 100 stored values agree with the exact recomputation
+OK  set 1 index 36: l = 140737488250001, w of order 125
+OK  set 1 index 36: the 100 stored values agree with the exact recomputation
+OK  set 1 index 37: l = 140737488242501, w of order 125
+OK  set 1 index 37: the 100 stored values agree with the exact recomputation
+OK  set 1 index 38: l = 140737488242251, w of order 125
+OK  set 1 index 38: the 100 stored values agree with the exact recomputation
+OK  set 1 index 39: l = 140737488241501, w of order 125
+OK  set 1 index 39: the 100 stored values agree with the exact recomputation
+OK  set 1 index 40: l = 140737488240751, w of order 125
+OK  set 1 index 40: the 100 stored values agree with the exact recomputation
+OK  set 1 index 41: l = 140737488240001, w of order 125
+OK  set 1 index 41: the 100 stored values agree with the exact recomputation
+OK  set 1 index 42: l = 140737488239501, w of order 125
+OK  set 1 index 42: the 100 stored values agree with the exact recomputation
+OK  set 1 index 43: l = 140737488231751, w of order 125
+OK  set 1 index 43: the 100 stored values agree with the exact recomputation
+OK  set 1 index 44: l = 140737488222251, w of order 125
+OK  set 1 index 44: the 100 stored values agree with the exact recomputation
+OK  set 1 index 45: l = 140737488221501, w of order 125
+OK  set 1 index 45: the 100 stored values agree with the exact recomputation
+OK  set 1 index 46: l = 140737488221251, w of order 125
+OK  set 1 index 46: the 100 stored values agree with the exact recomputation
+OK  set 1 index 47: l = 140737488216751, w of order 125
+OK  set 1 index 47: the 100 stored values agree with the exact recomputation
+OK  set 1 index 48: l = 140737488215251, w of order 125
+OK  set 1 index 48: the 100 stored values agree with the exact recomputation
+OK  set 1 index 49: l = 140737488212501, w of order 125
+OK  set 1 index 49: the 100 stored values agree with the exact recomputation
+
+NG count: 0
+
+real	3m16.370s
+user	3m14.081s
+sys	0m1.110s

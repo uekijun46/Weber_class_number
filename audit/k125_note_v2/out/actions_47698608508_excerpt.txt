@@ -1,0 +1,33 @@
+# Excerpt of the log of GitHub Actions run 47698608508 (read with: gh run view 47698608508 --log), headSha:
+{"conclusion":"success","createdAt":"2026-12-06T20:35:42Z","headBranch":"k53-search","headSha":"938defbbd28c04b6669c6f730282360af5ef3178","updatedAt":"2026-12-06T21:28:18Z","workflowName":"k125-verify"}
+2026-12-06T21:07:48.9757919Z certificate d45d93ef6ff72d770abddcc68415652071a51ade91f58d5f8995cc0f230a8a4c
+2026-12-06T21:07:49.1071219Z certificate b 7c55f2cd0ce485fb6414e9b582e5d976fd806c4b5a4812224d029a07e4fbc7fb
+2026-12-06T21:08:01.6862693Z    [   11.4 s] certificate read: 407525 lines
+2026-12-06T21:08:24.0147054Z    [   33.7 s] norms checked (0 by verify.K.norm)
+2026-12-06T21:20:20.9104988Z relations verified (norms and prime ideal factorizations): 407525; split primes: 251373
+2026-12-06T21:20:20.9106557Z    [  750.6 s] periods: 677.5 s for 251373 primes
+2026-12-06T21:20:23.4914032Z (a) T: 251373 primes (smallest 443, largest 9999822499); rows: 407524
+2026-12-06T21:22:32.7569032Z (c) not computed here: remaining matrix (313 primes, 1655 rows, 5 sets) written to d_b.npz, sha256 fe0628b599e0e739e6dee02ef27b1c43a526da07038683b77ee24525bc3bc977
+2026-12-06T21:22:32.7785554Z   T: 251373 primes, 619 of them below 10^6
+2026-12-06T21:22:35.6928551Z dump fe0628b599e0e739e6dee02ef27b1c43a526da07038683b77ee24525bc3bc977
+2026-12-06T21:22:36.8468751Z dump fe0628b599e0e739 (sha256 fe0628b599e0e739e6dee02ef27b1c43a526da07038683b77ee24525bc3bc977): field k_{5^3}, n 313 primes, 1565 rows, 5 sets; T 251373 primes; certificate sha256 7c55f2cd0ce485fb6414e9b582e5d976fd806c4b5a4812224d029a07e4fbc7fb
+2026-12-06T21:22:36.8473151Z set 0: nonzero entries 26647, max |coefficient| 3 bits; norm mode: bound 110674 bits, 2355 primes; elem mode: bound 1713 bits, 37 primes
+2026-12-06T21:22:38.0657037Z set 1: nonzero entries 47865, max |coefficient| 3 bits; norm mode: bound 137819 bits, 2933 primes; elem mode: bound 2120 bits, 46 primes
+2026-12-06T21:27:59.8018529Z set 0 (elem mode): |Nm det| has 16956 digits (37 primes, 4 extra residues agree)
+2026-12-06T21:28:08.1102818Z set 1 (elem mode): |Nm det| has 22268 digits (46 primes, 4 extra residues agree)
+2026-12-06T21:28:08.1103770Z gcd over the sets [0, 1]: = 1
+2026-12-06T21:28:08.1108955Z PASS: the gcd is 1; with the dump fe0628b599e0e739e6dee02ef27b1c43a526da07038683b77ee24525bc3bc977 (certificate sha256 7c55f2cd0ce485fb6414e9b582e5d976fd806c4b5a4812224d029a07e4fbc7fb, T: 251373 primes, T sha256 e46857c68e72cd5e500b718ba8a3cd0c5bf77c65d5dcac70273f244ecb9e5e8e): the prime ideals above the primes of T are principal (assuming h(k_{5^j}) = 1 for j < 3).
+2026-12-06T21:28:08.1112529Z   (valid only if this dump is the one span_fast_n.py writes from the certificate: rebuild it with --dump and compare the SHA-256 fe0628b599e0e739e6dee02ef27b1c43a526da07038683b77ee24525bc3bc977)
+2026-12-06T21:28:13.2889107Z T: 251373 primes; split primes below 31620443: 15677 ; missing: none
+2026-12-06T21:28:13.3155424Z d76f5cb77baec794e28c0f5df3566afd1bcb539ec0b68bfbbac195beb2ea7505  T.txt
+2026-12-06T21:28:13.3156031Z 8e7732b7d8b297fbe6219935c35fee18cff83528ff28ed43549181af6fb01711  R0.txt
+2026-12-06T21:28:13.3156875Z f27942c655efc948a868dddefde600f79e56231b2dfc405f136e4a989432a682  R1.txt
+2026-12-06T21:28:13.3277922Z ##[group]Run actions/upload-artifact@v4
+2026-12-06T21:28:13.3278237Z with:
+2026-12-06T21:28:13.3278431Z   name: k125-verify
+2026-12-06T21:28:13.3278641Z   path: outv
+2026-12-06T21:28:13.3278847Z   if-no-files-found: warn
+2026-12-06T21:28:13.3279096Z   compression-level: 6
+2026-12-06T21:28:13.3279309Z   overwrite: false
+2026-12-06T21:28:13.3279531Z   include-hidden-files: false
+2026-12-06T21:28:13.3279758Z env:
