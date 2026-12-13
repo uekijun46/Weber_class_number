@@ -272,7 +272,7 @@ VPN 経由。対象は「GRH 下で $h(k_{37})=h(k_{41})=h(k_{43})=1$」と、�
   - K. Horie, M. Horie, The ideal class group of the $\mathbb{Z}_{23}$-extension over the rational field, Proc. Japan Acad. Ser. A 85 (2009), no. 10, 155–159, doi:10.3792/pjaa.85.155（全 5 ページ）。
   - Horie–Horie, The $l$-class group of the $\mathbb{Z}_p$-extension over the rational field, J. Math. Soc. Japan 64 (2012), no. 4, 1071–1089, doi:10.2969/jmsj/06441071（受理 2010-07-02、改訂 2011-03-01）。利用者の Dropbox（研究資料のフォルダ）の PDF を、Dropbox の MCP ツール `fetch` で取り出した本文のテキストで全ページ読んだ。数式は文字の抽出なので、添字や分数の形は文脈で読んだ。
   - T. Fukuda, K. Komatsu, Weber's class number problem in the cyclotomic $\mathbb{Z}_2$-extension of $\mathbb{Q}$, Experiment. Math. 18 (2009), no. 2, 213–222（受理 2008-04-05、改訂 2008-09-25）。同じく Dropbox の `fetch` で全ページ。
-- 読めなかった：Horie, Tohoku Math. J. 59 (2007), 259–291、Fukuda–Komatsu (2010)、Morisawa の $p=3$ の論文。リポジトリ内（全ブランチ）に PDF も本文の抜き書きもない。ネットワークでの取得は拒否された（下の「取得の試み」）。（2026-12-12 に Horie (2005, PJA) と Morisawa (2009, Tokyo J. Math.) を読んだ。この節の最後の「追記（2026-12-12）」を見よ。）
+- 読めなかった：Horie, Tohoku Math. J. 59 (2007), 259–291、Fukuda–Komatsu (2010)、Morisawa の $p=3$ の論文。リポジトリ内（全ブランチ）に PDF も本文の抜き書きもない。ネットワークでの取得は拒否された（下の「取得の試み」）。（2026-12-12 に Horie (2005, PJA) と Morisawa (2009, Tokyo J. Math.) を読んだ。この節の最後の「追記（2026-12-12）」を見よ。）（2026-12-13 に Horie (2002, JLMS)、Horie (2005, Tohoku)、Horie (2007, Tohoku) を読んだ。「追記（2026-12-13）」を見よ。）
 
 ### 取得の試み（最初に行ったもの）
 
@@ -439,3 +439,73 @@ VPN 経由。対象は「GRH 下で $h(k_{37})=h(k_{41})=h(k_{43})=1$」と、�
 - T. Fukuda, K. Komatsu, Weber's class number problem in the cyclotomic $\mathbb{Z}_2$-extension of $\mathbb{Q}$, II, J. Théor. Nombres Bordeaux 22 (2010), 359–368（2026-11-30 に別のセッションが公開 PDF で読んだ記録はある。このセッションでは未読）。
 - T. Morisawa, Mahler measure of the Horie unit and Weber's class number problem in the cyclotomic $\mathbb{Z}_3$-extension of $\mathbb{Q}$, Acta Arith. 153 (2012), 35–49（2026-11-30 に学位論文を読んだ記録はある。このセッションでは未読）。
 - M. Aoki, T. Fukuda, An algorithm for computing $p$-class groups of abelian number fields, in: ANTS VII, Lecture Notes in Comput. Sci. 4076, Springer, 2006, 56–71（補題 U に当たる判定の元）。
+
+### 追記（2026-12-13）：Horie (2002, JLMS)、Horie (2005, Tohoku)、Horie (2007, Tohoku)
+
+利用者の Dropbox（`/Weberの類数問題/`）の 3 本を、Dropbox の MCP ツール `fetch` で取り出した本文のテキストで読んだ（`download_link` は使っていない。このフォルダのほかのファイルは開いていない）。3 本とも文字の抽出は読める状態だった。数式は文字の抽出なので、添字や分数の形は文脈で読んだ。読めずに補った式はない。PDF も本文のテキストもリポジトリに置かない。
+
+**書誌（各論文の 1 ページ目で確認）**
+
+- K. Horie, Ideal class groups of Iwasawa-theoretical abelian extensions over the rational field, J. London Math. Soc. (2) 66 (2002), 257–275, doi:10.1112/S0024610702003502（受理 2001-02-13、改訂 2001-11-30）。以下 [Ho02]。
+- K. Horie, The ideal class group of the basic $\mathbb{Z}_p$-extension over an imaginary quadratic field, Tohoku Math. J. (2) 57 (2005), 375–394（受理 2003-10-14、改訂 2004-11-15）。以下 [Ho05T]。同じ年の Proc. Japan Acad. 81 (2005), 40–43（ノートの \cite{Ho05}）とは別の論文。
+- K. Horie, Certain primary components of the ideal class group of the $\mathbb{Z}_p$-extension over the rationals, Tohoku Math. J. (2) 59 (2007), 259–291（受理 2005-12-14、改訂 2006-11-21）。以下 [Ho07]。ノートの \cite{Ho07} の書誌と合う。
+- 読んだ範囲：3 本とも全ページのテキストを取り出せた（[Ho07] は 33 ページ）。読んだのは、序文、記号の定義、下に挙げる定理・命題・補題の主張と仮定、[Ho05T] の Lemma 2 の証明、[Ho07] の Proposition 1 の証明と Proposition 2 の証明の前半、文献表。ほかの証明（[Ho07] の Lemma 4〜14 の証明など）は読んでいない。証明を 1 行ずつ確かめることはしていない（3 本とも）。
+
+**問い 1：Tohoku 2009 の Lemma 3 の証明が引く補題**
+
+Tohoku 2009（HH09）での使われ方（2026-12-11 にアップロードされた PDF で再確認）：[5, Lemma 2] = [Ho05T, Lemma 2] を p. 557 で、$F=\mathbb{Q}(\xi_\nu)$ として使う。[3, Lemma 5] = [Ho02, Lemma 5] を p. 558 の式 (5) で、$\mathbb{Z}[\zeta]$（$\zeta=e^{2\pi i/(qp^n)}$）の中で使う。[3, Lemma 6] = [Ho02, Lemma 6] を p. 559 で、法 $qp^{n-\nu}$ の合同類の部分和について使う。[3, Lemma 7] = [Ho02, Lemma 7] を Lemma 2 の証明（pp. 556–557）で使う。
+
+- **[Ho02, Lemma 5]（pp. 267–268）。** 仮定：$u$ は正の整数、$\ell$ は $u$ を割らない素数、$\lambda$ は $\ell$ の Frobenius、$\alpha\in\mathbb{Z}[\zeta_u]$ が $\alpha=\omega^\ell$（$\omega\in\mathbb{Q}(\zeta_u)$）。結論：$\alpha^\lambda\equiv\alpha^\ell\pmod{\ell^2}$。$\ell$ についての条件は $\ell\nmid u$ だけ。HH09 では $u=qp^n$ で、$\ell\ne p$（$p=2$ なら $\ell$ は奇数）なので成り立つ。
+- **[Ho02, Lemma 6]（p. 268）。** 仮定：$u$ は整数、$n\ge1$、$\xi$ は 1 の原始 $p^{n+1}$ 乗根、$A$ は整数の有限集合、$\kappa\colon A\to\mathbb{Z}$、$A^*=\{a\in A\mid a\equiv u\pmod{p^n}\}$。結論：(i) $\sum_{a\in A}\kappa(a)\xi^a=0$ なら $\sum_{a\in A^*}\kappa(a)\xi^a=0$。(ii) 同じことが整数 $m$ を法として成り立つ。$\ell$ についての条件はない。§2 の中にあり $p$ は奇素数だが、証明が使うのは $\Phi_{p^{n+1}}(y)\in\mathbb{Z}[y^{p^n}]$ だけ。HH09 は法 $qp^{n-\nu}$（$\nu\ge2$ なら $p^n$ より粗い）で使うが、粗い法の類は細かい法の類の和なので、(ii) からそのまま従う。（[Ho05T] の Lemma 5（p. 383）が同じ内容を一般の $b'<b$ で述べている。）
+- **[Ho02, Lemma 7]（pp. 268–269）。** 仮定：$n_1,\dots,n_u$ は 1 より大きい、互いに素な素数冪。$V$ は $\zeta_{2n_1}^{c_1}\cdots\zeta_{2n_u}^{c_u}$（$0\le c_i<n_i$）の集合で、HH09 の $V$（p. 555）と同じ形。$z\colon V\to\mathbb{Z}$ は $\xi\ne1$ で $z(\xi)\ge0$、かつ $\sum z(\xi)\xi=0$。結論：$z\equiv0$。$\ell$ についての条件はない。HH09 の Lemma 2 では $z(1)=\psi(1)-1$（負になりうる）に使うが、$z(1)$ の符号は仮定にないので問題ない。
+- **[Ho05T, Lemma 2]（p. 378、証明 pp. 378–381）。** 仮定：$\ell$ は $p$ と異なる素数、$\sigma$ は $\mathrm{Gal}(B_n/\mathbb{Q})$ の生成元、$F$ は $\mathbb{Q}(\xi_n)$（$\xi_n=e^{2\pi i/p^n}$、p. 376）に含まれ、$\mathbb{Q}(\xi_n)/\mathbb{Q}$ での $\ell$ の分解体を含む体。$n$ は固定した正の整数（p. 377）。結論：$\ell\mid h_n/h_{n-1}$ と、「$F$ の $\ell$ の上の素イデアル $\mathfrak{l}$ があって、$\mathfrak{l}\ell^{-1}$ のすべての元 $\alpha$ で $\eta_n^{\alpha_\sigma}$ が $E_n$ の $\ell$ 乗」とが同値。$\ell$ の大きさ、$\ell\nmid p-1$、原始根などの条件はない。$p=2$、$\ell=2$ も含む。証明は同じ論文の Lemma 1（p. 377）と、$h_n$ が $p$ と素であること（Fröhlich、Iwasawa）を使う。HH09 での使い方：$F=\mathbb{Q}(\xi_\nu)$ は $\nu$ の定義から分解体を含み、$\mathbb{Q}(\xi_\nu)\subseteq\mathbb{Q}(\xi_n)$ は $\nu\le n$ から従う（Lemma 3 の仮定 $p^{2\nu}\mid qp^n$ から $n\ge2\nu-1\ge\nu$）。
+- 参考：[Ho05T] の Lemma 7（p. 384）は、HH09 の Lemma 3 の前の形（$M$ の代わりに、$V$ から $\{0,\dots,2f\ell\}$（$f=\varphi(p^\nu)$）への写像で定義した $\mu(\ell)$）。[Ho07] の Lemma 8（p. 270）は、$F$ が 2 次体の場合の同じ形の補題（下）。
+- **(a) $p=5$ を含むすべての奇素数 $p$ で成り立つか。** 成り立つ。4 つの補題の主張に $p$ の制限はない（[Ho02] の Lemma 6、7 は奇素数 $p$ の節にあり、[Ho05T] の Lemma 2 は任意の素数 $p$）。
+- **(b) 隠れた仮定はあるか。** $\ell-1>5^s(5^s-1)$ のような条件、$\ell$ の大きさ、$\ell\nmid p-1$、原始根の条件は、どの補題の主張にもない。$\ell$ についての条件は $\ell\ne p$（[Ho02, Lemma 5] では $\ell\nmid qp^n$ の形）だけ。なお、[Ho02] の Lemma 2（p. 264）、Lemma 8（p. 270）、Theorem 3（p. 263）は $\ell$ が原始根であることを仮定するが、HH09 の Lemma 3 の証明はこれらを引かない。
+- **結論。** 「Lemma 3 を確認したうえで引用する」ための材料は、主張と仮定の照合の範囲ではそろった。HH09 の Lemma 3 は、$p=5$ を含むすべての奇素数 $p$、すべての素数 $\ell\ne p$、$n\ge2\nu-1$ で、文のとおりに使える。確かめていないのは、引用された補題の証明の 1 行ごとの正しさ（査読済みの論文の補題として受け入れる範囲）と、HH09 の Lemma 2、3 の証明の 1 行ごとの検算。
+- 判断事項 1 への影響：Lemma 3 の引用は可能になったが、2026-12-11 の比較のとおり、$\ell-1\le5^s(5^s-1)$ の 2,939 個の素数のうち 4 個を除いて Lemma 3 の閾値は $n_5(\ell)$ より 1〜10 大きい。置き換えるなら、その分の layer の計算が新たに要る。定理 4.5 とその計算を残すかどうかは、引き続き利用者の判断。
+
+**問い 2：Horie (2007) の内容**
+
+- **扱う場合。** $\ell$ の $P_\infty=\bigcup_u\mathbb{Q}(\zeta_{p^u})$ での分解体 $F$ が 2 次体の場合（序文、p. 259）。$p$ が奇数なら $F=\mathbb{Q}(\sqrt{p^*})$ で、これは「$\ell\equiv q^2\pmod{p^2}$（$q$ は $\bmod p^2$ の原始根）」と同値（p. 260）。ノートの記号では $s=1$ かつ $f=(p-1)/2$。$p=2$ では $\ell\equiv3,5\pmod8$。
+- **Theorem 1（p. 262）。** 奇素数 $p$、$F=\mathbb{Q}(\sqrt{p^*})$。$\ell\ge\Delta((p-1)\varphi(p-1)\Lambda)^2(1+\log\Lambda/(\Lambda-1))^2/(4(\log2)^2\sqrt p)$ なら $B_\infty$ の $\ell$ 類群は自明（$\Delta$、$\Lambda$ は p. 262 で $p$ だけから定義）。
+- **Proposition 1（p. 274）。** 同じ仮定で、より良い限界：$n_0$ を p. 274 の不等式をみたす最大の正の整数とし、$\ell\ge\frac{\Delta}{\sqrt p}\bigl(\frac{(p-1)((n_0+1)\log p-\log\pi+\pi^2/(2p^4))}{4\log2}\bigr)^2$ なら自明。証明は Lemma 6（p. 267：$\ell\mid h_n/h_{n-1}$ なら $\ell$ は $n$ の式で上から抑えられる）と Lemma 8（p. 270：$\ell\mid h_n/h_{n-1}$ なら $M\ge p^n$。$M$ は p. 268 で、$V$ から $\{0,\dots,(p+3)\ell/2\}$ への写像で定義）と、$M\le((p-1)(p+3)\ell/4-1)^{\varphi(p-1)}$（p. 274）。
+  - Lemma 8 は HH09 の Lemma 3 の $\nu=1$、$f=(p-1)/2$ の場合にあたる（$|S^*|=p+1-f=(p+3)/2$ は HH12 の Lemma 4 と合う）。HH09 は p. 565、p. 568 で「Lemma 3（または [6, Lemma 8]）」と両方を引き、有限個の残りの範囲を [6, Lemma 6] で出している。
+- **私の計算（浮動小数点。上の式を、読んだとおりに入れたもの。独立な確認はしていない）。** Proposition 1 の限界：$p=5$ で $n_0=15$、約 $3.09\cdot10^4$。$p=7$ で $n_0=13$、約 $4.46\cdot10^4$。$p=11$ で $n_0=29$、約 $1.63\cdot10^6$。$p=13$ で $n_0=30$、約 $7.18\cdot10^6$。Theorem 1 の限界はそれぞれ約 $4.77\cdot10^4$、$7.31\cdot10^4$、$2.36\cdot10^6$、$1.005\cdot10^7$。照合：Lemma 6 の式に $p=5$、$n=14$ と $p=7$、$n=13$ を入れると約 27011、約 44554 で、HH09 の有限の範囲 $\ell\le26959$（p. 565）、$\ell\le44543$（p. 568）と合う（その直下の該当する素数）。$p=3$ では Lemma 6 と Lemma 8 から $(\ell,n)$ が 5 組に絞られる（p. 278）のとも合う。
+- **Theorem 2（p. 275）と Proposition 2（p. 277）。** $p=3$、$\ell\equiv2,4,5,7\pmod9$ なら、すべての $n$ で $\ell$ は $\mathbb{Q}(\zeta_{3^n})$ の類数を割らない（Theorem 2）。Proposition 2 は $B_\infty$ の $\ell$ 類群が自明という形。$\ell\equiv2,5$（原始根）は [Ho02, Lemma 10] による。$\ell\equiv4,7$（$F=\mathbb{Q}(\sqrt{-3})$）は、Lemma 6 と Lemma 8 で $(\ell,n)\in\{(7,2),(13,2),(13,3),(31,4),(43,4)\}$ に絞り、Lemma 4、Lemma 10（p. 276）などで 1 組ずつ除く（pp. 277–280）。Morisawa (2009) の Theorem 1 が引くのはこの結果。
+- **Theorem 3（p. 280）と Proposition 3（p. 289）。** $p=2$、$\ell\equiv3,5\pmod8$ なら、すべての $u$ で $\ell$ は $\mathbb{Q}(\zeta_{2^u})$ の類数を割らない。
+- **問い 2 の答え。** ノートの定理 B の (3)、(4) のうち、$p=11$ で $f=5$、$p=13$ で $f=6$（どちらも $s=1$、$f=(p-1)/2$）は、[Ho07] の Theorem 1 と Proposition 1 が、$\ell$ が明示的な限界（上の計算で約 $1.63\cdot10^6$、約 $7.18\cdot10^6$）以上の場合を扱う。限界より下の $\ell$ は [Ho07] にはない。$p=11$ で $f=2$（$[F:\mathbb{Q}]=5$）、$p=13$ で $f=3,4$（$[F:\mathbb{Q}]=4,3$）の結果は [Ho07] にない（2 次体の場合と $p=2,3$ だけを扱う）。
+- **ノートの定理 B、§8 との関係。** §8 の証明は Morisawa–Okazaki の Theorem A（$G(11,1,5)=189.3$、$G(13,1,6)=304.7$）と定理 A を使う。[Ho07] の限界はこれより大きいので、§8 の証明を変える必要はない。[Ho07] は、$f=(p-1)/2$ の類の大きい $\ell$ についての、より早い（2007 年の）文献になる。
+- **$p=5,7$、$s=1$ の「既知」の典拠として。** ノート §9 が既知とする $p\in\{5,7\}$、$s=1$、$f=(p-1)/2$ の類について、[Ho07] は大きい $\ell$（約 $3.1\cdot10^4$ 以上、約 $4.5\cdot10^4$ 以上）だけを扱い、残りは HH09 の Theorem 2、3 の証明が [Ho07] の Lemma 6、8、10 を引きながら片づけている（pp. 565–568）。したがって典拠は HH09 の Theorems 2、3 のままが正しく、[Ho07] だけを典拠にするのは不適切。[Ho07] は補助的に添える程度。$s=1$ の他の $f$（$p=5$ の $f=1$、$p=7$ の $f=1,2$）は [Ho07] にない。
+
+**[Ho05T] の Theorem 1 について（問いの外だが §9 に関係する）**
+
+- **Theorem 1（p. 375）。** $q=p$（$p$ 奇数）、$\nu\ge1$、$f=\varphi(p^\nu)$、$M$ は p. 375 の式（$p$ と $\nu$ だけで決まる）。$H$ を $B_\infty$ の $p^{2\nu-1}/q$ 次の部分体の類数とする。$\ell^{\varphi(q)}\not\equiv1\pmod{qp^\nu}$、$\ell\nmid H$、$\ell\ge M^f$ なら $B_\infty$ の $\ell$ 類群は自明。
+- $\nu=1$ なら条件は $s=1$（$f$ は任意）、$H=1$。$\nu=2$ なら $s\le2$ で、$H=h(k_{p^2})$。私の計算（浮動小数点、独立な確認なし）では $M^f$ はおよそ、$\nu=1$ で $p=5$：$10^{15}$、$p=7$：$10^{27}$、$p=11$：$10^{60}$、$p=13$：$10^{76}$。$\nu=2$ で $p=5$：$10^{134}$、$p=7$：$10^{366}$。
+- したがって、ノートの定理 B のどの類でも、$\ell$ が非常に大きい部分は 2005 年から知られている（$p=7$、$s=2$ では $\ell\nmid h(k_{49})$ も要る）。ノートで新しいのは、類の中の全部の $\ell$ についての主張である。§9 の「文献に見つからなかった」の文は、この意味に限定して書くのがよい。
+
+**ノートに入れる変更の案（2026-12-13 の追加。対象は `weekend/lindiv-v4` の 27250c5 の `paper/lindiv.tex` と `paper/lindiv_ja.tex`。ノートは直していない）**
+
+- 文献表：次の 2 本を加える。K. Horie, Ideal class groups of Iwasawa-theoretical abelian extensions over the rational field, J. London Math. Soc. (2) 66 (2002), 257–275。K. Horie, The ideal class group of the basic $\mathbb{Z}_p$-extension over an imaginary quadratic field, Tohoku Math. J. (2) 57 (2005), 375–394（キーは \cite{Ho05} と紛れないもの、たとえば Ho02、Ho05b）。
+- 定理 4.5（thm:large5prime）の直後の文（英語版 563 行、日本語版 580 行）：「The statement of Lemma~3 of \cite{HH09} contains no assumption like …」を、「Neither Lemma~3 of \cite{HH09} nor the lemmas used in its proof (\cite[Lemmas~5--7]{Ho02}, \cite[Lemma~2]{Ho05b}) contain an assumption like $\ell-1>5^s(5^s-1)$」に変える。後半（4 個を除いて大きい限界を与える）はそのまま。
+- Remark 4.17（rem:HH、英語版 855 行〜）：
+  - 1 文目の後に、「The proof of their lemma uses \cite[Lemma~2]{Ho05b} and \cite[Lemmas~5, 6, and~7]{Ho02}. We checked that the statements of these lemmas contain no condition on $\ell$ other than $\ell\ne p$, and no condition on $p$. We did not check their proofs line by line.」を加える。
+  - $s=1$ の文の後に、「If $s=1$ and $f=(p-1)/2$, their lemma is \cite[Lemma~8]{Ho07}; see \cite[p.~565]{HH09}.」を加えてもよい。
+  - 「Hence \cref{thm:A,thm:B} do not depend on the lemma of Horie and Horie.」はそのまま正しい。
+- §8（sec:classes）：変更は不要。[Ho07] の Proposition 1 の限界は表 tab:G の値より大きく、証明には使わない。§9 で触れれば足りる。
+- §9（sec:literature）の (3)：
+  - 「We have not read \cite{Ho07}, which may contain such results.」（英語版 1284 行、日本語版 1311 行）を削り、次の趣旨に替える：「For $s=1$ and $f=(p-1)/2$, Horie \cite[Theorem~1 and Proposition~1]{Ho07} proves the conclusion for every odd prime $p$ and every prime $\ell$ above an explicit bound; for $p=11$ and $p=13$ this bound is about $1.7\cdot10^6$ and $7.2\cdot10^6$. For $p\in\{5,7\}$, Horie and Horie \cite[Theorems~2 and~3]{HH09} treat the remaining primes. \cite{Ho07} contains no result for $p=11$, $f=2$, or for $p=13$, $f\in\{3,4\}$.」（限界の値はこちらの計算なので、載せるなら「our computation from the formula in \cite[p.~274]{Ho07}」と書く。）
+  - 「For $p\in\{11,13\}$ and $f\ne p-1$, we do not know whether the conclusion is known.」を、「For $p=11$, $f=2$, and for $p=13$, $f\in\{3,4\}$, we did not find the conclusion in the literature; for $f=(p-1)/2$ it was known for $\ell$ above the bound of \cite{Ho07}.」の趣旨に変える。
+  - 「We did not find the following cases in the literature」の前に、「For every class in \cref{thm:B}, the conclusion for $\ell$ larger than an explicit (very large) bound follows from \cite[Theorem~1]{Ho05b} and from \cref{thm:MO}. We mean the conclusion for all $\ell$ in the class.」の趣旨を加える。
+  - $p=2,3$ について同じ型の結果として、\cite[Theorems~2 and~3]{Ho07}（$p=3$、$\ell\equiv2,4,5,7\pmod9$。$p=2$、$\ell\equiv3,5\pmod8$）を挙げてもよい。
+  - $p\in\{5,7\}$、$s=1$、$f=(p-1)/2$ の典拠は \cite[Theorems~2 and~3]{HH09} のままでよい（上の問い 2 の最後の項）。
+- §1 の「Some cases of \cref{thm:B} were known before」と「the cases of \cref{thm:B} that are listed in \cref{sec:literature}」は、§9 を上のように直せば、そのままでよい。
+
+**残る未読の文献（2026-12-13 現在）**
+
+- K. Horie, M. Horie, The narrow class groups of some $\mathbb{Z}_p$-extensions over the rationals, Acta Arith. 135 (2008), 159–180。PJA 2009 の Lemma 2 の証明が Lemma 2 を引く。
+- T. Fukuda, K. Komatsu, Weber's class number problem in the cyclotomic $\mathbb{Z}_2$-extension of $\mathbb{Q}$, II, J. Théor. Nombres Bordeaux 22 (2010), 359–368（2026-11-30 に別のセッションが読んだ記録はある。このセッションでは未読）。
+- T. Morisawa, Mahler measure of the Horie unit and Weber's class number problem in the cyclotomic $\mathbb{Z}_3$-extension of $\mathbb{Q}$, Acta Arith. 153 (2012), 35–49（学位論文を読んだ記録はある。このセッションでは未読）。
+- M. Aoki, T. Fukuda, An algorithm for computing $p$-class groups of abelian number fields, ANTS VII, LNCS 4076 (2006), 56–71。
+- K. Horie, Primary components of the ideal class group of an Iwasawa-theoretical abelian number field, J. Math. Soc. Japan 59 (2007), 811–824（HH09 の文献 [7]。ノートの議論に直接は要らない）。
+- [Ho02] と [Ho05T] は、上に挙げた箇所以外の証明を読んでいない。
