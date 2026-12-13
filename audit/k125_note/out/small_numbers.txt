@@ -1,0 +1,35 @@
+OK  2 is a primitive root modulo 625
+OK  H = subgroup of order 4 = [1, 182, 443, 624]
+OK  characters of order 5, 25, 125: number and conductor {5: (4, 25), 25: (20, 125), 125: (100, 625)}
+OK  D = 5^468
+OK  split primes below 1e6: 619
+OK  split primes below 1e7: 5333
+OK  least split primes: [np.int64(443), np.int64(1249), np.int64(1693)]
+OK  least split prime above 1e7: 10002943
+OK  split primes below 31620443: 15677
+OK  31620443 is a split prime
+OK  split primes below 3e7: 14902 (CERT_README)
+OK  residue degrees are in {1, 5, 25, 125}
+OK  P: degree 5 below 1e5: 297, degree 25 below 1e4: 199, degree 125 below 2000: 244
+OK  norms q^5 < Y0 need q <= 23 < 1e5
+OK  2^25 = 33554432 > Y0, so no norm q^25 or q^125 is below Y0
+OK  no split prime in [1e7, Y0)
+OK  psi(1) = 5120000067/5120000000
+OK  coefficients of (4z-1)psi(2z) agree with the output file (14 coefficients)
+OK  sigma = sigma' = 51/100 > 1/2
+OK  6 has order 125 mod 625 and <6> meets H trivially
+OK  2 has order 100 mod 125 and 2^100 > 9.5691e9
+OK  89 primes with f >= 2 and l^f < 9.5691e9 (found 89, f values [2, 4])
+OK  f = 2: 87 primes = 124 mod 125, largest 97499
+OK  f = 4: [193, 307]
+OK  l^4 = 1 mod 125 for all 89
+OK  all 89 are odd
+OK  next prime = 124 mod 125 after 97499 has square > 9.5691e9
+    sieve: 0.5 s
+OK  primes l = 1 mod 125 below 1e8: 57641
+OK  primes l = 1 mod 125 in [1e8, 4.9e9): 2246737 (luf_a.txt)
+OK  primes l = 1 mod 125 in [4.9e9, 1e10): 2245576 (luf_b.txt)
+OK  4492313 in [1e8, 1e10), together 4549954
+OK  sieve agrees with FLINT is_prime on 3000 random members of the progression
+
+NG count: 0

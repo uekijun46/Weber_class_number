@@ -1,0 +1,17 @@
+OK  R0: SHA-256 equals the one printed by Actions run 47698608508
+OK  R0: 41 lines with 100 values
+OK  R0: every l is a prime = 1 mod 125 below 2^47, w has order 125
+OK  R0: the primes l are distinct
+OK  R0: coefficients from the first 37 primes agree modulo the 4 further primes
+    R0: largest coefficient 566 bits, product of the 37 primes 1739 bits
+OK  R0: |Nm det| has 16956 digits
+OK  R1: SHA-256 equals the one printed by Actions run 47698608508
+OK  R1: 50 lines with 100 values
+OK  R1: every l is a prime = 1 mod 125 below 2^47, w has order 125
+OK  R1: the primes l are distinct
+OK  R1: coefficients from the first 46 primes agree modulo the 4 further primes
+    R1: largest coefficient 741 bits, product of the 46 primes 2162 bits
+OK  R1: |Nm det| has 22268 digits
+OK  gcd of the two values = 1
+
+NG count: 0

@@ -1,0 +1,18 @@
+OK  hR: radius 4.28E+110 < 5e110
+OK  G_M: radius 3.05E+102 < 3.1e102
+OK  G_M = 6.19380474943...e114 consistent with the ball
+OK  A1 zeta_K(2 sigma) <= 4.63046621000000000000000000000000000000000000000000000000000E+106 < 4.6305e106
+OK  A2 zeta_K(2 sigma') <= 3.97011568000000000000000000000000000000000000000000000000000E+94 < 3.9702e94
+OK  R(K) >= 2.47752184882825039530988960356459500551481296770300000000000E+115 >= 2.4775e115
+OK  h < 9569090555.991 < 9.5691e9
+OK  upper end 9569090555.991 <= 9.569090556e9 (the note's 'upper end')
+OK  NEG/G <= 7.4765481E-9 < 1e-8 (Remark 4.4)
+OK  scan: step 1/64 in log10, from 10^7.0001 (< log10 Y0 = 7.000128) to 10^135.908
+OK  1514 intervals with possible negative values, right ends at most 10^18.6076
+OK  line c = 0.392578125, sigma = sigma' = 51/100
+OK  total time 196 s ('about 200 seconds')
+OK  log10(Y0) = 7.0001278 > 7.0001, so the scan covers [Y0, N_far)
+OK  mpmath: h R = 2.37076309246443573e+125 (float check, not a proof)
+OK  mpmath: |hR - 2.37076309246444e125| = 4.273e+110 < 5e110 (float check)
+
+NG count: 0
