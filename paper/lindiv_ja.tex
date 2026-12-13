@@ -577,7 +577,8 @@ $n\ge n_5(\ell)$ならば，$\ell$は$h_n/h_{n-1}$を割らない．
 
 \cref{thm:large5prime}の2番目の仮定は，有限の計算で確かめられる：この仮定が成り立つのは，$\Phi_{5^s}$とすべての多項式$V_1(y,h;1)^{5^s}-V_1(0,0;1)^{5^s}$のgcdが$1$であるとき，かつそのときに限る．
 $\ell-1\le5^s(5^s-1)$をみたす$10^8$未満のすべての素数$\ell$について，この計算を行った；\cref{sec:computation}を見よ．
-堀江と堀江\cite{HH09}のLemma~3の主張には$\ell-1>5^s(5^s-1)$のような仮定は含まれないが，これらの素数のうち4個を除くすべてに対して，$n_5(\ell)$より大きい限界を与える；\cref{rem:HH}を見よ．
+堀江と堀江\cite{HH09}のLemma~3の主張にも，その証明で使われる補題\cite[Lemmas~5--7]{Ho02}，\cite[Lemma~2]{Ho05b}の主張にも，$\ell-1>5^s(5^s-1)$のような仮定は含まれないことを我々は確かめた．
+しかし，これらの素数のうち4個を除くすべてに対して，彼らの補題は$n_5(\ell)$より大きい限界を与える；\cref{rem:HH}を見よ．
 
 \subsection{\texorpdfstring{$p=7$}{p=7}の場合}\label{subsec:p7}
 
@@ -872,11 +873,15 @@ $10^8\cdot13^6<1573^4\cdot3^4$であるから，この不等式は$n\ge5s+6\ge2s
 
 \begin{remark}\label{rem:HH}
 堀江と堀江\cite[Lemma~3]{HH09}は，すべての奇素数$p$とすべての素数$\ell\ne p$について次を証明している：$\ell$が$h_n/h_{n-1}$を割り，$n\ge2s-1$ならば，$p^{n+1-s}\le M$である．
+彼らの補題の証明は\cite[Lemma~2]{Ho05b}と\cite[Lemmas~5, 6, and~7]{Ho02}を使う．
+これらの補題の主張には，$\ell\ne p$のほかに$\ell$についての条件はなく，奇素数$p$についての条件もない．
+我々はこれらの主張と\cite{HH09}でのその使われ方を確かめたが，これらの補題の証明を1行ずつ確かめてはいない．
 彼らの整数$\nu$は我々の$s$である\cite[p.~551]{HH09}，\cite[p.~1072]{HH12}．
 正の整数$M$は\cite[p.~556]{HH09}で整数の有限集合$S^*$を使って定義され，$S^*$は$\mathbb{Q}(\zeta_{p^s})$における$\ell$の分解体の整数環から定義される\cite[pp.~551--552]{HH09}．
 彼らは$|S^*|\le p^s$を示している\cite[p.~552]{HH09}．
 彼らはまた$M<((p-1)\,|S^*|\,\ell/2)^{\varphi(p-1)}$を示している\cite[proof of Theorem~1]{HH09}，\cite[Lemma~3]{HH12}．
 $s=1$ならば$|S^*|=p+1-f$である\cite[Lemma~4]{HH12}．
+$s=1$かつ$f=(p-1)/2$ならば，同じ形の補題が\cite[Lemma~8]{Ho07}にあり，堀江と堀江は両方の補題を引いている\cite[p.~565]{HH09}．
 
 $p=5$では，$M$の定義から$M<2\,|S^*|^2\ell^2$が得られる．
 したがって彼らの補題により，$n\ge2s-1$かつ$5^{n+1-s}\ge2\,|S^*|^2\ell^2$ならば，$\ell$は$h_n/h_{n-1}$を割らない．
@@ -886,7 +891,7 @@ $s=1$ならば，この条件は，$f=1$，$2$，$4$に対してそれぞれ$5^n
 $s\ge2$で$|S^*|$を$5^s$で上から押さえると，彼らの条件は$5^{n+1-3s}\ge2\,\ell^2$から従い，一方，我々の限界はおおよそ$5^{n+1-2s}\ge8\,\ell^2$のときに成り立つ．
 この比較では，我々の限界のほうが約$s-1$ layer小さい．
 
-彼らの補題の主張には$\ell-1>5^s(5^s-1)$のような条件は含まれない．
+彼らの補題は$\ell-1\le5^s(5^s-1)$である素数$\ell$にも適用できる．
 しかし，この補題は\cref{thm:large5prime}の代わりにはならない．
 $\ell-1\le5^s(5^s-1)$をみたす$2{,}939$個の素数$\ell<10^8$のそれぞれについて，$5^{n+1-s}>(5^s\ell-1)^2+(5^s\ell)^2$をみたす最小の整数$n\ge2s-1$を計算した；これは，彼らの補題，$M$の定義，および$|S^*|\le5^s$から従う限界である．
 $\ell\in\{3,11,13,17\}$を除いて，この整数は$n_5(\ell)$より$1$から$10$ layer大きい．
@@ -1302,13 +1307,18 @@ MathSciNetで\cite{FK3,FKM,HH09,MO13,MO}のいずれかを引用している論�
 \item \emph{合同条件．}
 $(s,f)$で$\ell$の不変量を表す．
 $s=1$かつ$f=p-1$のとき，すなわち$\ell$が$p^2$を法とする原始根のとき，\cref{thm:B}の結論は，$p\in\{5,7\}$に対しては堀江\cite[Propositions~1 and~2]{Ho05}による；$3\le p\le23$に対しては，堀江の論文と堀江と堀江の論文から従う；\cite[Theorem~1.2(3)]{MO}と\cite[p.~155]{HH09b}を見よ．
-$p\in\{5,7\}$，$s=1$，$f=(p-1)/2$に対しても，結論は知られている\cite[Theorems~2 and~3]{HH09}．
-次の場合は文献に見つからなかった：$p=5$で$(s,f)\in\{(1,1),(2,4),(2,2)\}$の場合と，$p=7$で$(s,f)\in\{(1,1),(1,2),(2,6)\}$の場合．
-$p\in\{11,13\}$かつ$f\ne p-1$に対しては，結論が知られているかどうかを我々は知らない．
-これらの場合は\cite[Theorem~1.2]{MO}に挙げられていない．
+$s=1$かつ$f=(p-1)/2$に対しては，堀江\cite[Theorem~1 and Proposition~1]{Ho07}が，すべての奇素数$p$と，$p$によって決まる明示的な限界より大きいすべての素数$\ell$について，結論を証明している．
+$p\in\{5,7\}$，$s=1$，$f=(p-1)/2$に対しては，堀江と堀江がすべての$\ell$について結論を証明している\cite[Theorems~2 and~3]{HH09}．
+\cref{thm:B}のすべての類について，$\ell>G(p,s,f)$に対する結論は\cref{thm:MO}から従う．
+$s=1$に対しては，それよりずっと大きい明示的な限界より大きい$\ell$について，結論はより早くから知られていた\cite[Theorem~1]{Ho05b}．
+この項の残りでは，与えられた不変量をもつすべての素数$\ell$に対する結論を考える．
+次の場合は文献に見つからなかった：$p=5$で$(s,f)\in\{(1,1),(2,4),(2,2)\}$の場合，$p=7$で$(s,f)\in\{(1,1),(1,2),(2,6)\}$の場合，$p=11$で$s=1$かつ$f\in\{2,5\}$の場合，$p=13$で$s=1$かつ$f\in\{3,4,6\}$の場合．
+$p=11$かつ$f=5$の場合と，$p=13$かつ$f=6$の場合，\cite{Ho07}の限界はそれぞれ約$1.6\cdot10^6$と約$7.2\cdot10^6$である．
+これらの値は，\cite[p.~274]{Ho07}の式を使った我々の浮動小数点計算によるものである．
+\cite{Ho07}には，$p=11$かつ$f=2$の場合と，$p=13$かつ$f\in\{3,4\}$の場合の結果はない．
+$p\in\{11,13\}$の場合は\cite[Theorem~1.2]{MO}に挙げられていない．
 \cite{HH12}と\cite{HH09b}を読んだが，そこにはこれらの場合についての結果はなかった．
 2026年12月の1回のウェブ検索では，$p^2$を法とする原始根についての結果しか得られなかった．
-\cite{Ho07}は読んでいない；そこにこのような結果が含まれている可能性がある．
 \end{enumerate}
 
 \section{検証}\label{sec:verification}
@@ -1365,7 +1375,9 @@ $p\in\{5,11,13\}$については，監査者がこれらすべての実行のロ
 \bibitem{FK09} T. Fukuda and K. Komatsu, Weber's class number problem in the cyclotomic $\mathbb{Z}_2$-extension of $\mathbb{Q}$, Experiment. Math. \textbf{18} (2009), 213--222.
 \bibitem{FK3} T. Fukuda and K. Komatsu, Weber's class number problem in the cyclotomic $\mathbb{Z}_2$-extension of $\mathbb{Q}$, III, Int. J. Number Theory \textbf{7} (2011), 1627--1635.
 \bibitem{FKM} T. Fukuda, K. Komatsu, and T. Morisawa, Weber's class number one problem, in: Iwasawa Theory 2012, Contrib. Math. Comput. Sci. \textbf{7}, Springer, 2014, 221--226.
+\bibitem{Ho02} K. Horie, Ideal class groups of Iwasawa-theoretical abelian extensions over the rational field, J. London Math. Soc. (2) \textbf{66} (2002), 257--275.
 \bibitem{Ho05} K. Horie, Primary components of the ideal class group of the $\mathbb{Z}_p$-extension over $\mathbb{Q}$ for typical inert primes, Proc. Japan Acad. Ser. A Math. Sci. \textbf{81} (2005), 40--43.
+\bibitem{Ho05b} K. Horie, The ideal class group of the basic $\mathbb{Z}_p$-extension over an imaginary quadratic field, Tohoku Math. J. (2) \textbf{57} (2005), 375--394.
 \bibitem{Ho07} K. Horie, Certain primary components of the ideal class group of the $\mathbb{Z}_p$-extension over the rationals, Tohoku Math. J. (2) \textbf{59} (2007), 259--291.
 \bibitem{HH09} K. Horie and M. Horie, The ideal class group of the $\mathbb{Z}_p$-extension over the rationals, Tohoku Math. J. (2) \textbf{61} (2009), 551--570.
 \bibitem{HH09b} K. Horie and M. Horie, The ideal class group of the $\mathbb{Z}_{23}$-extension over the rational field, Proc. Japan Acad. Ser. A Math. Sci. \textbf{85} (2009), 155--159.

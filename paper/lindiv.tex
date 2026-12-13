@@ -560,7 +560,8 @@ Here the statement of \cref{lem:D5}(2) for $e=1$ is an assumption.
 
 The second assumption of \cref{thm:large5prime} can be checked by a finite computation: it holds if and only if the gcd of $\Phi_{5^s}$ and of all polynomials $V_1(y,h;1)^{5^s}-V_1(0,0;1)^{5^s}$ is $1$.
 We performed this computation for every prime $\ell<10^8$ with $\ell-1\le5^s(5^s-1)$; see \cref{sec:computation}.
-The statement of Lemma~3 of Horie and Horie \cite{HH09} contains no assumption like $\ell-1>5^s(5^s-1)$, but for all but four of these primes it gives a larger bound than $n_5(\ell)$; see \cref{rem:HH}.
+We checked that the statements of Lemma~3 of Horie and Horie \cite{HH09} and of the lemmas used in its proof \cite[Lemmas~5--7]{Ho02}, \cite[Lemma~2]{Ho05b} contain no assumption like $\ell-1>5^s(5^s-1)$.
+However, for all but four of these primes, their lemma gives a larger bound than $n_5(\ell)$; see \cref{rem:HH}.
 
 \subsection{The case \texorpdfstring{$p=7$}{p=7}}\label{subsec:p7}
 
@@ -854,11 +855,15 @@ Hence \cref{lem:L13} applies, and the claim follows from \cref{lem:D}, \eqref{eq
 
 \begin{remark}\label{rem:HH}
 Horie and Horie \cite[Lemma~3]{HH09} prove the following for every odd prime $p$ and every prime $\ell\ne p$: if $\ell$ divides $h_n/h_{n-1}$ and $n\ge2s-1$, then $p^{n+1-s}\le M$.
+The proof of their lemma uses \cite[Lemma~2]{Ho05b} and \cite[Lemmas~5, 6, and~7]{Ho02}.
+The statements of these lemmas contain no condition on $\ell$ other than $\ell\ne p$, and no condition on the odd prime $p$.
+We checked these statements and their use in \cite{HH09}, but we did not check the proofs of these lemmas line by line.
 Their integer $\nu$ is our $s$ \cite[p.~551]{HH09}, \cite[p.~1072]{HH12}.
 The positive integer $M$ is defined in \cite[p.~556]{HH09} with a finite set $S^*$ of integers, and $S^*$ is defined from the ring of integers of the decomposition field of $\ell$ in $\mathbb{Q}(\zeta_{p^s})$ \cite[pp.~551--552]{HH09}.
 They show $|S^*|\le p^s$ \cite[p.~552]{HH09}.
 They also show $M<((p-1)\,|S^*|\,\ell/2)^{\varphi(p-1)}$ \cite[proof of Theorem~1]{HH09}, \cite[Lemma~3]{HH12}.
 If $s=1$, then $|S^*|=p+1-f$ \cite[Lemma~4]{HH12}.
+If $s=1$ and $f=(p-1)/2$, then a lemma of the same form is \cite[Lemma~8]{Ho07}, and Horie and Horie cite both lemmas \cite[p.~565]{HH09}.
 
 For $p=5$, the definition of $M$ gives $M<2\,|S^*|^2\ell^2$.
 Hence their lemma shows that $\ell$ does not divide $h_n/h_{n-1}$ if $n\ge2s-1$ and $5^{n+1-s}\ge2\,|S^*|^2\ell^2$.
@@ -868,7 +873,7 @@ Our bound $n\ge n_5(\ell)$ holds roughly for $5^n\ge40\,\ell^2$.
 If $s\ge2$ and we bound $|S^*|$ by $5^s$, then their condition follows from $5^{n+1-3s}\ge2\,\ell^2$, while our bound holds roughly for $5^{n+1-2s}\ge8\,\ell^2$.
 In this comparison, our bound is smaller by about $s-1$ layers.
 
-The statement of their lemma contains no condition like $\ell-1>5^s(5^s-1)$.
+Their lemma applies also to the primes $\ell$ with $\ell-1\le5^s(5^s-1)$.
 However, it does not replace \cref{thm:large5prime}.
 For each of the $2{,}939$ primes $\ell<10^8$ with $\ell-1\le5^s(5^s-1)$, we computed the least integer $n\ge2s-1$ with $5^{n+1-s}>(5^s\ell-1)^2+(5^s\ell)^2$; this is the bound that follows from their lemma, from the definition of $M$, and from $|S^*|\le5^s$.
 Except for $\ell\in\{3,11,13,17\}$, this integer is larger than $n_5(\ell)$, by $1$ to $10$ layers.
@@ -1275,13 +1280,18 @@ We also made web searches in November and December 2026.
 \item \emph{Congruence conditions.}
 Let $(s,f)$ denote the invariants of $\ell$.
 For $s=1$ and $f=p-1$, that is, if $\ell$ is a primitive root modulo $p^2$, the conclusion of \cref{thm:B} is due to Horie \cite[Propositions~1 and~2]{Ho05} for $p\in\{5,7\}$; for $3\le p\le23$, it follows from papers of Horie and of Horie and Horie; see \cite[Theorem~1.2(3)]{MO} and \cite[p.~155]{HH09b}.
-For $p\in\{5,7\}$, $s=1$, and $f=(p-1)/2$, the conclusion is also known \cite[Theorems~2 and~3]{HH09}.
-We did not find the following cases in the literature: $p=5$ with $(s,f)\in\{(1,1),(2,4),(2,2)\}$, and $p=7$ with $(s,f)\in\{(1,1),(1,2),(2,6)\}$.
-For $p\in\{11,13\}$ and $f\ne p-1$, we do not know whether the conclusion is known.
-These cases are not mentioned in \cite[Theorem~1.2]{MO}.
+For $s=1$ and $f=(p-1)/2$, Horie \cite[Theorem~1 and Proposition~1]{Ho07} proves the conclusion for every odd prime $p$ and for every prime $\ell$ above an explicit bound that depends on $p$.
+For $p\in\{5,7\}$, $s=1$, and $f=(p-1)/2$, Horie and Horie prove the conclusion for all $\ell$ \cite[Theorems~2 and~3]{HH09}.
+For every class in \cref{thm:B}, the conclusion for $\ell>G(p,s,f)$ follows from \cref{thm:MO}.
+For $s=1$, it was known earlier for $\ell$ above a much larger explicit bound \cite[Theorem~1]{Ho05b}.
+In the rest of this item, we mean the conclusion for all primes $\ell$ with the given invariants.
+We did not find the following cases in the literature: $p=5$ with $(s,f)\in\{(1,1),(2,4),(2,2)\}$, $p=7$ with $(s,f)\in\{(1,1),(1,2),(2,6)\}$, $p=11$ with $s=1$ and $f\in\{2,5\}$, and $p=13$ with $s=1$ and $f\in\{3,4,6\}$.
+For $p=11$ and $f=5$, and for $p=13$ and $f=6$, the bound of \cite{Ho07} is about $1.6\cdot10^6$ and about $7.2\cdot10^6$, respectively.
+These values come from our floating-point computation with the formula in \cite[p.~274]{Ho07}.
+The paper \cite{Ho07} contains no result for $p=11$ and $f=2$, or for $p=13$ and $f\in\{3,4\}$.
+The cases for $p\in\{11,13\}$ are not mentioned in \cite[Theorem~1.2]{MO}.
 We read \cite{HH12} and \cite{HH09b} and found no result on these cases there.
 One web search in December 2026 gave only results on primitive roots modulo $p^2$.
-We have not read \cite{Ho07}, which may contain such results.
 \end{enumerate}
 
 \section{Verification}\label{sec:verification}
@@ -1338,7 +1348,9 @@ No human has checked the proofs or the computations yet.
 \bibitem{FK09} T. Fukuda and K. Komatsu, Weber's class number problem in the cyclotomic $\mathbb{Z}_2$-extension of $\mathbb{Q}$, Experiment. Math. \textbf{18} (2009), 213--222.
 \bibitem{FK3} T. Fukuda and K. Komatsu, Weber's class number problem in the cyclotomic $\mathbb{Z}_2$-extension of $\mathbb{Q}$, III, Int. J. Number Theory \textbf{7} (2011), 1627--1635.
 \bibitem{FKM} T. Fukuda, K. Komatsu, and T. Morisawa, Weber's class number one problem, in: Iwasawa Theory 2012, Contrib. Math. Comput. Sci. \textbf{7}, Springer, 2014, 221--226.
+\bibitem{Ho02} K. Horie, Ideal class groups of Iwasawa-theoretical abelian extensions over the rational field, J. London Math. Soc. (2) \textbf{66} (2002), 257--275.
 \bibitem{Ho05} K. Horie, Primary components of the ideal class group of the $\mathbb{Z}_p$-extension over $\mathbb{Q}$ for typical inert primes, Proc. Japan Acad. Ser. A Math. Sci. \textbf{81} (2005), 40--43.
+\bibitem{Ho05b} K. Horie, The ideal class group of the basic $\mathbb{Z}_p$-extension over an imaginary quadratic field, Tohoku Math. J. (2) \textbf{57} (2005), 375--394.
 \bibitem{Ho07} K. Horie, Certain primary components of the ideal class group of the $\mathbb{Z}_p$-extension over the rationals, Tohoku Math. J. (2) \textbf{59} (2007), 259--291.
 \bibitem{HH09} K. Horie and M. Horie, The ideal class group of the $\mathbb{Z}_p$-extension over the rationals, Tohoku Math. J. (2) \textbf{61} (2009), 551--570.
 \bibitem{HH09b} K. Horie and M. Horie, The ideal class group of the $\mathbb{Z}_{23}$-extension over the rational field, Proc. Japan Acad. Ser. A Math. Sci. \textbf{85} (2009), 155--159.
