@@ -1,0 +1,5 @@
+ell=95274449 n=11 main R: method S True, method D True
+ell=95274449 n=11 second R: method S True, method D True
+ell=211584449 n=26 main R: method S True, method D True
+ell=211584449 n=26 second R: method S True, method D True
+all u_j = 1: method S False , method D False

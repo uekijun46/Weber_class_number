@@ -1,0 +1,30 @@
+Thm 5.1: p=5 ell=3 n=1 (s,f)=(1,4): Psi(zeta)!=0 for all zeta: True; S(chi)!=0 for all chi: True
+Thm 5.1: p=5 ell=3 n=2 (s,f)=(1,4): Psi(zeta)!=0 for all zeta: True; S(chi)!=0 for all chi: True
+Thm 5.1: p=5 ell=7 n=3 (s,f)=(2,4): Psi(zeta)!=0 for all zeta: True; S(chi)!=0 for all chi: True
+Thm 5.1: p=5 ell=11 n=1 (s,f)=(1,1): Psi(zeta)!=0 for all zeta: False; S(chi)!=0 for all chi: False
+Thm 5.1: p=5 ell=11 n=2 (s,f)=(1,1): Psi(zeta)!=0 for all zeta: True; S(chi)!=0 for all chi: True
+Thm 5.1: p=5 ell=19 n=2 (s,f)=(1,2): Psi(zeta)!=0 for all zeta: True; S(chi)!=0 for all chi: True
+Thm 5.1: p=5 ell=13 n=2 (s,f)=(1,4): Psi(zeta)!=0 for all zeta: True; S(chi)!=0 for all chi: True
+Thm 5.1: p=5 ell=29 n=1 (s,f)=(1,2): Psi(zeta)!=0 for all zeta: True; S(chi)!=0 for all chi: True
+Thm 5.1: p=7 ell=3 n=1 (s,f)=(1,6): Psi(zeta)!=0 for all zeta: True; S(chi)!=0 for all chi: True
+Thm 5.1: p=7 ell=3 n=2 (s,f)=(1,6): Psi(zeta)!=0 for all zeta: True; S(chi)!=0 for all chi: True
+Thm 5.1: p=7 ell=5 n=2 (s,f)=(1,6): Psi(zeta)!=0 for all zeta: True; S(chi)!=0 for all chi: True
+Thm 5.1: p=7 ell=13 n=1 (s,f)=(1,2): Psi(zeta)!=0 for all zeta: True; S(chi)!=0 for all chi: True
+Thm 5.1: p=7 ell=29 n=1 (s,f)=(1,1): Psi(zeta)!=0 for all zeta: True; S(chi)!=0 for all chi: True
+Thm 5.1: p=7 ell=43 n=1 (s,f)=(1,1): Psi(zeta)!=0 for all zeta: True; S(chi)!=0 for all chi: True
+Prop 5.3: p=5 ell=3 n=2 (s,f)=(1,4): configurations found (K=2J): 0; gcd(Q,Phi_p^N)=1: True
+Prop 5.3: p=5 ell=3 n=3 (s,f)=(1,4): configurations found (K=2J): 4; gcd(Q,Phi_p^N)=1: True
+Prop 5.3: p=5 ell=3 n=4 (s,f)=(1,4): configurations found (K=2J): 12; gcd(Q,Phi_p^N)=1: True
+Prop 5.3: p=5 ell=13 n=2 (s,f)=(1,4): configurations found (K=2J): 0; gcd(Q,Phi_p^N)=1: True
+Prop 5.3: p=5 ell=13 n=3 (s,f)=(1,4): configurations found (K=2J): 0; gcd(Q,Phi_p^N)=1: True
+Prop 5.3: p=5 ell=19 n=3 (s,f)=(1,2): configurations found (K=2J): 0; gcd(Q,Phi_p^N)=1: True
+Prop 5.3: p=5 ell=7 n=4 (s,f)=(2,4): configurations found (K=2J): 0; gcd(Q,Phi_p^N)=1: True
+Prop 5.3: p=5 ell=7 n=5 (s,f)=(2,4): configurations found (K=2J): 0; gcd(Q,Phi_p^N)=1: True
+Prop 5.3: p=5 ell=31 n=3 (s,f)=(1,1): configurations found (K=2J): 0; gcd(Q,Phi_p^N)=1: True
+Prop 5.3: p=7 ell=3 n=2 (s,f)=(1,6): configurations found (K=2J): 0; gcd(Q,Phi_p^N)=1: True
+Prop 5.3: p=7 ell=3 n=3 (s,f)=(1,6): configurations found (K=2J): 14; gcd(Q,Phi_p^N)=1: True
+Prop 5.3: p=7 ell=5 n=3 (s,f)=(1,6): configurations found (K=2J): 12; gcd(Q,Phi_p^N)=1: True
+Prop 5.3: p=7 ell=13 n=3 (s,f)=(1,2): configurations found (K=2J): 0; gcd(Q,Phi_p^N)=1: True
+Prop 5.3: p=7 ell=29 n=2 (s,f)=(1,1): configurations found (K=2J): 0; gcd(Q,Phi_p^N)=1: True
+Prop 5.3: p=7 ell=19 n=6 (s,f)=(3,6): configurations found (K=2J): 0; gcd(Q,Phi_p^N)=1: True
+problems: 0

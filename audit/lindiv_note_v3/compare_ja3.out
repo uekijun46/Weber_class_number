@@ -1,0 +1,95 @@
+math segments: en 1971, ja 1991
+only in en:
+   1 x  $(2-\psi^{-1}(2))B_{1,\psi}=\sum_{a=1}^{F-1}\psi(a)\lfloor2a/F\rfloor=-\sum_{0<a<F/2}\psi(a).$
+   1 x  $0=\sum_{j\in\mathcal{T}}\chi(c_1)^jL(\chi^j)=p^n\sum_{\delta\in\Delta}F_\nu(\deltac_1).$
+   1 x  $1.5$
+   1 x  $18$
+   1 x  $50$
+   1 x  $G(p,s,f)=\Bigl(K_p^{\,\varphi(p^s)}\,\Bigl(\frac{\varphi(p^s)+2}2\Bigr)!\Bigr)^{1/f}.$
+   1 x  $K_p=\frac{\sqrt\pi\,(p-1)\sqrt{p+1}}{2\sqrt6\,p^{(p-2)/(2(p-1))}\log\bigl((p^{(p+1)/p^2}+\sqrt{p^{2(p+1)/p^2}+4})/2\bigr)}.$
+   1 x  $L(\chi)=\sum_{c\in(\mathbb{Z}/M\mathbb{Z})^\times}\bar\chi(c)\,\Omega(\zeta^c)\in\bar{\mathbb{F}}_\ell.$
+   1 x  $L(\chi)=p^s\sum_{c_0\inC_0}\bar\chi(c_0)\,F_\nu(c_0),\qquadF_\nu(c)=\frac{1}{1-\zeta^{cp^s\ell}}\sum_{\substack{0<b<p^s\ell,\\ell\nmidb\\cb\equiv\nu\(p^s)}}b^{-1}\zeta^{cb}.$
+   1 x  $Q(T_1)=\sum_{(\eta,A)}(-1)^{|A|}\sum_{\substack{0\lei<\ell\\\ell\nmidb_0(\eta)+p^si}}\frac{T_1^{\,o(\eta,A)+\etai}}{b_0(\eta)+p^si},\qquado(\eta,A)=a_0(\eta)+\ell\sum_{\eta'\inA}\eta'.$
+   1 x  $S(\chi)=\sum_{\substack{0<a<F/2\\(a,p\ell)=1}}\chi(a)a^{-1}\in\bar{\mathbb{F}}_\ell.$
+   1 x  $S(\chi)\ne0\chi\iffi\tilde\alpha\tildeS(\tilde\alpha)\not\equiv0\pmod{P_i}.$
+   1 x  $W_\Pi(y,h,e)=\sum_{\substack{0\leu\leU+h\\y+\Piu\ne0}}\frac{Y^{eu}}{y+\Piu}\in\mathcal{A}.$
+   1 x  $Y^{-(E_1+1)e_1}\cdot\frac{-Y^{-(U+1)e_1}}{\Pi-y_1-\Pi/2}=\frac{Y^{-(E_1+U+2)e_1}}{y_1-\Pi/2}.$
+   1 x  $Y^{a}\,V_1(y_1/\Pi,h_1;1)\equiv-Y^{a'}\,V_1(y_\iota/\Pi,h_\iota;\iota^{-1})\pmod{P_i}.$
+   1 x  $\Lambda=\bigl\{D\in\Gamma:\D_i\equiv\omega^iD_0\(\mathrm{mod}\M)\ell\midD_i0\lei\le5,\13^s\ell\midD_0\bigr\}.$
+   1 x  $\Lambda=\bigl\{D\in\mathbb{Z}^5_0:\D_i\equiv\omega^iD_0\(\mathrm{mod}\M)i,\11^s\ell\midD_0,\\ell\midD_ii\bigr\}.$
+   1 x  $\Omega(\zeta^c)=\frac{1}{1-\zeta^{cp^s\ell}}\sum_{0<b<p^s\ell,\\ell\nmidb}b^{-1}\zeta^{cb}.$
+   1 x  $\Psi(T)=\sum_{\eta\in\mathcal{E}}\\prod_{\eta'\in\mathcal{E}\setminus\{\eta\}}\bigl(1-T^{\eta'p^s\ell}\bigr)\sum_{\substack{0<b<p^s\ell,\\ell\nmidb\\b\equiv\eta^{-1}\(p^s)}}b^{-1}T^{\etab}\in\mathbb{F}_\ell[T]/(T^M-1).$
+   1 x  $\ell<10^8$
+   3 x  $\ell\nep$
+   1 x  $\eta_n=\prod_{\delta\in\Delta}\frac{1-\zeta^{g\delta}}{1-\zeta^{\delta}}.$
+   1 x  $\fracH2-\frac{D_0}8-\kappa-|D_i|\ge\fracH2-\frac{3b}8-\frac{17\kappa}8=\frac5{16}(H-6.5\kappa)>0.$
+   1 x  $\gcd\Bigl(\sum_{j=0}^{p^r-1}d_jX^j,\\Phi_{p^r}(X)\Bigr)=1\quad\mathbb{F}_\ell[X],$
+   1 x  $\sum\frac{(-1)^{|A|}\,\theta'^{\,m}}{b_0(\eta)+p^si}=0,$
+   1 x  $\sum_c\bar\chi_0(c)\,\Omega_0(\zeta_0^c)=-\frac{\gamma_0}{M}\sum_{a=1}^{F-1}\Bigl\lfloor\fraca\ell\Bigr\rfloor\psi(a).$
+   1 x  $\sum_{\ell}\sum_n\frac{\varphi(p^n)}{d}\,\ell^{-2d}.$
+   1 x  $\sum_{\gamma\inG}\chi(\gamma)\log|\pi_n^\gamma|=\sum_{a\bmodp^{m+1}}\chi(a)\log|1-\zeta_{p^{m+1}}^a|.$
+   1 x  $\sum_{a=1}^{F-1}\psi(a)(a\bmod\ell)=\sum_{b=1}^{\ell-1}\omega_\ell^{-1}(b)\,b\sum_{k\bmodM}\chi_0(b+\ellk)=0.$
+   1 x  $\tildeS(\tilde\alpha)-\tildeS(\tilde\alpha')=\frac{2\,Y^{(U+1-E_1)e_1}}{y_1-\Pi/2},$
+   1 x  $\tildeS(\tilde\alpha)=Y^{-E_1e_1}V_\Pi(y_1,h_1;e_1)+Y^{-E_\iotae_\iota}V_\Pi(y_\iota,h_\iota;e_\iota),$
+   1 x  $\tildeS(\tilde\alpha)=\sum_{\delta\in\Delta}Y^{-E_\deltae_\delta}\,W_\Pi(y_\delta,h_\delta,e_\delta).$
+   1 x  $\tildeS(\tilde\alpha)=\sum_{m=0}^{p^s-1}c_{j+mp^{n-s}}Y^m\in\mathcal{A}.$
+   1 x  $c_j=\sum_{\substack{0<a<F/2,\\ell\nmida\\a\equiv\deltag^j\(\mathrm{mod}\M),\\delta\in\Delta}}a^{-1}\in\mathbb{F}_\ell.$
+   1 x  $r(X)=\sum_\gamma\frac{\beta_\gamma}{X-y_\gamma}\in\mathbb{F}_\ell(\theta')(X),$
+   1 x  $u=\Bigl(H-\tfrac{D_0}2,\\tfracH3,\\tfrac{3H}2-\tfrac{D_0}4,\\tfrac{5H}3,\\tfracH2+\tfrac{D_0}4,\\tfrac{4H}3\Bigr).$
+   1 x  $z\ne1$
+only in ja:
+   1 x  $(2-\psi^{-1}(2))B_{1,\psi}=\sum_{a=1}^{F-1}\psi(a)\lfloor2a/F\rfloor=-\sum_{0<a<F/2}\psi(a)$
+   9 x  $0$
+   1 x  $0=\sum_{j\in\mathcal{T}}\chi(c_1)^jL(\chi^j)=p^n\sum_{\delta\in\Delta}F_\nu(\deltac_1)$
+   1 x  $1$
+   1 x  $10^8$
+   1 x  $G(p,s,f)=\Bigl(K_p^{\,\varphi(p^s)}\,\Bigl(\frac{\varphi(p^s)+2}2\Bigr)!\Bigr)^{1/f}$
+   1 x  $K_p=\frac{\sqrt\pi\,(p-1)\sqrt{p+1}}{2\sqrt6\,p^{(p-2)/(2(p-1))}\log\bigl((p^{(p+1)/p^2}+\sqrt{p^{2(p+1)/p^2}+4})/2\bigr)}$
+   1 x  $L(\chi)=\sum_{c\in(\mathbb{Z}/M\mathbb{Z})^\times}\bar\chi(c)\,\Omega(\zeta^c)\in\bar{\mathbb{F}}_\ell$
+   1 x  $L(\chi)=p^s\sum_{c_0\inC_0}\bar\chi(c_0)\,F_\nu(c_0),\qquadF_\nu(c)=\frac{1}{1-\zeta^{cp^s\ell}}\sum_{\substack{0<b<p^s\ell,\\ell\nmidb\\cb\equiv\nu\(p^s)}}b^{-1}\zeta^{cb}$
+   1 x  $Q(T_1)=\sum_{(\eta,A)}(-1)^{|A|}\sum_{\substack{0\lei<\ell\\\ell\nmidb_0(\eta)+p^si}}\frac{T_1^{\,o(\eta,A)+\etai}}{b_0(\eta)+p^si},\qquado(\eta,A)=a_0(\eta)+\ell\sum_{\eta'\inA}\eta'$
+   1 x  $S(\chi)=\sum_{\substack{0<a<F/2\\(a,p\ell)=1}}\chi(a)a^{-1}\in\bar{\mathbb{F}}_\ell$
+   1 x  $W_\Pi(y,h,e)=\sum_{\substack{0\leu\leU+h\\y+\Piu\ne0}}\frac{Y^{eu}}{y+\Piu}\in\mathcal{A}$
+   1 x  $Y^{-(E_1+1)e_1}\cdot\frac{-Y^{-(U+1)e_1}}{\Pi-y_1-\Pi/2}=\frac{Y^{-(E_1+U+2)e_1}}{y_1-\Pi/2}$
+   1 x  $Y^{a}\,V_1(y_1/\Pi,h_1;1)\equiv-Y^{a'}\,V_1(y_\iota/\Pi,h_\iota;\iota^{-1})\pmod{P_i}$
+   1 x  $\Lambda=\bigl\{D\in\Gamma:\0\lei\le5D_i\equiv\omega^iD_0\(\mathrm{mod}\M)\ell\midD_i,\13^s\ell\midD_0\bigr\}$
+   1 x  $\Lambda=\bigl\{D\in\mathbb{Z}^5_0:\iD_i\equiv\omega^iD_0\(\mathrm{mod}\M),\11^s\ell\midD_0,\i\ell\midD_i\bigr\}$
+   1 x  $\Omega(\zeta^c)=\frac{1}{1-\zeta^{cp^s\ell}}\sum_{0<b<p^s\ell,\\ell\nmidb}b^{-1}\zeta^{cb}$
+   1 x  $\Psi(T)=\sum_{\eta\in\mathcal{E}}\\prod_{\eta'\in\mathcal{E}\setminus\{\eta\}}\bigl(1-T^{\eta'p^s\ell}\bigr)\sum_{\substack{0<b<p^s\ell,\\ell\nmidb\\b\equiv\eta^{-1}\(p^s)}}b^{-1}T^{\etab}\in\mathbb{F}_\ell[T]/(T^M-1)$
+   1 x  $\chiS(\chi)\ne0\iffi\tildeS(\tilde\alpha)\not\equiv0\pmod{P_i}\tilde\alpha．$
+   4 x  $\ell$
+   1 x  $\eta_n=\prod_{\delta\in\Delta}\frac{1-\zeta^{g\delta}}{1-\zeta^{\delta}}$
+   1 x  $\fracH2-\frac{D_0}8-\kappa-|D_i|\ge\fracH2-\frac{3b}8-\frac{17\kappa}8=\frac5{16}(H-6.5\kappa)>0$
+   1 x  $\gcd\Bigl(\sum_{j=0}^{p^r-1}d_jX^j,\\Phi_{p^r}(X)\Bigr)=1$
+   1 x  $\mathbb{F}_\ell[X]$
+   1 x  $\sum\frac{(-1)^{|A|}\,\theta'^{\,m}}{b_0(\eta)+p^si}=0$
+   1 x  $\sum_c\bar\chi_0(c)\,\Omega_0(\zeta_0^c)=-\frac{\gamma_0}{M}\sum_{a=1}^{F-1}\Bigl\lfloor\fraca\ell\Bigr\rfloor\psi(a)$
+   1 x  $\sum_{\ell}\sum_n\frac{\varphi(p^n)}{d}\,\ell^{-2d}$
+   1 x  $\sum_{\gamma\inG}\chi(\gamma)\log|\pi_n^\gamma|=\sum_{a\bmodp^{m+1}}\chi(a)\log|1-\zeta_{p^{m+1}}^a|$
+   1 x  $\sum_{a=1}^{F-1}\psi(a)(a\bmod\ell)=\sum_{b=1}^{\ell-1}\omega_\ell^{-1}(b)\,b\sum_{k\bmodM}\chi_0(b+\ellk)=0$
+   1 x  $\tildeS(\tilde\alpha)-\tildeS(\tilde\alpha')=\frac{2\,Y^{(U+1-E_1)e_1}}{y_1-\Pi/2}$
+   1 x  $\tildeS(\tilde\alpha)=Y^{-E_1e_1}V_\Pi(y_1,h_1;e_1)+Y^{-E_\iotae_\iota}V_\Pi(y_\iota,h_\iota;e_\iota)$
+   1 x  $\tildeS(\tilde\alpha)=\sum_{\delta\in\Delta}Y^{-E_\deltae_\delta}\,W_\Pi(y_\delta,h_\delta,e_\delta)$
+   1 x  $\tildeS(\tilde\alpha)=\sum_{m=0}^{p^s-1}c_{j+mp^{n-s}}Y^m\in\mathcal{A}$
+   2 x  $\tilde\alpha$
+   1 x  $c_j=\sum_{\substack{0<a<F/2,\\ell\nmida\\a\equiv\deltag^j\(\mathrm{mod}\M),\\delta\in\Delta}}a^{-1}\in\mathbb{F}_\ell$
+   4 x  $n$
+   3 x  $p$
+   1 x  $r$
+   1 x  $r(X)=\sum_\gamma\frac{\beta_\gamma}{X-y_\gamma}\in\mathbb{F}_\ell(\theta')(X)$
+   1 x  $u$
+   1 x  $u=\Bigl(H-\tfrac{D_0}2,\\tfracH3,\\tfrac{3H}2-\tfrac{D_0}4,\\tfrac{5H}3,\\tfracH2+\tfrac{D_0}4,\\tfrac{4H}3\Bigr)$
+   1 x  $z$
+labels: en 48, ja 48; only en {}; only ja {}
+cref: en 164, ja 165; only en {'thm:A,thm:B': 1}; only ja {'thm:A': 1, 'thm:B': 1}
+cite: en 46, ja 46; only en {}; only ja {}
+bibitem: en 20, ja 20; only en {}; only ja {}
+cite options: en 17, ja 17; only en {}; only ja {}
+theorem-like environments in order equal: True 45 45
+table 1: numbers equal: True
+table 2: numbers equal: True
+table 3: numbers equal: True
+numbers outside math only en: {}
+numbers outside math only ja: {'4': 4, '1': 17, '2': 13, '3': 6, '1.5': 1, '18': 1, '50': 1, '11': 1, '12': 2}
+'層' in ja: False
+newcommand/def in ja: ['crefpairgroupconjunction', 'crefmiddlegroupconjunction', 'creflastgroupconjunction', 'themainthm', 'labelenumi']  en: ['themainthm']

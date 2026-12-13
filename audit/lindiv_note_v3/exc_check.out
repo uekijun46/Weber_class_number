@@ -1,0 +1,286 @@
+   lindiv/out/u_0.txt ell=101 s=2 n=5: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_0.txt ell=101 s=2 n=8: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_0.txt ell=151 s=2 n=10: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_0.txt ell=181 s=1 n=4: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_0.txt ell=251 s=3 n=6: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_0.txt ell=251 s=3 n=7: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_0.txt ell=251 s=3 n=8: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_0.txt ell=251 s=3 n=9: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_0.txt ell=251 s=3 n=12: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_0.txt ell=251 s=3 n=13: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_0.txt ell=601 s=2 n=4: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_0.txt ell=2801 s=2 n=4: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_0.txt ell=5501 s=3 n=3: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_0.txt ell=6451 s=2 n=7: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_0.txt ell=7681 s=1 n=4: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_0.txt ell=11251 s=4 n=11: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_0.txt ell=13751 s=4 n=11: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_0.txt ell=53101 s=2 n=7: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_0.txt ell=93251 s=3 n=9: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_0.txt ell=141481 s=1 n=3: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_0.txt ell=231631 s=1 n=3: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_0.txt ell=248851 s=2 n=8: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_0.txt ell=346751 s=3 n=14: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_0.txt ell=407501 s=4 n=24: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_0.txt ell=473951 s=2 n=15: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_0.txt ell=523021 s=1 n=14: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_0.txt ell=763751 s=4 n=8: main R Lemma2.3=False gcd=False; second R gcd=True
+p=5 lindiv/out/u_0.txt: p^r>625: not checked -> 10 layers
+p=5 lindiv/out/u_0.txt: s<=2=False  main R: Lemma2.3=False gcd=False;  second R: gcd=True  -> 13 layers
+p=5 lindiv/out/u_0.txt: s<=2=True  main R: Lemma2.3=False gcd=False;  second R: gcd=True  -> 14 layers
+   lindiv/out/u_1.txt ell=11 s=1 n=1: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_1.txt ell=11 s=1 n=2: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_1.txt ell=31 s=1 n=4: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_1.txt ell=31 s=1 n=6: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_1.txt ell=191 s=1 n=8: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_1.txt ell=571 s=1 n=5: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_1.txt ell=751 s=3 n=8: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_1.txt ell=1471 s=1 n=2: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_1.txt ell=1901 s=2 n=8: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_1.txt ell=1901 s=2 n=9: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_1.txt ell=2221 s=1 n=6: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_1.txt ell=3001 s=3 n=9: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_1.txt ell=3001 s=3 n=12: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_1.txt ell=4051 s=2 n=9: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_1.txt ell=28751 s=4 n=4: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_1.txt ell=74821 s=1 n=1: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_1.txt ell=96001 s=3 n=5: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_1.txt ell=117751 s=3 n=14: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_1.txt ell=181501 s=3 n=12: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_1.txt ell=415951 s=2 n=19: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_1.txt ell=684751 s=3 n=6: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out/u_1.txt ell=745001 s=4 n=18: main R Lemma2.3=False gcd=False; second R gcd=True
+p=5 lindiv/out/u_1.txt: p^r>625: not checked -> 9 layers
+p=5 lindiv/out/u_1.txt: s<=2=False  main R: Lemma2.3=False gcd=False;  second R: gcd=True  -> 9 layers
+p=5 lindiv/out/u_1.txt: s<=2=True  main R: Lemma2.3=False gcd=False;  second R: gcd=True  -> 13 layers
+p=5 lindiv/out/c24_0.txt.gz: no second primes
+   lindiv/out/c24_1.txt.gz ell=95274449 s=2 n=11: main R Lemma2.3=False gcd=True; second R gcd=True
+p=5 lindiv/out/c24_1.txt.gz: s<=2=True  main R: Lemma2.3=False gcd=True;  second R: gcd=True  -> 1 layers
+   lindiv/out/c24x_0.txt.gz ell=211584449 s=2 n=26: main R Lemma2.3=False gcd=True; second R gcd=True
+p=5 lindiv/out/c24x_0.txt.gz: s<=2=True  main R: Lemma2.3=False gcd=True;  second R: gcd=True  -> 1 layers
+p=5 lindiv/out/c24x_1.txt.gz: no second primes
+   lindiv/out7/u_a.txt ell=3 s=1 n=1: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=3 s=1 n=3: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=3 s=1 n=4: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=5 s=1 n=1: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=5 s=1 n=4: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=5 s=1 n=6: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=17 s=1 n=5: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=23 s=1 n=1: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=29 s=1 n=7: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=31 s=2 n=2: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=31 s=2 n=7: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=31 s=2 n=8: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=53 s=1 n=1: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=67 s=2 n=10: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=71 s=1 n=7: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=71 s=1 n=8: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=83 s=1 n=5: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=97 s=2 n=5: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=109 s=1 n=4: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=127 s=1 n=4: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=181 s=1 n=4: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=197 s=2 n=6: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=197 s=2 n=8: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=197 s=2 n=10: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=197 s=2 n=11: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=211 s=1 n=4: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=263 s=2 n=4: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=293 s=2 n=4: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=373 s=2 n=6: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=373 s=2 n=9: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=373 s=2 n=12: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=389 s=1 n=5: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=569 s=2 n=6: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=569 s=2 n=12: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=587 s=2 n=3: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=619 s=2 n=8: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=743 s=1 n=3: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=827 s=1 n=2: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=1091 s=1 n=4: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=1231 s=1 n=7: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=1373 s=3 n=4: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=1373 s=3 n=8: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=1373 s=3 n=9: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=1373 s=3 n=16: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=1373 s=3 n=17: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=1483 s=1 n=11: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=1831 s=2 n=4: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=3037 s=2 n=5: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=3319 s=1 n=9: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=3803 s=2 n=11: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=3889 s=2 n=15: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=4049 s=2 n=2: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=4507 s=2 n=15: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=5179 s=1 n=8: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=6427 s=1 n=3: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=6469 s=2 n=3: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=6959 s=2 n=7: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=7253 s=2 n=13: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=7349 s=2 n=5: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=7547 s=3 n=3: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=7547 s=3 n=6: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=7741 s=2 n=9: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=8387 s=1 n=8: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=8527 s=2 n=10: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=8581 s=1 n=5: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=9829 s=1 n=9: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=10151 s=1 n=5: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=10781 s=2 n=3: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=13259 s=1 n=10: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=13721 s=3 n=4: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=13721 s=3 n=10: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=16091 s=2 n=11: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=18749 s=2 n=18: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=19559 s=1 n=6: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=20089 s=2 n=11: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=22709 s=1 n=8: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=23537 s=1 n=1: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=27809 s=1 n=1: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=30643 s=2 n=18: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=30871 s=3 n=6: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=30871 s=3 n=13: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=47797 s=1 n=7: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=61723 s=1 n=7: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=63841 s=1 n=14: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=75721 s=1 n=5: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=78283 s=2 n=12: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=88397 s=2 n=8: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=93001 s=2 n=2: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=94291 s=1 n=12: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=108863 s=1 n=4: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=122501 s=2 n=8: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_a.txt ell=130267 s=1 n=1: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=168863 s=1 n=6: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_a.txt ell=190709 s=3 n=7: main R Lemma2.3=False gcd=False; second R gcd=True
+p=7 lindiv/out7/u_a.txt: p^r>625: not checked -> 7 layers
+p=7 lindiv/out7/u_a.txt: s<=2=False  main R: Lemma2.3=False gcd=False;  second R: gcd=True  -> 12 layers
+p=7 lindiv/out7/u_a.txt: s<=2=True  main R: Lemma2.3=False gcd=False;  second R: gcd=True  -> 29 layers
+p=7 lindiv/out7/u_a.txt: s<=2=True  main R: Lemma2.3=False gcd=True;  second R: gcd=True  -> 53 layers
+   lindiv/out7/u_b0.txt ell=232523 s=2 n=7: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_b0.txt ell=268403 s=2 n=19: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_b0.txt ell=285377 s=3 n=12: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_b0.txt ell=310423 s=1 n=15: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_b0.txt ell=410717 s=2 n=4: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_b0.txt ell=506269 s=3 n=4: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_b0.txt ell=647453 s=1 n=16: main R Lemma2.3=False gcd=True; second R gcd=True
+p=7 lindiv/out7/u_b0.txt: p^r>625: not checked -> 1 layers
+p=7 lindiv/out7/u_b0.txt: s<=2=False  main R: Lemma2.3=False gcd=False;  second R: gcd=True  -> 2 layers
+p=7 lindiv/out7/u_b0.txt: s<=2=True  main R: Lemma2.3=False gcd=False;  second R: gcd=True  -> 1 layers
+p=7 lindiv/out7/u_b0.txt: s<=2=True  main R: Lemma2.3=False gcd=True;  second R: gcd=True  -> 4 layers
+   lindiv/out7/u_b1.txt ell=229711 s=2 n=14: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_b1.txt ell=232871 s=1 n=17: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_b1.txt ell=236737 s=2 n=3: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_b1.txt ell=268921 s=1 n=7: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/u_b1.txt ell=332221 s=2 n=19: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_b1.txt ell=333103 s=2 n=12: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_b1.txt ell=407219 s=1 n=3: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_b1.txt ell=517931 s=3 n=24: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_b1.txt ell=650329 s=3 n=21: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_b1.txt ell=665029 s=2 n=8: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out7/u_b1.txt ell=768371 s=1 n=5: main R Lemma2.3=False gcd=True; second R gcd=True
+p=7 lindiv/out7/u_b1.txt: p^r>625: not checked -> 8 layers
+p=7 lindiv/out7/u_b1.txt: s<=2=False  main R: Lemma2.3=False gcd=False;  second R: gcd=True  -> 2 layers
+p=7 lindiv/out7/u_b1.txt: s<=2=True  main R: Lemma2.3=False gcd=False;  second R: gcd=True  -> 4 layers
+p=7 lindiv/out7/u_b1.txt: s<=2=True  main R: Lemma2.3=False gcd=True;  second R: gcd=True  -> 5 layers
+   lindiv/out7/c26_0.txt.gz ell=1343219 s=2 n=16: main R Lemma2.3=False gcd=True; second R gcd=True
+   lindiv/out7/c26_0.txt.gz ell=76420027 s=2 n=18: main R Lemma2.3=False gcd=True; second R gcd=True
+p=7 lindiv/out7/c26_0.txt.gz: s<=2=True  main R: Lemma2.3=False gcd=True;  second R: gcd=True  -> 2 layers
+   lindiv/out7/c26_1.txt.gz ell=18820931 s=2 n=13: main R Lemma2.3=False gcd=True; second R gcd=True
+p=7 lindiv/out7/c26_1.txt.gz: s<=2=True  main R: Lemma2.3=False gcd=True;  second R: gcd=True  -> 1 layers
+   lindiv/out11/u_0.txt ell=3 s=2 n=11: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_0.txt ell=3 s=2 n=14: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_0.txt ell=89 s=1 n=6: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_0.txt ell=199 s=1 n=11: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_0.txt ell=397 s=1 n=2: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_0.txt ell=463 s=1 n=2: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_0.txt ell=2531 s=1 n=7: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_0.txt ell=3697 s=1 n=19: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_0.txt ell=7129 s=1 n=5: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_0.txt ell=10099 s=1 n=11: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_0.txt ell=12101 s=2 n=26: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_0.txt ell=12343 s=2 n=23: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_0.txt ell=16699 s=2 n=29: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_0.txt ell=27941 s=1 n=9: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_0.txt ell=30493 s=2 n=26: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_0.txt ell=33023 s=1 n=13: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_0.txt ell=43649 s=1 n=14: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_0.txt ell=44617 s=1 n=6: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_0.txt ell=49633 s=1 n=13: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_0.txt ell=51349 s=1 n=4: main R Lemma2.3=False gcd=False; second R gcd=True
+p=11 lindiv/out11/u_0.txt: p^r>625: not checked -> 21 layers
+p=11 lindiv/out11/u_0.txt: s<=2=True  main R: Lemma2.3=False gcd=False;  second R: gcd=True  -> 20 layers
+   lindiv/out11/u_1.txt ell=23 s=1 n=3: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_1.txt ell=23 s=1 n=5: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_1.txt ell=23 s=1 n=13: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_1.txt ell=67 s=1 n=2: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_1.txt ell=67 s=1 n=7: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_1.txt ell=67 s=1 n=12: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_1.txt ell=67 s=1 n=13: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_1.txt ell=1453 s=2 n=4: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_1.txt ell=1453 s=2 n=22: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_1.txt ell=2179 s=2 n=26: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_1.txt ell=3389 s=2 n=10: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_1.txt ell=3499 s=1 n=16: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_1.txt ell=4357 s=2 n=20: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_1.txt ell=4357 s=2 n=21: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_1.txt ell=11969 s=1 n=18: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_1.txt ell=23981 s=1 n=22: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_1.txt ell=37511 s=2 n=31: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_1.txt ell=38501 s=1 n=11: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_1.txt ell=63097 s=1 n=5: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_1.txt ell=309013 s=1 n=21: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_1.txt ell=415031 s=2 n=11: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out11/u_1.txt ell=495199 s=1 n=27: main R Lemma2.3=False gcd=False; second R gcd=True
+p=11 lindiv/out11/u_1.txt: p^r>625: not checked -> 7 layers
+p=11 lindiv/out11/u_1.txt: s<=2=True  main R: Lemma2.3=False gcd=False;  second R: gcd=True  -> 22 layers
+   lindiv/out13/u_0.txt ell=3 s=1 n=5: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_0.txt ell=3 s=1 n=9: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_0.txt ell=53 s=1 n=2: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_0.txt ell=79 s=1 n=2: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_0.txt ell=79 s=1 n=4: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_0.txt ell=79 s=1 n=10: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_0.txt ell=131 s=1 n=10: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_0.txt ell=443 s=1 n=10: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_0.txt ell=443 s=1 n=12: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_0.txt ell=521 s=1 n=15: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_0.txt ell=911 s=1 n=7: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_0.txt ell=2029 s=2 n=4: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_0.txt ell=2029 s=2 n=17: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_0.txt ell=4057 s=2 n=23: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_0.txt ell=4057 s=2 n=24: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_0.txt ell=10531 s=1 n=10: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_0.txt ell=19553 s=1 n=14: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_0.txt ell=23687 s=1 n=18: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_0.txt ell=24623 s=1 n=22: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_0.txt ell=42433 s=1 n=14: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_0.txt ell=48673 s=2 n=30: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_0.txt ell=118873 s=1 n=19: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_0.txt ell=141623 s=2 n=14: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_0.txt ell=384151 s=1 n=10: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_0.txt ell=679381 s=2 n=4: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_0.txt ell=851033 s=1 n=14: main R Lemma2.3=False gcd=False; second R gcd=True
+p=13 lindiv/out13/u_0.txt: p^r>625: not checked -> 10 layers
+p=13 lindiv/out13/u_0.txt: s<=2=True  main R: Lemma2.3=False gcd=False;  second R: gcd=True  -> 26 layers
+   lindiv/out13/u_1.txt ell=5 s=1 n=7: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_1.txt ell=157 s=1 n=1: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_1.txt ell=547 s=1 n=7: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_1.txt ell=547 s=1 n=11: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_1.txt ell=677 s=2 n=11: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_1.txt ell=677 s=2 n=13: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_1.txt ell=677 s=2 n=19: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_1.txt ell=1171 s=1 n=4: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_1.txt ell=1171 s=1 n=15: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_1.txt ell=2549 s=1 n=5: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_1.txt ell=9127 s=2 n=8: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_1.txt ell=16901 s=2 n=18: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_1.txt ell=24337 s=2 n=3: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_1.txt ell=24337 s=2 n=26: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_1.txt ell=46307 s=2 n=4: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_1.txt ell=126751 s=2 n=19: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_1.txt ell=240319 s=2 n=27: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_1.txt ell=292241 s=1 n=25: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_1.txt ell=302173 s=2 n=16: main R Lemma2.3=False gcd=False; second R gcd=True
+   lindiv/out13/u_1.txt ell=383969 s=2 n=9: main R Lemma2.3=False gcd=False; second R gcd=True
+p=13 lindiv/out13/u_1.txt: p^r>625: not checked -> 18 layers
+p=13 lindiv/out13/u_1.txt: s<=2=True  main R: Lemma2.3=False gcd=False;  second R: gcd=True  -> 20 layers
