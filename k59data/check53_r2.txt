@@ -1,0 +1,40 @@
+part 800 (w=9, start (1, 6, 8, 13, 17, 34, 38, 42), end (1, 6, 8, 14, 16, 36, 38, 50)): known 187, new 187, common 187, only known 0, only new 0, different |N| or large primes 0, new outside the part 0
+MATCH
+part 800 (w=9, start (1, 6, 8, 13, 17, 34, 38, 42), end (1, 6, 8, 14, 16, 36, 38, 50)): known 187, new 187, common 187, only known 0, only new 0, different |N| or large primes 0, new outside the part 0
+MATCH
+part 800 (w=9, start (1, 6, 8, 13, 17, 34, 38, 42), end (1, 6, 8, 14, 16, 36, 38, 50)): known 187, new 187, common 187, only known 0, only new 0, different |N| or large primes 0, new outside the part 0
+MATCH
+part 800 (w=9, start (1, 6, 8, 13, 17, 34, 38, 42), end (1, 6, 8, 14, 16, 36, 38, 50)): known 187, new 187, common 187, only known 0, only new 0, different |N| or large primes 0, new outside the part 0
+MATCH
+part 800 (w=9, start (1, 6, 8, 13, 17, 34, 38, 42), end (1, 6, 8, 14, 16, 36, 38, 50)): known 187, new 187, common 187, only known 0, only new 0, different |N| or large primes 0, new outside the part 0
+MATCH
+part 800 (w=9, start (1, 6, 8, 13, 17, 34, 38, 42), end (1, 6, 8, 14, 16, 36, 38, 50)): known 187, new 187, common 187, only known 0, only new 0, different |N| or large primes 0, new outside the part 0
+MATCH
+part 800 (w=9, start (1, 6, 8, 13, 17, 34, 38, 42), end (1, 6, 8, 14, 16, 36, 38, 50)): known 187, new 187, common 187, only known 0, only new 0, different |N| or large primes 0, new outside the part 0
+MATCH
+part 800 (w=9, start (1, 6, 8, 13, 17, 34, 38, 42), end (1, 6, 8, 14, 16, 36, 38, 50)): known 187, new 187, common 187, only known 0, only new 0, different |N| or large primes 0, new outside the part 0
+MATCH
+part 800 (w=9, start (1, 6, 8, 13, 17, 34, 38, 42), end (1, 6, 8, 14, 16, 36, 38, 50)): known 187, new 187, common 187, only known 0, only new 0, different |N| or large primes 0, new outside the part 0
+MATCH
+part 800 (w=9, start (1, 6, 8, 13, 17, 34, 38, 42), end (1, 6, 8, 14, 16, 36, 38, 50)): known 187, new 187, common 187, only known 0, only new 0, different |N| or large primes 0, new outside the part 0
+MATCH
+part 800 (w=9, start (1, 6, 8, 13, 17, 34, 38, 42), end (1, 6, 8, 14, 16, 36, 38, 50)): known 187, new 187, common 187, only known 0, only new 0, different |N| or large primes 0, new outside the part 0
+MATCH
+part 800 (w=9, start (1, 6, 8, 13, 17, 34, 38, 42), end (1, 6, 8, 14, 16, 36, 38, 50)): known 187, new 187, common 187, only known 0, only new 0, different |N| or large primes 0, new outside the part 0
+MATCH
+part 800 (w=9, start (1, 6, 8, 13, 17, 34, 38, 42), end (1, 6, 8, 14, 16, 36, 38, 50)): known 187, new 187, common 187, only known 0, only new 0, different |N| or large primes 0, new outside the part 0
+MATCH
+part 800 (w=9, start (1, 6, 8, 13, 17, 34, 38, 42), end (1, 6, 8, 14, 16, 36, 38, 50)): known 187, new 187, common 187, only known 0, only new 0, different |N| or large primes 0, new outside the part 0
+MATCH
+part 800 (w=9, start (1, 6, 8, 13, 17, 34, 38, 42), end (1, 6, 8, 14, 16, 36, 38, 50)): known 187, new 187, common 187, only known 0, only new 0, different |N| or large primes 0, new outside the part 0
+MATCH
+part 800 (w=9, start (1, 6, 8, 13, 17, 34, 38, 42), end (1, 6, 8, 14, 16, 36, 38, 50)): known 187, new 187, common 187, only known 0, only new 0, different |N| or large primes 0, new outside the part 0
+MATCH
+part 800 (w=9, start (1, 6, 8, 13, 17, 34, 38, 42), end (1, 6, 8, 14, 16, 36, 38, 50)): known 187, new 187, common 187, only known 0, only new 0, different |N| or large primes 0, new outside the part 0
+MATCH
+part 800 (w=9, start (1, 6, 8, 13, 17, 34, 38, 42), end (1, 6, 8, 14, 16, 36, 38, 50)): known 187, new 187, common 187, only known 0, only new 0, different |N| or large primes 0, new outside the part 0
+MATCH
+part 800 (w=9, start (1, 6, 8, 13, 17, 34, 38, 42), end (1, 6, 8, 14, 16, 36, 38, 50)): known 187, new 187, common 187, only known 0, only new 0, different |N| or large primes 0, new outside the part 0
+MATCH
+part 800 (w=9, start (1, 6, 8, 13, 17, 34, 38, 42), end (1, 6, 8, 14, 16, 36, 38, 50)): known 187, new 187, common 187, only known 0, only new 0, different |N| or large primes 0, new outside the part 0
+MATCH
