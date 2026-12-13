@@ -65,22 +65,11 @@ Claude Code（Opus 5.5）のセッションに 1 個ずつ渡す想定。渡し�
 
 ## 結果（各セッションがここに書き足す）
 
-
 ### 作業 A（ノート `paper/lindiv.tex` 第 3 稿の独立監査、2026-12-11、ブランチ `weekend/audit-lindiv-v3`）
 - した：英語版の全部の主張と証明を 1 行ずつ読み、§3〜§5 の補題・定理、表 1〜3、定理 B、§6 の数を自前のプログラムで確かめ、§6・§9 の記述を作業ノートと監査報告に照合し、日本語版を機械的に比べて通読し、`lindiv/out/hv_c24/` の約 2 %（9,531 行、251,404 個の layer）を計算し直した（失敗 0）。
 - どこ：報告 `docs/audit_lindiv_note_v3.md`、スクリプトと出力 `audit/lindiv_note_v3/`。
 - 結果：(A) なし、(B) 3 件（補題 2.3 の後と §6.2 の例外の layer の扱いの記述が実際と違う；序の「§9 に述べる範囲で」が落ちた；§9 の 3 か所が監査記録より強い）、(C) 12 件。どれも数学の主張には影響しない。
 - 残り：$p^r>625$ の 91 個の例外の layer は未判定。日本語版の証明部分の 1 行ずつの対照はしていない。利用者の判断：B1〜B3 の文案（報告の §1）を英語版に入れて日本語版を合わせるか。
-
-**作業 C（2026-12-11〜13、ブランチ `weekend/literature`）**
-- 全ページ読んだもの：Horie–Horie の Tohoku Math. J. 61 (2009) と Proc. Japan Acad. 85 (2009)（利用者のアップロード）、Horie–Horie, J. Math. Soc. Japan 64 (2012)、Fukuda–Komatsu, Experiment. Math. 18 (2009)、Horie, Proc. Japan Acad. 81 (2005)、Morisawa, Tokyo J. Math. 32 (2009)（利用者の Dropbox、`fetch` のテキスト）。定理・補題の主張と仮定、一部の証明を読んだもの：Horie, Tohoku Math. J. 59 (2007)、Horie, J. London Math. Soc. 66 (2002)、Horie, Tohoku Math. J. 57 (2005)（同じく Dropbox）。記録は `docs/literature.md` の 2026-12-11 の追記（2026-12-12、2026-12-13 の小節を含む）、計算は `lindiv/hh09_compare/`。
-- 問い 1：Lemma 3（Tohoku 2009、p. 557）の仮定は $\ell\mid h_n/h_{n-1}$ と $n\ge2s-1$ だけ。証明が引く Horie 2002 の Lemma 5〜7（pp. 267–269）と Horie 2005 Tohoku の Lemma 2（p. 378）も、$p=5$ を含むすべての奇素数 $p$ で成り立ち、$\ell$ についての条件は $\ell\ne p$ だけ（2026-12-13 に確認。証明の 1 行ごとの検算はしていない）。閾値：$p=5$ ではノートの $n_5(\ell)$ が $s\ge2$ で良く、$s=1$ で同じか 1 悪い。$p=7,11,13$ では Horie–Horie が 2〜6 layer 良い（$p=13$ の数は 2026-12-12 に訂正）。
-- 問い 2：Horie 2007 の Theorem 1（p. 262）と Proposition 1（p. 274）は $s=1$、$f=(p-1)/2$ の類を、$\ell$ が明示的な限界以上の場合に扱う（こちらの計算で $p=11$ は約 $1.6\cdot10^6$、$p=13$ は約 $7.2\cdot10^6$）。$p=11$ の $f=2$、$p=13$ の $f=3,4$ の結果は、Horie 2007、Horie–Horie 2012、PJA 2009 のどれにもない。Horie 2007 の Theorem 2 は $p=3$、$\ell\equiv2,4,5,7\pmod9$（Morisawa 2009 の Theorem 1 が引くもの）。$p=5,7$、$f=(p-1)/2$ の典拠は Horie–Horie 2009 の Theorems 2、3 のままでよい。問い 3：Fukuda–Komatsu 2009（$p=2$、$\ell<10^7$）と Morisawa 2009（$p=3$、$\ell<10^4$）に $p\ge5$ の主張はない。
-- 利用者の判断が要る点：(i) 定理 4.5 と $\ell-1\le5^s(5^s-1)$ の計算を Lemma 3 の引用で置き換えるか（引用は可能になったが、置き換えると 1〜10 layer 分の計算が新たに要る）。(ii) Horie 2002、Horie 2005 Tohoku、PJA 2009、Fukuda–Komatsu 2009、Morisawa 2009 を文献表に加えるか。(iii) §9 の「文献に見つからなかった」を「類の全部の $\ell$ について」に限定するか（Horie 2005 Tohoku の Theorem 1 が、どの類でも非常に大きい $\ell$ を扱う）。変更の案は `docs/literature.md` の 2026-12-13 の小節。ノートは直していない。
-
-- **第 4 稿の監査（ブランチ `weekend/audit-lindiv-v4`、2026-12-12）**：`docs/audit_lindiv_note_v4.md`、スクリプトは `audit/lindiv_note_v4/`。(A) 0、(B) 1、(C) 9。B1：注意 4.17 の「$p=13$ で 3〜7 layer」は、`lindiv/hh09_compare/thr2.py` が HH09 と違う $V$ を使ったための誤りで、正しくは 2〜6（ノート、日本語版、`lindiv_v4_changes.md`、`literature.md`、`CLAUDE.md` の「2〜7」も）。第 3 稿の監査の (B) 3 件は正しく直っている。定理 4.5 を残す判断は正しい：$|S^*|=5^s-f+1$（監査側の導出）を使っても、2,939 個中 2,934 個で Lemma 3 の閾値は $n_5(\ell)$ より 1〜10 layer 大きい。残り：B1 と (C) の反映（利用者の判断）、Lemma 3 の証明が引く外部の補題は未確認のまま。
-- **第 4 稿の追加分（5f0334c→f995cca）の監査（ブランチ `weekend/audit-lindiv-v4`、2026-12-13）**：`docs/audit_lindiv_note_v4b.md`、スクリプトは `audit/lindiv_note_v4b/`。(A) 0、(B) 1、(C) 5。前回の B1 と (C) への対応は正しい（`thr2.py` を作り直して `thr2_out.txt` と一致）。Ho02 の Lemmas 5–7、Ho05b の Lemma 2、Ho07 の Theorem 1・Proposition 1・Lemma 8 の記述は原典と合い、$\ell$ の条件は $\ell\ne p$ だけ（Ho02 Lemma 5 は $\ell\nmid u$ の形）。[Ho07, p. 274] の限界は自前の計算で $1.634\cdot10^6$、$7.178\cdot10^6$。「見つからなかった」の論理も正しい。
-- B1：定理 4.5 の後の「all but four」は、ノートが引く [HH12, Lemma 4]（$s=1$ で $|S^*|=p+1-f$）を使うと $\ell=19$ でも限界が $n_5(\ell)$ と等しくなるので、正しくは 5 個（または「$|S^*|\le5^s$ では」と限定する）。定理 4.5 を残す判断は変わらない。残り：B1 と (C) の反映、補題の証明の 1 行ごとの確認と [MO, Theorem 1.2] は未確認のまま。
 
 ### 作業 B（2026-12-11、ブランチ `weekend/k125-note`）
 
@@ -99,6 +88,25 @@ Claude Code（Opus 5.5）のセッションに 1 個ずつ渡す想定。渡し�
 > 5. 日本語版との一致（数式、数値、番号）。訳が英語版より強い主張になっていないか。
 > 6. 英文の書き方（`docs/weekend_tasks.md` の「英文の書き方」）に反する箇所を (C) として挙げる。
 
+### 作業 C（2026-12-11〜13、ブランチ `weekend/literature`）
+- 全ページ読んだもの：Horie–Horie の Tohoku Math. J. 61 (2009) と Proc. Japan Acad. 85 (2009)（利用者のアップロード）、Horie–Horie, J. Math. Soc. Japan 64 (2012)、Fukuda–Komatsu, Experiment. Math. 18 (2009)、Horie, Proc. Japan Acad. 81 (2005)、Morisawa, Tokyo J. Math. 32 (2009)（利用者の Dropbox、`fetch` のテキスト）。定理・補題の主張と仮定、一部の証明を読んだもの：Horie, Tohoku Math. J. 59 (2007)、Horie, J. London Math. Soc. 66 (2002)、Horie, Tohoku Math. J. 57 (2005)（同じく Dropbox）。記録は `docs/literature.md` の 2026-12-11 の追記（2026-12-12、2026-12-13 の小節を含む）、計算は `lindiv/hh09_compare/`。
+- 問い 1：Lemma 3（Tohoku 2009、p. 557）の仮定は $\ell\mid h_n/h_{n-1}$ と $n\ge2s-1$ だけ。証明が引く Horie 2002 の Lemma 5〜7（pp. 267–269）と Horie 2005 Tohoku の Lemma 2（p. 378）も、$p=5$ を含むすべての奇素数 $p$ で成り立ち、$\ell$ についての条件は $\ell\ne p$ だけ（2026-12-13 に確認。証明の 1 行ごとの検算はしていない）。閾値：$p=5$ ではノートの $n_5(\ell)$ が $s\ge2$ で良く、$s=1$ で同じか 1 悪い。$p=7,11,13$ では Horie–Horie が 2〜6 layer 良い（$p=13$ の数は 2026-12-12 に訂正）。
+- 問い 2：Horie 2007 の Theorem 1（p. 262）と Proposition 1（p. 274）は $s=1$、$f=(p-1)/2$ の類を、$\ell$ が明示的な限界以上の場合に扱う（こちらの計算で $p=11$ は約 $1.6\cdot10^6$、$p=13$ は約 $7.2\cdot10^6$）。$p=11$ の $f=2$、$p=13$ の $f=3,4$ の結果は、Horie 2007、Horie–Horie 2012、PJA 2009 のどれにもない。Horie 2007 の Theorem 2 は $p=3$、$\ell\equiv2,4,5,7\pmod9$（Morisawa 2009 の Theorem 1 が引くもの）。$p=5,7$、$f=(p-1)/2$ の典拠は Horie–Horie 2009 の Theorems 2、3 のままでよい。問い 3：Fukuda–Komatsu 2009（$p=2$、$\ell<10^7$）と Morisawa 2009（$p=3$、$\ell<10^4$）に $p\ge5$ の主張はない。
+- 利用者の判断が要る点：(i) 定理 4.5 と $\ell-1\le5^s(5^s-1)$ の計算を Lemma 3 の引用で置き換えるか（引用は可能になったが、置き換えると 1〜10 layer 分の計算が新たに要る）。(ii) Horie 2002、Horie 2005 Tohoku、PJA 2009、Fukuda–Komatsu 2009、Morisawa 2009 を文献表に加えるか。(iii) §9 の「文献に見つからなかった」を「類の全部の $\ell$ について」に限定するか（Horie 2005 Tohoku の Theorem 1 が、どの類でも非常に大きい $\ell$ を扱う）。変更の案は `docs/literature.md` の 2026-12-13 の小節。ノートは直していない。
+
+### 作業 D（2026-12-11、ブランチ `weekend/k59-plan`。このブランチはマージしていない。$k_{59}$ はブランチ `k59-run` で実行中）
+
+- **作業 D（$k_{59}$ の実行計画、ブランチ `weekend/k59-plan`、Actions は起動していない）**：足りなかった道具を `k59/` に作った：`k59s.c`（$K=9$ で stage 1 の 16 bit 分割をやめる。開始の組合せと個数で部分を指定）、`kparts.c`（Lyndon 語の列挙による均等な部分。総数を $\binom{N}{w}/N$ と照合）。$k_{53}$ の既知の関係式（`k53-data` の $w=9,10$、4 部分 495 本）と `k59-feas` の run1（3 部分 91 本）で過不足なく一致。旧版より $w=9$ で 1.29 倍、$w=10$ で 2.15 倍速い（この機械）。
+- 手元の 104 部分で収率を測り直した（$w=10$ 9.9e-8、$w=11$ 4.23e-8、$w=12$ 2.76e-8）。見積もり（`docs/k59_plan.md`、浮動小数・模型で証明ではない）：(i) 探索は $R=1.5\times10^6$ 本で 3,100〜5,100 vCPU 時間（中央 3,800、Actions 7〜12 回）、$R=1.2\times10^6$ で 2,000〜3,400（5〜8 回）。(ii) 段 (c) の密な部分は $R=1.5\times10^6$ で $n\approx650$（350〜900、段 (c) 10〜440 コア時間）、$1.2\times10^6$ で $n\approx820$（650〜1,150）。(iii) 上界は $Y=10^6$（完全分解素数 1,317 個）で足り、$\ell$ の判定は約 32 コア時間。模型では $R\ge1.2\times10^6$ なら $3\times10^6$ までも核に入る。
+- 残り・利用者の判断：目標の本数 $R$、run1 の関係式を使うか、$\lvert c\rvert$ の範囲、Actions の workflow（下書き `k59/workflow_draft/k59_search.yml`、未設置・未実行）と検証の workflow の $p=59$ 化、AVX2 の runner での確認。許可を求める項目の一覧は `docs/k59_plan.md` の §9。この文書の数は監査を受けていない。
+
+### 作業 E（2026-12-11、ブランチ `weekend/status`。このブランチはマージしていない。内容は 12-13 の取り込みで `README.md`、`CLAUDE.md`、`docs/branches.md` に反映）
+
+- `docs/branches.md`：6 個のブランチの中身、大きさ、`git merge-tree` による `main` との衝突の有無の表。衝突は `first-layers`（`README.md` の 1 行）、`k53-search`（`docs/literature.md` の末尾）、`k59-feas`（ワークフロー `k53.yml`、`k53_collect.yml` の add/add。$k_{59}$ 用に書き換えた版）。`note-fifth-draft` は衝突なし。`k53-data`、`k125-data` は共通の祖先のない orphan ブランチ（96.8 MB、71.3 MB）で、`--allow-unrelated-histories` なら衝突なし。
+- `README.md`（状態の行、§2 に $k_{53}$、$k_{5^3}$ の節、構成の表）と `CLAUDE.md`（「次の作業」に 5、6 を追加し、以下を繰り下げ）の変更案を、このブランチの commit として書いた。内容は `k53/RESULT.md`、`k125/RESULT.md`、監査報告から写した。
+- 気づいた点：`k53/lu_small_f.py` が `first-layers` の `first_layers/lu1.py` に依存する。`docs/audit_span_fast.md` の B2 の対応は記録に見当たらない。`main` の `k53_verify.yml` の既定の `tags` に w10d がない（観察のみ）。
+- 利用者の判断：各ブランチを取り込むか、その順番、データのブランチの扱い（取り込む、別に残す、記録だけ写す）、`k59-feas` のワークフロー 2 個の扱い。マージはしていない。
+
 ### 作業 B の監査（2026-12-12、ブランチ `weekend/audit-k125-note`）
 
 - `paper/k125.tex`（sha256 5189081c…）と `paper/k125_ja.tex`（2a0543f8…）を監査した（`docs/audit_k125_note.md`、スクリプトと出力は `audit/k125_note/`）。**(A) 主張を壊す誤り 0 件**、(B) 4 件、(C) 19 件。ノートは直していない。
@@ -112,3 +120,17 @@ Claude Code（Opus 5.5）のセッションに 1 個ずつ渡す想定。渡し�
 - 注意 3.10 の上界（$2^{34}$、$7.1\cdot10^{15}<2^{53}$）、ノルムの判定の書き直し、commit 938defbb と 3 個のプログラムの sha256 は、プログラムと Actions のログに合っていた。浮動小数で計算した 2 つの段階は、浮動小数を使わない自前の計算でやり直し、すべて一致した（ノルムは証明書の全 407525 個、行列式の剰余は保存された 91 個の素数の全部）。両方の版を組版し直すと 20 ページずつで、commit された PDF と本文が一致した。
 - (C) の主なもの：直しで入った語（order、parts、base）と記号 $b$ の衝突。注意 3.10 の「checks these bounds」と「base $2^{16}$」の言い方。英語版の目次に第 7 節の番号のない小見出しが載ること。第 7 節の dump と $T$ のチェックサムが証明書のファイル名（`cert_all_b.txt`）に依ること。[Ue] の著者名と [GS26] の書誌の出どころ。
 - 確かめられなかったこと：Neukirch、[Gr]、[Yo]、[GS26] の原典（arxiv.org と hal.science にこの環境から届かない）、ピボットの段階の独立な再実行。利用者の判断が要る点は報告の §7。
+
+### 作業 A の続き：ノート `paper/lindiv.tex` の第 4 稿と監査（2026-12-12〜13、ブランチ `weekend/lindiv-v4`、`weekend/audit-lindiv-v4`）
+
+- 第 4 稿（ブランチ `weekend/lindiv-v4`、5f0334c〜110e3aa）：第 3 稿の監査と作業 C の文献確認を受けた版。変更点は `docs/lindiv_v4_changes.md`（主定理の主張は変えていない）。下の 2 回の監査への対応も含む。
+- **第 4 稿の監査（ブランチ `weekend/audit-lindiv-v4`、2026-12-12）**：`docs/audit_lindiv_note_v4.md`、スクリプトは `audit/lindiv_note_v4/`。(A) 0、(B) 1、(C) 9。B1：注意 4.17 の「$p=13$ で 3〜7 layer」は、`lindiv/hh09_compare/thr2.py` が HH09 と違う $V$ を使ったための誤りで、正しくは 2〜6（ノート、日本語版、`lindiv_v4_changes.md`、`literature.md`、`CLAUDE.md` の「2〜7」も）。第 3 稿の監査の (B) 3 件は正しく直っている。定理 4.5 を残す判断は正しい：$|S^*|=5^s-f+1$（監査側の導出）を使っても、2,939 個中 2,934 個で Lemma 3 の閾値は $n_5(\ell)$ より 1〜10 layer 大きい。残り：B1 と (C) の反映（利用者の判断）、Lemma 3 の証明が引く外部の補題は未確認のまま。
+- **第 4 稿の追加分（5f0334c→f995cca）の監査（ブランチ `weekend/audit-lindiv-v4`、2026-12-13）**：`docs/audit_lindiv_note_v4b.md`、スクリプトは `audit/lindiv_note_v4b/`。(A) 0、(B) 1、(C) 5。前回の B1 と (C) への対応は正しい（`thr2.py` を作り直して `thr2_out.txt` と一致）。Ho02 の Lemmas 5–7、Ho05b の Lemma 2、Ho07 の Theorem 1・Proposition 1・Lemma 8 の記述は原典と合い、$\ell$ の条件は $\ell\ne p$ だけ（Ho02 Lemma 5 は $\ell\nmid u$ の形）。[Ho07, p. 274] の限界は自前の計算で $1.634\cdot10^6$、$7.178\cdot10^6$。「見つからなかった」の論理も正しい。
+- B1：定理 4.5 の後の「all but four」は、ノートが引く [HH12, Lemma 4]（$s=1$ で $|S^*|=p+1-f$）を使うと $\ell=19$ でも限界が $n_5(\ell)$ と等しくなるので、正しくは 5 個（または「$|S^*|\le5^s$ では」と限定する）。定理 4.5 を残す判断は変わらない。残り：B1 と (C) の反映、補題の証明の 1 行ごとの確認と [MO, Theorem 1.2] は未確認のまま。
+
+### 作業 E の続き：`main` への取り込み（2026-12-13、ブランチ `integrate-2026-12-13`）
+
+- 利用者の指示（「適切に」）により、`weekend/audit-lindiv-v3`、`weekend/literature`、`weekend/lindiv-v4`、`weekend/audit-lindiv-v4`、`first-layers`、`k53-search`、`weekend/k125-note`、`weekend/audit-k125-note`、`weekend/audit-k125-note-v2` を `--no-ff` で `main` に取り込んだ。衝突は両方の内容を残して解いた（`lindiv/hh09_compare/thr2.py` だけは `weekend/lindiv-v4` の版。出力は同じでコメントだけの差）。この節は各ブランチの追記を全部残し、作業の開始日と作業の順に並べ直した。
+- 取り込まなかったもの：`k53-data`、`k125-data`、`k59-feas`、`weekend/k59-plan`、`note-fifth-draft`、`weekend/status`（理由は `docs/branches.md`）。`weekend/status` の案の内容は `README.md` と `CLAUDE.md` に反映した。
+- 確認：`paper/` の lindiv、lindiv_ja、k125、k125_ja、k53、k53_ja は作業用の写しでコンパイルでき（英語版 `latexmk -pdf`、日本語版 `lualatex` 3 回）、`pdftotext` の本文とページ数が commit 済みの PDF と一致したので、PDF は作り直していない。`k53/`、`k53pipe/`、`kernel/`、`kernel2/`、`k125/`、`k125s/`、`k125v/`、`first_layers/`、`lindiv/`、`relations/` の Python ファイル 286 個が `py_compile` を通った。証明書ファイル（`cert_*.txt`、`rig_cert_*.txt`）は変わっていない。push で起動するワークフローは `verify.yml`（`composite/**` か自身が変わったときだけ）で、今回の取り込みでは条件に当たらない。
+- 利用者の判断が要る点：`note-fifth-draft` の扱い、データのブランチを残し続けること、`k59-run` が終わったあとの `k59-feas`、`weekend/k59-plan` の扱い。
