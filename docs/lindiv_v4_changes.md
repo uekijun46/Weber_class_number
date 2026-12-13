@@ -192,4 +192,5 @@
   - [Ho07] の Theorems 2、3（$p=2,3$）は加えなかった（(3) の話題から外れる）。
 - §7（`sec:classes`、literature.md の番号では §8）は変えていない。
 - 確かめたこと：英語版 21 ページ、日本語版 29 ページ、どちらも警告なし。`compare_ja.py`：ラベル 49、`\cite` 77、`\cite` の注 43 は同じ並び、`\cref` 171 は集合として同じ、文献 25。数式の列の差は §9 と同じもの（語順）だけ。
+- 追記（同日、コーディネーターの指示）：序の「To our knowledge, the following results have not appeared in the literature」を「In the literature that we checked (see Section 8), we have not found the following results」に、§8 (3) の「We did not find the following cases in the literature」を「In the literature that we checked, we did not find the following cases」に弱めた（日本語版も同じ）。§8 (2) は直後に調べ方が書いてあるので変えていない。
 - この節の変更は監査を受けていない。
