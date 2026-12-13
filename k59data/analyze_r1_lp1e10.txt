@@ -1,0 +1,4 @@
+relations 327278: by number of large primes {0: 37, 1: 1860, 2: 38311, 3: 287070}
+distinct large primes 606910, occurring >=2: 113478, >=3: 50619; large-prime incidences 939692
+factor-base primes hit: 1317 of 1317 (hit >= 2: 1317); mean primes per relation 10.25
+actual data after singleton removal: rows 0, cols 0, split primes < 1e6 covered 0 of 1317 (with peeling 0)
