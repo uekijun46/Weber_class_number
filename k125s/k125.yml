@@ -1,0 +1,130 @@
+name: k125-search
+# PROPOSAL (not installed): relation search for k_{5^3} (search only, NOT rigorous: every relation is re-checked later by
+# span_export_n.py / span_n.py with exact arithmetic).  Template: .github/workflows/k53.yml.
+# Elements c + sum_{i in I} a_i eta_i, |I| = w, a_i = +-1, |c| <= cmax, one per Galois orbit (k125s/k125s.c, k125s/NOTES.md).
+# The canonical supports of weight w are split into `parts` parts by rank (k125s.c "rank:J:j": each process enumerates only its
+# own supports, no walk over all combinations).  Job i of `jobs` runs the parts j = p0 + i, p0 + i + jobs, ... below p1, one
+# process per vCPU.  Each part writes the relations accepted by k125s.c (k53s.c text format); every job converts its files with
+# k125post.py (exact re-check of the factorization pattern and of the large primes with python-flint) into one pickle.
+# The last job merges the pickles and runs analyze125.py (statistics and singleton removal on the actual data).
+# k125s.c is built with -march=native: AVX-512 where the runner has it, otherwise the AVX2 emulation (avx512_emul.h; same output,
+# about 1.5x slower).  Manual start only.  Public repository: no cost.  Nothing is committed; outputs are artifacts.
+# Expected layout (NOTES.md section 6): run A: w = 4, 5, 6 (all parts); run B: w = 7, parts = 600, p0/p1 chosen for the
+# number of relations wanted (all 600 parts: about 66 core-hours AVX-512 / 96 AVX2 on the test machine, roughly 1.5-2.5 hours
+# wall with 20 jobs x 4 processes if a runner vCPU is about as fast as one core there -- not measured on runners).
+on:
+  workflow_dispatch:
+    inputs:
+      w: {description: 'weight (number of nonzero a_i)', default: '7'}
+      parts: {description: 'number of parts of the supports (rank partition)', default: '600'}
+      jobs: {description: 'number of parallel jobs (<= 20)', default: '20'}
+      cmax: {description: '|c| <= cmax', default: '2'}
+      lp: {description: 'large-prime bound', default: '1e10'}
+      nlp: {description: 'maximal number of large primes', default: '3'}
+      ycut: {description: 'factor-base bound', default: '1e7'}
+      b1: {description: 'stage-1 bound', default: '5e5'}
+      t1: {description: 'early-abort threshold in bits (145 for w <= 6, 150 for w >= 7)', default: '150'}
+      mfb: {description: 'composite cofactors >= max(mfb, lp^2) are dropped', default: '1e28'}
+      p0: {description: 'run only the parts p0 <= j < p1 (p1 = 0 means all parts)', default: '0'}
+      p1: {description: 'see p0', default: '0'}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      idx: ${{ steps.m.outputs.idx }}
+    steps:
+      - id: m
+        env:
+          J: ${{ inputs.jobs }}
+        run: python3 -c "import os,json; print('idx='+json.dumps(list(range(int(os.environ['J'])))))" >> "$GITHUB_OUTPUT"
+  search:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        i: ${{ fromJson(needs.plan.outputs.idx) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: k125s
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install python-flint==0.9.0 numpy mpmath
+      - name: Search
+        env:
+          W: ${{ inputs.w }}
+          PARTS: ${{ inputs.parts }}
+          JOBS: ${{ inputs.jobs }}
+          CMAX: ${{ inputs.cmax }}
+          LP: ${{ inputs.lp }}
+          NLP: ${{ inputs.nlp }}
+          YCUT: ${{ inputs.ycut }}
+          B1: ${{ inputs.b1 }}
+          T1: ${{ inputs.t1 }}
+          MFB: ${{ inputs.mfb }}
+          I: ${{ matrix.i }}
+          P0: ${{ inputs.p0 }}
+          P1: ${{ inputs.p1 }}
+        run: |
+          set -euo pipefail
+          cd k125s
+          lscpu | grep 'Model name'
+          grep -qw avx512f /proc/cpuinfo && echo "AVX-512" || echo "no AVX-512: AVX2 emulation"
+          gcc -O3 -march=native -o k125s k125s.c -lm
+          python3 prep125.py 5 3 "$YCUT" params.txt
+          mkdir -p out
+          if [ "$P1" = "0" ]; then P1="$PARTS"; fi
+          export MFB
+          seq "$((P0 + I))" "$JOBS" "$((P1 - 1))" | xargs -P "$(nproc)" -I{} sh -c \
+            './k125s params.txt "$W" rank:"$PARTS":{} "$YCUT" "$LP" "$NLP" 1 "$CMAX" "$B1" "$T1" out/w${W}_${PARTS}_{}.txt >> out/log_{}.txt 2>&1'
+          cat out/log_*.txt > out/log_job${I}.txt
+          echo "parts finished: $(grep -l '^# done' out/w*.txt | wc -l) of $(ls out/w*.txt | wc -l)"
+          python3 k125post.py 5 3 "$YCUT" "$LP" "$NLP" out/rels_job${I}.pkl out/w*.txt
+          tar czf cand_job${I}.tar.gz out/w*.txt out/log_job${I}.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: k125-job${{ matrix.i }}
+          path: |
+            k125s/cand_job${{ matrix.i }}.tar.gz
+            k125s/out/rels_job${{ matrix.i }}.pkl
+  summary:
+    needs: search
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: k125s
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install python-flint==0.9.0 numpy mpmath
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: k125-job*
+          path: art
+          merge-multiple: true
+      - name: Merge and analyze
+        env:
+          LP: ${{ inputs.lp }}
+          NLP: ${{ inputs.nlp }}
+          YCUT: ${{ inputs.ycut }}
+        run: |
+          set -euo pipefail
+          find art -name 'rels_job*.pkl' | wc -l
+          python3 -c "
+          import pickle,glob
+          r=[]
+          for f in sorted(glob.glob('art/**/rels_job*.pkl',recursive=True)): r+=pickle.load(open(f,'rb'))
+          pickle.dump(r,open('rels_all.pkl','wb')); print('relations', len(r))"
+          cd k125s/ref
+          python3 analyze125.py --LP "$LP" --NLP "$NLP" --Y "$YCUT" --COV 1e7 ../../rels_all.pkl | tee ../../analyze.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: k125-summary
+          path: |
+            rels_all.pkl
+            analyze.txt

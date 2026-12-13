@@ -260,6 +260,16 @@ VPN 経由。対象は「GRH 下で $h(k_{37})=h(k_{41})=h(k_{43})=1$」と、�
   - 書誌：Washington, Invent. Math. 49 (1978), 87–97（EuDML は 87–98 と表示。Miller と Sinnott の引用は 87–97）、Iwasawa, Abh. Math. Sem. Univ. Hamburg 20 (1956), 257–258、Buhler–Pomerance–Robertson (Fields Inst. Commun. 41, 2004, 149–157)、Cohen–Lenstra (LNM 1068, 1984, 33–62)、Ichimura–Nakajima, Abh. Math. Semin. Univ. Hambg. 80 (2010), 175–182（Miller の文献表）、Morisawa, Acta Arith. 153 (2012), 35–49（IMPAN のページ）。
   - 訂正：$f=(p-1)/2$ の類（$p=5,7$）の典拠は Horie–Horie (2009) の Theorem 2、3。Horie (2005) は原始根（$f=p-1$）の場合。MathSciNet で題名を見たのは Morisawa–Okazaki 2013、同 2016、Fukuda–Komatsu III、Fukuda–Komatsu–Morisawa 2014、Horie–Horie 2009 のどれかを引用する 23 件（Horie–Horie 2012 を引用する論文は見ていない）。
 
+## 追記（2026-12-06）：$k_{5^3}$ の類数
+
+- 確認した範囲：Miller (2015, J. Number Theory 150) の Table 1、Table 2（無条件は $5, 5^2$ まで、GRH のもとでも $5^3$ はない）、Gras の概説 (HAL hal-02935539、計算済みの layer として $2^7, 3^4, 5^2, 11, \dots, 31$ を挙げ、$5^3$ はない)、吉崎の概説 (arXiv:2211.15201、$p=5$ は $\ell$ 非可除性の方向のみ)、Grantham–Smith (arXiv:2612.04342)、ウェブ検索 2 回（2026-12-06）。
+- どれにも $h(k_{5^3})$ の値（無条件、GRH のもと、いずれも）は見当たらない。MathSciNet での確認はまだ。
+
+## 追記（2026-12-07）：$h(k_{25})=1$ の典拠
+
+- Miller, LMS J. Comput. Math. 17 (2014), 404–417 の公開 PDF（cambridge.org）を要約つきの取得道具で確認：Theorem 1.1（合成数 $m\not\equiv2 \pmod 4$、$\varphi(m)\le116$、$m\ne136,145,212$ なら $h^+_m=1$、GRH は $m=212,512$ のみ）。導手 125 は Table 1 の行「125 22 2」（$h^+_{125}\le2$）と §7 の偶奇の議論で $h^+_{125}=1$。$\mathbb{Q}(\zeta_{125})^+/k_{25}$ は 5 で分岐する 2 次拡大なので類群のノルム写像が全射で、$h(k_{25})=1$。
+- 追記（同日）：利用者の Dropbox の `/Weberの類数問題/` に、以前取得した文献の PDF がまとめてある（Miller の Acta Arith. 2014、Math. Comp. 2015、JNT 2015、van der Linden 1982、Horie 2005、Horie–Horie 2012、Morisawa–Okazaki 2016、Fukuda–Komatsu 2009 など）。Miller (JNT 2015) の Table 1 には「B5,2 1 Miller (2014) [14]」とあり、[14] が LMS J. Comput. Math. 17 (2014) の論文（PDF で確認）。LMS の論文そのものはこのフォルダにない（公開 PDF は cambridge.org にある）。
+- 追記（同日、利用者の PDF）：Miller, LMS J. Comput. Math. 17 (2014) の PDF（14 ページ）を直接読んだ。Theorem 1.1（p. 404）：合成数 $m\not\equiv2 \pmod 4$ で $\varphi(m)\le116$、$m\ne136,145,212$ なら $h^+_m=1$。§7（p. 411）：Table 1 の上界のあと、「Parity Check Theorem（Masley）を適用すると、導手 119、129、141、125、176、196 の実円分体も類数 1」（$h^-$ は Washington の表による）。Table 1（p. 411）の行は $m=125$、$c=22$、$h^+_m\le2$。よって $h(\mathbb{Q}(\zeta_{125})^+)=1$ を原典で確認した。
 
 ## 追記（2026-12-11）：作業 C（週末の文献確認）
 

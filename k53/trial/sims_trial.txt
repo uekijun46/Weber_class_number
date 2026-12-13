@@ -1,0 +1,112 @@
+== LP<3e7 NLP<=3
+relations 133: by number of large primes {1: 11, 2: 30, 3: 92}
+distinct large primes 345, occurring >=2: 2, >=3: 0; large-prime incidences 347
+model R=10000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=20000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=30000: rows 16877, cols 14217 (excess 2660), covered 1457 of 1457 (with peeling 1457)
+model R=50000: rows 42071, cols 24811 (excess 17260), covered 1457 of 1457 (with peeling 1457)
+model R=70000: rows 64548, cols 29562 (excess 34986), covered 1457 of 1457 (with peeling 1457)
+model R=100000: rows 96282, cols 32959 (excess 63323), covered 1457 of 1457 (with peeling 1457)
+model R=150000: rows 147400, cols 35150 (excess 112250), covered 1457 of 1457 (with peeling 1457)
+model R=200000: rows 197845, cols 36334 (excess 161511), covered 1457 of 1457 (with peeling 1457)
+model R=300000: rows 298565, cols 37746 (excess 260819), covered 1457 of 1457 (with peeling 1457)
+model R=500000: rows 499504, cols 39155 (excess 460349), covered 1457 of 1457 (with peeling 1457)
+model R=1000000: rows 999979, cols 39763 (excess 960216), covered 1457 of 1457 (with peeling 1457)
+== LP<1e8 NLP<=2
+relations 96: by number of large primes {1: 18, 2: 78}
+distinct large primes 172, occurring >=2: 2, >=3: 0; large-prime incidences 174
+model R=10000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=20000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=30000: rows 5011, cols 4428 (excess 583), covered 1449 of 1457 (with peeling 1456)
+model R=50000: rows 16381, cols 10802 (excess 5579), covered 1457 of 1457 (with peeling 1457)
+model R=70000: rows 32182, cols 18648 (excess 13534), covered 1457 of 1457 (with peeling 1457)
+model R=100000: rows 61343, cols 31600 (excess 29743), covered 1457 of 1457 (with peeling 1457)
+model R=150000: rows 114746, cols 49989 (excess 64757), covered 1457 of 1457 (with peeling 1457)
+model R=200000: rows 169670, cols 64228 (excess 105442), covered 1457 of 1457 (with peeling 1457)
+model R=300000: rows 277643, cols 82746 (excess 194897), covered 1457 of 1457 (with peeling 1457)
+model R=500000: rows 486639, cols 100999 (excess 385640), covered 1457 of 1457 (with peeling 1457)
+model R=1000000: rows 993419, cols 114060 (excess 879359), covered 1457 of 1457 (with peeling 1457)
+== LP<1e8 NLP<=3
+relations 400: by number of large primes {1: 18, 2: 78, 3: 304}
+distinct large primes 1068, occurring >=2: 18, >=3: 0; large-prime incidences 1086
+model R=10000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=20000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=30000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=50000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=70000: rows 26757, cols 23179 (excess 3578), covered 1457 of 1457 (with peeling 1457)
+model R=100000: rows 62226, cols 43227 (excess 18999), covered 1457 of 1457 (with peeling 1457)
+model R=150000: rows 120564, cols 65170 (excess 55394), covered 1457 of 1457 (with peeling 1457)
+model R=200000: rows 177164, cols 79053 (excess 98111), covered 1457 of 1457 (with peeling 1457)
+model R=300000: rows 285092, cols 94595 (excess 190497), covered 1457 of 1457 (with peeling 1457)
+model R=500000: rows 490926, cols 106439 (excess 384487), covered 1457 of 1457 (with peeling 1457)
+model R=1000000: rows 993896, cols 114405 (excess 879491), covered 1457 of 1457 (with peeling 1457)
+== LP<3e8 NLP<=3
+relations 912: by number of large primes {1: 21, 2: 151, 3: 740}
+distinct large primes 2504, occurring >=2: 39, >=3: 0; large-prime incidences 2543
+model R=10000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=20000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=30000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=50000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=70000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=100000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=150000: rows 39089, cols 33521 (excess 5568), covered 1457 of 1457 (with peeling 1457)
+model R=200000: rows 84846, cols 62062 (excess 22784), covered 1457 of 1457 (with peeling 1457)
+model R=300000: rows 191603, cols 114209 (excess 77394), covered 1457 of 1457 (with peeling 1457)
+model R=500000: rows 418124, cols 189814 (excess 228310), covered 1457 of 1457 (with peeling 1457)
+model R=1000000: rows 962361, cols 275491 (excess 686870), covered 1457 of 1457 (with peeling 1457)
+== LP<1e9 NLP<=2
+relations 323: by number of large primes {1: 27, 2: 296}
+distinct large primes 616, occurring >=2: 3, >=3: 0; large-prime incidences 619
+model R=10000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=20000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=30000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=50000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=70000: rows 1840, cols 2388 (excess -548), covered 1239 of 1457 (with peeling 1397)
+model R=100000: rows 6084, cols 5257 (excess 827), covered 1453 of 1457 (with peeling 1456)
+model R=150000: rows 17551, cols 12273 (excess 5278), covered 1457 of 1457 (with peeling 1457)
+model R=200000: rows 35180, cols 22656 (excess 12524), covered 1457 of 1457 (with peeling 1457)
+model R=300000: rows 84413, cols 48872 (excess 35541), covered 1457 of 1457 (with peeling 1457)
+model R=500000: rows 219980, cols 111318 (excess 108662), covered 1457 of 1457 (with peeling 1457)
+model R=1000000: rows 671717, cols 276863 (excess 394854), covered 1457 of 1457 (with peeling 1457)
+== LP<1e9 NLP<=3
+relations 2040: by number of large primes {1: 27, 2: 296, 3: 1717}
+distinct large primes 5654, occurring >=2: 112, >=3: 4; large-prime incidences 5770
+model R=10000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=20000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=30000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=50000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=70000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=100000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=150000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=200000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=300000: rows 37577, cols 33619 (excess 3958), covered 1457 of 1457 (with peeling 1457)
+model R=500000: rows 169179, cols 118177 (excess 51002), covered 1457 of 1457 (with peeling 1457)
+model R=1000000: rows 662955, cols 351099 (excess 311856), covered 1457 of 1457 (with peeling 1457)
+== LP<1e10 NLP<=2
+relations 914: by number of large primes {1: 44, 2: 870}
+distinct large primes 1779, occurring >=2: 5, >=3: 0; large-prime incidences 1784
+model R=10000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=20000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=30000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=50000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=70000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=100000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=150000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=200000: rows 1905, cols 2444 (excess -539), covered 1254 of 1457 (with peeling 1390)
+model R=300000: rows 7321, cols 6062 (excess 1259), covered 1456 of 1457 (with peeling 1457)
+model R=500000: rows 28984, cols 19417 (excess 9567), covered 1457 of 1457 (with peeling 1457)
+model R=1000000: rows 138630, cols 79360 (excess 59270), covered 1457 of 1457 (with peeling 1457)
+== LP<1e10 NLP<=3
+relations 7664: by number of large primes {1: 44, 2: 870, 3: 6750}
+distinct large primes 21279, occurring >=2: 663, >=3: 81; large-prime incidences 22034
+model R=10000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=20000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=30000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=50000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=70000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=100000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=150000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=200000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=300000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=500000: rows 0, cols 0 (excess 0), covered 0 of 1457 (with peeling 0)
+model R=1000000: rows 27697, cols 26481 (excess 1216), covered 1457 of 1457 (with peeling 1457)

@@ -1,0 +1,4 @@
+dump d5ec9451218e319f: p 47, n 126 primes, 904 rows, 7 sets
+set 0: bound has 17552 digits, primes needed 1881, max |coefficient| 9 bits, nonzero entries 15876
+set 1: bound has 18476 digits, primes needed 1980, max |coefficient| 10 bits, nonzero entries 15876
+set 2: bound has 18867 digits, primes needed 2022, max |coefficient| 10 bits, nonzero entries 15876

@@ -1,0 +1,6 @@
+Q(zeta_1024)^+[Y=1e+07] n 256 log10 D 693.272 log10 hR 269.0288 Y0 10002431.000000011 #gens 2759 c_M 0.3611
+   log10 G = 234.7349  neg/G = 7.6352e-07
+deg  0: [neg ignored: log10 hR/(4 G/psi1) = 33.6918]  log10 B = 33.6918  (B = 4.91788e+33)  G/psi1 = 1.0000e+00  neg/psi1 = 7.635e-07 (units 10^234.73)  sigma 0.505
+   psi coef (u^0,u^2,...): [1.0]
+   sign profile beyond Y0 (fine grid): [('-', np.float64(6.999), np.float64(48.816)), ('+', np.float64(48.816), np.float64(448.13))]
+(polynomial LP run killed for time)

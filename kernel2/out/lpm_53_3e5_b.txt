@@ -1,0 +1,17 @@
+k_53^1[Y=300000] baseline zero at 10^28.651 margin from 10^28.951
+deg 2 eps 0.0 Delta 0.3: log10 B = 11.3126 (G-only 11.2948), neg/G = 4.005e-02, sigma 0.51, LP sigma 0.51, box 100.0
+coef: 0.0444692,3.82212
+sign profile: [('-', np.float64(5.48), np.float64(24.628)), ('+', np.float64(24.628), np.float64(32.68)), ('-', np.float64(32.68), np.float64(32.701)), ('+', np.float64(32.701), np.float64(110.675))]
+min K/|K0| beyond z0+Delta (fine grid): -1.0506152552101252e-07
+deg 2 eps 0.005 Delta 0.3: log10 B = 11.3333 (G-only 11.2869), neg/G = 1.014e-01, sigma 0.51, LP sigma 0.505, box 100.0
+coef: 0.0492468,3.80301
+sign profile: [('-', np.float64(5.48), np.float64(25.443)), ('+', np.float64(25.443), np.float64(110.675))]
+min K/|K0| beyond z0+Delta (fine grid): 0.004999866577422927
+deg 4 eps 0.0 Delta 0.3: log10 B = 11.2937 (G-only 11.2756), neg/G = 4.083e-02, sigma 0.51, LP sigma 0.51, box 100.0
+coef: 0.0469404,4.018,-0.823034
+sign profile: [('-', np.float64(5.48), np.float64(24.633)), ('+', np.float64(24.633), np.float64(32.683)), ('-', np.float64(32.683), np.float64(32.704)), ('+', np.float64(32.704), np.float64(76.043)), ('-', np.float64(76.043), np.float64(110.675))]
+min K/|K0| beyond z0+Delta (fine grid): -1974336.7142996164
+deg 4 eps 0.005 Delta 0.3: log10 B = 11.3332 (G-only 11.2868), neg/G = 1.014e-01, sigma 0.51, LP sigma 0.505, box 100.0
+coef: 0.0492543,3.8036,-0.00245669
+sign profile: [('-', np.float64(5.48), np.float64(25.443)), ('+', np.float64(25.443), np.float64(110.675))]
+min K/|K0| beyond z0+Delta (fine grid): -0.20981655441311067

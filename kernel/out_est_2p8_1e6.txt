@@ -1,0 +1,9 @@
+Q(zeta_1024)^+[Y=1e+06] n 256 log10 D 693.272 log10 hR 269.0288 Y0 1010687.0000000002 #gens 463 c_M 0.3344
+   log10 G = 228.5596  neg/G = 1.1433e+00
+deg  0: [neg ignored: log10 hR/(4 G/psi1) = 39.8671]  log10 B = inf  (B = inf)  G/psi1 = 1.0000e+00  neg/psi1 = 1.143e+00 (units 10^228.56)  sigma 0.505
+   psi coef (u^0,u^2,...): [1.0]
+   sign profile beyond Y0 (fine grid): [('-', np.float64(6.004), np.float64(48.816)), ('+', np.float64(48.816), np.float64(448.131))]
+  A2 = -(Kr[1:-1] - D2 / 8) * np.exp(S.max() + 2 * sigma * (lN[1:-1] + (l10[1] - l10[0]) * math.log(10)) - scale)[:, None]
+  A2 = -(Kr[1:-1] - D2 / 8) * np.exp(S.max() + 2 * sigma * (lN[1:-1] + (l10[1] - l10[0]) * math.log(10)) - scale)[:, None]
+deg 2: no LP candidate with positive lower bound
+deg 4: no LP candidate with positive lower bound

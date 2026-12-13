@@ -1,0 +1,2 @@
+# field 5 3
+# relations for span_n.py: c | i:a ... | factorization of |N(c + sum a_i eta_i)|

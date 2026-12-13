@@ -1,0 +1,16 @@
+k_5^3[Y=1e+07] grid 105533 setup 54s log10 hR 125.3749
+baseline zero at 10^18.557
+   [D 8 eps 0.01 s 0.505 box 1e+06: it 11 extra 109 log10B 9.9809 t 84s]
+   [D 8 eps 0.01 s 0.505 box 1e+09: it 11 extra 109 log10B 9.9809 t 109s]
+deg 16 eps 0.01 Delta 0.05: log10 B = 9.9809 (G-only 9.9809) G/psi1 = 37.429 neg/G = 7.38e-09 sigma 0.51 [LP s 0.505 box 1e+06 iters 11 extra 109]
+   monomial coef (u^0,u^2,..): 147.1817087, -2393.302729, 17074.5524, -68479.44625, 163208.5519, -219444.5958, 128700.3443, 5289.152399, -3.488518303
+   sign profile: [('-', np.float64(6.998), np.float64(18.608)), ('+', np.float64(18.608), np.float64(213.115)), ('-', np.float64(213.115), np.float64(213.115))]
+   [D 10 eps 0.01 s 0.505 box 1e+06: it 11 extra 1972 log10B inf t 142s]
+   [D 10 eps 0.01 s 0.505 box 1e+09: it 11 extra 1377 log10B inf t 155s]
+deg 20 eps 0.01: no candidate
+   [D 12 eps 0.01 s 0.505 box 1e+06: it 11 extra 599 log10B inf t 171s]
+   [D 12 eps 0.01 s 0.505 box 1e+09: it 11 extra 599 log10B inf t 185s]
+deg 24 eps 0.01: no candidate
+   [D 16 eps 0.01 s 0.505 box 1e+06: it 11 extra 7796 log10B inf t 216s]
+   [D 16 eps 0.01 s 0.505 box 1e+09: it 11 extra 7780 log10B inf t 241s]
+deg 32 eps 0.01: no candidate

@@ -1,0 +1,12 @@
+Q(zeta_1024)^+[Y=1e+08] n 256 log10 D 693.272 log10 hR 269.0288 Y0 100001791.00000006 #gens 22747 c_M 0.3813
+   log10 G = 239.5483  neg/G = 1.1733e-11
+deg  0: [neg ignored: log10 hR/(4 G/psi1) = 28.8784]  log10 B = 28.8784  (B = 7.55726e+28)  G/psi1 = 1.0000e+00  neg/psi1 = 1.173e-11 (units 10^239.55)  sigma 0.505
+   psi coef (u^0,u^2,...): [1.0]
+   sign profile beyond Y0 (fine grid): [('-', np.float64(7.999), np.float64(48.815)), ('+', np.float64(48.815), np.float64(448.13))]
+Traceback (most recent call last):
+  File "/home/claude/kernel/polyopt.py", line 51, in <module>
+    r = fine.evaluate(cf)
+  File "/home/claude/kernel/fam.py", line 65, in evaluate
+    neg = math.exp(m) if np.isfinite(m) else 0.0
+          ~~~~~~~~^^^
+OverflowError: math range error

@@ -1,0 +1,10 @@
+p=53, all coefficients -1 (max reduced entry)           p=53 n=3 path=int64: 0/3 residues differ
+p=53, coefficients up to 2^62 (int64 path)              p=53 n=3 path=int64: 0/3 residues differ
+p=53, coefficients up to 2^200 (python path)            p=53 n=3 path=python: 0/3 residues differ
+p=53, small coefficients                                p=53 n=3 path=int64: 0/3 residues differ
+p=67 (beyond the p<=65 limit), coefficients -1          p=67 n=3 path=int64: 0/3 residues differ
+p=131, coefficients -1                                  p=131 n=3 path=int64: 0/3 residues differ
+p=131, random coefficients                              p=131 n=3 path=int64: 0/3 residues differ
+p=257, coefficients -1                                  p=257 n=3 path=int64: 0/3 residues differ
+p=521, coefficients -1                                  p=521 n=3 path=int64: 0/3 residues differ
+p=521, random coefficients                              p=521 n=3 path=int64: 3/3 residues differ

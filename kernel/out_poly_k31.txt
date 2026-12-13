@@ -1,0 +1,16 @@
+k_31 n 31 log10 D 89.482 log10 hR 34.7905 Y0 1000849 #gens 2792 c_M 0.4131
+deg  0: log10 B = 2.6483  (B = 444.914)  G/psi1 = 3.4716e+31  neg/psi1 = 2.537e+28  sigma 0.52
+   psi coef (u^0,u^2,...): [1.0]
+   sign profile beyond Y0 (fine grid): [('-', np.float64(5.999), np.float64(9.392)), ('+', np.float64(9.392), np.float64(57.031))]
+deg  4: log10 B = 2.4004  (B = 251.424)  G/psi1 = 6.1466e+31  neg/psi1 = 7.917e+28  sigma 0.52
+   psi coef (u^0,u^2,...): [2.68246, -10.6634, 15.7343]
+   sign profile beyond Y0 (fine grid): [('-', np.float64(5.999), np.float64(9.443)), ('+', np.float64(9.443), np.float64(27.516)), ('-', np.float64(27.516), np.float64(27.517)), ('+', np.float64(27.517), np.float64(57.031))]
+deg  8: log10 B = 2.2739  (B = 187.886)  G/psi1 = 8.2293e+31  neg/psi1 = 1.464e+29  sigma 0.52
+   psi coef (u^0,u^2,...): [4.50481, -28.1765, 82.0382, -130.712, 116.301]
+   sign profile beyond Y0 (fine grid): [('-', np.float64(5.999), np.float64(9.477)), ('+', np.float64(9.477), np.float64(26.315)), ('-', np.float64(26.315), np.float64(26.316)), ('+', np.float64(26.316), np.float64(30.473)), ('-', np.float64(30.473), np.float64(30.474)), ('+', np.float64(30.474), np.float64(57.031))]
+deg 12: log10 B = 2.2017  (B = 159.128)  G/psi1 = 9.7202e+31  neg/psi1 = 2.102e+29  sigma 0.52
+   psi coef (u^0,u^2,...): [6.06716, -46.0205, 170.595, -392.129, 619.578, -648.813, 475.824]
+   sign profile beyond Y0 (fine grid): [('-', np.float64(5.999), np.float64(9.499)), ('+', np.float64(9.499), np.float64(25.675)), ('-', np.float64(25.675), np.float64(25.679)), ('+', np.float64(25.679), np.float64(29.427)), ('-', np.float64(29.427), np.float64(29.431)), ('+', np.float64(29.431), np.float64(32.785)), ('-', np.float64(32.785), np.float64(32.788)), ('+', np.float64(32.788), np.float64(57.031))]
+deg 16: log10 B = 2.1594  (B = 144.335)  G/psi1 = 1.0719e+32  neg/psi1 = 2.592e+29  sigma 0.52
+   psi coef (u^0,u^2,...): [7.22423, -60.413, 251.233, -671.4, 1291.82, -1846.05, 2060.78, -1581.66, 1150.81]
+   sign profile beyond Y0 (fine grid): [('-', np.float64(5.999), np.float64(9.513)), ('+', np.float64(9.513), np.float64(25.306)), ('-', np.float64(25.306), np.float64(25.31)), ('+', np.float64(25.31), np.float64(28.87)), ('-', np.float64(28.87), np.float64(28.874)), ('+', np.float64(28.874), np.float64(31.88)), ('-', np.float64(31.88), np.float64(31.884)), ('+', np.float64(31.884), np.float64(34.695)), ('-', np.float64(34.695), np.float64(34.699)), ('+', np.float64(34.699), np.float64(57.031))]

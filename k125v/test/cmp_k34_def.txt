@@ -1,0 +1,10 @@
+T             EQUAL (601)
+npiv          EQUAL (481)
+cols          EQUAL (120)
+alive         EQUAL (883)
+rows_after_b  EQUAL (883)
+cand          EQUAL (883)
+all_blocks    EQUAL (0)
+blocks        EQUAL (0)
+values        EQUAL (0)
+values: [] digits; ALL EQUAL

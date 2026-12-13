@@ -1,0 +1,6 @@
+k_53^1[Y=300000] baseline zero at 10^28.651 margin from 10^28.951
+Traceback (most recent call last):
+  File "/home/claude/kernel2/lpm.py", line 72, in <module>
+    r, cf, s, cm = best
+    ^^^^^^^^^^^^
+TypeError: cannot unpack non-iterable NoneType object
