@@ -1,0 +1,12 @@
+/tmp/claude-0/D/closure/rels_r1.pkl.gz: 327278 relations, 327278 new
+/tmp/claude-0/D/closure/rels_r2.pkl.gz: 246895 relations, 246895 new
+read 574173, distinct 574173, repeats 0, repeats with different |N| or large primes 0
+OK
+[   1.4 s] read 574173 relations from 1 files
+[   1.7 s] restricted to <= 3 large primes < 1e10: 574173 relations
+[   1.8 s] by number of large primes: [np.int64(64), np.int64(3234), np.int64(66616), np.int64(504259)]
+[   3.7 s] large-prime 2-core: 132 rows, 42 large primes
+[   3.8 s] factored 132 rows
+[   3.8 s] 2-core (all primes): rows 0, primes 0 (excess 0), large primes 0, split primes < 1e+06 covered 0 of 1317
+[   3.8 s] S (singletons and pairs removed, as span_export): rows 0, primes 0 (excess 0), large primes 0, split primes < 1e+06 covered 0 of 1317
+[   3.8 s] with peeling (rows of the large-prime 2-core only): split primes < 1e+06 covered 0 of 1317

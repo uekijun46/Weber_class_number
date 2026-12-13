@@ -8,13 +8,15 @@ name: k53-search
 # (kparts.c) and compares the relations with the known ones of branch k53-data (k53data/rels_w9.pkl.gz, all parts searched)
 # by k59/check_known.py; the job prints MATCH or DIFFER (it does not stop on DIFFER, the summary is read from the log).
 # Parts: k59/kparts.c splits the canonical supports of weight w into `parts` balanced parts (start combination + count);
-# for each item w:parts:p0:p1 of `plan`, job i runs the parts j = p0 + i, p0 + i + jobs, ... < p1; all items interleaved,
+# for each item w:parts:p0:p1 of `plan`, job i runs the parts j = p0 + i, p0 + i + jobs, ... < p1; an item w:parts:list:FILE
+# gives the part numbers in FILE (repository path, blank separated, '#' lines ignored), dealt to the jobs in turn after
+# sorting; all items interleaved,
 # one process per core, with a common deadline (`minutes`; a process still running at the deadline stops after its current
 # support and records the elements it did, as on k59-feas).
 on:
   workflow_dispatch:
     inputs:
-      plan: {description: 'items w:parts:p0:p1 (weight w, kparts.c parts, run the parts p0 <= j < p1)', default: '10:3200:0:800'}
+      plan: {description: 'items w:parts:p0:p1 (weight w, kparts.c parts, run the parts p0 <= j < p1) or w:parts:list:FILE (part numbers in FILE)', default: '10:3200:0:800'}
       jobs: {description: 'number of parallel jobs (<= 20)', default: '20'}
       minutes: {description: 'deadline of the search processes (minutes)', default: '320'}
       cmax: {description: '|c| <= cmax', default: '6'}
@@ -85,9 +87,19 @@ jobs:
           : > tasks0.txt
           for it in $PLAN; do
             IFS=: read -r W PARTS P0 P1 <<< "$it"
-            ./kparts 59 "$W" "$PARTS" > parts_${W}_${PARTS}.txt     # exit 2 (job fails) if the count is not C(59, w) / 59
-            awk -v a="$((P0 + I))" -v s="$JOBS" -v b="$P1" -v w="$W" -v J="$PARTS" \
-              '!/^#/ && $1 >= a && $1 < b && ($1 - a) % s == 0 {k++; print k, w, J, $1, $3, $2}' parts_${W}_${PARTS}.txt >> tasks0.txt
+            [ -f parts_${W}_${PARTS}.txt ] || ./kparts 59 "$W" "$PARTS" > parts_${W}_${PARTS}.txt   # exit 2 (job fails) if the count is not C(59, w) / 59
+            if [ "$P0" = "list" ]; then
+              # item w:parts:list:FILE -- FILE (path from the repository root, '#' lines ignored) lists part numbers separated by
+              # blanks; after sorting and removing repeats, job i takes the entries number i, i + jobs, i + 2 jobs, ...
+              grep -v '^#' "../$P1" | tr -s ' \t\n' '\n' | grep -E '^[0-9]+$' | sort -n -u > list_sel.txt
+              awk -v i="$I" -v s="$JOBS" '(NR - 1) % s == i' list_sel.txt > list_job.txt
+              awk -v w="$W" -v J="$PARTS" 'NR == FNR {want[$1] = 1; next} !/^#/ && ($1 in want) {k++; print k, w, J, $1, $3, $2}' \
+                list_job.txt parts_${W}_${PARTS}.txt >> tasks0.txt
+              echo "list $P1: $(wc -l < list_sel.txt) parts, this job $(wc -l < list_job.txt)"
+            else
+              awk -v a="$((P0 + I))" -v s="$JOBS" -v b="$P1" -v w="$W" -v J="$PARTS" \
+                '!/^#/ && $1 >= a && $1 < b && ($1 - a) % s == 0 {k++; print k, w, J, $1, $3, $2}' parts_${W}_${PARTS}.txt >> tasks0.txt
+            fi
           done
           sort -n -s -k1,1 tasks0.txt | cut -d' ' -f2- > tasks.txt     # items interleaved
           wc -l tasks.txt
