@@ -1,0 +1,15 @@
+relations verified (norms and prime ideal factorizations): 24689; primes: 2498
+(a) T: 2498 primes (smallest 229, largest 999961); rows: 24689
+(b) pivots: 2438; remaining: 60 primes, 22251 rows
+(c) set 1 of 60 rows: Nm(det) = 0 (41 auxiliary primes); gcd so far = 0
+(c) set 2 of 60 rows: Nm(det) = 0 (48 auxiliary primes); gcd so far = 0
+(c) set 3 of 60 rows: Nm(det) = 0 (51 auxiliary primes); gcd so far = 0
+(c) set 4 of 60 rows: Nm(det) has 409 digits (53 auxiliary primes); gcd so far has 409 digits
+(c) set 5 of 60 rows: Nm(det) = 0 (55 auxiliary primes); gcd so far has 409 digits
+(c) set 6 of 60 rows: Nm(det) = 0 (56 auxiliary primes); gcd so far has 409 digits
+(c) set 7 of 60 rows: Nm(det) has 470 digits (57 auxiliary primes); gcd so far = 31
+(c) the greatest common divisor is 31, a power of p; the conclusion uses that p does not divide the class number (Iwasawa)
+SPAN PASS  field k_31: the prime ideals above the 2498 split primes of T are principal (GRH is not used; Iwasawa's theorem is used).
+  T: smallest [229, 439, 521, 547, 587, 1409], largest 999961; 2498 of them below 10^6
+UNDER GRH (Miller, Lemma 5.2): c=6.5: G(c) <= 0.5253785835, prime sum >= 6.8300549894, B >= 5.0304329, h < 2.0719; least possible class number > 1: 32
+VERDICT (under GRH): PASS  (h < 2.0719 < 32)

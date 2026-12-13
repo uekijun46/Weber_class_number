@@ -1,0 +1,6 @@
+p=31, B=445.158: ell=2 has order 5 mod p, 2^f = 32 < B: NEEDS a separate argument
+odd ell with ell^f < B: 3: [(5, 3), (311, 1), (373, 1)]
+  ell=5 (f=3): ok with R=67271
+  ell=311 (f=1): ok with R=1793227
+  ell=373 (f=1): ok with R=2150719
+ALL PASS
