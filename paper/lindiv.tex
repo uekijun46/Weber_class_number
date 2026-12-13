@@ -560,8 +560,8 @@ Here the statement of \cref{lem:D5}(2) for $e=1$ is an assumption.
 
 The second assumption of \cref{thm:large5prime} can be checked by a finite computation: it holds if and only if the gcd of $\Phi_{5^s}$ and of all polynomials $V_1(y,h;1)^{5^s}-V_1(0,0;1)^{5^s}$ is $1$.
 We performed this computation for every prime $\ell<10^8$ with $\ell-1\le5^s(5^s-1)$; see \cref{sec:computation}.
-We checked that the statements of Lemma~3 of Horie and Horie \cite{HH09} and of the lemmas used in its proof \cite[Lemmas~5--7]{Ho02}, \cite[Lemma~2]{Ho05b} contain no assumption like $\ell-1>5^s(5^s-1)$.
-However, for all but four of these primes, their lemma gives a larger bound than $n_5(\ell)$; see \cref{rem:HH}.
+We checked that the statements of Lemmas~2 and~3 of Horie and Horie \cite{HH09} and of the lemmas used in their proofs \cite[Lemmas~5--7]{Ho02}, \cite[Lemma~2]{Ho05b} contain no assumption like $\ell-1>5^s(5^s-1)$.
+However, for all but five of these primes, the bound that we obtain from Lemma~3 of \cite{HH09} is larger than $n_5(\ell)$; see \cref{rem:HH}.
 
 \subsection{The case \texorpdfstring{$p=7$}{p=7}}\label{subsec:p7}
 
@@ -855,8 +855,11 @@ Hence \cref{lem:L13} applies, and the claim follows from \cref{lem:D}, \eqref{eq
 
 \begin{remark}\label{rem:HH}
 Horie and Horie \cite[Lemma~3]{HH09} prove the following for every odd prime $p$ and every prime $\ell\ne p$: if $\ell$ divides $h_n/h_{n-1}$ and $n\ge2s-1$, then $p^{n+1-s}\le M$.
-The proof of their lemma uses \cite[Lemma~2]{Ho05b} and \cite[Lemmas~5, 6, and~7]{Ho02}.
-The statements of these lemmas contain no condition on $\ell$ other than $\ell\ne p$, and no condition on the odd prime $p$.
+Their proof of this lemma uses \cite[Lemma~2]{HH09}.
+The proofs of Lemmas~2 and~3 of \cite{HH09} use \cite[Lemma~2]{Ho05b} and \cite[Lemmas~5, 6, and~7]{Ho02}.
+The statements of these lemmas of Horie contain no condition on the odd prime $p$.
+Their only condition on $\ell$ is $\ell\ne p$, except that \cite[Lemma~5]{Ho02} assumes that $\ell$ does not divide a positive integer $u$.
+In \cite{HH09}, this lemma is used with $u=p^{n+1}$, and hence this condition is also $\ell\ne p$.
 We checked these statements and their use in \cite{HH09}, but we did not check the proofs of these lemmas line by line.
 Their integer $\nu$ is our $s$ \cite[p.~551]{HH09}, \cite[p.~1072]{HH12}.
 The positive integer $M$ is defined in \cite[p.~556]{HH09} with a finite set $S^*$ of integers, and $S^*$ is defined from the ring of integers of the decomposition field of $\ell$ in $\mathbb{Q}(\zeta_{p^s})$ \cite[pp.~551--552]{HH09}.
@@ -877,6 +880,9 @@ Their lemma applies also to the primes $\ell$ with $\ell-1\le5^s(5^s-1)$.
 However, it does not replace \cref{thm:large5prime}.
 For each of the $2{,}939$ primes $\ell<10^8$ with $\ell-1\le5^s(5^s-1)$, we computed the least integer $n\ge2s-1$ with $5^{n+1-s}>(5^s\ell-1)^2+(5^s\ell)^2$; this is the bound that follows from their lemma, from the definition of $M$, and from $|S^*|\le5^s$.
 Except for $\ell\in\{3,11,13,17\}$, this integer is larger than $n_5(\ell)$, by $1$ to $10$ layers.
+For $\ell=19$, we have $(s,f)=(1,2)$, and \cite[Lemma~4]{HH12} gives $|S^*|=4$.
+With this value, the definition of $M$ gives $M=75^2+76^2=11401<5^6$, and hence their lemma applies for $n\ge6=n_5(19)$.
+Therefore, among these $2{,}939$ primes, the bound that we obtain from their lemma is larger than $n_5(\ell)$ except for $\ell\in\{3,11,13,17,19\}$.
 Our computations do not cover these additional layers, and hence we use \cref{thm:large5prime} for these primes.
 
 We also compared the two bounds for all primes $\ell<2\cdot10^5$.
@@ -1283,13 +1289,13 @@ For $s=1$ and $f=p-1$, that is, if $\ell$ is a primitive root modulo $p^2$, the 
 For $s=1$ and $f=(p-1)/2$, Horie \cite[Theorem~1 and Proposition~1]{Ho07} proves the conclusion for every odd prime $p$ and for every prime $\ell$ above an explicit bound that depends on $p$.
 For $p\in\{5,7\}$, $s=1$, and $f=(p-1)/2$, Horie and Horie prove the conclusion for all $\ell$ \cite[Theorems~2 and~3]{HH09}.
 For every class in \cref{thm:B}, the conclusion for $\ell>G(p,s,f)$ follows from \cref{thm:MO}.
-For $s=1$, it was known earlier for $\ell$ above a much larger explicit bound \cite[Theorem~1]{Ho05b}.
+For $s=1$, the conclusion was known earlier for $\ell$ above a much larger explicit bound \cite[Theorem~1]{Ho05b}.
 In the rest of this item, we mean the conclusion for all primes $\ell$ with the given invariants.
 In the literature that we checked, we did not find the following cases: $p=5$ with $(s,f)\in\{(1,1),(2,4),(2,2)\}$, $p=7$ with $(s,f)\in\{(1,1),(1,2),(2,6)\}$, $p=11$ with $s=1$ and $f\in\{2,5\}$, and $p=13$ with $s=1$ and $f\in\{3,4,6\}$.
-For $p=11$ and $f=5$, and for $p=13$ and $f=6$, the bound of \cite{Ho07} is about $1.6\cdot10^6$ and about $7.2\cdot10^6$, respectively.
+For $p=11$ and $f=5$, and for $p=13$ and $f=6$, the bound of \cite[Proposition~1]{Ho07} is about $1.6\cdot10^6$ and about $7.2\cdot10^6$, respectively.
 These values come from our floating-point computation with the formula in \cite[p.~274]{Ho07}.
 The paper \cite{Ho07} contains no result for $p=11$ and $f=2$, or for $p=13$ and $f\in\{3,4\}$.
-The cases for $p\in\{11,13\}$ are not mentioned in \cite[Theorem~1.2]{MO}.
+The cases above for $p\in\{11,13\}$ are not mentioned in \cite[Theorem~1.2]{MO}.
 We read \cite{HH12} and \cite{HH09b} and found no result on these cases there.
 One web search in December 2026 gave only results on primitive roots modulo $p^2$.
 \end{enumerate}

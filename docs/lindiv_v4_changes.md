@@ -159,7 +159,7 @@
 ### (C) への対応
 
 - C1（$p=11$ の「2〜6」）：直した。注意 4.17 に「For $p\in\{11,13\}$, we used an upper bound for $M$. Hence, for these $p$, the integer is an upper bound for the least integer to which their lemma applies, and the true differences may be larger.」を加えた（Horie–Horie の側に不利な、安全な向きの数であることの明記）。監査の観察（$M$ は下界 $L$ に等しいらしく、そのとき $p=11$ の差は 3〜7）は小さい $T$ と数値の探索によるものなので、数としては書かず「may be larger」にとどめた。
-- C2（「for these primes」と 4 個の例外）：直した。定理 4.5 の後の文を「The statement of Lemma 3 of Horie and Horie contains no assumption like $\ell-1>5^s(5^s-1)$, but for all but four of these primes it gives a larger bound than $n_5(\ell)$; see Remark 4.17.」にした。「4 個」は注意 4.17 と同じく $|S^*|\le5^s$ による比較（`gap5.py`）の数。監査の「正確な $|S^*|$ では 5 個（$\ell=19$ が加わる）」は C3 と同じ理由で本文には入れていない。
+- C2（「for these primes」と 4 個の例外）：直した。定理 4.5 の後の文を「The statement of Lemma 3 of Horie and Horie contains no assumption like $\ell-1>5^s(5^s-1)$, but for all but four of these primes it gives a larger bound than $n_5(\ell)$; see Remark 4.17.」にした。「4 個」は注意 4.17 と同じく $|S^*|\le5^s$ による比較（`gap5.py`）の数。監査の「正確な $|S^*|$ では 5 個（$\ell=19$ が加わる）」は C3 と同じ理由で本文には入れていない。（**訂正（§11）**：$\ell=19$ は $s=1$ で、原典の [HH12, Lemma 4] から $|S^*|=4$ になり、閾値が $n_5(19)$ と等しい。C3 と同じ理由で入れないとしたのは誤りで、追加の監査の B1 を受けて「all but five」に直した。）
 - C3（$|S^*|=p^s-f+1$ をすべての $s$ で使う）：直していない。理由：この式は監査側の導出で、原典には $s=1$ の場合（HH12 Lemma 4）しかない。ノートは原典にある事実だけで比較を書く方針にしている（利用者の方針「原典に基づく比較」）。監査報告のとおり、替えても範囲は変わらない（$\ell<2\cdot10^5$ で差が 1 動く素数が数個あるだけ）。
 - C4、C9(a)（「Their lemma needs no condition」）：直した。「The statement of their lemma contains no condition like $\ell-1>5^s(5^s-1)$. However, it does not replace Theorem 4.5.」にした（文頭の However）。
 - C5：直した。「\cite[proof of Lemma~2]{HH09}」にした。
@@ -193,4 +193,21 @@
 - §7（`sec:classes`、literature.md の番号では §8）は変えていない。
 - 確かめたこと：英語版 21 ページ、日本語版 29 ページ、どちらも警告なし。`compare_ja.py`：ラベル 49、`\cite` 77、`\cite` の注 43 は同じ並び、`\cref` 171 は集合として同じ、文献 25。数式の列の差は §9 と同じもの（語順）だけ。
 - 追記（同日、コーディネーターの指示）：序の「To our knowledge, the following results have not appeared in the literature」を「In the literature that we checked (see Section 8), we have not found the following results」に、§8 (3) の「We did not find the following cases in the literature」を「In the literature that we checked, we did not find the following cases」に弱めた（日本語版も同じ）。§8 (2) は直後に調べ方が書いてあるので変えていない。
+- この節の変更は監査を受けていない。
+
+## 11. 追加の監査（`docs/audit_lindiv_note_v4b.md`）への対応（2026-12-13）
+
+監査報告：ブランチ `weekend/audit-lindiv-v4` の 697b650。(A) 0、(B) 1、(C) 5。英語版を先に直し、日本語版を合わせた。主定理の主張と定理 4.5 を残す判断は変わらない。
+
+- B1（定理 4.5 の後の「all but four」）：直した。$\ell=19$ は $(s,f)=(1,2)$ で、[HH12, Lemma 4] から $|S^*|=5+1-2=4$、$T=76$、$M=75^2+76^2=11401<5^6=15625$ なので、Lemma 3 は $n\ge6$ で使え、$n_5(19)=6$ と等しい。整数演算で自分で確かめた（$\ell=3,11,13,17,19$ の $n_5$ はそれぞれ 4、6、6、6、6。正確な $|S^*|$ による閾値は 3、6、5、5、6。$|S^*|\le5$ による閾値は 4、6、6、6、7）。監査の数と一致した。
+  - 定理 4.5 の後の文を「for all but five of these primes, the bound that we obtain from Lemma 3 of [HH09] is larger than $n_5(\ell)$」にした。
+  - 注意 4.17 の第 3 段落の「$\{3,11,13,17\}$ を除いて」（$|S^*|\le5^s$ による比較）はそのままにした。その後に、$\ell=19$ の 1 文（[HH12, Lemma 4] による $|S^*|=4$ と $M=11401<5^6$）と、「したがって、彼らの補題から我々が得る限界は $\ell\in\{3,11,13,17,19\}$ を除いて $n_5(\ell)$ より大きい」の 1 文を加え、2 か所の関係が分かるようにした。
+  - $s\ge2$ の素数には原典の $|S^*|\le5^s$ だけを使うので、文は「the bound that we obtain」（我々が得る限界）とした。監査によれば、$|S^*|$ の正確な値を使っても $s\ge2$ の差は 1 以上のまま。
+  - §9 の C2 の項に訂正を書き、`CLAUDE.md` の「2,935 個」を「2,934 個（例外は $\ell=3,11,13,17,19$）」に直した。
+- (C1) [Ho02, Lemma 5] の条件：直した。「Their only condition on $\ell$ is $\ell\ne p$, except that [Ho02, Lemma 5] assumes that $\ell$ does not divide a positive integer $u$. In [HH09], this lemma is used with $u=p^{n+1}$, and hence this condition is also $\ell\ne p$.」（$u=qp^n$、$q=p$）。
+- (C2) §8 (3) の限界：「the bound of [Ho07, Proposition 1]」にした。
+- (C3) 「The cases for $p\in\{11,13\}$ …」：「The cases above for $p\in\{11,13\}$ are not mentioned in [MO, Theorem 1.2].」にした（日本語版「上に挙げた$p\in\{11,13\}$の場合は」）。
+- (C4) 「it was known earlier」：「the conclusion was known earlier」にした。
+- (C5) [Ho02, Lemma 7] の使われる場所：注意 4.17 を「Their proof of this lemma uses [HH09, Lemma 2]. The proofs of Lemmas 2 and 3 of [HH09] use [Ho05b, Lemma 2] and [Ho02, Lemmas 5, 6, and 7].」にした。定理 4.5 の後の文も「the statements of Lemmas 2 and 3 of [HH09] and of the lemmas used in their proofs」にした（HH09 の Lemma 2 の仮定は $M<qp^{n-\nu}$ と $n\ge\nu$ だけ。literature.md の記録と監査報告）。
+- 確かめたこと：英語版 22 ページ、日本語版 30 ページ（それぞれ 1 ページ増えた）、どちらも警告なし。`compare_ja.py`：ラベル 49、`\cite` 83、`\cite` の注 47 は同じ並び、`\cref` 172 は集合として同じ、文献 25。数式の列の差は以前と同じもの（語順）だけ。
 - この節の変更は監査を受けていない。
