@@ -1,0 +1,40 @@
+p=59 w=11: files 51, elements 8.946e+10, relations 4220, yield 4.72e-08 (Poisson +-2 sigma 4.57e-08..4.86e-08), 0.521 us/elt (norms 0.261, stage1 0.251, stage2 0.009)
+Model name:                              Intel(R) Xeon(R) 6975P-C
+p=59 w=11: files 51, elements 8.946e+10, relations 4252, yield 4.75e-08 (Poisson +-2 sigma 4.61e-08..4.9e-08), 0.719 us/elt (norms 0.349, stage1 0.357, stage2 0.012)
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+p=59 w=11: files 48, elements 8.299e+10, relations 3749, yield 4.52e-08 (Poisson +-2 sigma 4.37e-08..4.66e-08), 0.922 us/elt (norms 0.481, stage1 0.430, stage2 0.010)
+Model name:                              AMD EPYC 7763 64-Core Processor
+p=59 w=11: files 50, elements 8.77e+10, relations 4070, yield 4.64e-08 (Poisson +-2 sigma 4.5e-08..4.79e-08), 0.576 us/elt (norms 0.244, stage1 0.324, stage2 0.008)
+Model name:                              AMD EPYC 9V74 80-Core Processor
+p=59 w=11: files 48, elements 8.312e+10, relations 3910, yield 4.7e-08 (Poisson +-2 sigma 4.55e-08..4.85e-08), 0.920 us/elt (norms 0.480, stage1 0.430, stage2 0.010)
+Model name:                              AMD EPYC 7763 64-Core Processor
+p=59 w=11: files 48, elements 8.286e+10, relations 3863, yield 4.66e-08 (Poisson +-2 sigma 4.51e-08..4.81e-08), 0.923 us/elt (norms 0.482, stage1 0.431, stage2 0.010)
+Model name:                              AMD EPYC 7763 64-Core Processor
+p=59 w=11: files 50, elements 8.77e+10, relations 4170, yield 4.75e-08 (Poisson +-2 sigma 4.61e-08..4.9e-08), 0.576 us/elt (norms 0.244, stage1 0.325, stage2 0.008)
+Model name:                              AMD EPYC 9V74 80-Core Processor
+p=59 w=11: files 50, elements 8.77e+10, relations 4081, yield 4.65e-08 (Poisson +-2 sigma 4.51e-08..4.8e-08), 0.577 us/elt (norms 0.244, stage1 0.325, stage2 0.008)
+Model name:                              AMD EPYC 9V74 80-Core Processor
+p=59 w=11: files 48, elements 8.296e+10, relations 3835, yield 4.62e-08 (Poisson +-2 sigma 4.47e-08..4.77e-08), 0.922 us/elt (norms 0.481, stage1 0.431, stage2 0.010)
+Model name:                              AMD EPYC 7763 64-Core Processor
+p=59 w=11: files 48, elements 7.834e+10, relations 3577, yield 4.57e-08 (Poisson +-2 sigma 4.41e-08..4.72e-08), 0.976 us/elt (norms 0.565, stage1 0.401, stage2 0.010)
+Model name:                              AMD EPYC 9V74 80-Core Processor
+p=59 w=11: files 50, elements 8.77e+10, relations 3955, yield 4.51e-08 (Poisson +-2 sigma 4.37e-08..4.65e-08), 0.578 us/elt (norms 0.245, stage1 0.325, stage2 0.008)
+Model name:                              AMD EPYC 9V74 80-Core Processor
+p=59 w=11: files 48, elements 8.281e+10, relations 3734, yield 4.51e-08 (Poisson +-2 sigma 4.36e-08..4.66e-08), 0.924 us/elt (norms 0.482, stage1 0.432, stage2 0.010)
+Model name:                              AMD EPYC 7763 64-Core Processor
+p=59 w=11: files 51, elements 8.946e+10, relations 4236, yield 4.74e-08 (Poisson +-2 sigma 4.59e-08..4.88e-08), 0.632 us/elt (norms 0.303, stage1 0.319, stage2 0.010)
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+p=59 w=11: files 51, elements 8.946e+10, relations 4246, yield 4.75e-08 (Poisson +-2 sigma 4.6e-08..4.89e-08), 0.521 us/elt (norms 0.261, stage1 0.251, stage2 0.009)
+Model name:                              Intel(R) Xeon(R) 6975P-C
+p=59 w=11: files 48, elements 7.841e+10, relations 3605, yield 4.6e-08 (Poisson +-2 sigma 4.44e-08..4.75e-08), 0.974 us/elt (norms 0.565, stage1 0.400, stage2 0.010)
+Model name:                              AMD EPYC 9V74 80-Core Processor
+p=59 w=11: files 50, elements 8.77e+10, relations 4123, yield 4.7e-08 (Poisson +-2 sigma 4.55e-08..4.85e-08), 0.520 us/elt (norms 0.260, stage1 0.251, stage2 0.009)
+Model name:                              Intel(R) Xeon(R) 6975P-C
+p=59 w=11: files 50, elements 8.77e+10, relations 3960, yield 4.52e-08 (Poisson +-2 sigma 4.37e-08..4.66e-08), 0.544 us/elt (norms 0.261, stage1 0.275, stage2 0.009)
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+p=59 w=11: files 50, elements 8.77e+10, relations 4017, yield 4.58e-08 (Poisson +-2 sigma 4.44e-08..4.72e-08), 0.609 us/elt (norms 0.292, stage1 0.307, stage2 0.010)
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+p=59 w=11: files 50, elements 8.77e+10, relations 3943, yield 4.5e-08 (Poisson +-2 sigma 4.35e-08..4.64e-08), 0.320 us/elt (norms 0.121, stage1 0.194, stage2 0.006)
+Model name:                              AMD EPYC 9V45 96-Core Processor
+p=59 w=11: files 50, elements 8.77e+10, relations 3976, yield 4.53e-08 (Poisson +-2 sigma 4.39e-08..4.68e-08), 0.326 us/elt (norms 0.123, stage1 0.197, stage2 0.006)
+Model name:                              AMD EPYC 9V45 96-Core Processor
