@@ -1,0 +1,8 @@
+relations verified (norms and prime ideal factorizations): 69863; primes: 58566
+  [time in periods: 956.0 s]
+(a) T: 58566 primes (smallest 53, largest 9995772967); rows: 69863
+(b) pivots: 57743; remaining: 823 primes, 3692 rows
+(c) not computed here: remaining matrix written to /tmp/claude-0/audit59/ab/dense.pkl (span_fast2.py; determinants by det_np.py)
+  T: 58566 primes, 1317 of them below 10^6
+43d0976ce56222f56a766fd34b0c4b34769b432e8f14b3f96745ad8706e1d5fe  /tmp/claude-0/audit59/ab/dense.pkl
+4b680ce1d42ff1d6a864de2d2ec236a3f59e7303b0210988c92d201390a50046  /tmp/claude-0/audit59/ab/primes.txt
