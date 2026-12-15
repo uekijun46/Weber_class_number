@@ -53,6 +53,12 @@ jobs:
           git fetch --depth=1 origin k$P-data
           mkdir -p rels
           for t in $TAGS; do git show FETCH_HEAD:k${P}data/rels_$t.pkl.gz | gunzip > rels/rels_$t.pkl; done
+          if [ "$P" = 59 ]; then
+            # the k_59 tags overlap (parts searched again after a time limit): merge them without repeats by (c, coefficients)
+            python3 k59/merge_dedupe.py rels_merged.pkl rels/rels_*.pkl | tee merge.txt
+            grep -q '^OK$' merge.txt || { echo 'inconsistent repeats'; exit 1; }
+            rm rels/rels_*.pkl; mv rels_merged.pkl rels/rels_merged.pkl
+          fi
           cd k53pipe
           python3 fexport.py $P ../cert.txt ../rels/rels_*.pkl --stats
           sha256sum ../cert.txt | tee ../cert.sha256
