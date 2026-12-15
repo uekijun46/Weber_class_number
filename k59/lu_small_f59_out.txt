@@ -1,0 +1,2 @@
+B = 76823019622: 2^58 >= B; odd ell != 59 with f >= 2 and ell^f < B: 422, f in [2], largest 277063
+ALL PASS

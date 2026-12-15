@@ -1,0 +1,12 @@
+k_59: HYPOTHESIS: all 1317 split primes < 1000000 principal; Y0 = 1001023; inert < 2000: 299
+psi(u) = (5819/100000)u^0 + (94181/25000)u^2;  psi(1) = 1 = 1
+P(z) = (4z-1)psi(2z) coefficients: ['-1', '144181/12500', '-282543/6250', '188362/3125']
+hR = [6.80156954607108e+84 +/- 9.95e+68]
+scan [10^6.0004, 10^89.658] in log10 N, step 0.015625: {'npos': 3614, 'nneg': 2572, 'namb': 0, 'nevals': 14034}, 13s
+intervals with possible negative values: 2572, right ends from 10^6.0161 to 10^33.2127
+G_M^psi = [2.20878153480e+73 +/- 1.35e+61]  (line c = 0.3720703125, 22s)
+largest weighted negative parts (log10 value, log10 N): [(70.384, np.float64(32.316)), (70.333, np.float64(31.809)), (70.265, np.float64(32.82)), (70.22, np.float64(31.301)), (70.072, np.float64(30.793))]
+NEG <= [9.30945e+71 +/- 1.19e+65] (finite range, sigma = 101/200) + [8.46029e+67 +/- 3.35e+61] (N >= 10^89.658, sigma' = 51/100)
+R >= [8.4627143452184490614803215961264998784235866340e+73 +/- 4.59e+26]   (G/psi(1) = [2.2087815e+73 +/- 3.48e+65], NEG/G = [0.04215 +/- 1.28e-6])
+h < [8.037101654e+10 +/- 0.681]   (log10 = 10.9051)
+total time 80s
