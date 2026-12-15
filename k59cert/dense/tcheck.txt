@@ -1,0 +1,1 @@
+p = 59 ; T: 58566 primes (smallest 53 , largest 9995772967 ); split primes below 1000000 : 1317 ; missing from T: none

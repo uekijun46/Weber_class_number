@@ -1,0 +1,6 @@
+relations verified (norms and prime ideal factorizations): 69863; primes: 58566
+  [time in periods: 761.3 s]
+(a) T: 58566 primes (smallest 53, largest 9995772967); rows: 69863
+(b) pivots: 57743; remaining: 823 primes, 3692 rows
+(c) not computed here: remaining matrix written to ../dense.pkl (span_fast2.py; determinants by det_np.py)
+  T: 58566 primes, 1317 of them below 10^6

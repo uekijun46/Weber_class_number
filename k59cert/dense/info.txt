@@ -1,0 +1,5 @@
+dump 43d0976ce56222f5: p 59, n 823 primes, 3692 rows, 4 sets
+set 0: bound has 259758 digits, primes needed 27846, max |coefficient| 17 bits, nonzero entries 677329
+set 1: bound has 269981 digits, primes needed 28943, max |coefficient| 18 bits, nonzero entries 677329
+set 2: bound has 275109 digits, primes needed 29493, max |coefficient| 18 bits, nonzero entries 677329
+set 3: bound has 280342 digits, primes needed 30054, max |coefficient| 18 bits, nonzero entries 677329

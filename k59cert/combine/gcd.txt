@@ -1,0 +1,2 @@
+gcd = 1
+PASS: the gcd is a power of p
