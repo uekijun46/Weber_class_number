@@ -5,6 +5,8 @@ name: k59-archive
 # them with SHA256SUMS to the directory k59cert/ of the branch k59-data.  Started by a push to the branch k59-archive-run
 # (a push event reads the workflow from the pushed commit, so the file need not be on the default branch); the run ids
 # are read from k59/archive_runs.txt (lines KEY=VALUE with the keys DENSE, RES, COMB, LOGS).
+# Note: in run 49634571728 the job logs fetched here came out empty (all the same file); they were fetched again outside
+# Actions and replaced (k59cert/README.md on k59-data).
 on:
   push:
     branches: [k59-archive-run]

@@ -1,5 +1,5 @@
 name: k53-combine
-# CRT and gcd of the k_53 step (c) from the residues of an earlier k53-det run, with the checks added after the audit
+# CRT and gcd of the k_53 (or, with p = 59 in k53_det.yml, k_59) step (c) from the residues of an earlier k53-det run, with the checks added after the audit
 # (docs/audit_det_np.md): header and final newline of every residue file, |CRT value| <= bound, and `extra` further residues
 # (computed here) that must agree with the CRT value.  The dense matrix is the artifact k53-dense of run dense_run.
 # Manual start only.  Nothing is committed.

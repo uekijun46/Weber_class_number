@@ -8,7 +8,7 @@ those of span_fast.py's prime31: l < 2^31, l = 1 mod p, decreasing from 2^31; w 
 a^((l-1)/p) != 1.
 
 The evaluations are a float64 matrix product: entries are reduced mod l (< 2^31) and the powers of w are split into 15/16-bit
-halves, so every partial sum is an integer below 52 * 2^31 * 2^16 < 2^53 (exact).  Determinants mod l by FLINT (nmod_mat).
+halves, so every partial sum is an integer below (p-1) * 2^31 * 2^16 < 2^53 (exact; p = 53: 52 * 2^47, p = 59: 58 * 2^47).  Determinants mod l by FLINT (nmod_mat).
 
   python3 det_np.py DUMP info                     -- n, the sets, the bound and the number of primes needed per set
   python3 det_np.py DUMP res b k0 k1 OUT          -- residues of set b for the primes with index k0 <= k < k1 (one line each)

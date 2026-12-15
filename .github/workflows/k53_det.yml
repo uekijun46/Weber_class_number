@@ -7,7 +7,7 @@ name: k53-det
 #  res:     each job computes the residues Nm(det) mod l for a range of auxiliary-prime indices (det_np.py res), one
 #           process per core.
 #  combine: CRT per set (det_np.py combine checks that every index 0..K-1 is present, the primes, and the dump hash),
-#           then the gcd over the sets (PASS if a power of 53, not 0).
+#           then the gcd over the sets (PASS if a power of p, not 0).
 # Manual start only.  Public repository: no cost.  Nothing is committed; outputs are artifacts and the logs.
 on:
   workflow_dispatch:
