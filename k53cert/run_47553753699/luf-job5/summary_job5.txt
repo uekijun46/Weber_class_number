@@ -1,0 +1,4 @@
+# luf p=53 [50000000001, 52500000001): ell = 1 mod 53 checked 1949125, FAIL 0, checksum(sum R mod 2^64) 11053181091125126001; tries: 1:1949125
+# luf p=53 [52500000001, 55000000001): ell = 1 mod 53 checked 1947482, FAIL 0, checksum(sum R mod 2^64) 1905592407867335124; tries: 1:1947482
+# luf p=53 [55000000001, 57500000001): ell = 1 mod 53 checked 1942425, FAIL 0, checksum(sum R mod 2^64) 2235308726837096879; tries: 1:1942425
+# luf p=53 [57500000001, 60000000001): ell = 1 mod 53 checked 1938443, FAIL 0, checksum(sum R mod 2^64) 5655781690579464419; tries: 1:1938443
