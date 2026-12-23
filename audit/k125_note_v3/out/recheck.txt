@@ -1,0 +1,65 @@
+== Section 2
+ok   2 is a primitive root modulo 625
+ok   subgroup of order 4 of (Z/625)^x   [[1, 182, 443, 624]]
+ok   discriminant exponent 2*4 + 3*20 + 4*100 = 468
+ok   characters of order 5, 25, 125 of a cyclic group of order 125: 4, 20, 100   [{5: 4, 25: 20, 125: 100}]
+ok   Phi_125 = 1 + x^25 + ... + x^100 has degree 100 = phi(125)
+ok   split primes below 10^6: 619   [619]
+ok   split primes below 10^7: 5333   [5333]
+ok   split primes below 3*10^7: 14902   [14902]
+ok   split primes below 31620443: 15677   [15677]
+ok   31620443 is a split prime (the least one not in T according to the record)
+ok   least split primes 443, 1249, 1693   [[443, 1249, 1693]]
+ok   least split prime above 10^7 is 10002943   [10002943]
+ok   2^25 > Y0 (no prime ideal of residue degree 25 or 125 has norm below Y0)
+ok   q^5 < Y0 only for q <= 23 (so q < 10^5)
+ok   primes below 10^5 of residue degree 5: 297   [297]
+ok   primes below 10^4 of residue degree 25: 199   [199]
+ok   primes below 2000 of residue degree 125: 244   [244]
+ok   residue degrees are 1, 5, 25, 125
+ok   Remark 2.3: min of l^f (f = order of l mod 5) over primes l != 5 is 11 > 2.1314   [11]
+== Section 3
+ok   7 (2^31 - 1) < 2^34
+ok   30 is the largest e with 100 (2^e - 1)(2^16 - 1) < 2^53
+ok   100 (2^30 - 1)(2^16 - 1) = 7036767037030500 < 7.1e15 < 2^53
+ok   100 (2^16 - 1)^2 < 2^53 and (2^16 - 1)^2 <= (2^30 - 1)(2^16 - 1)
+ok   2^47 - 1 < 2^48 = (2^16)^3 (three limbs suffice)
+ok   norm test: kappa <= 2 + 4*7 = 30; primes l = 1 mod 625, l < 2^31, product > 2*30^125: 20 primes, all above 2^30   [bits of 2*30^125: 615, of the product: 620]
+ok   Remark 3.9: 37 primes l < 2^47 for a bound of 1713 bits, 46 for a bound of 2120 bits   [([37, 37], [46, 46])]
+ok   these 50 primes are below 2^47 and = 1 mod 125
+ok   (41 + 50) * 100 = 9100 stored values; 41 = 37 + 4, 50 = 46 + 4
+ok   251373 - 251060 = 313
+ok   4484 + 37968 + 339853 + 951650 = 1333955
+ok   407530 - 5 = 407525
+ok   Lemma 3.7(1): t(a) equals the trace of a * conj(a) (200 random a, exact arithmetic in A)
+ok   Lemma 3.7(1): t(a) >= 25 sum c_b^2 (same 200 elements)
+ok   equality t(a) = 25 sum c_b^2 for a = 1 + x^25 + x^50 + x^75   [100]
+ok   Lemma 3.7(2): c_b^2 <= 4U for the determinant of 30 random matrices of size 3 over A
+== Section 4
+ok   psi(1) = 5120000067/5120000000   [5120000067/5120000000]
+ok   c = 0.392578125 = 201/512 > 0
+ok   with the stated numbers: 4 (G - A1 zeta - A2 zeta) / psi(1) >= 2.4775e115   [2.4775218488e+115]
+ok   with the stated numbers: h < 9.5691e9   [9569090555.4914932]
+ok   negative part / G < 10^-8   [7.4760e-09]
+ok   log10(Y0) >= 7.0001 (the scan starts at 10^7.0001)
+ok   6.6770e10 is about 10^10.82   [10.8246]
+ok   upper end 9.569090556e9 < 9.5691e9
+== Sections 5, 6
+ok   orders of 2, 3, 7 modulo 125: 100, 100, 20
+ok   2^100 > 9.5691e9, 3^100 > 9.5691e9, 7^20 > 9.5691e9
+ok   primes l != 5 with f >= 2 and l^f < 9.5691e9: 89   [89]
+ok     (the sieve bound 10^5 suffices: 10^10 > 9.5691e9)
+ok     f = 2: 87 primes, all = 124 mod 125, the largest is 97499   [(87, 97499)]
+ok     f = 4: 193 and 307   [[193, 307]]
+ok     no other value of f
+ok     all of them are odd and satisfy l^4 = 1 mod 125
+ok     101^5 > 9.5691e9 (the least prime of order 5 modulo 125 is excluded by the size)
+ok   6 generates (Z/625)^x modulo H (sigma generates G): order of 6 modulo 625 is 125   [125]
+ok   57641 + 4492313 = 4549954 and 2246737 + 2245576 = 4492313
+ok   9.5691e9 < 10^10
+ok   primes = 1 mod 125 below 10^8: 57641   [57641]
+ok   primes = 1 mod 125 in [10^8, 4.9*10^9): 2246737 (luf_a.txt)   [2246737]
+ok   primes = 1 mod 125 in [4.9*10^9, 10^10): 2245576 (luf_b.txt)   [2245576]
+ok   primes = 1 mod 125 in [10^8, 10^10): 4492313   [4492313]
+ok     sieve agrees with a Miller-Rabin test on 20000 random l = 1 mod 250
+NG = 0

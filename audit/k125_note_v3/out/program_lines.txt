@@ -1,0 +1,50 @@
+== sha256 (the beginnings are given in Section 7 of the note)
+a60118589c06ec7f67722ce9ad58827cd54bc64797bb673552a2a800dcaf8842  relations/span_export_n.py
+a8039a71711b5e9f2139894eb2a3d90230fba3f0c7beecc60a18f1defd192e6c  k125v/span_fast_n.py
+c1345412b9df492f19d90a3d2c8cc01a48d7b86a9cfbb8bbad8ebcaeab56249d  k125v/det_np_n.py
+8eddcc31c8b26d4dbe0f9be8dc2b3b9450984caa4be47290f29d14eef5b2d0a9  k125/luf3.c
+4f979a6c81be543088804c92c7e351ee21dbb6f0a23716f6ab299dc4da301826  k125/kernel2/bound.py
+c6045500295b739db0fcd4bf695d43fe4b4fb9eaf8f5e0581afbb3382df6320c  k125/kernel2/field125.py
+9a7b96ac47058ae4002790c3e085e125877c98afedb63ae81f4781741924e59c  k125/kernel2/gpsi.py
+cd5825c84ad385bb4cd6ef0e63fcf30583d507264b759c9cefdb4bfaa82aabe9  k125/kernel2/scan.py
+== det_np_n.py: the auxiliary primes l < 2^47, l = 1 mod N, from the largest one downward (Remark 3.9)
+68:LBITS = 47                     # auxiliary primes l < 2^47 (see the int64 bounds in the header)
+79:        self._l = (2 ** LBITS // N) * N + 1; self._aux = []; self._vinv = {}
+90:                l -= N
+91:                if is_prime(l): break
+== det_np_n.py: the exponent SB and the bound of the second case (Remark 3.10)
+81:        SB = 0
+82:        while self.ph * (2 ** (SB + 1) - 1) * (2 ** 16 - 1) < F53: SB += 1
+84:        need(self.ph * (2 ** 16 - 1) ** 2 < F53, "big path bound")
+== det_np_n.py: the three limbs of w^(k a) mod l and the two cases (Remark 3.10)
+153:def _limbs16(x):                                        # x: int64 array of values in [0, 2^48): three 16-bit limbs
+154:    return (x & 0xFFFF), ((x >> 16) & 0xFFFF), (x >> 32)
+161:    W0, W1, W2 = [x.astype(np.float64) for x in _limbs16(W)]
+163:    small = M.co64 is not None and M.maxabs < 2 ** L.SB
+168:            Cf = M.co64[s0:s1].astype(np.float64)
+169:            G = [np.mod((Cf @ Wu).astype(np.int64), l) for Wu in (W0, W1, W2)]
+174:            if M.co64 is not None: R = np.mod(M.co64[s0:s1], l)          # floor mod: in [0, l)
+181:                    g = np.mod((Rt @ Wu).astype(np.int64), l)    # every partial sum < ph 2^32 < 2^53: exact
+== all lines with float64 in det_np_n.py and in span_fast_n.py (comments included)
+k125v/det_np_n.py:32:16-bit limbs W = W0 + 2^16 W1 + 2^32 W2 (W0, W1 < 2^16, W2 < 2^15).  Two exact float64 paths (every partial sum of a dot
+k125v/det_np_n.py:34:and float64 represents it exactly whatever the summation order or blocking of BLAS, with or without FMA):
+k125v/det_np_n.py:161:    W0, W1, W2 = [x.astype(np.float64) for x in _limbs16(W)]
+k125v/det_np_n.py:168:            Cf = M.co64[s0:s1].astype(np.float64)
+k125v/det_np_n.py:177:            Rl = [x.astype(np.float64) for x in _limbs16(R)]
+k125v/span_fast_n.py:5:# (0)-(4) used here.  Only exact integer arithmetic; float64 only where every value is an integer < 2^53 (argued below).
+k125v/span_fast_n.py:98:    the dot products sum_i a_i R_(i+j) with R < 2^31 have partial sums < 2^21 2^31 = 2^52 (exact in float64); the values
+k125v/span_fast_n.py:116:        Dn = np.zeros((m_, N), dtype=np.float64); cvec = np.zeros(m_, dtype=np.int64)
+k125v/span_fast_n.py:122:            Circ = np.array([[R[(i + j) % N] for j in range(N)] for i in range(N)], dtype=np.float64)   # Circ[i, j] = R_(i+j)
+== span_fast_n.py: the name of the certificate in the list T.txt and in the matrix file (Section 7)
+370:        open(opt["--primes"], "w").write("# field %d %d: split primes of T (step (a) of span_fast_n.py %s, certificate sha256 %s); principal if step (c) passes\n"
+371:                                        % (p, nn, fn, cert_sha) + "".join("%d\n" % q for q in T))
+381:            meta = dict(cert=os.path.basename(fn), cert_sha256=cert_sha, pivots=npiv, core=core, rows_opt=list(cap), l0=l0)
+== span_export_n.py: an element whose norm is not factored completely is removed (Remark 3.11); pairs with two or more common primes
+21:    return fac if x==1 else None
+24:ns=[q for q in range(2,10**6) if q!=p and not F.split(q) and flint.fmpz(q).is_prime() and (q<1000 or pow(q,p-1,p*p)==1)] if nl>1 else []
+33:    if fac is None: continue
+64:    bad={i for s,qs in grp.items() if len(qs)>=2 for i in s}; alive-=bad; ch=bool(bad)
+== luf3.c: the numbers a = 2, ..., 199 in the criterion of Pocklington (proof of Proposition 5.3(1))
+51:    for (uint64_t a = 2; a < 200; a++) {
+== the workflow: the name cert_all_b.txt and the options of the verifier
+43:          python3 -O $V/span_fast_n.py cert_all_b.txt --rows 4,400 --rows-protect 2 --stop-density 0.5 --primes T.txt --dump d_b.npz --timing

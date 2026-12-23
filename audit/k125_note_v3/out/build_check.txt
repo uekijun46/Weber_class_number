@@ -1,0 +1,65 @@
+sha256 of the sources and of the committed PDFs:
+c7258cc943b7f20aa460ec6e1d9ab596e3b765306714909aa4e76799bd3c8d0f  k125.tex
+f76f38cdc6959255c0f59f98ba5d43a9a9b8c39b636e190104fb52bfbc4c6776  k125_ja.tex
+3c8c2bab771f434e73557c6ff7903b3b74538addec70b94e566e123854ee898f  k125.pdf
+616cadcd0ff58565ec96f3f61260d54144311c77b7f2c617da796747268f34e4  k125_ja.pdf
+EN latexmk exit status 0
+JA lualatex run 1 exit status 0, lines with 'Warning' in the log: 170
+JA lualatex run 2 exit status 0, lines with 'Warning' in the log: 1
+JA lualatex run 3 exit status 0, lines with 'Warning' in the log: 0
+--- EN log: warnings, overfull, underfull, undefined
+386:Underfull \vbox (badness 1205) has occurred while \output is active []
+390:Underfull \vbox (badness 10000) has occurred while \output is active []
+393:Underfull \hbox (badness 2521) in paragraph at lines 817--818
+--- JA log after run 3: warnings, overfull, underfull, undefined
+--- pages (committed, rebuilt)
+REPO/paper/k125.pdf: Pages: 21
+TMP/en/k125.pdf: Pages: 21
+REPO/paper/k125_ja.pdf: Pages: 21
+TMP/ja/k125_ja.pdf: Pages: 21
+--- text of the committed PDF and of the rebuilt PDF (pdftotext -layout): number of differing lines
+EN: 0
+JA: 0
+--- table of contents of the rebuilt EN PDF
+                                     Contents
+  1. Introduction                                                                     1
+  2. The field and known results                                                      3
+  2.1. Notation                                                                       3
+  2.2. Known results                                                                  4
+  3. Principal prime ideals                                                           5
+  3.1. The class group as a module                                                    6
+  3.2. Three lemmas on submodules                                                     7
+  3.3. The elements and the result                                                    8
+  4. The upper bound                                                                 11
+  4.1. A family of identities                                                        11
+  4.2. The bound                                                                     13
+  5. Divisibility                                                                    14
+  6. Proof of the theorem                                                            15
+  7. The record of the computations                                                  16
+  8. Comparison with the literature                                                  18
+  9. Verification                                                                    18
+  References                                                                         20
+--- table of contents of the rebuilt JA PDF
+目次
+1          序                                                                                            2
+
+2          体と既知の結果                                                                                      3
+    2.1    記号    . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    3
+    2.2    既知の結果 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          4
+
+3          単項な素イデアル                                                                                     5
+    3.1    加群としての類群 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .               6
+    3.2    部分加群についての 3 つの補題 . . . . . . . . . . . . . . . . . . . . . . . . . . . .                     7
+    3.3    元と結果 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         8
+
+4          上界                                                                                          11
+    4.1    恒等式の族 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         11
+    4.2    上界    . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   13
+
+5          可除性                                                                                         14
+
+6          定理の証明                                                                                       15
+
+--- numbers of the labels (sections, statements, equations) in the two .aux files
+sec:intro 1;thm:main 1.1;sec:field 2;lem:field 2.1;eq:cnf 1;prop:sub 2.2;rem:k5 2.3;prop:iwasawa 2.4;prop:masley 2.5;cor:rank 2.6;lem:nonsplit 2.7;sec:principal 3;lem:module 3.1;lem:vector 3.2;def:vector 3.3;prop:span 3.4;lem:pivot 3.5;lem:det 3.6;lem:hadamard 3.7;eq:test 2;prop:principal 3.8;rem:det 3.9;rem:float 3.10;rem:search 3.11;sec:bound 4;prop:family 4.1;eq:mellin 3;prop:lower 4.2;prop:bound 4.3;rem:neg 4.4;rem:psi 4.5;sec:ell 5;lem:U 5.1;lem:split 5.2;prop:ell 5.3;rem:lindiv 5.4;sec:proof 6;sec:record 7;sec:literature 8;sec:verification 9;
+label -> number: identical in EN and JA (40 labels, same order)
