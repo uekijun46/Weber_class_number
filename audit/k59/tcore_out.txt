@@ -1,0 +1,3 @@
+rows 69863 exponent >= 59: 0 ; T 58566 smallest 53 largest 9995772967 rows left 69863
+sha256(primes.txt) 4b680ce1d42ff1d6a864de2d2ec236a3f59e7303b0210988c92d201390a50046
+split primes below 10^6: 1317 ; missing from T: none

@@ -1,0 +1,10 @@
+p=59; M=p^2;
+gen()=my(x=2); while(znorder(Mod(x,M)) != (p-1)*p, x++); x;
+g = gen();
+H = vector(p-1, t, lift(Mod(g,M)^(p*(t-1))));
+EX = vector(p, i, vector(p-1, k, lift(Mod(g,M)^(i-1)*H[k])));
+PhiM = polcyclo(M);
+conjpol(c, I, A, j) = {my(v = vector(M,e,0)); v[1] = c; for(t=1,#I, my(ex = EX[((I[t]+j) % p) + 1]); for(k=1,p-1, v[ex[k]+1] += A[t])); Polrev(v)};
+normK(c, I, A) = {my(L = vector(p, j, Mod(conjpol(c,I,A,j-1), PhiM))); while(#L > 1, my(L2 = vector((#L+1)\2)); for(s=1,#L2, L2[s] = if(2*s<=#L, L[2*s-1]*L[2*s], L[2*s-1])); L = L2); my(r = lift(L[1])); if(poldegree(r) > 0, error("norm is not rational")); polcoef(r,0)};
+perq(q) = {my(f = znorder(Mod(q,M)), a = ffgen([q,f],'w), z, o = (q^f-1)/M); z = random(a)^o; while(z^(M/p) == 1, z = random(a)^o); my(zp = vector(M)); zp[1] = a^0; for(e=2,M, zp[e] = zp[e-1]*z); vector(p, i, sum(k=1,p-1, zp[EX[i][k]+1]))};
+cnt(c, I, A, E) = sum(j=0,p-1, my(s = c + sum(t=1,#I, A[t]*E[((I[t]+j)%p)+1])); s == 0);

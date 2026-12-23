@@ -1,0 +1,59 @@
+name: k59-archive
+# Keeps the evidence of step (c) of the k_59 verification after the Actions artifacts expire (docs/audit_k59.md, B1).
+# Downloads the artifacts of the given runs (residues k53-res-*, the result k53-combine-result, and from k53-dense every
+# file except dense.pkl, which is 1.4 GB and is rebuilt from the certificate) and the logs of all their jobs, and commits
+# them with SHA256SUMS to the directory k59cert/ of the branch k59-data.  Started by a push to the branch k59-archive-run
+# (a push event reads the workflow from the pushed commit, so the file need not be on the default branch); the run ids
+# are read from k59/archive_runs.txt (lines KEY=VALUE with the keys DENSE, RES, COMB, LOGS).
+# Note: in run 49634571728 the job logs fetched here came out empty (all the same file); they were fetched again outside
+# Actions and replaced (k59cert/README.md on k59-data).
+on:
+  push:
+    branches: [k59-archive-run]
+permissions:
+  contents: write
+  actions: read
+concurrency: k59-data
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: repo
+      - name: Download
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          DENSE=$(sed -n 's/^DENSE=//p' repo/k59/archive_runs.txt); RES=$(sed -n 's/^RES=//p' repo/k59/archive_runs.txt)
+          COMB=$(sed -n 's/^COMB=//p' repo/k59/archive_runs.txt); LOGS=$(sed -n 's/^LOGS=//p' repo/k59/archive_runs.txt)
+          echo "DENSE=$DENSE RES=$RES COMB=$COMB LOGS=$LOGS"; [ -n "$DENSE" ] && [ -n "$RES" ] && [ -n "$COMB" ]
+          echo "MSG=k59 step (c) evidence: dense run $DENSE, residues $RES, combine $COMB" >> "$GITHUB_ENV"
+          mkdir -p out/res out/logs out/dense out/combine
+          gh run download "$DENSE" -R "$R" -n k53-dense -D dl_dense
+          ( cd dl_dense && sha256sum -c dense.sha256 )
+          for f in dl_dense/*; do [ "$(basename "$f")" = dense.pkl ] || cp "$f" out/dense/; done
+          for r in $RES; do gh run download "$r" -R "$R" -p 'k53-res-*' -D "dl_res_$r"
+            for d in dl_res_$r/*; do mkdir -p "out/res/$r/$(basename "$d")"; cp "$d"/* "out/res/$r/$(basename "$d")/"; done; done
+          gh run download "$COMB" -R "$R" -n k53-combine-result -D out/combine
+          for r in $DENSE $RES $COMB $LOGS; do
+            gh api "repos/$R/actions/runs/$r" > "out/logs/run_$r.json"
+            for j in $(gh api --paginate "repos/$R/actions/runs/$r/jobs?per_page=100" -q '.jobs[].id'); do
+              gh api "repos/$R/actions/jobs/$j/logs" > "out/logs/job_${r}_$j.txt" || echo "no log: run $r job $j"; done; done
+          gzip -9n out/logs/*.txt
+          find out/res -name '*.txt' -exec gzip -9n {} +
+          ( cd out && find . -type f ! -name SHA256SUMS | sort | xargs sha256sum > SHA256SUMS )
+          wc -l out/SHA256SUMS; du -sh out
+          cat out/combine/gcd.txt
+      - name: Commit to k59-data
+        run: |
+          set -euo pipefail
+          cd repo
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git fetch --depth=1 origin k59-data && git checkout -B k59-data FETCH_HEAD
+          rm -rf k59cert && cp -r ../out k59cert
+          git add k59cert && git commit -qm "$MSG" && git push origin k59-data
+          git rev-parse HEAD

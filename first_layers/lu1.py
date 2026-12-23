@@ -27,13 +27,18 @@ def check(p, ell, tries=20):
         if fmpz(R).is_prime():
             used += 1
             # z of order p^2 in F_R
+            # (if none is found below 1000, this R counts as a failed try, as in k53/luf.c)
             for x in range(2, 1000):
                 z = pow(x, (R - 1) // m, R)
                 if pow(z, m // p, R) != 1: break
+            else:
+                R += step; continue
             # omega of order ell
             for x in range(2, 1000):
                 om = pow(x, (R - 1) // ell, R)
                 if om != 1: break
+            else:
+                R += step; continue
             table = {pow(om, k, R): k for k in range(ell)}
             d = []
             ok = True

@@ -1,16 +1,20 @@
 name: k53-det
-# Step (c) of span_fast.py for the k_53 certificate, split over Actions jobs.
-#  prep:    relations from k53-data -> certificate (fexport.py) -> span_fast2.py (steps (a), (b) of span_fast.py unchanged)
-#           writes the remaining matrix (dense.pkl); det_np.py info gives the number K of auxiliary primes per set.
+# Step (c) of span_fast.py for the k_p certificate (p = 53 or 59; input p), split over Actions jobs.
+#  prep:    relations from k<p>-data (k<p>data/rels_TAG.pkl.gz) -> certificate (fexport.py) -> span_fast2.py (steps (a), (b)
+#           of span_fast.py unchanged) writes the remaining matrix (dense.pkl) and the list T of step (a) (SPAN_PRIMES,
+#           as k53_tlist.yml); checks that every split prime q < ymax (q^(p-1) = 1 mod p^2) is in T; det_np.py info
+#           gives the number K of auxiliary primes per set.
 #  res:     each job computes the residues Nm(det) mod l for a range of auxiliary-prime indices (det_np.py res), one
 #           process per core.
 #  combine: CRT per set (det_np.py combine checks that every index 0..K-1 is present, the primes, and the dump hash),
-#           then the gcd over the sets (PASS if a power of 53, not 0).
+#           then the gcd over the sets (PASS if a power of p, not 0).
 # Manual start only.  Public repository: no cost.  Nothing is committed; outputs are artifacts and the logs.
 on:
   workflow_dispatch:
     inputs:
-      tags: {description: 'relation files on k53-data', default: 'w8 w9 w10a w10b w10c w10d'}
+      p: {description: 'the prime p of k_p (53 or 59); relations from the branch k<p>-data', default: '53'}
+      tags: {description: 'relation files on k<p>-data', default: 'w8 w9 w10a w10b w10c w10d'}
+      ymax: {description: 'every split prime below ymax must be in T (step (a))', default: '1000000'}
       sets: {description: 'sets of rows (indices) to compute', default: '0 1 2'}
       jobs: {description: 'number of res jobs (<= 19)', default: '19'}
       ranges: {description: 'only these index ranges "set:k0:k1 ..." (to fill gaps); empty: all of the sets', default: ''}
@@ -41,18 +45,40 @@ jobs:
         if: inputs.dense_run == ''
         env:
           TAGS: ${{ inputs.tags }}
+          P: ${{ inputs.p }}
+          YMAX: ${{ inputs.ymax }}
         run: |
           set -euo pipefail
-          git fetch --depth=1 origin k53-data
+          case "$P" in 53|59) ;; *) echo "p must be 53 or 59"; exit 1;; esac
+          git fetch --depth=1 origin k$P-data
           mkdir -p rels
-          for t in $TAGS; do git show FETCH_HEAD:k53data/rels_$t.pkl.gz | gunzip > rels/rels_$t.pkl; done
+          for t in $TAGS; do git show FETCH_HEAD:k${P}data/rels_$t.pkl.gz | gunzip > rels/rels_$t.pkl; done
+          if [ "$P" = 59 ]; then
+            # the k_59 tags overlap (parts searched again after a time limit): merge them without repeats by (c, coefficients)
+            python3 k59/merge_dedupe.py rels_merged.pkl rels/rels_*.pkl | tee merge.txt
+            grep -q '^OK$' merge.txt || { echo 'inconsistent repeats'; exit 1; }
+            rm rels/rels_*.pkl; mv rels_merged.pkl rels/rels_merged.pkl
+          fi
           cd k53pipe
-          python3 fexport.py 53 ../cert.txt ../rels/rels_*.pkl --stats
+          python3 fexport.py $P ../cert.txt ../rels/rels_*.pkl --stats
           sha256sum ../cert.txt | tee ../cert.sha256
           git rev-parse HEAD | tee ../commit.txt
-          SPAN_DUMP=../dense.pkl OPENBLAS_NUM_THREADS=1 python3 -O span_fast2.py ../cert.txt --timing --nogrh | tee ../span_ab.txt
-          (cd .. && sha256sum dense.pkl | tee dense.sha256)
+          SPAN_DUMP=../dense.pkl SPAN_PRIMES=../primes.txt OPENBLAS_NUM_THREADS=1 python3 -O span_fast2.py ../cert.txt --timing --nogrh | tee ../span_ab.txt
+          (cd .. && sha256sum dense.pkl | tee dense.sha256 && sha256sum primes.txt | tee primes.sha256)
           python3 det_np.py ../dense.pkl info 6 | tee ../info.txt
+          cd ..
+          python3 - <<'EOF' | tee tcheck.txt
+          import os
+          p = int(os.environ['P']); N = int(float(os.environ['YMAX'])); M = p * p
+          T = set(int(l) for l in open('primes.txt') if not l.startswith('#'))
+          s = bytearray([1]) * N; s[0] = s[1] = 0
+          for i in range(2, int(N ** 0.5) + 1):
+              if s[i]: s[i * i::i] = bytearray(len(s[i * i::i]))
+          sp = [q for q in range(N) if s[q] and q != p and pow(q, p - 1, M) == 1]
+          miss = [q for q in sp if q not in T]
+          print("p =", p, "; T:", len(T), "primes (smallest", min(T), ", largest", max(T), "); split primes below", N, ":", len(sp), "; missing from T:", miss[:20] if miss else "none")
+          if miss: raise SystemExit(1)
+          EOF
       - id: plan
         env:
           SETS: ${{ inputs.sets }}
@@ -91,6 +117,9 @@ jobs:
             commit.txt
             span_ab.txt
             info.txt
+            primes.txt
+            primes.sha256
+            tcheck.txt
   res:
     needs: prep
     runs-on: ubuntu-latest
@@ -165,7 +194,7 @@ jobs:
         run: |
           set -uo pipefail
           [ "$(sha256sum dense.pkl | cut -d' ' -f1)" = "$(cut -d' ' -f1 dense.sha256)" ] || { echo 'dense.pkl hash mismatch'; exit 1; }
-          cat cert.sha256 commit.txt; tail -3 span_ab.txt; cat info.txt
+          cat cert.sha256 commit.txt; tail -3 span_ab.txt; cat info.txt; cat primes.sha256 tcheck.txt 2>/dev/null || true
           for s in $SETS; do python3 k53pipe/det_np.py dense.pkl combine $s res/r_${s}_*.txt || true; done
           python3 k53pipe/det_np.py dense.pkl gcd nmdet_*_set*.txt | tee gcd.txt
           cat nmdet_*_set*.txt | cut -c1-60

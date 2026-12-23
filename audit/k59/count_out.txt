@@ -1,0 +1,1 @@
+intervals 80 total 58012365 mismatches 0

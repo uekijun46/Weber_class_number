@@ -1,0 +1,92 @@
+name: k53-search
+# DRAFT (branch weekend/k59-plan, NOT installed, NOT run).  Relation search for k_59 with k59/k59s.c (search only, NOT
+# rigorous: every relation is re-checked later by the verifier).  See docs/k59_plan.md.
+# To use it, the user must allow it; it would be copied to .github/workflows/k53.yml on a run branch and dispatched with
+# `gh workflow run k53.yml --ref <run branch>` (workflow_dispatch needs a workflow file of the same name on the default
+# branch; k59-feas did the same).  Manual start only.  Public repository: no cost.  Outputs are artifacts.
+# Parts: k59/kparts.c splits the canonical supports of weight w into `parts` balanced parts (start combination + count);
+# for each item w:parts:p0:p1 of `plan`, job i runs the parts j = p0 + i, p0 + i + jobs, ... < p1; all items interleaved,
+# one process per core, with a common deadline (`minutes`; a process still running at the deadline stops after its current
+# support and records the elements it did, as on k59-feas).
+on:
+  workflow_dispatch:
+    inputs:
+      plan: {description: 'items w:parts:p0:p1 (weight w, kparts.c parts, run the parts p0 <= j < p1)', default: '10:3200:0:800'}
+      jobs: {description: 'number of parallel jobs (<= 20)', default: '20'}
+      minutes: {description: 'deadline of the search processes (minutes)', default: '320'}
+      cmax: {description: '|c| <= cmax', default: '6'}
+      lp: {description: 'large-prime bound', default: '1e10'}
+      nlp: {description: 'maximal number of large primes', default: '3'}
+      ycut: {description: 'factor-base bound', default: '1e6'}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      idx: ${{ steps.m.outputs.idx }}
+    steps:
+      - id: m
+        env:
+          J: ${{ inputs.jobs }}
+        run: python3 -c "import os,json; print('idx='+json.dumps(list(range(int(os.environ['J'])))))" >> "$GITHUB_OUTPUT"
+  search:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        i: ${{ fromJson(needs.plan.outputs.idx) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: k59
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install python-flint==0.9.0 numpy
+      - name: Search
+        env:
+          PLAN: ${{ inputs.plan }}
+          JOBS: ${{ inputs.jobs }}
+          MINUTES: ${{ inputs.minutes }}
+          CMAX: ${{ inputs.cmax }}
+          LP: ${{ inputs.lp }}
+          NLP: ${{ inputs.nlp }}
+          YCUT: ${{ inputs.ycut }}
+          I: ${{ matrix.i }}
+        run: |
+          set -euo pipefail
+          cd k59
+          lscpu | grep 'Model name'; nproc
+          grep -qw avx512f /proc/cpuinfo && echo "AVX-512" || echo "no AVX-512: AVX2 emulation"
+          gcc -O3 -march=native -o k59s k59s.c -lm
+          gcc -O3 -march=native -o kparts kparts.c
+          python3 prep.py 59 1e7 params.txt
+          export DEADLINE=$(( $(date +%s) + 60 * MINUTES ))
+          : > tasks0.txt
+          for it in $PLAN; do
+            IFS=: read -r W PARTS P0 P1 <<< "$it"
+            ./kparts 59 "$W" "$PARTS" > parts_${W}_${PARTS}.txt     # exit 2 (job fails) if the count is not C(59, w) / 59
+            awk -v a="$((P0 + I))" -v s="$JOBS" -v b="$P1" -v w="$W" -v J="$PARTS" \
+              '!/^#/ && $1 >= a && $1 < b && ($1 - a) % s == 0 {k++; print k, w, J, $1, $3, $2}' parts_${W}_${PARTS}.txt >> tasks0.txt
+          done
+          sort -n -s -k1,1 tasks0.txt | cut -d' ' -f2- > tasks.txt     # items interleaved
+          wc -l tasks.txt
+          mkdir -p out
+          cat > one.sh <<'EOS'
+          #!/bin/bash
+          w=$1; J=$2; j=$3; st=$4; n=$5; left=$(( DEADLINE - $(date +%s) ))
+          if [ "$left" -lt 60 ]; then echo "skip w=$w part $j/$J"; exit 0; fi
+          TLIMIT=$left ./k59s params.txt "$w" S "$st" "$YCUT" "$LP" "$NLP" 1 "$CMAX" 1e5 150 "out/p59_w${w}_${J}_${j}.txt" "$n"
+          EOS
+          chmod +x one.sh
+          xargs -P "$(nproc)" -L 1 ./one.sh < tasks.txt > out/log_job${I}.txt 2>&1 || true
+          echo "files: $(ls out/p59_*.txt | wc -l), done: $(grep -l '^# done' out/p59_*.txt | wc -l), stopped: $(grep -l 'stopped by TLIMIT' out/p59_*.txt | wc -l || true)"
+          python3 k53post.py 59 "$YCUT" "$LP" "$NLP" out/rels_job${I}.pkl out/p59_*.txt
+          tar czf cand_job${I}.tar.gz out/p59_*.txt out/log_job${I}.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: k59-job${{ matrix.i }}
+          path: |
+            k59/cand_job${{ matrix.i }}.tar.gz
+            k59/out/rels_job${{ matrix.i }}.pkl

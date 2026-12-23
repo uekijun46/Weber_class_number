@@ -1,0 +1,2 @@
+# w = 10, J = 12000: parts to search again in run 6 (stopped by TLIMIT in run 4 and left out of k59/redo/r5.txt by mistake; docs/k59_plan.md 13.9)
+9885 9886 9926 9941 9957 9959 11461 11464 11468 11469 11481 11484 11488 11489 11493

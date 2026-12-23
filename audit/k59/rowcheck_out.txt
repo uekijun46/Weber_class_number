@@ -1,0 +1,24 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+g = 2
+rows 69863
+0 61 sign 1 8s
+25 13150 sign -1 249s
+50 30624 sign -1 521s
+75 53317 sign 1 758s
+checked 100 rows (seed 11), prime-ideal counts checked 1105 (all exponents: True), bad 0
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+g = 2
+rows 69863
+0 218 sign -1 8s
+25 21268 sign -1 250s
+50 40619 sign -1 529s
+75 55549 sign 1 762s
+checked 100 rows (seed 12), prime-ideal counts checked 1124 (all exponents: True), bad 0
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+g = 2
+rows 69863
+0 285 sign -1 8s
+25 19288 sign 1 249s
+50 33252 sign -1 521s
+75 51872 sign 1 766s
+checked 100 rows (seed 13), prime-ideal counts checked 1103 (all exponents: True), bad 0
