@@ -2,7 +2,9 @@
 
 $\mathbb{Q}$ の円分 $\hat{\mathbb{Z}}$ 拡大の部分体の類数を、GRH を仮定せずに決めるための計算と証明。
 
-状態：作業中・未査読（2026-12-13 時点。ブランチの整理と取り込みの記録は `docs/branches.md`）。
+状態：作業中・未査読（2026-12-23 時点。ブランチの整理と取り込みの記録は `docs/branches.md`）。
+
+**類数 1 の結果のいちばん新しいノートは `paper/class_number_one.tex`（統合ノート、第 1 稿、2026-12-23、18 ページ）。** $m\in\{23,29,31,37,41,43,47,7^2,53,59,3^4,5^3\}$ の 12 個の体について、GRH を使わない $h(k_m)=1$ を 1 本にまとめたもの（$k_{59}$ はここで初めて文章にした）。既知の結果と合わせると、59 以下のすべての素数冪 $m$ と $m=2^6,2^7,3^4,5^3$ で $h(k_m)=1$。人による確認も独立監査もまだ受けていない。体ごとの詳しいノート（下の各節の `paper/k49_k81.tex`、`first_layers.tex`、`k53.tex`、`k125.tex`）は記録として残してある。$m=2^7$ は Grantham–Smith (arXiv:2612.04342) によるが、その原典はこのリポジトリの作業では直接確かめていない（`paper/first_layers.tex` の記述による）。
 
 ## 記号と用語
 
@@ -92,15 +94,15 @@ PARI の類群計算を使わず、小さい元 $c+\sum a_i\eta_i$（$\eta_i$ �
 
 - **$h(k_{31})=h(k_{37})=h(k_{41})=h(k_{43})=h(k_{47})=1$（GRH を仮定しない）。** Friedman の恒等式による regulator の下界（Grantham–Smith, arXiv:2612.04342 の方法）で $h<445.16$、$10731.55$、$67081.62$、$67100.60$、$146459.92$ を得て、$\ell^f$ がこれより小さい奇素数 $\ell$ を円単数の判定で除く。単項な素イデアルは上の 4 個の集合と、$k_{31}$ の新しい証明書（$10^6$ 未満の完全分解素数 2,498 個すべて）。詳細は `first_layers/README.md`、ノートは `paper/first_layers.tex`（旧ノート `k49_k81` とは別。旧ノートは Miller の結果だけでどこまでできたかの記録）。独立監査 `docs/audit_first_layers.md`（主張を壊す誤りなし、指摘は反映済み）。
 
-### GRH を仮定しない $k_{53}$ と $k_{5^3}$（2026-12-06、12-07）
+### GRH を仮定しない $k_{53}$、$k_{5^3}$、$k_{59}$（2026-12-06、12-07、12-15）
 
-どちらも人による確認はまだ。プログラムも独立監査も Claude による（監査は、対象を書いていない別のエージェントが自前の実装で行った）。証明の形はどちらも 3 段：(1) 多数の素イデアルが単項であることを、関係式の $\mathbb{Z}[x]/(\Phi)$ 上の厳密な線形代数で示す（gcd 1）。(2) (1) のもとで Friedman の恒等式（核 $\varphi(s)=(2s-1)\psi(s)$、Arb）による類数の上界。(3) 上界より小さい $\ell^f$ を、円単数の判定（補題 U）で除く。
+どれも人による確認はまだ。プログラムも独立監査も Claude による（監査は、対象を書いていない別のエージェントが自前の実装で行った）。証明の形はどれも 3 段：(1) 多数の素イデアルが単項であることを、関係式の $\mathbb{Z}[x]/(\Phi)$ 上の厳密な線形代数で示す（gcd 1）。(2) (1) のもとで Friedman の恒等式（核 $\varphi(s)=(2s-1)\psi(s)$、Arb）による類数の上界。(3) 上界より小さい $\ell^f$ を、円単数の判定（補題 U）で除く。
 
 - **$h(k_{53})=1$（`k53/RESULT.md`）.**
   - 単項性：$10^6$ 未満の完全分解素数 1,457 個を含む 126,761 個の素数の上の素イデアルが単項。証明書は 163,976 個の関係式（SHA-256 83daf04c…）で、ブランチ `k53-data` の 1,685,352 個の関係式から作る。検証器 `k53pipe/span_fast.py`（段 (a)(b)）と `k53pipe/det_np.py`（段 (c)）を GitHub Actions で実行（run 47592715595、47598703084、47603140196、47628595709、47638348543）、gcd 1。素数の一覧の確認は run 47643229987。
   - 上界：$h(k_{53})<7.7426\cdot10^9$（`kernel2/`）。
   - $\ell$：$\ell\equiv1 \pmod{53}$、$\ell<10^{11}$ の 79,192,515 個が補題 U に合格（`k53/luf.c`、run 47553753699）。$f\ge2$、$\ell^f<10^{11}$ の 528 個も合格（`k53/lu_small_f.py`、`first_layers/lu1.py` を使う）。$\ell=2$ は $f=52$、$\ell=53$ は岩澤の定理。
-  - 独立監査：`docs/audit_span_fast.md`、`docs/audit_det_np.md`、`docs/audit_kernel2_luf.md`（どれも (A) なし。(B) の指摘は、`audit_span_fast.md` の B2 を除いて反映の記録がある）。
+  - 独立監査：`docs/audit_span_fast.md`、`docs/audit_det_np.md`、`docs/audit_kernel2_luf.md`（どれも (A) なし。(B) の指摘は反映の記録がある。`audit_span_fast.md` の B2 は 2026-12-23 に対応：`k53pipe/span_fast_test.py`、`k53pipe/ctl_out.txt`、類数が既知の 9 個の体で gcd が類数に一致。`k53pipe/NOTES.md` の §8。この対応は監査を受けていない）。
   - 文献：プロジェクトの記録と `docs/literature.md` の範囲では、GRH のもとでも知られていなかった。MathSciNet での確認は記録にない。ノート `paper/k53.tex`、`paper/k53_ja.tex`（第 1 稿）。
 - **$h(k_{5^3})=1$（`k125/RESULT.md`）.**
   - 既知の結果として $h(k_5)=1$（Bauer）と $h(k_{5^2})=1$（Miller, LMS J. Comput. Math. 17 (2014) の Theorem 1.1、§7、Table 1 による $h(\mathbb{Q}(\zeta_{125})^+)=1$ と、ノルム写像の全射性）を使う。
@@ -110,7 +112,14 @@ PARI の類群計算を使わず、小さい元 $c+\sum a_i\eta_i$（$\eta_i$ �
   - 独立監査：`docs/audit_k125v.md`、`docs/audit_k125b.md`（どちらも (A) なし、(B) は対応済み）。
   - 文献：`docs/literature.md`（2026-12-06 の追記）で確認した範囲では値は見当たらない。MathSciNet での確認はまだ。
   - ノート `paper/k125.tex`、`paper/k125_ja.tex`（第 3 稿、2026-12-12）。第 1 稿と第 2 稿の独立監査（`docs/audit_k125_note.md`：(A) 0、(B) 4、`docs/audit_k125_note_v2.md`：(A) 0、(B) 0）を反映した。第 3 稿は監査を受けていない。
-- 探索の費用：$k_{5^3}$ は約 25 コア時間（`k125/RESULT.md`）。$k_{59}$ はブランチ `k59-run` で実行中（見積もりはブランチ `k59-feas`、`weekend/k59-plan`。どれも `main` には取り込んでいない）。
+- **$h(k_{59})=1$（2026-12-15、`k59/RESULT.md`、経過は `docs/k59_plan.md` の §13、§14）.** $k_{53}$ と同じ形で、プログラムも同じもの（入力 $p$ を取る）。
+  - 単項性：$10^6$ 未満の完全分解素数 1,317 個を含む 58,566 個の素数の上の素イデアルが単項。証明書は 69,863 個の関係式（SHA-256 509a5e1e…）で、ブランチ `k59-data` の 1,316,150 個の関係式から作る。段 (a)(b) は Actions run 49506341557、段 (c) の剰余は run 49506341557 と 49588980053、CRT と gcd は run 49614904054、gcd 1。
+  - 上界：$h(k_{59})<7.6823020\cdot10^{10}$（`kernel2/out/R_k59_1e6_deg4.txt`）。
+  - $\ell$：$\ell\equiv1 \pmod{59}$、$\ell<8.1\cdot10^{10}$ の 58,012,365 個が補題 U に合格（`k53/luf.c`、run 49458751963）。$f=2$ の 422 個も合格（`k59/lu_small_f59.py`）。$f=29$ は $3^{29}$ が上界を超える。$\ell=2$ は $f=58$、$\ell=59$ は岩澤の定理。
+  - 独立監査：`docs/audit_k59.md`（(A) 0、(B) 1、(C) 6、どれも対応済み。`docs/k59_plan.md` の §14.8）。監査側は段 (c) の剰余の大部分、CRT の値と gcd を計算し直していない（Actions のログによる）。
+  - 文献：確認した範囲（`docs/literature.md`、Miller の表）では、GRH のもとでも知られていなかった。MathSciNet での確認はまだ。
+- **証拠の保存（2026-12-15、12-23）.** 段 (c) の剰余、$\mathrm{Nm}\det$ の値、job のログは Actions の artifact にしかなく、保存期間（90 日）が過ぎると消える（`docs/audit_k59.md` の B1）。データのブランチに保存した：`k59-data` の `k59cert/`、`k53-data` の `k53cert/`、`k125-data` の `k125cert/`（どれも `SHA256SUMS` と `README.md` つき。`dense.pkl` は大きいので置いていない。証明書から段 (a)(b) で作り直せる）。ワークフローは `.github/workflows/archive.yml`（ブランチ `evidence-archive-run` への push で起動）。
+- 探索の費用：$k_{5^3}$ は約 25 コア時間（`k125/RESULT.md`）。$k_{59}$ は Actions の 20 job の探索を 8 回（`docs/k59_plan.md` の §13）。$k_{61}$ は以前の見積もり（ブランチ `k59-feas`、浮動小数、未監査）では $10^7$ 未満の完全分解素数を覆う必要があり、今は追っていない。
 
 ## 3. 合成数次の layer（保留）
 
@@ -131,7 +140,7 @@ $m=6,10,12,14,15,18,20,21,22,24,26,28,36$ で、`composite/` の検証器が $h(
 - **$p=5$、系 A.** $10^6$ 未満の素数は、どの $n$ でも $h(k_{5^n})$ を割らない。
 - **$p=5$、系 B.** $\ell\not\equiv1 \pmod{25}$ かつ $\ell^4\not\equiv1 \pmod{125}$ なら、$\ell$ はどの $n$ でも $h(k_{5^n})$ を割らない（素数の 92 %）。
 - **$p=7$、系 A7.** $10^6$ 未満の素数は、どの $n$ でも $h(k_{7^n})$ を割らない。
-- **$p=7$、系 B7.** $\ell^6\not\equiv1 \pmod{49}$ なら、$\ell$ はどの $n$ でも $h(k_{7^n})$ を割らない（素数の $6/7$）。$\ell \bmod 49\in\{19,31\}$ かつ $\ell^6\not\equiv1 \pmod{343}$ でも同じ（2026-11-30、合わせて素数の $44/49\approx89.8$ %。この部分は独立監査がまだ）。
+- **$p=7$、系 B7.** $\ell^6\not\equiv1 \pmod{49}$ なら、$\ell$ はどの $n$ でも $h(k_{7^n})$ を割らない（素数の $6/7$）。$\ell \bmod 49\in\{19,31\}$ かつ $\ell^6\not\equiv1 \pmod{343}$ でも同じ（2026-11-30、合わせて素数の $44/49\approx89.8$ %。この部分の証明書 `out7/c26_*.txt.gz` は独立監査を受けていないが、$G(7,2,6)\approx8.09\cdot10^7<10^8$ なので、下の「$10^8$ 未満の全部」に含まれ、この証明書には頼らない）。
 - **$p=11$、系 A11（2026-12-05、`lindiv/README_p11.md`、独立監査 `docs/audit_lindiv_p11.md`：(A)、(B) なし）.** $10^6$ 未満の素数は、どの $n$ でも $h(k_{11^n})$ を割らない。2026-12-07 に $10^7$ 未満に広げた（Actions、`lindiv/out11b/`、§8.1。全行を別の実装で計算し直した。この範囲の独立監査 `docs/audit_lindiv_p11_p13_1e7.md`：(A)、(B) なし）。大きい $n$ の定理（定理 5）は $\mathbb{Z}[\zeta_5]$ のイデアルの格子（階数 4、$A_4$ 格子）で示した。系 B11（$\ell\not\equiv1 \pmod{11}$ かつ $\ell^{10}\not\equiv1 \pmod{121}$ なら割らない、素数の $9/11$）は Morisawa–Okazaki の Theorem A による（式は本文で確認、2026-12-07）。
 - **$p=13$、系 A13（2026-12-05、`lindiv/README_p13.md`、独立監査 `docs/audit_lindiv_p13.md`：(A)、(B) なし）.** $10^6$ 未満の素数は、どの $n$ でも $h(k_{13^n})$ を割らない。2026-12-07 に $10^7$ 未満に広げた（Actions、`lindiv/out13b/`、§7.1。全行を別の実装で計算し直した。この範囲の独立監査 `docs/audit_lindiv_p11_p13_1e7.md`：(A)、(B) なし）。大きい $n$ の定理（定理 7）は $\mathbb{Z}[\zeta_{12}]$ の格子（$A_2\oplus A_2$）で示した。系 B13（$s=1$ かつ $f\in\{3,4,6,12\}$、素数の $10/13$）も同じ。
 - $\ell=2$ は Ichimura–Nakajima、$\ell=p$ は岩澤、系 B と系 B7 の大きい $\ell$ は Morisawa–Okazaki (2016) の Theorem A による。
@@ -149,7 +158,7 @@ $m=6,10,12,14,15,18,20,21,22,24,26,28,36$ で、`composite/` の検証器が $h(
 | 場所 | 内容 |
 |---|---|
 | `B72/` | $k_{7^2}$ の証明書、生成 `gen_cert.py`、検証 `verify_cert.py` |
-| `paper/` | $h(k_{7^2})=1$ のノートの下書き |
+| `paper/` | ノート。類数 1 の統合ノート `class_number_one.tex`（いちばん新しい）、体ごとの詳しいノート `k49_k81.tex`、`first_layers.tex`、`k53.tex`、`k125.tex`（と日本語版）、旧稿 `k49.tex`、$\ell$ 非可除性のノート `lindiv.tex` |
 | `docs/` | 監査報告 `audit_b72.md`（$k_{7^2}$）、`audit_relations.md`、`audit_relations_2.md`（`relations/` と $k_{3^4}$）、`audit.md`（合成数次）、文献照合 `literature.md` |
 | `audit/` | 監査と独立確認のスクリプト |
 | `relations/` | 小さい元の関係式による単項性の証明。$k_{7^2}$ の 2 つ目の証明書、$k_{3^4}$ の途中経過 |
@@ -157,6 +166,7 @@ $m=6,10,12,14,15,18,20,21,22,24,26,28,36$ で、`composite/` の検証器が $h(
 | `lindiv/` | $p=5$、$p=7$、$p=11$、$p=13$ の全 layer での $\ell$ 非可除性：ノート `README.md`、`README_p7.md`、`README_p11.md`、`README_p13.md`、証明書 `out/`、`out7/`、`out11/`、`out13/`、生成 `units2.py`、`units3.py`、検査 `check_complete.py`、`check_complete3.py`、監査側のスクリプト `audit/`、`audit_p7/` |
 | `first_layers/` | Grantham–Smith の方法による第 1 layer 5 個の類数 1：`gsk.py`（上界）、`lu1.py`（円単数の判定）、$k_{31}$ の証明書 `k31_1/`、出力 `out/` |
 | `k53/`、`k53pipe/`、`kernel/`、`kernel2/`、`k125/`、`k125s/`、`k125v/` | $k_{53}$、$k_{5^3}$ の探索、検証器、上界、記録（`k53/RESULT.md`、`k125/RESULT.md`）。関係式と証明書はデータのブランチ `k53-data`、`k125-data` |
+| `k59/` | $k_{59}$ の探索（`k59s.c`、`kparts.c`）、記録 `RESULT.md`。検証器と上界は `k53pipe/`、`kernel2/`、`k53/luf.c` を $p=59$ で使う。関係式と証明書の材料はブランチ `k59-data` |
 | `explore/` | 探索用スクリプト（浮動小数、非厳密） |
 | `.github/workflows/` | 合成数次の再検証（push 時）、$k_{7^2}$ の証明書生成、$k_{53}$、$k_{5^3}$、`lindiv/` の計算と検証（手動起動） |
 

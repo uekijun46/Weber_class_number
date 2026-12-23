@@ -51,3 +51,19 @@
 2. データのブランチ 2 個は残し続ける（保護の設定やタグを付けるかどうか）。
 3. `k59-run` が終わった後の `k59-feas`、`weekend/k59-plan` の扱い（ワークフロー `k53.yml`、`k53_collect.yml` を $k_{53}$ 用と $k_{59}$ 用でどう分けるか）。
 4. 取り込み済みのブランチ（`weekend/*`、`first-layers`、`k53-search`）をリモートから消すかどうか（消さなくても害はない）。
+
+## 5. 2026-12-23：$k_{59}$ の取り込みの準備（ブランチ `integrate-k59`）
+
+`main`（8f60b82）から作ったブランチ `integrate-k59` に、次のものをまとめた。`main` への push はこのセッションからは許可されなかったので（2026-12-15）、`main` にはまだ入っていない。`main` に対しては fast-forward で入る形になっている。
+
+| 取り込んだもの | commit | 中身 | 衝突と解き方 |
+|---|---|---|---|
+| `k59-run` | origin/k59-run（2026-12-23 の先端） | $h(k_{59})=1$ の計算、記録 `k59/RESULT.md`、`docs/k59_plan.md`、独立監査 `docs/audit_k59.md`、`audit/k59/`、引き継ぎ `docs/handoff_2026-12-21.md`、証拠の保存のワークフロー `k59_archive.yml`、`archive.yml` | `docs/weekend_tasks.md`（add/add）：`main` の版（`k59-run` の版は古い）。`first_layers/lu1.py`（add/add）：`k59-run` の版（`main` の版に `docs/audit_k59.md` の C4 の対応を足したもの）。`.github/workflows/k53.yml`、`k53_collect.yml`：`main` の $k_{53}$ 用の版を残し、`k59-run` の版は `k59.yml`、`k59_collect.yml` として加えた（`name:` と冒頭の注釈だけ変えた） |
+| `fix/span-fast-ctl` | cad3d7e | `docs/audit_span_fast.md` の B2 の対応：`k53pipe/span_fast_test.py`、`ctl_run.sh`、`ctl_out.txt`、`k53pipe/span_fast.py` の 4 行（体が $\sum\eta_i$ の値を与えられるようにした。$k_p$ では検査は前と同じ） | なし |
+| （このブランチで追加） | — | 類数 1 の統合ノート `paper/class_number_one.tex`、`.pdf`（第 1 稿）、`README.md`、`CLAUDE.md` の更新、この節 | — |
+
+確かめたこと：`main` から変わった既存のファイルは `.github/workflows/k53_combine.yml`、`k53_det.yml`（入力 `p`、既定値 53）、`first_layers/lu1.py`、`k53pipe/det_np.py`（注釈だけ）、`k53pipe/span_fast.py`、`k53pipe/NOTES.md`、`k53pipe/README.md`、`README.md`、`CLAUDE.md`、`docs/branches.md`。証明書ファイル（`cert_*.txt`、`rig_cert_*.txt`）は変わっていない。ワークフローの YAML は全部読み込める。push で起動するワークフローは `verify.yml`（`composite/**`）と、専用のブランチへの push で起動する `k59_archive.yml`（`k59-archive-run`）、`archive.yml`（`evidence-archive-run`）だけで、`main` への push では起動しない。
+
+データのブランチの追加（どれも `main` には取り込まない）：`k59-data`（`k59data/`、`k59cert/`）、`k53-data` の `k53cert/`、`k125-data` の `k125cert/`（証拠の保存、`README.md` の「証拠の保存」）。作業用のブランチ `k59-archive-run`、`evidence-archive-run` はワークフローを起動するためだけのもの。
+
+`main` に入れた後に不要になるブランチ：`k59-run`、`weekend/k59-plan`（`k59-run` に含まれる）、`fix/span-fast-ctl`、`integrate-k59`。`k59-feas` は見積もりの記録（$k_{61}$ を含む）で、取り込んでいない。
