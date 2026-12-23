@@ -1,0 +1,57 @@
+name: evidence-archive
+# Keeps the Actions artifacts of given runs after they expire (docs/audit_k59.md, B1): downloads every artifact of the runs
+# RUNS, drops the files named in SKIP (dense.pkl is 0.3-1.4 GB and is rebuilt from the certificate; its SHA-256 is first
+# compared with dense.sha256), compresses residue files, and commits everything with SHA256SUMS to the directory DIR of
+# the data branch BRANCH.  Started by a push to the branch evidence-archive-run (a push event reads the workflow from the
+# pushed commit).  Parameters: archive/params.txt, lines KEY=VALUE with the keys BRANCH, DIR, RUNS, SKIP.
+# The job logs are not fetched here (in run 49634571728 they came out empty); they are added from outside Actions.
+on:
+  push:
+    branches: [evidence-archive-run]
+permissions:
+  contents: write
+  actions: read
+concurrency: evidence-archive
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: repo
+      - name: Download
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          P=repo/archive/params.txt
+          BRANCH=$(sed -n 's/^BRANCH=//p' $P); DIR=$(sed -n 's/^DIR=//p' $P); RUNS=$(sed -n 's/^RUNS=//p' $P); SKIP=$(sed -n 's/^SKIP=//p' $P)
+          echo "BRANCH=$BRANCH DIR=$DIR RUNS=$RUNS SKIP=$SKIP"
+          case "$BRANCH" in k53-data|k125-data|k59-data) ;; *) echo 'BRANCH must be a data branch'; exit 1;; esac
+          case "$DIR" in *[!a-z0-9_]*|'') echo 'bad DIR'; exit 1;; esac
+          [ -n "$RUNS" ]
+          { echo "BRANCH=$BRANCH"; echo "DIR=$DIR"; echo "MSG=$DIR: artifacts of runs $RUNS"; } >> "$GITHUB_ENV"
+          mkdir -p out
+          for r in $RUNS; do
+            gh run download "$r" -R "$R" -D "out/run_$r"
+            gh api "repos/$R/actions/runs/$r" -q '{id,name,head_branch,head_sha,created_at,conclusion,html_url}' > "out/run_$r/run.json"
+            gh api --paginate "repos/$R/actions/runs/$r/jobs?per_page=100" -q '.jobs[]|[.id,.name,.conclusion,.started_at,.completed_at]|@tsv' > "out/run_$r/jobs.tsv"
+          done
+          for f in $(find out -name dense.pkl); do ( cd "$(dirname "$f")" && sha256sum -c dense.sha256 ); done
+          for s in $SKIP; do find out -name "$s" -print -delete; done
+          find out -type f -size +20M -print -exec gzip -9n {} +
+          find out -type f -name 'r_*.txt' -exec gzip -9n {} +
+          ( cd out && find . -type f ! -name SHA256SUMS | sort | xargs -d '\n' sha256sum > SHA256SUMS )
+          wc -l out/SHA256SUMS; du -sh out; find out -type f -size +50M
+      - name: Commit to the data branch
+        run: |
+          set -euo pipefail
+          cd repo
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git fetch --depth=1 origin "$BRANCH" && git checkout -B "$BRANCH" FETCH_HEAD
+          [ ! -e "$DIR" ] || { echo "$DIR exists on $BRANCH; not overwritten"; exit 1; }
+          cp -r ../out "$DIR"
+          git add "$DIR" && git commit -qm "$MSG" && git push origin "$BRANCH"
+          git rev-parse HEAD
