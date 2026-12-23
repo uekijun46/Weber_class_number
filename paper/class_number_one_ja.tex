@@ -43,7 +43,7 @@
 \makeatother
 
 \title{$\mathbb{Q}$の円分$\mathbb{Z}_p$拡大の12個のlayerの類数は$1$である}
-\author{}   % 著者欄は未記入
+\author{植木 潤\thanks{お茶の水女子大学 理学部 数学科．\texttt{uekijun46@gmail.com}}}
 \date{2026年12月24日（統合ノートの第1稿の改訂の日本語版．人による確認はまだ）}
 
 \renewcommand{\labelenumi}{(\theenumi)}
@@ -67,19 +67,19 @@ $m \in \{23, 29, 31, 37, 41, 43, 47, 7^2, 53, 59, 3^4, 5^3\}$のとき$k_m$の�
 
 正の整数$m$に対して，$\mathbb{Q}$の円分$\hat{\mathbb{Z}}$拡大の$m$次のただ一つの部分体を$k_m$と書き，その類数を$h(k_m)$と書く．
 $p$が素数で$n$が正の整数ならば，$k_{p^n}$は$\mathbb{Q}$の円分$\mathbb{Z}_p$拡大の$n$番目のlayerである．
-この体は\cite{Mi15b}では$\mathbb{B}_{p,n}$と書かれている．
+この体は\cite{Miller2015JNT}では$\mathbb{B}_{p,n}$と書かれている．
 
-Weber \cite{We86}は，すべての$n$について$h(k_{2^n})$が奇数であることを証明した．
+Weber \cite{HWeber1886}は，すべての$n$について$h(k_{2^n})$が奇数であることを証明した．
 すべての$n$について$h(k_{2^n}) = 1$が成り立つかという問いは，Weberの類数問題とよばれる．
-Coates \cite{Co12}は，すべての素数$p$とすべての正の整数$n$について$h(k_{p^n}) = 1$が成り立つかを問うた．
+Coates \cite{Coates2012ICCM}は，すべての素数$p$とすべての正の整数$n$について$h(k_{p^n}) = 1$が成り立つかを問うた．
 仮定なしには，等式$h(k_{p^n}) = 1$は
 \[
 p^n \in \{2, 2^2, 2^3, 2^4, 2^5, 2^6,\ 3, 3^2, 3^3,\ 5, 5^2,\ 7,\ 11,\ 13,\ 17,\ 19\}
 \]
 について知られていた；
-これらはWeber，Cohn，Bauer，Masley，van der Linden，Millerによる；\cite[Table 1 and Theorem 7]{Mi15b}と\cite{Co60, Ba69, Ma78, vdL82, Mi14, Mi14b}を見よ．
-一般Riemann予想のもとでは，等式はさらに$p^n \in \{2^7, 3^4, 23, 29, 31\}$について知られていた；\cite[Table 1 and Table 2]{Mi15b}，\cite[Theorem 2]{vdL82}，\cite{Co12}を見よ．
-最近，GranthamとSmith \cite[Theorem 1.1]{GS26}が，この予想を仮定せずに$p^n = 2^7$について等式を証明した；体$k_{2^7}$は$\mathbb{Q}(e^{2\pi i/512})$の最大実部分体である．
+これらはWeber，Cohn，Bauer，Masley，van der Linden，Millerによる；\cite[Table 1 and Theorem 7]{Miller2015JNT}と\cite{Cohn1960NumerMath, Bauer1969JNT, Masley1978Compositio, vanderLinden1982MathComp, Miller2014ActaArith, Miller2014JCM}を見よ．
+一般Riemann予想のもとでは，等式はさらに$p^n \in \{2^7, 3^4, 23, 29, 31\}$について知られていた；\cite[Table 1 and Table 2]{Miller2015JNT}，\cite[Theorem 2]{vanderLinden1982MathComp}，\cite{Coates2012ICCM}を見よ．
+最近，GranthamとSmith \cite[Theorem 1.1]{GranthamSmith2026-arXiv}が，この予想を仮定せずに$p^n = 2^7$について等式を証明した；体$k_{2^7}$は$\mathbb{Q}(e^{2\pi i/512})$の最大実部分体である．
 
 \begin{theorem} \label{thm:main}
 $m \in \{23,\ 29,\ 31,\ 37,\ 41,\ 43,\ 47,\ 7^2,\ 53,\ 59,\ 3^4,\ 5^3\}$とする．
@@ -87,10 +87,10 @@ $m \in \{23,\ 29,\ 31,\ 37,\ 41,\ 43,\ 47,\ 7^2,\ 53,\ 59,\ 3^4,\ 5^3\}$とす�
 \end{theorem}
 
 証明は一般Riemann予想を仮定しない．
-総実体のDedekindゼータ関数についての拡張Riemann予想の証明が，最近，プレプリント\cite{Li26}で発表された；我々はそれを使わない．
-$m = 23$については，ソフトウェアのリポジトリ\cite{Ch26}が無条件の証明を主張している；我々の知るかぎり，それは査読のある出版物にはまだ現れておらず，我々の証明はそれに依存しない（\cref{rem:23}）．
+総実体のDedekindゼータ関数についての拡張Riemann予想の証明が，最近，プレプリント\cite{Liu2026ERH-arXiv}で発表された；我々はそれを使わない．
+$m = 23$については，ソフトウェアのリポジトリ\cite{Chakkour2026b23}が無条件の証明を主張している；我々の知るかぎり，それは査読のある出版物にはまだ現れておらず，我々の証明はそれに依存しない（\cref{rem:23}）．
 我々の知るかぎり，$m \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$については，$k_m$の類数は，一般Riemann予想のもとでも，これまで知られていなかった；どの資料を確かめたかは\cref{sec:record}に述べる．
-GranthamとSmithは\cite[Section 4]{GS26}で，準備中の原稿において，次数が$128$より小さい円分体の最大実部分体のすべてについて類数を確認または決定した，と述べている．
+GranthamとSmithは\cite[Section 4]{GranthamSmith2026-arXiv}で，準備中の原稿において，次数が$128$より小さい円分体の最大実部分体のすべてについて類数を確認または決定した，と述べている．
 \cref{thm:main}の12個の体のうち，そのような体は$k_{3^4} = \mathbb{Q}(e^{2\pi i/243})^+$だけである．
 
 \begin{corollary} \label{cor:main}
@@ -100,7 +100,7 @@ $m \le 59$であるか，または$m \in \{2^6, 2^7, 3^4, 5^3\}$であるなら�
 
 \begin{proof}
 $m \le 59$である素数冪$m$は，上の一覧の元のうち$2^6$以外のものと，$23$，$29$，$31$，$37$，$41$，$43$，$47$，$7^2$，$53$，$59$である．
-したがって主張は，既知の結果，$m = 2^7$についての\cite[Theorem 1.1]{GS26}，および\cref{thm:main}から従う．
+したがって主張は，既知の結果，$m = 2^7$についての\cite[Theorem 1.1]{GranthamSmith2026-arXiv}，および\cref{thm:main}から従う．
 \end{proof}
 
 このノートの方法は既知のものである．
@@ -112,14 +112,14 @@ $K$を12個の体の一つとする．$K$で完全分解する素数を，$K$の
 生成元は計算しない．
 整数環の元$\alpha = c + \sum_i a_i \eta_i$を使う；ここで$\eta_i$はGauss周期，$c$と$a_i$は小さい整数であり，そのノルムを素因数分解する．
 $\alpha$が生成するイデアルの分解は，素イデアルの類の間の等式を与える．
-これは，関係式から類群を計算するアルゴリズム\cite{HM89, Bu90}の原理である．
+これは，関係式から類群を計算するアルゴリズム\cite{HafnerMcCurley1989JAMS, Buchmann1990}の原理である．
 $m \in \{23, 29, 7^2, 3^4\}$では，関係式を一つずつ使う（\cref{sec:one}）．
 ほかの体では，分解を環$\mathbb{Z}[e^{2\pi i/m}]$の上のベクトルとみなし，この環の上の厳密な線形代数によって類が自明であることを示す（\cref{sec:joint}）．
 \item \emph{上界．}
 第1段の素イデアルが単項ならば，解析的な不等式が$h(K)$の上界を与える．
-$m \in \{23, 29, 7^2, 3^4\}$では，Millerの不等式\cite{Mi14}を使う．
-ほかの体では，GranthamとSmithの方法\cite{GS26}を使う：Friedmanの恒等式\cite{Fr89}は単数規準を単項イデアルにわたる和として表すので，第1段の単項な素イデアルの積が単数規準の下界を与える．
-$m \in \{53, 59, 5^3\}$では，この恒等式では足りず，同じ論文のより一般の恒等式\cite[Theorem 2.1]{Fr89}を使う；そこでは核が多項式に依存する（\cref{prop:family}）．
+$m \in \{23, 29, 7^2, 3^4\}$では，Millerの不等式\cite{Miller2014ActaArith}を使う．
+ほかの体では，GranthamとSmithの方法\cite{GranthamSmith2026-arXiv}を使う：Friedmanの恒等式\cite{Friedman1989Invent}は単数規準を単項イデアルにわたる和として表すので，第1段の単項な素イデアルの積が単数規準の下界を与える．
+$m \in \{53, 59, 5^3\}$では，この恒等式では足りず，同じ論文のより一般の恒等式\cite[Theorem 2.1]{Friedman1989Invent}を使う；そこでは核が多項式に依存する（\cref{prop:family}）．
 \item \emph{素数の除外．}
 $\ell$を$h(K)$を割る素数とし，$\ell$の$m$を法とする位数を$f$と書く．
 Masleyとvan der Lindenの結果により，数$\ell^f$は$h(K)$を割る．
@@ -161,7 +161,7 @@ $m \ge 31$では，高さの小さい元のノルムがそのためには大き�
 Friedmanの恒等式が必要とする素イデアルはずっと少ないが，その上界は大きいので，第3段が計算になる．
 $m \in \{53, 59, 5^3\}$では，第1段が作業の主な部分である：探索で見つけた$10^6$個より多い元の中から選んだ，約$7 \cdot 10^4$個から$4 \cdot 10^5$個の元を使う．
 
-すべての不等式は，整数の厳密な計算，素数を法とする厳密な計算，またはArb \cite{Jo17, Jo18}の球演算で証明する；ArbはFLINT \cite{FLINT}の一部である．
+すべての不等式は，整数の厳密な計算，素数を法とする厳密な計算，またはArb \cite{Johansson2017IEEE, Johansson2018ICMS}の球演算で証明する；ArbはFLINT \cite{FLINT}の一部である．
 浮動小数は，探索，パラメータの選択，および，\cref{sec:record}に述べるように，積が厳密になる範囲での整数の乗算にだけ使った．
 元の一覧は大きすぎて印刷できない．
 それらは，プログラムとともに，
@@ -209,7 +209,7 @@ $p$の上にある$K$の素イデアル$\mathfrak{p}$は$\pi = \prod_{a \in H} (
 \end{lemma}
 
 \begin{proof}
-これらは円分体の部分体についての標準的な事実である；\cite[Chapters 2 and 3]{Wa97}を見よ．
+これらは円分体の部分体についての標準的な事実である；\cite[Chapters 2 and 3]{Washington}を見よ．
 (1)については，$K$に付随するDirichlet指標の群は，$1 \le j \le n$について，導手$p^{j+1}$の指標をちょうど$(p-1)p^{j-1}$個含み，主張は導手判別式公式から従う．
 (3)については，元$\pi$は$1 - \zeta$の$\mathbb{Q}(\zeta)$から$K$へのノルムである．
 \end{proof}
@@ -231,10 +231,10 @@ h(K) R(K) = \frac{\sqrt{D}}{2^{N-1}} \prod_\chi L(1, \chi)
 
 \begin{proof}
 拡大$k_{p^n}/\mathbb{Q}$は$p^n$次の巡回拡大であり，そこで分岐する素数は$p$だけである．
-したがって主張は岩澤の定理\cite{Iw56}から従う；\cite[Theorem 10.4]{Wa97}を見よ．
+したがって主張は岩澤の定理\cite{Iwasawa1956AbhHamburg}から従う；\cite[Theorem 10.4]{Washington}を見よ．
 \end{proof}
 
-次の命題はMasleyの階数についての系\cite[Corollary 2.15]{Ma78}である；\cite[Theorems 6 and 8]{vdL82}も見よ．
+次の命題はMasleyの階数についての系\cite[Corollary 2.15]{Masley1978Compositio}である；\cite[Theorems 6 and 8]{vanderLinden1982MathComp}も見よ．
 短い証明をつける．
 
 \begin{proposition}[Masley，van der Linden] \label{prop:masley}
@@ -257,10 +257,10 @@ $d' < d$については，$B$の対応する成分は自明である：$\gamma^{
 \end{proposition}
 
 \begin{proof}
-van der Lindenの定理\cite[Theorem 1]{vdL82}により，導手が素数冪$q$で$\varphi(q) \le 66$である実アーベル体の類数はどれも$1$である．
+van der Lindenの定理\cite[Theorem 1]{vanderLinden1982MathComp}により，導手が素数冪$q$で$\varphi(q) \le 66$である実アーベル体の類数はどれも$1$である．
 $k_3$，$k_{3^2}$，$k_{3^3}$，$k_5$，$k_7$の導手は$9$，$27$，$81$，$25$，$49$である．
 
-Millerは$\mathbb{Q}(e^{2\pi i/125})^+$の類数が$1$であることを証明した\cite[Theorem 1.1]{Mi14b}．
+Millerは$\mathbb{Q}(e^{2\pi i/125})^+$の類数が$1$であることを証明した\cite[Theorem 1.1]{Miller2014JCM}．
 この体は$k_{5^2}$を含み，拡大$\mathbb{Q}(e^{2\pi i/125})^+/k_{5^2}$は$2$次で，$5$の上にある素イデアルで分岐する．
 したがって類群の間のノルム写像は全射であり，$h(k_{5^2}) = 1$である．
 \end{proof}
@@ -352,7 +352,7 @@ $19$が解決済みであることを次のように示す．
 \end{proof}
 
 \begin{remark} \label{rem:23}
-$k_{23}$については，リポジトリ\cite{Ch26}が，$5 \cdot 10^7$より小さい$99167$個の完全分解する素数と，それより大きい$55$個の完全分解する素数について，全数探索で関係式を得て，Millerの不等式から$h(k_{23}) < 37.72$を導いている．
+$k_{23}$については，リポジトリ\cite{Chakkour2026b23}が，$5 \cdot 10^7$より小さい$99167$個の完全分解する素数と，それより大きい$55$個の完全分解する素数について，全数探索で関係式を得て，Millerの不等式から$h(k_{23}) < 37.72$を導いている．
 我々の関係式は，それとは独立に，完全分解する素数ごとの格子の簡約で見つけた．
 $k_{23}$と$k_{29}$の小さい完全分解する素数についてのノルム$\pm q$の元は，PARI/GP \cite{PARI}で計算した；その関数\texttt{bnfinit}は一般Riemann予想を仮定する．
 これは証明に影響しない；証明は元そのものだけを使い，そのノルムは検証されるからである．
@@ -522,7 +522,7 @@ $m = 59$では，最小の完全分解する素数は$53$と$137$であり，多
 \subsection{Millerの不等式}
 
 Eulerの定数を$\gamma$と書き，数体$L$の根判別式を$\operatorname{rd}(L)$と書く．
-次の命題は\cite[Lemma 5.1]{Mi14}である．
+次の命題は\cite[Lemma 5.1]{Miller2014ActaArith}である．
 
 \begin{proposition}[Miller] \label{prop:miller}
 $L$を$d$次の総実な数体とし，$c$を正の実数とする．
@@ -583,13 +583,13 @@ $L$に含まれる$1$の冪根が$\pm 1$だけであり，$L$の共役差積が�
 が成り立つ；ここで$\mathfrak{a}$は$O_L$の零でない単項イデアルを動き，級数は絶対収束する．
 \end{proposition}
 
-\cref{prop:family}は，共役差積が単項である総実体について，Friedmanの恒等式\cite[Theorem 2.1]{Fr89}で$P(s) = (2s - 1)\psi(s)$とした特別な場合である．
-$\psi = 1$のとき，これは\cite[Section 3.1]{GS26}で使われている形の\cite[Theorem A]{Fr89}である．
+\cref{prop:family}は，共役差積が単項である総実体について，Friedmanの恒等式\cite[Theorem 2.1]{Friedman1989Invent}で$P(s) = (2s - 1)\psi(s)$とした特別な場合である．
+$\psi = 1$のとき，これは\cite[Section 3.1]{GranthamSmith2026-arXiv}で使われている形の\cite[Theorem A]{Friedman1989Invent}である．
 このノートの記号での証明をつける．
 
 \begin{proof}
 単項イデアルの類$C$の部分ゼータ関数を$\zeta_C(s) = \sum_{\mathfrak{a}} N(\mathfrak{a})^{-s}$と書き，$\Lambda_C(s) = ( \sqrt{D_L} \, \pi^{-d/2} )^s \, \Gamma(s/2)^d \, \zeta_C(s)$とおく．
-Heckeの定理\cite[Chapter VII, Theorem 5.9]{Ne99}により，関数$\Lambda_C$は$\mathbb{C}$上有理型で，その極は$s = 0$と$s = 1$における$1$位の極だけであり，$\Lambda_C(s) = \Lambda_{C'}(1 - s)$が成り立つ；ここで$C'$は，$C$に属するイデアル$\mathfrak{a}$についての$\mathfrak{d}\mathfrak{a}^{-1}$の類であり，$\mathfrak{d}$は$L$の共役差積である．
+Heckeの定理\cite[Chapter VII, Theorem 5.9]{Neukirch}により，関数$\Lambda_C$は$\mathbb{C}$上有理型で，その極は$s = 0$と$s = 1$における$1$位の極だけであり，$\Lambda_C(s) = \Lambda_{C'}(1 - s)$が成り立つ；ここで$C'$は，$C$に属するイデアル$\mathfrak{a}$についての$\mathfrak{d}\mathfrak{a}^{-1}$の類であり，$\mathfrak{d}$は$L$の共役差積である．
 共役差積が単項であるから，$C' = C$である．
 $\Lambda_C$の$s = 1$における留数は$2^{d-1} R(L)$であり，$s = 0$における留数は$-2^{d-1} R(L)$である．
 
@@ -645,7 +645,7 @@ $\mathfrak{a}$を，$\mathcal{M}$に属さない単項イデアルとする．
 
 \begin{remark} \label{rem:shape}
 関数$g$の符号や単調性についての主張は使わない．
-$\psi = 1$については，GranthamとSmithがそのような主張を証明している\cite[Theorem A.1]{GS26}：すべての整数$d \ge 2$について，関数$g_d^1$は$(0, \infty)$にちょうど一つの零点をもち，ただ一つの最大点まで狭義に増加し，その後は狭義に減少する．
+$\psi = 1$については，GranthamとSmithがそのような主張を証明している\cite[Theorem A.1]{GranthamSmith2026-arXiv}：すべての整数$d \ge 2$について，関数$g_d^1$は$(0, \infty)$にちょうど一つの零点をもち，ただ一つの最大点まで狭義に増加し，その後は狭義に減少する．
 このノートの$m \le 47$についての上界は，最初はこの定理を使って，少し大きい値で得た；今の上界はこの定理に依存しない．
 \end{remark}
 
@@ -735,7 +735,7 @@ $E$における$C$の指数は$2^{N-1} h(K)$である．
 
 \begin{proof}
 $C$の単数規準は，$G$の自明でない指標$\chi$にわたる数$\sum_{\rho \in G} \chi(\rho) \log|\rho(\pi)|$の積の絶対値である；これは群行列式についてのDedekindの公式から従う．
-$\chi$の導手が$p^{j+1}$ならば，この数は$\sum_{b} \chi(b) \log|1 - \zeta_j^b|$である；ここで$1 \le j \le n$，$\zeta_j = e^{2\pi i/p^{j+1}}$であり，$b$は$(\mathbb{Z}/p^{j+1}\mathbb{Z})^\times$を動く；その絶対値は$p^{(j+1)/2} |L(1, \bar\chi)|$である\cite[Theorem 4.9]{Wa97}．
+$\chi$の導手が$p^{j+1}$ならば，この数は$\sum_{b} \chi(b) \log|1 - \zeta_j^b|$である；ここで$1 \le j \le n$，$\zeta_j = e^{2\pi i/p^{j+1}}$であり，$b$は$(\mathbb{Z}/p^{j+1}\mathbb{Z})^\times$を動く；その絶対値は$p^{(j+1)/2} |L(1, \bar\chi)|$である\cite[Theorem 4.9]{Washington}．
 したがって，\cref{lem:field}(1)と\eqref{eq:cnf}により，$C$の単数規準は$2^{N-1} h(K) R(K)$である．
 \end{proof}
 
@@ -753,7 +753,7 @@ $j \in \mathbb{Z}/N\mathbb{Z}$に対して，$d_j \in \mathbb{Z}/\ell\mathbb{Z}$
 $n = 1$ならば，条件$\ell^{p-1} \equiv 1 \pmod{N}$はすべての$\ell \ne p$について成り立つ．
 
 \begin{proof}
-これは，\cite[Lemma 2.2]{U2}に$h(k_{p^{n-1}}) = 1$を合わせたものである；証明を思い出す．
+これは，\cite[Lemma 2.2]{Ueki-lindiv}に$h(k_{p^{n-1}}) = 1$を合わせたものである；証明を思い出す．
 $(\varepsilon \bmod \mathfrak{r})^{(R-1)/\ell} = \beta^{\vartheta(\varepsilon)}$で定まる準同型を$\vartheta \colon E \to \mathbb{Z}/\ell\mathbb{Z}$と書く；これは$\pm E^\ell$の上で消える．
 $\ell \ne p$であるから，$X$が$\tau$として作用する環$\mathbb{Z}_\ell[X]/(X^N - 1)$は，極大イデアルが$\ell$で生成される離散付値環の積であり，$\mathbb{Z}_\ell[X]/(\Phi_N(X))$の因子は，$\ell$を法とする$\Phi_N$の既約因子$P_1, P_2, \dots$に対応する．
 加群$V = (E/\{\pm 1\}) \otimes \mathbb{Z}_\ell$は，Dirichletの定理により，$\mathbb{Z}_\ell[X]/(\sum_{j=0}^{N-1} X^j)$の上の階数$1$の自由加群である．
@@ -842,7 +842,7 @@ $m$をほかの8個の値の一つとし，$B$を\cref{prop:ell}のとおりと�
 \cref{prop:boundfriedman}により$\ell^f < B$であるから，\cref{prop:ell}により$\ell = 2$である．
 $2$の$m$を法とする位数は，$m = 31$，$37$，$41$，$43$，$47$，$53$，$59$，$5^3$について，$5$，$36$，$20$，$14$，$23$，$52$，$58$，$100$である．
 したがって，$m \in \{31, 43\}$でなければ$2^f > B$である．
-$m \in \{31, 43\}$では，類数$h(k_m)$は奇数である：IchimuraとNakajima \cite[Proposition 1]{IN10}は，$p$が$p < 500$である奇素数ならば$\mathbb{Q}$の円分$\mathbb{Z}_p$拡大の類群の$2$部分が自明であることを証明した；この拡大の類群は体$k_{p^j}$の類群の帰納極限であり，$k_p$の類群の$2$部分から$k_{p^j}$の類群の$2$部分への写像は，ノルム写像との合成が$p^{j-1}$倍であるから，すべての$j$について単射である．
+$m \in \{31, 43\}$では，類数$h(k_m)$は奇数である：IchimuraとNakajima \cite[Proposition 1]{IchimuraNakajima2010AbhHamburg}は，$p$が$p < 500$である奇素数ならば$\mathbb{Q}$の円分$\mathbb{Z}_p$拡大の類群の$2$部分が自明であることを証明した；この拡大の類群は体$k_{p^j}$の類群の帰納極限であり，$k_p$の類群の$2$部分から$k_{p^j}$の類群の$2$部分への写像は，ノルム写像との合成が$p^{j-1}$倍であるから，すべての$j$について単射である．
 これは矛盾である．
 したがって$h(k_m) = 1$である．
 \end{proof}
@@ -876,17 +876,17 @@ $m = 59$では，条件は$58 \cdot 2^{47} < 2^{53}$である．
 \subsection*{文献}
 \cref{thm:main}の後の，類数がこれまで知られていなかったという記述のために，2026年12月に次の資料を確かめた．
 \begin{itemize}
-\item \cite{Mi15b}のTable 1とTable 2，および\cite[Section 1.1]{Gr21}にある計算済みのlayerの一覧．
-\item zbMATH Open：この主題の$26$本の論文（\cite{Ma78, vdL82, Mi14, Mi14b, Mi15b, Gr21}を含む）のどれかを引用する2014年以降の出版物；これらは$108$件である．キーワードと著者でも検索した．
+\item \cite{Miller2015JNT}のTable 1とTable 2，および\cite[Section 1.1]{Gras2021JNT}にある計算済みのlayerの一覧．
+\item zbMATH Open：この主題の$26$本の論文（\cite{Masley1978Compositio, vanderLinden1982MathComp, Miller2014ActaArith, Miller2014JCM, Miller2015JNT, Gras2021JNT}を含む）のどれかを引用する2014年以降の出版物；これらは$108$件である．キーワードと著者でも検索した．
 \item arXiv：2026年9月から12月までのNumber Theoryの部門の一覧，およびキーワードと著者による検索．
-\item MathSciNet（2026年12月24日）：この主題の$13$本の論文（\cite{Ma78, vdL82, Mi14, Mi14b, Mi15b, Gr21, IN10}を含む）のどれかを，文献表またはレビューで引用する出版物；これらは$103$件で，そのうち$55$件が2014年以降のものである．キーワード，分類，著者でも検索した；これらの検索で$359$件の出版物を得た．
+\item MathSciNet（2026年12月24日）：この主題の$13$本の論文（\cite{Masley1978Compositio, vanderLinden1982MathComp, Miller2014ActaArith, Miller2014JCM, Miller2015JNT, Gras2021JNT, IchimuraNakajima2010AbhHamburg}を含む）のどれかを，文献表またはレビューで引用する出版物；これらは$103$件で，そのうち$55$件が2014年以降のものである．キーワード，分類，著者でも検索した；これらの検索で$359$件の出版物を得た．
 \end{itemize}
 $m \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$については，一般Riemann予想の有無にかかわらず，$h(k_m)$を決定したものも，その予告も見つからなかった．
-$m = 3^4$については，\cite{vdL82}にある一般Riemann予想のもとでの証明と，\cite[Section 4]{GS26}の予告が見つかった；$m = 23$については，リポジトリ\cite{Ch26}が見つかり，その最初の版の日付は2026年11月18日である．
+$m = 3^4$については，\cite{vanderLinden1982MathComp}にある一般Riemann予想のもとでの証明と，\cite[Section 4]{GranthamSmith2026-arXiv}の予告が見つかった；$m = 23$については，リポジトリ\cite{Chakkour2026b23}が見つかり，その最初の版の日付は2026年11月18日である．
 zbMATH Open，MathSciNet，arXivでの検索は，題名，要旨，レビューを対象とし，本文は対象としない．
-\cite{Fr89, IN10, GS26, Ma78}から引用した主張は，原論文と照合した．
-\cite{Co12}は入手できなかった；それについて述べたことは\cite{Mi15b}と\cite[Section 1]{Gr21}による．
-プレプリント\cite{GS26}について述べたことは，2026年12月2日の最初の版についてのものである．
+\cite{Friedman1989Invent, IchimuraNakajima2010AbhHamburg, GranthamSmith2026-arXiv, Masley1978Compositio}から引用した主張は，原論文と照合した．
+\cite{Coates2012ICCM}は入手できなかった；それについて述べたことは\cite{Miller2015JNT}と\cite[Section 1]{Gras2021JNT}による．
+プレプリント\cite{GranthamSmith2026-arXiv}について述べたことは，2026年12月2日の最初の版についてのものである．
 
 \subsection*{検証とAIの利用}
 % TODO: 誰が何を確かめたかを書く．人による確認はまだ行っていない．
@@ -898,58 +898,7 @@ zbMATH Open，MathSciNet，arXivでの検索は，題名，要旨，レビュー
 この原稿の監査は\texttt{docs/audit\_class\_number\_one.md}にある．
 この原稿は，人による確認を受けていない．
 
-\begin{thebibliography}{99}
-
-\bibitem{Ba69} H.~Bauer, Numerische Bestimmung von Klassenzahlen reeller zyklischer Zahlk\"orper, J. Number Theory \textbf{1} (1969), 161--162.
-
-\bibitem{Bu90} J.~Buchmann, A subexponential algorithm for the determination of class groups and regulators of algebraic number fields, in: S\'eminaire de Th\'eorie des Nombres, Paris 1988--1989, Progr. Math. \textbf{91}, Birkh\"auser Boston, Boston, MA, 1990, pp.~27--41.
-
-\bibitem{Ch26} J.~Chakkour, \texttt{b23-class-number}, software repository, 2026, \url{https://github.com/johnchakkour/b23-class-number}.
-
-\bibitem{Co12} J.~Coates, The enigmatic Tate--Shafarevich group, in: Fifth International Congress of Chinese Mathematicians, AMS/IP Stud. Adv. Math. \textbf{51}, Amer. Math. Soc., Providence, RI, 2012, pp.~43--50.
-
-\bibitem{Co60} H.~Cohn, A numerical study of Weber's real class number of calculation. I, Numer. Math. \textbf{2} (1960), 347--362.
-
-\bibitem{FLINT} The FLINT team, FLINT: Fast Library for Number Theory, \url{https://flintlib.org}.
-
-\bibitem{Fr89} E.~Friedman, Analytic formulas for the regulator of a number field, Invent. Math. \textbf{98} (1989), 599--622.
-
-\bibitem{GS26} J.~Grantham and M.~J.~Smith, The class number of $\mathbb{Q}(\zeta_{512})^+$, preprint, arXiv:2612.04342, 2026.
-
-\bibitem{Gr21} G.~Gras, Tate--Shafarevich groups in the cyclotomic $\hat{\mathbb{Z}}$-extension and Weber's class number problem, J. Number Theory \textbf{228} (2021), 219--252.
-
-\bibitem{HM89} J.~L.~Hafner and K.~S.~McCurley, A rigorous subexponential algorithm for computation of class groups, J. Amer. Math. Soc. \textbf{2} (1989), 837--850.
-
-\bibitem{IN10} H.~Ichimura and S.~Nakajima, On the $2$-part of the ideal class group of the cyclotomic $\mathbb{Z}_p$-extension over the rationals, Abh. Math. Semin. Univ. Hambg. \textbf{80} (2010), 175--182.
-
-\bibitem{Iw56} K.~Iwasawa, A note on class numbers of algebraic number fields, Abh. Math. Sem. Univ. Hamburg \textbf{20} (1956), 257--258.
-
-\bibitem{Jo17} F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, IEEE Trans. Comput. \textbf{66} (2017), 1281--1292.
-
-\bibitem{Jo18} F.~Johansson, Numerical integration in arbitrary-precision ball arithmetic, in: Mathematical Software -- ICMS 2018, Lecture Notes in Comput. Sci. \textbf{10931}, Springer, Cham, 2018, pp.~255--263.
-
-\bibitem{Li26} B.~Liu, On the extended Riemann hypothesis for totally real and CM fields, preprint, arXiv:2612.00545v2, 2026.
-
-\bibitem{Ma78} J.~M.~Masley, Class numbers of real cyclic number fields with small conductor, Compositio Math. \textbf{37} (1978), 297--319.
-
-\bibitem{Mi14} J.~C.~Miller, Class numbers of totally real fields and applications to the Weber class number problem, Acta Arith. \textbf{164} (2014), 381--398.
-
-\bibitem{Mi14b} J.~C.~Miller, Class numbers of real cyclotomic fields of composite conductor, LMS J. Comput. Math. \textbf{17} (2014), suppl. A, 404--417.
-
-\bibitem{Mi15b} J.~C.~Miller, Class numbers in cyclotomic $\mathbb{Z}_p$-extensions, J. Number Theory \textbf{150} (2015), 47--73.
-
-\bibitem{Ne99} J.~Neukirch, Algebraic Number Theory, Grundlehren Math. Wiss. \textbf{322}, Springer, Berlin, 1999.
-
-\bibitem{PARI} The PARI~Group, PARI/GP, Univ. Bordeaux, \url{https://pari.math.u-bordeaux.fr}.
-
-\bibitem{U2} Small primes do not divide the class numbers of the layers of the cyclotomic $\mathbb{Z}_p$-extensions of $\mathbb{Q}$ for $p = 5, 7, 11, 13$, draft (fourth draft, December 12, 2026); file \texttt{paper/lindiv.tex} of the repository given in \cref{sec:intro}.
-
-\bibitem{vdL82} F.~J.~van der Linden, Class number computations of real abelian number fields, Math. Comp. \textbf{39} (1982), 693--707.
-
-\bibitem{Wa97} L.~C.~Washington, Introduction to Cyclotomic Fields, 2nd ed., Grad. Texts in Math. \textbf{83}, Springer, New York, 1997.
-
-\bibitem{We86} H.~Weber, Theorie der Abel'schen Zahlk\"orper, Acta Math. \textbf{8} (1886), 193--263.
-
-\end{thebibliography}
+\bibliographystyle{amsalpha}
+\bibliography{class_number_one}
 
 \end{document}

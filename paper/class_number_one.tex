@@ -14,7 +14,9 @@
 \newtheorem{remark}[theorem]{Remark}
 
 \title[Twelve layers of class number one]{Class number one for twelve layers of cyclotomic $\mathbb{Z}_p$-extensions of $\mathbb{Q}$}
-% \author{}   % to be decided
+\author{Jun Ueki}
+\address{Department of Mathematics, Faculty of Science, Ochanomizu University, 2-1-1 Otsuka, Bunkyo-ku, Tokyo 112-8610, Japan}
+\email{uekijun46@gmail.com}
 \date{December 24, 2026 (first draft of the combined note, revised; not yet checked by a person)}
 
 \emergencystretch=1.5em
@@ -35,18 +37,18 @@ Each proof has three steps: many prime ideals are shown to be principal, an anal
 
 For each positive integer $m$, let $k_m$ denote the unique subfield of degree $m$ of the cyclotomic $\hat{\mathbb{Z}}$-extension of $\mathbb{Q}$, and let $h(k_m)$ denote its class number.
 If $p$ is a prime number and $n$ is a positive integer, then $k_{p^n}$ is the $n$-th layer of the cyclotomic $\mathbb{Z}_p$-extension of $\mathbb{Q}$.
-This field is denoted by $\mathbb{B}_{p,n}$ in \cite{Mi15b}.
+This field is denoted by $\mathbb{B}_{p,n}$ in \cite{Miller2015JNT}.
 
-Weber \cite{We86} proved that $h(k_{2^n})$ is odd for every $n$.
+Weber \cite{HWeber1886} proved that $h(k_{2^n})$ is odd for every $n$.
 Whether $h(k_{2^n}) = 1$ holds for every $n$ is known as Weber's class number problem.
-Coates \cite{Co12} asked whether $h(k_{p^n}) = 1$ holds for every prime number $p$ and every positive integer $n$.
+Coates \cite{Coates2012ICCM} asked whether $h(k_{p^n}) = 1$ holds for every prime number $p$ and every positive integer $n$.
 Without any hypothesis, the equality $h(k_{p^n}) = 1$ was known for
 \[
 p^n \in \{2, 2^2, 2^3, 2^4, 2^5, 2^6,\ 3, 3^2, 3^3,\ 5, 5^2,\ 7,\ 11,\ 13,\ 17,\ 19\} ;
 \]
-these results are due to Weber, Cohn, Bauer, Masley, van der Linden, and Miller; see \cite[Table 1 and Theorem 7]{Mi15b} and \cite{Co60, Ba69, Ma78, vdL82, Mi14, Mi14b}.
-Under the generalized Riemann hypothesis, the equality was known in addition for $p^n \in \{2^7, 3^4, 23, 29, 31\}$; see \cite[Table 1 and Table 2]{Mi15b}, \cite[Theorem 2]{vdL82}, and \cite{Co12}.
-Recently, Grantham and Smith \cite[Theorem 1.1]{GS26} proved the equality for $p^n = 2^7$ without this hypothesis; the field $k_{2^7}$ is the maximal real subfield of $\mathbb{Q}(e^{2\pi i/512})$.
+these results are due to Weber, Cohn, Bauer, Masley, van der Linden, and Miller; see \cite[Table 1 and Theorem 7]{Miller2015JNT} and \cite{Cohn1960NumerMath, Bauer1969JNT, Masley1978Compositio, vanderLinden1982MathComp, Miller2014ActaArith, Miller2014JCM}.
+Under the generalized Riemann hypothesis, the equality was known in addition for $p^n \in \{2^7, 3^4, 23, 29, 31\}$; see \cite[Table 1 and Table 2]{Miller2015JNT}, \cite[Theorem 2]{vanderLinden1982MathComp}, and \cite{Coates2012ICCM}.
+Recently, Grantham and Smith \cite[Theorem 1.1]{GranthamSmith2026-arXiv} proved the equality for $p^n = 2^7$ without this hypothesis; the field $k_{2^7}$ is the maximal real subfield of $\mathbb{Q}(e^{2\pi i/512})$.
 
 \begin{theorem} \label{thm:main}
 Let $m \in \{23,\ 29,\ 31,\ 37,\ 41,\ 43,\ 47,\ 7^2,\ 53,\ 59,\ 3^4,\ 5^3\}$.
@@ -54,10 +56,10 @@ Then the class number of $k_m$ is $1$.
 \end{theorem}
 
 The proof does not assume the generalized Riemann hypothesis.
-A proof of the extended Riemann hypothesis for the Dedekind zeta functions of totally real fields was recently announced in the preprint \cite{Li26}; we do not use it.
-For $m = 23$, an unconditional proof is claimed in the software repository \cite{Ch26}; to our knowledge, it has not yet appeared in a refereed publication, and our proof does not depend on it (\cref{rem:23}).
+A proof of the extended Riemann hypothesis for the Dedekind zeta functions of totally real fields was recently announced in the preprint \cite{Liu2026ERH-arXiv}; we do not use it.
+For $m = 23$, an unconditional proof is claimed in the software repository \cite{Chakkour2026b23}; to our knowledge, it has not yet appeared in a refereed publication, and our proof does not depend on it (\cref{rem:23}).
 To our knowledge, for $m \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$ the class number of $k_m$ was not known before, even under the generalized Riemann hypothesis; \cref{sec:record} states which sources we checked.
-Grantham and Smith state in \cite[Section 4]{GS26} that, in a manuscript in preparation, they have checked or determined the class number of every maximal real subfield of a cyclotomic field whose degree is less than $128$.
+Grantham and Smith state in \cite[Section 4]{GranthamSmith2026-arXiv} that, in a manuscript in preparation, they have checked or determined the class number of every maximal real subfield of a cyclotomic field whose degree is less than $128$.
 Among the twelve fields of \cref{thm:main}, only $k_{3^4} = \mathbb{Q}(e^{2\pi i/243})^+$ is such a field.
 
 \begin{corollary} \label{cor:main}
@@ -67,7 +69,7 @@ If $m \le 59$, or if $m \in \{2^6, 2^7, 3^4, 5^3\}$, then $h(k_m) = 1$.
 
 \begin{proof}
 The prime powers $m \le 59$ are the elements of the list above other than $2^6$, together with $23$, $29$, $31$, $37$, $41$, $43$, $47$, $7^2$, $53$, and $59$.
-Hence the assertion follows from the known results, from \cite[Theorem 1.1]{GS26} for $m = 2^7$, and from \cref{thm:main}.
+Hence the assertion follows from the known results, from \cite[Theorem 1.1]{GranthamSmith2026-arXiv} for $m = 2^7$, and from \cref{thm:main}.
 \end{proof}
 
 The methods of this note are known.
@@ -79,14 +81,14 @@ We show that the prime ideals above many split primes are principal.
 We do not compute generators.
 We use elements $\alpha = c + \sum_i a_i \eta_i$ of the ring of integers, where the $\eta_i$ are Gaussian periods and $c$ and the $a_i$ are small integers, and we factor their norms.
 The factorization of the ideal generated by $\alpha$ gives an equation between the classes of prime ideals.
-This is the principle of the algorithms that compute class groups from relations \cite{HM89, Bu90}.
+This is the principle of the algorithms that compute class groups from relations \cite{HafnerMcCurley1989JAMS, Buchmann1990}.
 For $m \in \{23, 29, 7^2, 3^4\}$, the relations are used one at a time (\cref{sec:one}).
 For the other fields, the factorizations are regarded as vectors over the ring $\mathbb{Z}[e^{2\pi i/m}]$, and exact linear algebra over this ring shows that the classes are trivial (\cref{sec:joint}).
 \item \emph{An upper bound.}
 If the prime ideals of step 1 are principal, then an analytic inequality gives an upper bound for $h(K)$.
-For $m \in \{23, 29, 7^2, 3^4\}$, we use the inequality of Miller \cite{Mi14}.
-For the other fields, we use the method of Grantham and Smith \cite{GS26}: an identity of Friedman \cite{Fr89} expresses the regulator as a sum over the principal ideals, so that the products of the principal prime ideals of step 1 give a lower bound for the regulator.
-For $m \in \{53, 59, 5^3\}$, this identity does not suffice, and we use a more general identity of the same paper \cite[Theorem 2.1]{Fr89}, in which the kernel depends on a polynomial (\cref{prop:family}).
+For $m \in \{23, 29, 7^2, 3^4\}$, we use the inequality of Miller \cite{Miller2014ActaArith}.
+For the other fields, we use the method of Grantham and Smith \cite{GranthamSmith2026-arXiv}: an identity of Friedman \cite{Friedman1989Invent} expresses the regulator as a sum over the principal ideals, so that the products of the principal prime ideals of step 1 give a lower bound for the regulator.
+For $m \in \{53, 59, 5^3\}$, this identity does not suffice, and we use a more general identity of the same paper \cite[Theorem 2.1]{Friedman1989Invent}, in which the kernel depends on a polynomial (\cref{prop:family}).
 \item \emph{Excluding prime numbers.}
 Let $\ell$ be a prime number that divides $h(K)$, and let $f$ denote the order of $\ell$ modulo $m$.
 By a result of Masley and van der Linden, the number $\ell^f$ divides $h(K)$.
@@ -128,7 +130,7 @@ For $m \ge 31$, the norms of the elements of small height are too large for this
 The identity of Friedman needs far fewer prime ideals, but its bound is large, so that step 3 becomes a computation.
 For $m \in \{53, 59, 5^3\}$, step 1 is the main part of the work: it uses about $7 \cdot 10^4$ to $4 \cdot 10^5$ elements, chosen among more than $10^6$ elements that were found by a search.
 
-All inequalities are proved with exact integer arithmetic, with exact arithmetic modulo prime numbers, or with the ball arithmetic of Arb \cite{Jo17, Jo18}, which is part of FLINT \cite{FLINT}.
+All inequalities are proved with exact integer arithmetic, with exact arithmetic modulo prime numbers, or with the ball arithmetic of Arb \cite{Johansson2017IEEE, Johansson2018ICMS}, which is part of FLINT \cite{FLINT}.
 Floating point numbers were used only in the searches, to choose parameters, and, as described in \cref{sec:record}, to multiply integers within the range where such products are exact.
 The lists of elements are too large to be printed.
 They are available, together with the programs, at
@@ -174,7 +176,7 @@ Then $N_{K/\mathbb{Q}}(\alpha) = \prod_{j \in \mathbb{Z}/N\mathbb{Z}} ( c + \sum
 \end{lemma}
 
 \begin{proof}
-These are standard facts on subfields of cyclotomic fields; see \cite[Chapters 2 and 3]{Wa97}.
+These are standard facts on subfields of cyclotomic fields; see \cite[Chapters 2 and 3]{Washington}.
 For (1), the group of Dirichlet characters associated with $K$ contains exactly $(p-1)p^{j-1}$ characters of conductor $p^{j+1}$ for $1 \le j \le n$, and the assertion follows from the conductor-discriminant formula.
 For (3), the element $\pi$ is the norm of $1 - \zeta$ from $\mathbb{Q}(\zeta)$ to $K$.
 \end{proof}
@@ -196,10 +198,10 @@ The prime number $p$ does not divide $h(k_{p^n})$.
 
 \begin{proof}
 The extension $k_{p^n}/\mathbb{Q}$ is cyclic of degree $p^n$, and $p$ is the only prime number that ramifies in it.
-Hence the assertion follows from a theorem of Iwasawa \cite{Iw56}; see \cite[Theorem 10.4]{Wa97}.
+Hence the assertion follows from a theorem of Iwasawa \cite{Iwasawa1956AbhHamburg}; see \cite[Theorem 10.4]{Washington}.
 \end{proof}
 
-The following is the rank corollary of Masley \cite[Corollary 2.15]{Ma78}; see also \cite[Theorems 6 and 8]{vdL82}.
+The following is the rank corollary of Masley \cite[Corollary 2.15]{Masley1978Compositio}; see also \cite[Theorems 6 and 8]{vanderLinden1982MathComp}.
 We include a short proof.
 
 \begin{proposition}[Masley, van der Linden] \label{prop:masley}
@@ -222,10 +224,10 @@ The fields $k_3$, $k_{3^2}$, $k_{3^3}$, $k_5$, $k_{5^2}$, and $k_7$ have class n
 \end{proposition}
 
 \begin{proof}
-By a theorem of van der Linden \cite[Theorem 1]{vdL82}, every real abelian field whose conductor is a prime power $q$ with $\varphi(q) \le 66$ has class number $1$.
+By a theorem of van der Linden \cite[Theorem 1]{vanderLinden1982MathComp}, every real abelian field whose conductor is a prime power $q$ with $\varphi(q) \le 66$ has class number $1$.
 The conductors of $k_3$, $k_{3^2}$, $k_{3^3}$, $k_5$, and $k_7$ are $9$, $27$, $81$, $25$, and $49$.
 
-Miller proved that $\mathbb{Q}(e^{2\pi i/125})^+$ has class number $1$ \cite[Theorem 1.1]{Mi14b}.
+Miller proved that $\mathbb{Q}(e^{2\pi i/125})^+$ has class number $1$ \cite[Theorem 1.1]{Miller2014JCM}.
 This field contains $k_{5^2}$, and the extension $\mathbb{Q}(e^{2\pi i/125})^+/k_{5^2}$ has degree $2$ and is ramified at the prime ideal above $5$.
 Hence the norm map between the class groups is surjective, so that $h(k_{5^2}) = 1$.
 \end{proof}
@@ -317,7 +319,7 @@ In all cases, a program verifies each relation: it computes the norm of the elem
 \end{proof}
 
 \begin{remark} \label{rem:23}
-For $k_{23}$, the repository \cite{Ch26} obtains relations for $99167$ split primes below $5 \cdot 10^7$ and for $55$ larger split primes by an exhaustive search, and it deduces $h(k_{23}) < 37.72$ from the inequality of Miller.
+For $k_{23}$, the repository \cite{Chakkour2026b23} obtains relations for $99167$ split primes below $5 \cdot 10^7$ and for $55$ larger split primes by an exhaustive search, and it deduces $h(k_{23}) < 37.72$ from the inequality of Miller.
 Our relations were found independently, by lattice reduction for each split prime.
 The elements of norm $\pm q$ for the small split primes of $k_{23}$ and $k_{29}$ were computed with PARI/GP \cite{PARI}, whose function \texttt{bnfinit} assumes the generalized Riemann hypothesis.
 This does not affect the proof, since the proof uses only the elements themselves, and their norms are verified.
@@ -485,7 +487,7 @@ For $m = 59$, the least split primes are $53$ and $137$, and many elements fail 
 \subsection{The inequality of Miller}
 
 Let $\gamma$ denote the constant of Euler, and let $\operatorname{rd}(L)$ denote the root discriminant of a number field $L$.
-The following is \cite[Lemma 5.1]{Mi14}.
+The following is \cite[Lemma 5.1]{Miller2014ActaArith}.
 
 \begin{proposition}[Miller] \label{prop:miller}
 Let $L$ be a totally real number field of degree $d$, and let $c$ be a positive real number.
@@ -546,13 +548,13 @@ Then
 where $\mathfrak{a}$ runs over the nonzero principal ideals of $O_L$, and the series converges absolutely.
 \end{proposition}
 
-\Cref{prop:family} is the special case $P(s) = (2s - 1)\psi(s)$ of an identity of Friedman \cite[Theorem 2.1]{Fr89}, for a totally real field whose different is principal.
-For $\psi = 1$, it is \cite[Theorem A]{Fr89}, in the form used in \cite[Section 3.1]{GS26}.
+\Cref{prop:family} is the special case $P(s) = (2s - 1)\psi(s)$ of an identity of Friedman \cite[Theorem 2.1]{Friedman1989Invent}, for a totally real field whose different is principal.
+For $\psi = 1$, it is \cite[Theorem A]{Friedman1989Invent}, in the form used in \cite[Section 3.1]{GranthamSmith2026-arXiv}.
 We include a proof in the present notation.
 
 \begin{proof}
 Let $\zeta_C(s) = \sum_{\mathfrak{a}} N(\mathfrak{a})^{-s}$ denote the partial zeta function of the class $C$ of principal ideals, and put $\Lambda_C(s) = ( \sqrt{D_L} \, \pi^{-d/2} )^s \, \Gamma(s/2)^d \, \zeta_C(s)$.
-By the theorem of Hecke \cite[Chapter VII, Theorem 5.9]{Ne99}, the function $\Lambda_C$ is meromorphic on $\mathbb{C}$, its only poles are simple poles at $s = 0$ and $s = 1$, and $\Lambda_C(s) = \Lambda_{C'}(1 - s)$, where $C'$ denotes the class of $\mathfrak{d}\mathfrak{a}^{-1}$ for an ideal $\mathfrak{a}$ in $C$ and $\mathfrak{d}$ denotes the different of $L$.
+By the theorem of Hecke \cite[Chapter VII, Theorem 5.9]{Neukirch}, the function $\Lambda_C$ is meromorphic on $\mathbb{C}$, its only poles are simple poles at $s = 0$ and $s = 1$, and $\Lambda_C(s) = \Lambda_{C'}(1 - s)$, where $C'$ denotes the class of $\mathfrak{d}\mathfrak{a}^{-1}$ for an ideal $\mathfrak{a}$ in $C$ and $\mathfrak{d}$ denotes the different of $L$.
 Since the different is principal, we have $C' = C$.
 The residue of $\Lambda_C$ at $s = 1$ is $2^{d-1} R(L)$, and the residue at $s = 0$ is $-2^{d-1} R(L)$.
 
@@ -606,7 +608,7 @@ Summing over all nonzero ideals gives the assertion.
 
 \begin{remark} \label{rem:shape}
 We do not use any statement on the sign or on the monotonicity of the function $g$.
-For $\psi = 1$, Grantham and Smith prove such a statement \cite[Theorem A.1]{GS26}: for every integer $d \ge 2$, the function $g_d^1$ has exactly one zero in $(0, \infty)$, it increases strictly up to a single maximum, and it decreases strictly after it.
+For $\psi = 1$, Grantham and Smith prove such a statement \cite[Theorem A.1]{GranthamSmith2026-arXiv}: for every integer $d \ge 2$, the function $g_d^1$ has exactly one zero in $(0, \infty)$, it increases strictly up to a single maximum, and it decreases strictly after it.
 The bounds of this note for $m \le 47$ were first obtained with this theorem, with slightly larger values; the present bounds do not depend on it.
 \end{remark}
 
@@ -695,7 +697,7 @@ The index of $C$ in $E$ is $2^{N-1} h(K)$.
 
 \begin{proof}
 The regulator of $C$ is the absolute value of the product of the numbers $\sum_{\rho \in G} \chi(\rho) \log|\rho(\pi)|$ over the nontrivial characters $\chi$ of $G$; this follows from the formula of Dedekind for the group determinant.
-If $\chi$ has conductor $p^{j+1}$, then this number is $\sum_{b} \chi(b) \log|1 - \zeta_j^b|$, where $1 \le j \le n$, $\zeta_j = e^{2\pi i/p^{j+1}}$, and $b$ runs over $(\mathbb{Z}/p^{j+1}\mathbb{Z})^\times$, and its absolute value is $p^{(j+1)/2} |L(1, \bar\chi)|$ \cite[Theorem 4.9]{Wa97}.
+If $\chi$ has conductor $p^{j+1}$, then this number is $\sum_{b} \chi(b) \log|1 - \zeta_j^b|$, where $1 \le j \le n$, $\zeta_j = e^{2\pi i/p^{j+1}}$, and $b$ runs over $(\mathbb{Z}/p^{j+1}\mathbb{Z})^\times$, and its absolute value is $p^{(j+1)/2} |L(1, \bar\chi)|$ \cite[Theorem 4.9]{Washington}.
 By \cref{lem:field}(1) and \eqref{eq:cnf}, the regulator of $C$ is therefore $2^{N-1} h(K) R(K)$.
 \end{proof}
 
@@ -712,7 +714,7 @@ If the polynomials $\sum_{j=0}^{N-1} d_j X^j$ and $\Phi_N(X)$ are coprime in $\m
 The condition $\ell^{p-1} \equiv 1 \pmod{N}$ holds for every $\ell \ne p$ if $n = 1$.
 
 \begin{proof}
-This is \cite[Lemma 2.2]{U2} together with $h(k_{p^{n-1}}) = 1$; we recall the proof.
+This is \cite[Lemma 2.2]{Ueki-lindiv} together with $h(k_{p^{n-1}}) = 1$; we recall the proof.
 Let $\vartheta \colon E \to \mathbb{Z}/\ell\mathbb{Z}$ denote the homomorphism defined by $(\varepsilon \bmod \mathfrak{r})^{(R-1)/\ell} = \beta^{\vartheta(\varepsilon)}$; it vanishes on $\pm E^\ell$.
 Since $\ell \ne p$, the ring $\mathbb{Z}_\ell[X]/(X^N - 1)$, where $X$ acts as $\tau$, is a product of discrete valuation rings with maximal ideals generated by $\ell$, and the factors of $\mathbb{Z}_\ell[X]/(\Phi_N(X))$ correspond to the irreducible factors $P_1, P_2, \dots$ of $\Phi_N$ modulo $\ell$.
 The module $V = (E/\{\pm 1\}) \otimes \mathbb{Z}_\ell$ is free of rank $1$ over $\mathbb{Z}_\ell[X]/(\sum_{j=0}^{N-1} X^j)$, by the theorem of Dirichlet.
@@ -800,7 +802,7 @@ Let $m$ be one of the other eight values, and let $B$ be as in \cref{prop:ell}.
 By \cref{prop:boundfriedman}, we have $\ell^f < B$, so that $\ell = 2$ by \cref{prop:ell}.
 The order of $2$ modulo $m$ is $5$, $36$, $20$, $14$, $23$, $52$, $58$, and $100$ for $m = 31$, $37$, $41$, $43$, $47$, $53$, $59$, and $5^3$.
 Hence $2^f > B$ unless $m \in \{31, 43\}$.
-For $m \in \{31, 43\}$, the class number $h(k_m)$ is odd: Ichimura and Nakajima \cite[Proposition 1]{IN10} proved that the $2$-part of the class group of the cyclotomic $\mathbb{Z}_p$-extension of $\mathbb{Q}$ is trivial if $p$ is an odd prime number with $p < 500$, the class group of this extension is the direct limit of the class groups of the fields $k_{p^j}$, and the map from the $2$-part of the class group of $k_p$ to that of $k_{p^j}$ is injective for every $j$, since its composite with the norm map is multiplication by $p^{j-1}$.
+For $m \in \{31, 43\}$, the class number $h(k_m)$ is odd: Ichimura and Nakajima \cite[Proposition 1]{IchimuraNakajima2010AbhHamburg} proved that the $2$-part of the class group of the cyclotomic $\mathbb{Z}_p$-extension of $\mathbb{Q}$ is trivial if $p$ is an odd prime number with $p < 500$, the class group of this extension is the direct limit of the class groups of the fields $k_{p^j}$, and the map from the $2$-part of the class group of $k_p$ to that of $k_{p^j}$ is injective for every $j$, since its composite with the norm map is multiplication by $p^{j-1}$.
 This is a contradiction.
 Hence $h(k_m) = 1$.
 \end{proof}
@@ -833,17 +835,17 @@ For $m = 59$, the condition is $58 \cdot 2^{47} < 2^{53}$.
 \subsection*{The literature}
 For the statement after \cref{thm:main} that the class numbers were not known before, we checked the following sources in December 2026.
 \begin{itemize}
-\item Tables 1 and 2 of \cite{Mi15b}, and the list of computed layers in \cite[Section 1.1]{Gr21}.
-\item zbMATH Open: the publications from 2014 on that cite one of $26$ papers on this subject, among them \cite{Ma78, vdL82, Mi14, Mi14b, Mi15b, Gr21}; these are $108$ publications. We also searched by keywords and by authors.
+\item Tables 1 and 2 of \cite{Miller2015JNT}, and the list of computed layers in \cite[Section 1.1]{Gras2021JNT}.
+\item zbMATH Open: the publications from 2014 on that cite one of $26$ papers on this subject, among them \cite{Masley1978Compositio, vanderLinden1982MathComp, Miller2014ActaArith, Miller2014JCM, Miller2015JNT, Gras2021JNT}; these are $108$ publications. We also searched by keywords and by authors.
 \item arXiv: the listings of the section Number Theory from September to December 2026, and searches by keywords and by authors.
-\item MathSciNet, on December 24, 2026: the publications that cite one of $13$ papers on this subject, among them \cite{Ma78, vdL82, Mi14, Mi14b, Mi15b, Gr21, IN10}, in their lists of references or in their reviews; these are $103$ publications, of which $55$ are from 2014 on. We also searched by keywords, by classification, and by authors; these searches gave $359$ publications.
+\item MathSciNet, on December 24, 2026: the publications that cite one of $13$ papers on this subject, among them \cite{Masley1978Compositio, vanderLinden1982MathComp, Miller2014ActaArith, Miller2014JCM, Miller2015JNT, Gras2021JNT, IchimuraNakajima2010AbhHamburg}, in their lists of references or in their reviews; these are $103$ publications, of which $55$ are from 2014 on. We also searched by keywords, by classification, and by authors; these searches gave $359$ publications.
 \end{itemize}
 For $m \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$, we found no determination of $h(k_m)$, with or without the generalized Riemann hypothesis, and no announcement.
-For $m = 3^4$, we found the proof under the generalized Riemann hypothesis in \cite{vdL82} and the announcement in \cite[Section 4]{GS26}; for $m = 23$, the repository \cite{Ch26}, whose first version is dated November 18, 2026.
+For $m = 3^4$, we found the proof under the generalized Riemann hypothesis in \cite{vanderLinden1982MathComp} and the announcement in \cite[Section 4]{GranthamSmith2026-arXiv}; for $m = 23$, the repository \cite{Chakkour2026b23}, whose first version is dated November 18, 2026.
 The searches in zbMATH Open, MathSciNet, and arXiv concern titles, abstracts, and reviews, and not the full texts.
-We compared the statements that we quote from \cite{Fr89, IN10, GS26, Ma78} with the original papers.
-We could not obtain \cite{Co12}; what we say about it follows \cite{Mi15b} and \cite[Section 1]{Gr21}.
-What we say about the preprint \cite{GS26} refers to its first version of December 2, 2026.
+We compared the statements that we quote from \cite{Friedman1989Invent, IchimuraNakajima2010AbhHamburg, GranthamSmith2026-arXiv, Masley1978Compositio} with the original papers.
+We could not obtain \cite{Coates2012ICCM}; what we say about it follows \cite{Miller2015JNT} and \cite[Section 1]{Gras2021JNT}.
+What we say about the preprint \cite{GranthamSmith2026-arXiv} refers to its first version of December 2, 2026.
 
 \subsection*{Verification and the use of AI}
 % TODO: state who checked what; human verification has not been done yet.
@@ -855,58 +857,7 @@ The audits recomputed many quantities with their own programs, but not all: for 
 An audit of this draft is in \texttt{docs/audit\_class\_number\_one.md}.
 This draft has not been checked by a person.
 
-\begin{thebibliography}{99}
-
-\bibitem{Ba69} H.~Bauer, Numerische Bestimmung von Klassenzahlen reeller zyklischer Zahlk\"orper, J. Number Theory \textbf{1} (1969), 161--162.
-
-\bibitem{Bu90} J.~Buchmann, A subexponential algorithm for the determination of class groups and regulators of algebraic number fields, in: S\'eminaire de Th\'eorie des Nombres, Paris 1988--1989, Progr. Math. \textbf{91}, Birkh\"auser Boston, Boston, MA, 1990, pp.~27--41.
-
-\bibitem{Ch26} J.~Chakkour, \texttt{b23-class-number}, software repository, 2026, \url{https://github.com/johnchakkour/b23-class-number}.
-
-\bibitem{Co12} J.~Coates, The enigmatic Tate--Shafarevich group, in: Fifth International Congress of Chinese Mathematicians, AMS/IP Stud. Adv. Math. \textbf{51}, Amer. Math. Soc., Providence, RI, 2012, pp.~43--50.
-
-\bibitem{Co60} H.~Cohn, A numerical study of Weber's real class number of calculation. I, Numer. Math. \textbf{2} (1960), 347--362.
-
-\bibitem{FLINT} The FLINT team, FLINT: Fast Library for Number Theory, \url{https://flintlib.org}.
-
-\bibitem{Fr89} E.~Friedman, Analytic formulas for the regulator of a number field, Invent. Math. \textbf{98} (1989), 599--622.
-
-\bibitem{GS26} J.~Grantham and M.~J.~Smith, The class number of $\mathbb{Q}(\zeta_{512})^+$, preprint, arXiv:2612.04342, 2026.
-
-\bibitem{Gr21} G.~Gras, Tate--Shafarevich groups in the cyclotomic $\hat{\mathbb{Z}}$-extension and Weber's class number problem, J. Number Theory \textbf{228} (2021), 219--252.
-
-\bibitem{HM89} J.~L.~Hafner and K.~S.~McCurley, A rigorous subexponential algorithm for computation of class groups, J. Amer. Math. Soc. \textbf{2} (1989), 837--850.
-
-\bibitem{IN10} H.~Ichimura and S.~Nakajima, On the $2$-part of the ideal class group of the cyclotomic $\mathbb{Z}_p$-extension over the rationals, Abh. Math. Semin. Univ. Hambg. \textbf{80} (2010), 175--182.
-
-\bibitem{Iw56} K.~Iwasawa, A note on class numbers of algebraic number fields, Abh. Math. Sem. Univ. Hamburg \textbf{20} (1956), 257--258.
-
-\bibitem{Jo17} F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, IEEE Trans. Comput. \textbf{66} (2017), 1281--1292.
-
-\bibitem{Jo18} F.~Johansson, Numerical integration in arbitrary-precision ball arithmetic, in: Mathematical Software -- ICMS 2018, Lecture Notes in Comput. Sci. \textbf{10931}, Springer, Cham, 2018, pp.~255--263.
-
-\bibitem{Li26} B.~Liu, On the extended Riemann hypothesis for totally real and CM fields, preprint, arXiv:2612.00545v2, 2026.
-
-\bibitem{Ma78} J.~M.~Masley, Class numbers of real cyclic number fields with small conductor, Compositio Math. \textbf{37} (1978), 297--319.
-
-\bibitem{Mi14} J.~C.~Miller, Class numbers of totally real fields and applications to the Weber class number problem, Acta Arith. \textbf{164} (2014), 381--398.
-
-\bibitem{Mi14b} J.~C.~Miller, Class numbers of real cyclotomic fields of composite conductor, LMS J. Comput. Math. \textbf{17} (2014), suppl. A, 404--417.
-
-\bibitem{Mi15b} J.~C.~Miller, Class numbers in cyclotomic $\mathbb{Z}_p$-extensions, J. Number Theory \textbf{150} (2015), 47--73.
-
-\bibitem{Ne99} J.~Neukirch, Algebraic Number Theory, Grundlehren Math. Wiss. \textbf{322}, Springer, Berlin, 1999.
-
-\bibitem{PARI} The PARI~Group, PARI/GP, Univ. Bordeaux, \url{https://pari.math.u-bordeaux.fr}.
-
-\bibitem{U2} Small primes do not divide the class numbers of the layers of the cyclotomic $\mathbb{Z}_p$-extensions of $\mathbb{Q}$ for $p = 5, 7, 11, 13$, draft (fourth draft, December 12, 2026); file \texttt{paper/lindiv.tex} of the repository given in \cref{sec:intro}.
-
-\bibitem{vdL82} F.~J.~van der Linden, Class number computations of real abelian number fields, Math. Comp. \textbf{39} (1982), 693--707.
-
-\bibitem{Wa97} L.~C.~Washington, Introduction to Cyclotomic Fields, 2nd ed., Grad. Texts in Math. \textbf{83}, Springer, New York, 1997.
-
-\bibitem{We86} H.~Weber, Theorie der Abel'schen Zahlk\"orper, Acta Math. \textbf{8} (1886), 193--263.
-
-\end{thebibliography}
+\bibliographystyle{amsalpha}
+\bibliography{class_number_one}
 
 \end{document}

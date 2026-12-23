@@ -39,3 +39,9 @@ MathSciNet での確認と原典の照合（`docs/literature_mathscinet_chat_202
 - 表 4 の 8 行（$G_{\mathcal M}^\psi$、負の項、上界、$Y_0$）と 3 個の SHA-256 を、`kernel2/out/`、`k125/kernel2/out/`、各 `RESULT.md` と突き合わせた。不一致なし。
 - 別に書いた短いプログラム（リポジトリのプログラムを使わない）で数え直して一致したもの：完全分解する素数の個数（$k_{23}$ の $5\cdot10^7$ 未満 130425 と $3\cdot10^4$ 未満 150、$k_{29}$ の $10^5$ 未満 327、$k_{7^2}$ の $2.2\cdot10^7$ 以下 28381、$k_{3^4}$ の $10^7$ 未満 8160、$k_{31}$、$k_{53}$、$k_{59}$ の $10^6$ 未満 2498、1457、1317、$k_{5^3}$ の $10^7$ 未満 5333）、$Y_0$ の 8 個の値、表 5 の個数の全部（$\ell\equiv1 \pmod m$ の 79192515、58012365、4549954 を含む）、定理の証明の中の位数の一覧、表 3 の $\log\operatorname{rd}$。
 - 数え直していないもの：$k_{29}$ の $4\cdot10^9$ 未満と $k_{3^4}$ の $3\cdot10^{10}$ 未満の個数、証明書そのもの、上界の計算、補題 6.2 の判定。
+
+### 同じ日の追加（利用者の指示）
+
+- **文献表を BibTeX にした。** `paper/class_number_one.bib`、様式は amsalpha。MathSciNet にある 18 件は MathSciNet の BibTeX（2026-12-24 に取得。Gras、Weber、Neukirch、Washington の 4 件は利用者の `ju_refs.bib` にあった MathSciNet の項目）による。著者名は名を略さずに書いた。van der Linden は論文では頭文字だけなので、MathSciNet の著者の記録（MR Author ID 114240）の「Franciscus Jozef」を使った。MathSciNet にない 7 件（Chakkour、FLINT、Grantham–Smith、Johansson 2018、Liu、PARI、$\ell$ 非可除性のノート）は手で書いた（Grantham–Smith、Liu、Chakkour の名は arXiv と GitHub のページで確かめた）。引用のキーは `ju_refs.bib` の付け方（著者、年、誌名）に合わせた。`.bbl` も置いた。
+- **著者欄。** Jun Ueki（お茶の水女子大学）。住所とメールアドレスは利用者の確認待ち。$\ell$ 非可除性のノートの項目の著者も仮に同じにした。
+- 英語版、日本語版とも 20 ページになった。

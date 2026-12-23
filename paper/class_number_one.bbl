@@ -1,0 +1,129 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{{PAR}}
+
+\bibitem[Bau69]{Bauer1969JNT}
+Helmut Bauer, \emph{Numerische {B}estimmung von {K}lassenzahlen reeller
+  zyklischer {Z}ahlk\"orper}, J. Number Theory \textbf{1} (1969), 161--162.
+  \MR{240072}
+
+\bibitem[Buc90]{Buchmann1990}
+Johannes Buchmann, \emph{A subexponential algorithm for the determination of
+  class groups and regulators of algebraic number fields}, S\'eminaire de
+  {T}h\'eorie des {N}ombres, {P}aris 1988--1989, Progr. Math., vol.~91,
+  Birkh\"auser Boston, Boston, MA, 1990, pp.~27--41. \MR{1104698}
+
+\bibitem[Cha26]{Chakkour2026b23}
+John Chakkour, \emph{\texttt{b23-class-number}}, Software repository,
+  \url{https://github.com/johnchakkour/b23-class-number}, 2026.
+
+\bibitem[Coa12]{Coates2012ICCM}
+John Coates, \emph{The enigmatic {T}ate-{S}hafarevich group}, Fifth
+  {I}nternational {C}ongress of {C}hinese {M}athematicians. {P}art 1, 2, AMS/IP
+  Stud. Adv. Math., vol. 51, pt. 1, 2, Amer. Math. Soc., Providence, RI, 2012,
+  pp.~43--50. \MR{2908059}
+
+\bibitem[Coh60]{Cohn1960NumerMath}
+Harvey Cohn, \emph{A numerical study of {W}eber's real class number of
+  calculation. {I}}, Numer. Math. \textbf{2} (1960), 347--362. \MR{122809}
+
+\bibitem[{FLI}]{FLINT}
+The {FLINT team}, \emph{{FLINT}: {F}ast {L}ibrary for {N}umber {T}heory},
+  \url{https://flintlib.org}.
+
+\bibitem[Fri89]{Friedman1989Invent}
+Eduardo Friedman, \emph{Analytic formulas for the regulator of a number field},
+  Invent. Math. \textbf{98} (1989), no.~3, 599--622. \MR{1022309}
+
+\bibitem[Gra21]{Gras2021JNT}
+Georges Gras, \emph{Tate-{S}hafarevich groups in the cyclotomic
+  {$\widehat{\mathbb{Z}}$}-extension and {W}eber's class number problem}, J.
+  Number Theory \textbf{228} (2021), 219--252. \MR{4271818}
+
+\bibitem[GS26]{GranthamSmith2026-arXiv}
+Jon Grantham and Michael~J. Smith, \emph{The class number of
+  {$\mathbb{Q}(\zeta_{512})^+$}}, preprint. arXiv:2612.04342, December 2026.
+
+\bibitem[HM89]{HafnerMcCurley1989JAMS}
+James~L. Hafner and Kevin~S. McCurley, \emph{A rigorous subexponential
+  algorithm for computation of class groups}, J. Amer. Math. Soc. \textbf{2}
+  (1989), no.~4, 837--850. \MR{1002631}
+
+\bibitem[IN10]{IchimuraNakajima2010AbhHamburg}
+Humio Ichimura and Shoichi Nakajima, \emph{On the 2-part of the ideal class
+  group of the cyclotomic {$\mathbb{Z}_p$}-extension over the rationals}, Abh.
+  Math. Semin. Univ. Hambg. \textbf{80} (2010), no.~2, 175--182. \MR{2734683}
+
+\bibitem[Iwa56]{Iwasawa1956AbhHamburg}
+Kenkichi Iwasawa, \emph{A note on class numbers of algebraic number fields},
+  Abh. Math. Sem. Univ. Hamburg \textbf{20} (1956), 257--258. \MR{83013}
+
+\bibitem[Joh17]{Johansson2017IEEE}
+Fredrik Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius
+  interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017), no.~8,
+  1281--1292. \MR{3681746}
+
+\bibitem[Joh18]{Johansson2018ICMS}
+\bysame, \emph{Numerical integration in arbitrary-precision ball arithmetic},
+  Mathematical {S}oftware -- {ICMS} 2018, Lecture Notes in Comput. Sci., vol.
+  10931, Springer, Cham, 2018, pp.~255--263.
+
+\bibitem[Liu26]{Liu2026ERH-arXiv}
+Baiying Liu, \emph{On the extended {R}iemann hypothesis for totally real and
+  {CM} fields}, preprint. arXiv:2612.00545v2, December 2026.
+
+\bibitem[Mas78]{Masley1978Compositio}
+John~Myron Masley, \emph{Class numbers of real cyclic number fields with small
+  conductor}, Compositio Math. \textbf{37} (1978), no.~3, 297--319. \MR{511747}
+
+\bibitem[Mil14a]{Miller2014JCM}
+John~C. Miller, \emph{Class numbers of real cyclotomic fields of composite
+  conductor}, LMS J. Comput. Math. \textbf{17} (2014), 404--417. \MR{3240817}
+
+\bibitem[Mil14b]{Miller2014ActaArith}
+\bysame, \emph{Class numbers of totally real fields and applications to the
+  {W}eber class number problem}, Acta Arith. \textbf{164} (2014), no.~4,
+  381--398. \MR{3244941}
+
+\bibitem[Mil15]{Miller2015JNT}
+\bysame, \emph{Class numbers in cyclotomic {$\mathbb{Z}_p$}-extensions}, J.
+  Number Theory \textbf{150} (2015), 47--73. \MR{3304606}
+
+\bibitem[Neu99]{Neukirch}
+J{\"u}rgen Neukirch, \emph{Algebraic number theory}, Grundlehren der
+  Mathematischen Wissenschaften [Fundamental Principles of Mathematical
+  Sciences], vol. 322, Springer-Verlag, Berlin, 1999, Translated from the 1992
+  German original and with a note by Norbert Schappacher, With a foreword by G.
+  Harder. \MR{1697859}
+
+\bibitem[{PAR}]{PARI}
+The {PARI~Group}, \emph{{PARI/GP}}, Univ. Bordeaux,
+  \url{https://pari.math.u-bordeaux.fr}.
+
+\bibitem[Uek26]{Ueki-lindiv}
+Jun Ueki, \emph{Small primes do not divide the class numbers of the layers of
+  the cyclotomic {$\mathbb{Z}_p$}-extensions of {$\mathbb{Q}$} for {$p = 5, 7,
+  11, 13$}}, draft (fourth draft, December 12, 2026); file
+  \texttt{paper/lindiv.tex} of the repository
+  \url{https://github.com/uekijun46/Weber_class_number}, 2026.
+
+\bibitem[vdL82]{vanderLinden1982MathComp}
+Franciscus~Jozef van~der Linden, \emph{Class number computations of real
+  abelian number fields}, Math. Comp. \textbf{39} (1982), no.~160, 693--707.
+  \MR{669662}
+
+\bibitem[Was97]{Washington}
+Lawrence~C. Washington, \emph{Introduction to cyclotomic fields}, second ed.,
+  Graduate Texts in Mathematics, vol.~83, Springer-Verlag, New York, 1997.
+  \MR{1421575}
+
+\bibitem[Web86]{HWeber1886}
+Heinrich Weber, \emph{Theorie der {A}bel'schen {Z}ahlk\"{o}rper}, Acta Math.
+  \textbf{8} (1886), no.~1, 193--263. \MR{1554698}
+
+\end{thebibliography}
