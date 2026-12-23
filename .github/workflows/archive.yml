@@ -39,7 +39,9 @@ jobs:
             gh api "repos/$R/actions/runs/$r" -q '{id,name,head_branch,head_sha,created_at,conclusion,html_url}' > "out/run_$r/run.json"
             gh api --paginate "repos/$R/actions/runs/$r/jobs?per_page=100" -q '.jobs[]|[.id,.name,.conclusion,.started_at,.completed_at]|@tsv' > "out/run_$r/jobs.tsv"
           done
-          for f in $(find out -name dense.pkl); do ( cd "$(dirname "$f")" && sha256sum -c dense.sha256 ); done
+          for f in $(find out -name dense.pkl); do d=$(dirname "$f")
+            [ "$(sha256sum "$f" | cut -d' ' -f1)" = "$(cut -d' ' -f1 "$d/dense.sha256")" ] || { echo "dense.pkl hash mismatch: $f"; exit 1; }
+            echo "dense.pkl matches dense.sha256: $f"; done
           for s in $SKIP; do find out -name "$s" -print -delete; done
           find out -type f -size +20M -print -exec gzip -9n {} +
           find out -type f -name 'r_*.txt' -exec gzip -9n {} +
