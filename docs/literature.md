@@ -533,3 +533,12 @@ Tohoku 2009（HH09）での使われ方（2026-12-11 にアップロードされ
 - 134〜135 行（$k_{3^3}$ の典拠は Masley 1978 ではない）：Masley の Table 2（p. 314）に導手 81、次数 27 の行があり、$h=1$ とある。Theorem 3.2 の文面は導手 70 未満だが、表は 100 未満の素数冪の導手を扱う。
 - Gras の文献（265 行など「Gras の概説 (HAL hal-02935539)」）：出版版は G. Gras, Tate–Shafarevich groups in the cyclotomic $\hat{\mathbb{Z}}$-extension and Weber's class number problem, J. Number Theory 228 (2021), 219–252（Dropbox の PDF で題名と §1.1 を確認）。
 - 吉崎の概説：Hyuga Yoshizaki, Weber's class number problem and its variants, arXiv:2211.15201、Springer Proc. Math. Stat. 456 (2025), 363–379。数体については $p=2$ だけを扱う。
+
+### 追記（2026-12-24 の続き）：Dropbox の本で確かめた引用
+
+利用者の Dropbox にある本の PDF で、次の引用を確かめた（`get_files` で取り、`pdftotext` で該当のページを読んだ）。
+
+- **Neukirch, Algebraic Number Theory, Chapter VII.** 部分ゼータ関数の関数等式は **Theorem (5.9)**（p. 465）：$Z(\mathfrak{K},s)=Z_\infty(s)\zeta(\mathfrak{K},s)$、$Z_\infty(s)=|d_K|^{s/2}\pi^{-ns/2}\Gamma_K(s/2)$ は $\mathbb{C}\setminus\{0,1\}$ に解析接続され、$Z(\mathfrak{K},s)=Z(\mathfrak{K}',1-s)$、ここで $\mathfrak{K}\mathfrak{K}'=[\mathfrak{d}]$。$s=0$ と $s=1$ の極は 1 位で、留数は $-\frac{2^r}{w}R$ と $\frac{2^r}{w}R$。ノートが引いていた **Corollary (5.11)**（p. 467）は Dedekind ゼータ関数そのものについての主張で、引用の番号が誤りだった。`paper/k53.tex`、`k125.tex`、`class_number_one.tex` と日本語版を Theorem 5.9 に直し、相手の類を $\mathfrak{d}\mathfrak{a}^{-1}$ の類と書き直した（`docs/audit_k125_note.md` の C17、`docs/audit_k125_note_v3.md` の C6 の件）。総実で $w=2$ のとき留数は $2^{d-1}R$ で、ノートの証明と合う。
+- **Washington, Introduction to Cyclotomic Fields (2nd ed.).** Theorem 4.9（p. 38 付近）：偶指標 $\chi\ne1$ について $L(1,\chi)=-\frac{\tau(\chi)}{f}\sum_{a=1}^{f}\bar\chi(a)\log|1-\zeta_f^a|$。Theorem 10.4 (b)：$L/\mathbb{Q}$ が Galois で $\mathrm{Gal}(L/\mathbb{Q})$ が $p$ 群、分岐する有限素点が高々 1 個なら $p\nmid h_L$。どちらもノートの使い方と合う。
+- Dropbox で見つからなかったもの（検索した語）：Friedman 1989、Ichimura–Nakajima 2010、Fukuda–Komatsu III (2011)、Coates 2012。
+- 同じ日に、Masley の系 2.15 の言い方（「van der Linden の帰結で、Masley の系の一般形」→「Masley の系 2.15。van der Linden も参照」）を `paper/k49_k81.tex`、`k125.tex` と日本語版で直した（旧稿 `paper/k49.tex` は直していない）。
