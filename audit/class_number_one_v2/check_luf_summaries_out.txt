@@ -1,0 +1,1 @@
+intervals 40, from 3 to 100000000000, gaps [], checked 79192515, FAIL 0, tries {1: 79192515}

@@ -17,7 +17,7 @@
 \author{Jun Ueki}
 \address{Department of Mathematics, Faculty of Science, Ochanomizu University, 2-1-1 Otsuka, Bunkyo-ku, Tokyo 112-8610, Japan}
 \email{uekijun46@gmail.com}
-\date{December 24, 2026 (first draft of the combined note, revised; not yet checked by a person)}
+\date{December 24, 2026 (first draft of the combined note, revised after two audits; not yet checked by a person)}
 
 \emergencystretch=1.5em
 
@@ -59,8 +59,8 @@ The proof does not assume the generalized Riemann hypothesis.
 A proof of the extended Riemann hypothesis for the Dedekind zeta functions of totally real fields was recently announced in the preprint \cite{Liu2026ERH-arXiv}; we do not use it.
 For $m = 23$, an unconditional proof is claimed in the software repository \cite{Chakkour2026b23}; to our knowledge, it has not yet appeared in a refereed publication, and our proof does not depend on it (\cref{rem:23}).
 To our knowledge, for $m \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$ the class number of $k_m$ was not known before, even under the generalized Riemann hypothesis; \cref{sec:record} states which sources we checked.
-Grantham and Smith state in \cite[Section 4]{GranthamSmith2026-arXiv} that, in a manuscript in preparation, they have checked or determined the class number of every maximal real subfield of a cyclotomic field whose degree is less than $128$.
-Among the twelve fields of \cref{thm:main}, only $k_{3^4} = \mathbb{Q}(e^{2\pi i/243})^+$ is such a field.
+Grantham and Smith state in \cite[Section 4]{GranthamSmith2026-arXiv} that, in a manuscript in preparation, they have checked or determined the class number of the maximal real subfield of every cyclotomic field for which this subfield has degree less than $128$, and of some such subfields of degree less than $512$.
+Among the twelve fields of \cref{thm:main}, only $k_{3^4} = \mathbb{Q}(e^{2\pi i/243})^+$ is the maximal real subfield of a cyclotomic field; its degree is $81$.
 
 \begin{corollary} \label{cor:main}
 Let $m$ be a prime power.
@@ -88,9 +88,11 @@ For the other fields, the factorizations are regarded as vectors over the ring $
 If the prime ideals of step 1 are principal, then an analytic inequality gives an upper bound for $h(K)$.
 For $m \in \{23, 29, 7^2, 3^4\}$, we use the inequality of Miller \cite{Miller2014ActaArith}.
 For the other fields, we use the method of Grantham and Smith \cite{GranthamSmith2026-arXiv}: an identity of Friedman \cite{Friedman1989Invent} expresses the regulator as a sum over the principal ideals, so that the products of the principal prime ideals of step 1 give a lower bound for the regulator.
-For $m \in \{53, 59, 5^3\}$, this identity does not suffice, and we use a more general identity of the same paper \cite[Theorem 2.1]{Friedman1989Invent}, in which the kernel depends on a polynomial (\cref{prop:family}).
+For $m \in \{53, 59, 5^3\}$, we use a more general identity of the same paper \cite[Theorem 2.1]{Friedman1989Invent}, in which the kernel depends on a polynomial (\cref{prop:family}).
+For $m = 53$, the first identity gives no bound with our prime ideals (\cref{rem:psi}).
 \item \emph{Excluding prime numbers.}
-Let $\ell$ be a prime number that divides $h(K)$, and let $f$ denote the order of $\ell$ modulo $m$.
+Let $\ell$ be a prime number that divides $h(K)$.
+Then $\ell \ne p$ by a theorem of Iwasawa; let $f$ denote the order of $\ell$ modulo $m$.
 By a result of Masley and van der Linden, the number $\ell^f$ divides $h(K)$.
 For $m \in \{23, 29, 7^2, 3^4\}$, the bound of step 2 is smaller than every such number $\ell^f$.
 For the other fields, each prime number $\ell$ with $\ell^f$ below the bound is excluded by a criterion with cyclotomic units (\cref{lem:units}).
@@ -548,7 +550,7 @@ Then
 where $\mathfrak{a}$ runs over the nonzero principal ideals of $O_L$, and the series converges absolutely.
 \end{proposition}
 
-\Cref{prop:family} is the special case $P(s) = (2s - 1)\psi(s)$ of an identity of Friedman \cite[Theorem 2.1]{Friedman1989Invent}, for a totally real field whose different is principal.
+\Cref{prop:family} is the special case $P(s) = (2s - 1)\psi(s)$ of an identity of Friedman \cite[Theorem 2.1 and the remarks after it]{Friedman1989Invent}, for a totally real field whose different is principal.
 For $\psi = 1$, it is \cite[Theorem A]{Friedman1989Invent}, in the form used in \cite[Section 3.1]{GranthamSmith2026-arXiv}.
 We include a proof in the present notation.
 
@@ -643,7 +645,7 @@ We apply \cref{prop:lower}.
 The set $\mathcal{P}$ consists of $\mathfrak{p}$, of the prime ideals above a set $T'$ of settled split primes, and of prime ideals above prime numbers that are not split primes; all of them are principal by \cref{lem:field,lem:nonsplit,prop:joint}.
 For $31 \le m \le 47$, the set $T'$ is the set $T$ of \cref{prop:joint}.
 For $m \in \{53, 59\}$, it is the set of the split primes below $10^6$ ($1457$ and $1317$ primes), and for $m = 5^3$ it is the set of the $5333$ split primes below $10^7$.
-For the first layers, we add the ideals $qO_K$ for the prime numbers $q < 2000$ with $q \ne p$ that are not split primes.
+For $m \ne 5^3$, we add the ideals $qO_K$ for the prime numbers $q < 2000$ with $q \ne p$ that are not split primes.
 For $m = 5^3$, we add the prime ideals above the prime numbers $q < 10^5$ of residue degree $5$, above the prime numbers $q < 10^4$ of residue degree $25$, and the ideals $qO_K$ for the prime numbers $q < 2000$ of residue degree $125$.
 The number $Y_0$ is the least split prime that does not belong to $T'$, and every prime ideal of norm less than $Y_0$ belongs to $\mathcal{P}$.
 
@@ -768,7 +770,7 @@ $59$ & $58012365$ & $422$ & all $\ell \equiv 1 \pmod{59}$ below $8.1 \cdot 10^{1
 $5^3$ & $4549954$ & $89$ & all $\ell \equiv 1 \pmod{125}$ below $10^{10}$; $f \in \{2, 4\}$ \\
 \bottomrule
 \end{tabular}
-\caption{The numbers of prime numbers $\ell$ to which \cref{lem:units} was applied. The remarks give the orders $f$ of the prime numbers in the third column.}
+\caption{The numbers of prime numbers $\ell$ to which \cref{lem:units} was applied. The remarks give the ranges that were tested and the orders $f$ of the prime numbers in the third column. For $m = 53$, the range is larger than \cref{prop:ell} requires.}
 \label{tab:ell}
 \end{table}
 
@@ -778,6 +780,7 @@ Hence $\ell^4 \equiv 1 \pmod{125}$ for every such $\ell$, as \cref{lem:units} re
 For each $\ell$ counted in \cref{tab:ell}, a program finds a prime number $R \equiv 1 \pmod{2\ell M}$, proves that it is prime, and checks that the two polynomials of \cref{lem:units} are coprime.
 For $m \in \{53, 59, 5^3\}$ and $\ell \equiv 1 \pmod{m}$, it uses \cref{lem:split}; the test succeeded with the first prime number $R$ that the program used, except for $m = 59$ and $\ell = 4013$, where the second one was needed.
 The prime numbers counted in the table include all odd prime numbers $\ell \nmid m$ with $\ell^f < B$; for $m \le 47$, they are those with $\ell^f$ below the slightly larger bounds mentioned in \cref{rem:shape}, namely $445.158$, $10731.548$, $67081.618$, $67100.600$, and $146459.914$.
+For $m = 53$, the possible orders are $1$, $2$, $4$, $13$, $26$, and $52$; if $f \ge 13$ and $\ell^f < B$, then $\ell \in \{3, 5\}$, and both of these prime numbers have order $52$.
 For $m = 59$, the possible orders are $1$, $2$, $29$, and $58$, and the least prime number of order $29$ is $3$, with $3^{29} > B$.
 \end{proof}
 
@@ -838,12 +841,12 @@ For the statement after \cref{thm:main} that the class numbers were not known be
 \item Tables 1 and 2 of \cite{Miller2015JNT}, and the list of computed layers in \cite[Section 1.1]{Gras2021JNT}.
 \item zbMATH Open: the publications from 2014 on that cite one of $26$ papers on this subject, among them \cite{Masley1978Compositio, vanderLinden1982MathComp, Miller2014ActaArith, Miller2014JCM, Miller2015JNT, Gras2021JNT}; these are $108$ publications. We also searched by keywords and by authors.
 \item arXiv: the listings of the section Number Theory from September to December 2026, and searches by keywords and by authors.
-\item MathSciNet, on December 24, 2026: the publications that cite one of $13$ papers on this subject, among them \cite{Masley1978Compositio, vanderLinden1982MathComp, Miller2014ActaArith, Miller2014JCM, Miller2015JNT, Gras2021JNT, IchimuraNakajima2010AbhHamburg}, in their lists of references or in their reviews; these are $103$ publications, of which $55$ are from 2014 on. We also searched by keywords, by classification, and by authors; these searches gave $359$ publications.
+\item MathSciNet, on December 24, 2026: the publications that cite one of $13$ papers on this subject, among them \cite{Masley1978Compositio, vanderLinden1982MathComp, Miller2014ActaArith, Miller2014JCM, Miller2015JNT, Gras2021JNT, IchimuraNakajima2010AbhHamburg}, in their lists of references or in their reviews; these are $103$ publications, of which $55$ are from 2014 on. The search did not return $12$ further publications that cite one of these papers in a review. We also searched by keywords, by classification, and by authors; these searches gave $359$ publications.
 \end{itemize}
 For $m \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$, we found no determination of $h(k_m)$, with or without the generalized Riemann hypothesis, and no announcement.
 For $m = 3^4$, we found the proof under the generalized Riemann hypothesis in \cite{vanderLinden1982MathComp} and the announcement in \cite[Section 4]{GranthamSmith2026-arXiv}; for $m = 23$, the repository \cite{Chakkour2026b23}, whose first version is dated November 18, 2026.
 The searches in zbMATH Open, MathSciNet, and arXiv concern titles, abstracts, and reviews, and not the full texts.
-We compared the statements that we quote from \cite{Friedman1989Invent, IchimuraNakajima2010AbhHamburg, GranthamSmith2026-arXiv, Masley1978Compositio} with the original papers.
+We compared the statements that we quote from \cite{Friedman1989Invent, IchimuraNakajima2010AbhHamburg, GranthamSmith2026-arXiv, Masley1978Compositio, Miller2014JCM, Neukirch, Washington} with the originals.
 We could not obtain \cite{Coates2012ICCM}; what we say about it follows \cite{Miller2015JNT} and \cite[Section 1]{Gras2021JNT}.
 What we say about the preprint \cite{GranthamSmith2026-arXiv} refers to its first version of December 2, 2026.
 
@@ -854,7 +857,8 @@ For each field, a separate session that had not written the programs audited the
 No audit found an error that breaks a claim.
 The findings that concern the proofs were addressed; some minor findings are only recorded.
 The audits recomputed many quantities with their own programs, but not all: for $m \in \{53, 59\}$, they did not recompute most of the residues of \cref{rem:det}, and for these the record relies on the logs of the runs; for $m = 59$, the audit reran the program for \cref{prop:boundfriedman} and did not recompute $G_{\mathcal{M}}^\psi$ independently; for $m \le 47$, the bounds of \cref{tab:friedman} were recomputed on December 23, 2026, with the program that was audited for $m = 53$.
-An audit of this draft is in \texttt{docs/audit\_class\_number\_one.md}.
+The first draft of December 23, 2026, was audited in \texttt{docs/audit\_class\_number\_one.md}, and the version of December 24, 2026, in \texttt{docs/audit\_class\_number\_one\_v2.md}.
+The changes made after the second audit were not audited.
 This draft has not been checked by a person.
 
 \bibliographystyle{amsalpha}

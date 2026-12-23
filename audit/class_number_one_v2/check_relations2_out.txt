@@ -1,0 +1,2 @@
+m=29^1: rows 327, bad rows 0, order violations (file order) 0, split primes below 100000: 327, all settled: True, norm +-q only: True
+m=3^4: rows 8699, bad rows 0, order violations (file order) 0, split primes below 10000000: 8160, all settled: True, norm +-q only: False

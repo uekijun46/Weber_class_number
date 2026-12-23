@@ -1,0 +1,12 @@
+m=31: 3 primes l, pass 3, fail [], needed more than one R (l, number of R): [(373, 2)]
+m=37: 38 primes l, pass 38, fail [], needed more than one R (l, number of R): [(223, 3)]
+m=41: 167 primes l, pass 167, fail [], needed more than one R (l, number of R): []
+m=43: 166 primes l, pass 166, fail [], needed more than one R (l, number of R): [(431, 2), (947, 2)]
+m=47: 294 primes l, pass 294, fail [], needed more than one R (l, number of R): []
+m=53: f>=2: 528 primes, pass 528
+m=53: first 150 primes l = 1 mod m: pass 150, Lemma 6.3 disagreements 0, needed more than one R: []
+m=59: f>=2: 422 primes, pass 422
+m=59: first 150 primes l = 1 mod m: pass 150, Lemma 6.3 disagreements 0, needed more than one R: [(4013, 2)]
+m=125: f>=2: 89 primes, pass 89
+m=125: first 150 primes l = 1 mod m: pass 150, Lemma 6.3 disagreements 0, needed more than one R: []
+m=59, l=4013: ('pass', 782278169, 2)

@@ -1,0 +1,6 @@
+m=53: SHA-256 OK
+m=53: r, |T|, max|c|, support, least split prime not in T = (163976, 126761, 6, (8, 10), 6835883); table (163976, 126761, 6, (8, 10), 1000000); a_i values [-1, 1]
+m=53: sample of 150 rows: wrong norm/factorization 0; split primes checked 1417, condition (2) failing 0
+m=125: SHA-256 OK
+m=125: r, |T|, max|c|, support, least split prime not in T = (407525, 251373, 2, (4, 7), 31620443); table (407525, 251373, 2, (4, 7), 31620443); a_i values [-1, 1]
+m=125: sample of 150 rows: wrong norm/factorization 0; split primes checked 1199, condition (2) failing 0

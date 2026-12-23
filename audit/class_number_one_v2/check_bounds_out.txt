@@ -1,0 +1,40 @@
+m=31: hR = 6.17365682740745e+34, record 6.17365682740745e+34, rel. diff 7.75e-17
+   P: 2498 split primes, other primes by residue degree {31: 293}
+   G_M on line c=0.4131: 3.4715515559e+31 (t up to 1.10); record 3.47155155590e+31
+   G_M on line c=0.4531: 3.4715515559e+31 (t up to 1.10); record 3.47155155590e+31
+   psi(1) hR / (4 (G_table - NEG_table)) = 444.920534491; table h < 444.9206
+m=37: hR = 4.17279488646551e+44, record 4.17279488646551e+44, rel. diff 5.19e-16
+   P: 3832 split primes, other primes by residue degree {37: 293}
+   G_M on line c=0.4033: 9.81474544734e+39 (t up to 0.85); record 9.81474544734e+39
+   G_M on line c=0.4433: 9.81474544734e+39 (t up to 1.10); record 9.81474544734e+39
+   psi(1) hR / (4 (G_table - NEG_table)) = 10656.71452; table h < 10656.72
+m=41: hR = 3.77395330769744e+51, record 3.77395330769744e+51, rel. diff 6.18e-16
+   P: 4434 split primes, other primes by residue degree {41: 293}
+   G_M on line c=0.4004: 1.44327639633e+46 (t up to 0.85); record 1.44327639633e+46
+   G_M on line c=0.4404: 1.44327639633e+46 (t up to 0.85); record 1.44327639633e+46
+   psi(1) hR / (4 (G_table - NEG_table)) = 65647.6070037; table h < 65647.61
+m=43: hR = 8.88865724859219e+55, record 8.88865724859219e+55, rel. diff 1.53e-16
+   P: 3528 split primes, other primes by residue degree {43: 299}
+   G_M on line c=0.4004: 3.34981951247e+50 (t up to 0.65); record 3.34981951247e+50
+   G_M on line c=0.4404: 3.34981951247e+50 (t up to 0.85); record 3.34981951247e+50
+   psi(1) hR / (4 (G_table - NEG_table)) = 66467.4220844; table h < 66467.43
+m=47: hR = 9.665853799532e+62, record 9.66585379953200e+62, rel. diff 2.21e-16
+   P: 9154 split primes, other primes by residue degree {47: 296}
+   G_M on line c=0.4053: 1.66905473895e+57 (t up to 0.65); record 1.66905473895e+57
+   G_M on line c=0.4453: 1.66905473895e+57 (t up to 0.85); record 1.66905473895e+57
+   psi(1) hR / (4 (G_table - NEG_table)) = 144939.678323; table h < 144939.68
+m=53: hR = 9.55514842504206e+72, record 9.55514842504206e+72, rel. diff 2.53e-16
+   P: 1457 split primes, other primes by residue degree {53: 297}
+   G_M on line c=0.3721: 3.15516724645e+62 (t up to 0.65); record 3.15516724645e+62
+   G_M on line c=0.4121: 3.15516724644e+62 (t up to 0.85); record 3.15516724645e+62
+   psi(1) hR / (4 (G_table - NEG_table)) = 7742525973.37; table h < 7.7426e9
+m=59: hR = 6.80156954607108e+84, record 6.80156954607108e+84, rel. diff 1.46e-16
+   P: 1317 split primes, other primes by residue degree {59: 299}
+   G_M on line c=0.3721: 2.32070748776e+73 (t up to 0.50); record 2.32070748776e+73
+   G_M on line c=0.4121: 2.32070748776e+73 (t up to 0.65); record 2.32070748776e+73
+   psi(1) hR / (4 (G_table - NEG_table)) = 76823373919.1; table h < 7.6823020e10
+m=125: hR = 2.37076309246444e+125, record 2.37076309246444e+125, rel. diff 1.8e-15
+   P: 5333 split primes, other primes by residue degree {125: 244, 25: 199, 5: 297}
+   G_M on line c=0.3926: 6.19380474943e+114 (t up to 0.50); record 6.19380474943e+114
+   G_M on line c=0.4326: 6.19380474946e+114 (t up to 0.50); record 6.19380474943e+114
+   psi(1) hR / (4 (G_table - NEG_table)) = 9569090631.85; table h < 9.5691e9

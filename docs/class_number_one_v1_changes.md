@@ -45,3 +45,15 @@ MathSciNet での確認と原典の照合（`docs/literature_mathscinet_chat_202
 - **文献表を BibTeX にした。** `paper/class_number_one.bib`、様式は amsalpha。MathSciNet にある 18 件は MathSciNet の BibTeX（2026-12-24 に取得。Gras、Weber、Neukirch、Washington の 4 件は利用者の `ju_refs.bib` にあった MathSciNet の項目）による。著者名は名を略さずに書いた。van der Linden は論文では頭文字だけなので、MathSciNet の著者の記録（MR Author ID 114240）の「Franciscus Jozef」を使った。MathSciNet にない 7 件（Chakkour、FLINT、Grantham–Smith、Johansson 2018、Liu、PARI、$\ell$ 非可除性のノート）は手で書いた（Grantham–Smith、Liu、Chakkour の名は arXiv と GitHub のページで確かめた）。引用のキーは `ju_refs.bib` の付け方（著者、年、誌名）に合わせた。`.bbl` も置いた。
 - **著者欄。** Jun Ueki（お茶の水女子大学）。住所とメールアドレスは利用者の確認待ち。$\ell$ 非可除性のノートの項目の著者も仮に同じにした。
 - 英語版、日本語版とも 20 ページになった。
+
+## 2 回目の独立監査への対応（2026-12-24）
+
+独立監査 `docs/audit_class_number_one_v2.md`（対象は a764126。(A) 0、(B) 4、(C) 20、数値の写しの誤り 0）への対応。対応した後の版は監査を受けていない。
+
+- **B1.** Grantham–Smith の Section 4 の予告の言い換えを直した（次数は最大実部分体のもの。次数 512 未満の一部の体にも触れた）。次の文は「12 個の体のうち円分体の最大実部分体であるものは $k_{3^4}$ だけで、その次数は 81」にした。
+- **B2.** 序の「$m\in\{53,59,5^3\}$ ではこの恒等式では足りない」をやめ、「$m=53$ では最初の恒等式は上界を与えない（注意 5.8）」だけを書いた。
+- **B3.** 第 8 節の MathSciNet の項に、検索が返さなかった 12 件（From Reviews）を書いた。
+- **B4.** 第 8 節に 2 個の監査とそれぞれの版を書き、2 回目の監査の後の変更は未監査と書いた。
+- **(C) で直したもの.** C2（表 5 の説明）、C4（「For the first layers」→「For $m\ne5^3$」）、C7（`.bbl` を作り直した）、C10（[Fr89, Theorem 2.1 and the remarks after it]）、C14（命題 6.4 の証明に $m=53$ の位数の場合分け：$f\ge13$ かつ $\ell^f<B$ なら $\ell\in\{3,5\}$、位数はどちらも 52）、C16（日本語版の同語反復）、C17（序で $\ell\ne p$ を先に書いた）、C18（原典と照合した文献に [Mi14b]、Neukirch、Washington を加えた）。
+- **残したもの.** C1（補題 6.2 の仮定 $\ell^{p-1}\equiv1 \pmod N$ が証明で使われていない件。仮定を外すか、[U2, Lemma 2.2] の形に由来すると書くかは利用者の判断）、C3（表 2 の $Y$ の約束）、C5、C6、C8、C9、C11（語と記号の二重使用）、C12、C13、C15、C19、C20。
+- 英語版、日本語版とも 20 ページ。

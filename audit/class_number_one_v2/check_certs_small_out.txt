@@ -1,0 +1,5 @@
+m=31: r, |T|, max|c|, support, least split prime not in T = (24689, 2498, 2, (3, 8), 1000849); a_i values [-1, 1]; table (24689, 2498, 2, (3, 8), 1000000): OK
+m=37: r, |T|, max|c|, support, least split prime not in T = (6039, 3832, 2, (3, 7), 347609); a_i values [-1, 1]; table (6039, 3832, 2, (3, 7), 347609): OK
+m=41: r, |T|, max|c|, support, least split prime not in T = (7800, 4434, 2, (3, 8), 597133); a_i values [-1, 1]; table (7800, 4434, 2, (3, 8), 597133): OK
+m=43: r, |T|, max|c|, support, least split prime not in T = (5371, 3528, 2, (3, 8), 359129); a_i values [-1, 1]; table (5371, 3528, 2, (3, 8), 359129): OK
+m=47: r, |T|, max|c|, support, least split prime not in T = (13107, 9154, 2, (3, 8), 1000793); a_i values [-1, 1]; table (13107, 9154, 2, (3, 8), 1000793): OK

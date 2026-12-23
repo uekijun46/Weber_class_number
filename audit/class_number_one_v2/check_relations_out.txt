@@ -1,0 +1,36 @@
+k23 split q < 5e7: computed 130425, note 130425: OK
+k23 split q < 3e4: computed 150, note 150: OK
+k29 split q < 1e5: computed 327, note 327: OK
+k29 split q < 4e9: computed 6549261, note 6549261: OK
+k49 split q <= 2.2e7: computed 28381, note 28381: OK
+k81 split q < 1e7: computed 8160, note 8160: OK
+k81 split q < 3e10: computed 16049777, note 16049777: OK
+k31 split q < 1e6: computed 2498, note 2498: OK
+k53 split q < 1e6: computed 1457, note 1457: OK
+k59 split q < 1e6: computed 1317, note 1317: OK
+k125 split q < 1e7: computed 5333, note 5333: OK
+k125 split q < 31620443: computed 15677, note 15677: OK
+Y0 k31 (least split >= 1e6): computed 1000849, note 1000849: OK
+Y0 k53: computed 1000003, note 1000003: OK
+Y0 k59: computed 1001023, note 1001023: OK
+Y0 k125 (least split >= 1e7): computed 10002943, note 10002943: OK
+Y = 347609 for m = 37: split prime? True
+Y = 597133 for m = 41: split prime? True
+Y = 359129 for m = 43: split prime? True
+Y = 1000793 for m = 47: split prime? True
+l = 1 mod 53, l < 1e11: computed 79192515, note 79192515: OK
+l = 1 mod 59, l < 8.1e10: computed 58012365, note 58012365: OK
+l = 1 mod 125, l < 1e10: computed 4549954, note 4549954: OK
+l = 1 mod 125, l < 1e8: computed 57641, note 57641: OK
+k_23: rows 130425, distinct q 130425, q < 5e7: 130425, split primes < 5e7 by sieve 130425; wrong norm/factorization 0, factor not prime 0, q not split or exponent != 1: 0, order violations 0; base rows (q<3e4): 150
+k_49: rows 29834, distinct q 29834, q <= 2.2e7: 28380, split primes <= 2.2e7 by sieve 28381; wrong norm 0, not prime 0, q bad 0, order violations (list order by increasing q, 19 settled first) 5045
+rho_i in F_19: True
+  element c=-2: N = 912247 = +-7^1 19^4 * 1; |J| = 4
+  element c=0: N = 14567652127 = +-7^9 19^2 * 1; |J| = 2
+  element c=0: N = -6385729 = +-7^2 19^4 * 1; |J| = 4
+  element c=0: N = -6385729 = +-7^2 19^4 * 1; |J| = 4
+  element c=2: N = -912247 = +-7^1 19^4 * 1; |J| = 4
+  element c=0: N = 6385729 = +-7^2 19^4 * 1; |J| = 4
+  element c=0: N = 14567652127 = +-7^9 19^2 * 1; |J| = 2
+  element c=-1: N = 6859 = +-7^0 19^3 * 1; |J| = 3
+19-step: norms of the form +-7^a 19^k with |J| = k: True; 392 vectors; HNF diagonal all 1: True; rank 49

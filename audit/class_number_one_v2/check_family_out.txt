@@ -1,0 +1,13 @@
+field sqrt5 (d=2, D=5) psi=1: psi(1)R = 0.481211825059603, 4*sum = 0.481211825059604, rel.diff 8.69e-16; last term n=59 g=1.61e-71
+field sqrt5 (d=2, D=5) psi4: psi(1)R = 0.481211488211326, 4*sum = 0.481211488211358, rel.diff 6.75e-14; last term n=59 g=-1.09e-62
+field sqrt5 (d=2, D=5) psi=1+3u^2-5u^4: psi(1)R = 0.69174199852318, 4*sum = 0.691741998523368, rel.diff 2.72e-13; last term n=59 g=-5.73e-62
+field 3 (d=3, D=81) psi=1: psi(1)R = 0.849287450646193, 4*sum = 0.849287450646192, rel.diff 8.27e-17; last term n=3000 g=3.03e-197
+field 3 (d=3, D=81) psi4: psi(1)R = 0.849286856144977, 4*sum = 0.849286856144957, rel.diff 2.31e-14; last term n=3000 g=-2.35e-187
+field 3 (d=3, D=81) psi=1+3u^2-5u^4: psi(1)R = 1.2208507103039, 4*sum = 1.22085071030391, rel.diff 4.16e-15; last term n=3000 g=-1.24e-186
+field 5 (d=5, D=390625) psi=1: psi(1)R = 16.0696118230553, 4*sum = 16.0696118230553, rel.diff 6.63e-16; last term n=9000 g=3.58e-21
+field 5 (d=5, D=390625) psi4: psi(1)R = 16.069600574327, 4*sum = 16.0696005743273, rel.diff 1.76e-14; last term n=9000 g=-3.17e-16
+field 5 (d=5, D=390625) psi=1+3u^2-5u^4: psi(1)R = 23.100066995642, 4*sum = 23.1000669956434, rel.diff 5.94e-14; last term n=9000 g=-1.69e-15
+field 7 (d=7, D=13841287201) psi=1: psi(1)R = 550.885777139655, 4*sum = 550.885245663711, rel.diff 9.65e-7; last term n=40000 g=5.02e-8
+
+[exited with code 144]
+(stopped by the auditor: for k_7 the sum was cut at n = 40000 while the terms are still about 5e-8; this line is a truncation, not a check)

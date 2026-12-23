@@ -1,0 +1,16 @@
+m=31: sigma1=0.52, sigma2=0.51, far=10^37.884; max point value of -g y^(2 sigma1) = 10^27.8476 at log10 y = 8.6273; zeta_K(2 sigma1) = 3.599318157, zeta_K(2 sigma2) = 6.596599965
+   estimate A1 zeta = 2.53386e+28 (record finite part 2.58183e+28), A2 zeta (points in [far, far*1e20]) = 0 (record 3.61610e+25); table NEG <= 2.5855e28
+m=37: sigma1=0.515, sigma2=0.51, far=10^48.271; max point value of -g y^(2 sigma1) = 10^36.8065 at log10 y = 13.3223; zeta_K(2 sigma1) = 3.926905514, zeta_K(2 sigma2) = 5.594264868
+   estimate A1 zeta = 2.51489e+37 (record finite part 2.56206e+37), A2 zeta (points in [far, far*1e20]) = 0 (record 2.60335e+33); table NEG <= 2.5624e37
+m=41: sigma1=0.51, sigma2=0.51, far=10^55.442; max point value of -g y^(2 sigma1) = 10^42.9334 at log10 y = 16.6960; zeta_K(2 sigma1) = 6.952321374, zeta_K(2 sigma2) = 6.952321374
+   estimate A1 zeta = 5.964e+43 (record finite part 6.07477e+43), A2 zeta (points in [far, far*1e20]) = 0 (record 1.12494e+39); table NEG <= 6.0749e43
+m=43: sigma1=0.51, sigma2=0.51, far=10^59.094; max point value of -g y^(2 sigma1) = 10^46.1335 at log10 y = 18.4556; zeta_K(2 sigma1) = 47.5157111, zeta_K(2 sigma2) = 47.5157111
+   estimate A1 zeta = 6.46115e+47 (record finite part 6.58111e+47), A2 zeta (points in [far, far*1e20]) = 0 (record 5.30848e+42); table NEG <= 6.5812e47
+m=47: sigma1=0.51, sigma2=0.51, far=10^66.52; max point value of -g y^(2 sigma1) = 10^52.6623 at log10 y = 22.0980; zeta_K(2 sigma1) = 39.19137119, zeta_K(2 sigma2) = 39.19137119
+   estimate A1 zeta = 1.80111e+54 (record finite part 1.83457e+54), A2 zeta (points in [far, far*1e20]) = 0 (record 2.79126e+48); table NEG <= 1.8346e54
+m=53: sigma1=0.505, sigma2=0.51, far=10^77.939; max point value of -g y^(2 sigma1) = 10^59.8378 at log10 y = 25.7988; zeta_K(2 sigma1) = 9.949349821, zeta_K(2 sigma2) = 5.275468334
+   estimate A1 zeta = 6.84919e+60 (record finite part 6.97654e+60), A2 zeta (points in [far, far*1e20]) = 5.31324e+57 (record 1.21295e+58); table NEG <= 6.9888e60
+m=59: sigma1=0.505, sigma2=0.51, far=10^89.658; max point value of -g y^(2 sigma1) = 10^70.4380 at log10 y = 32.3579; zeta_K(2 sigma1) = 38.42311525, zeta_K(2 sigma2) = 19.29307238
+   estimate A1 zeta = 1.0535e+72 (record finite part 1.07311e+72), A2 zeta (points in [far, far*1e20]) = 4.08718e+67 (record 8.67534e+67); table NEG <= 1.0733e72
+m=125: sigma1=0.51, sigma2=0.51, far=10^135.908; max point value of -g y^(2 sigma1) = 10^105.7763 at log10 y = 17.7853; zeta_K(2 sigma1) = 7.608279654, zeta_K(2 sigma2) = 7.608279654
+   estimate A1 zeta = 4.54588e+106 (record finite part 4.63046e+106), A2 zeta (points in [far, far*1e20]) = 0 (record 3.97011e+94); table NEG <= 4.6306e106

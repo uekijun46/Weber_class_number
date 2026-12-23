@@ -8,3 +8,5 @@ m=59 set 1: |Nm det| digits 48686 (claim 48686)
 m=59 set 2: |Nm det| digits 50453 (claim 50453)
 m=59: gcd = 1
 m=59 set 1: residues kept 28943 (claim of primes used 28943), indices 0..28942, contiguous True, distinct True, all primes < 2^31 True, log10(prod l) = 269987.9, residues disagreeing with the kept integer: 0
+m=59 set 2: residues kept 29493 (claim of primes used 29493), indices 0..29492, contiguous True, distinct True, all primes < 2^31 True, log10(prod l) = 275116.4, residues disagreeing with the kept integer: 0
+m=59: conflicting duplicate residues: 0
