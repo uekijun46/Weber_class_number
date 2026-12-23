@@ -1,0 +1,18 @@
+== m = 31, ..., 47: every odd prime l != p with l^f < B (Table 5)
+OK       m=31: 3 primes, excluded: 3, needed more than the least R: [(373, 2)]
+OK       m=37: 38 primes, excluded: 38, needed more than the least R: [(223, 3)]
+OK       m=41: 167 primes, excluded: 167, needed more than the least R: []
+OK       m=43: 166 primes, excluded: 166, needed more than the least R: [(431, 2), (947, 2)]
+OK       m=47: 294 primes, excluded: 294, needed more than the least R: []
+== m = 5^3: the 89 primes with f in {2, 4} (Lemma 6.2 with N = 125)
+OK       m=125: 89 primes, excluded: 89, needed more than the least R: []
+OK       m=59: 422 primes with f >= 2, tested 422 of them, excluded: 422, needed more than the least R: []
+OK       m=53: 528 primes with f >= 2, tested 528 of them, excluded: 528, needed more than the least R: []
+== l = 1 mod m: Lemma 6.2 (gcd) against Lemma 6.3 (products), least prime R
+OK       m=53: 40 primes l (from 107 to 19081): the two criteria agree for 40, the test succeeds with the least R for 40
+OK       m=59: 40 primes l (from 709 to 20887): the two criteria agree for 40, the test succeeds with the least R for 39
+OK       m=125: 40 primes l (from 251 to 34501): the two criteria agree for 40, the test succeeds with the least R for 40
+== m = 59, l = 4013
+   primes R = 1 mod 2*4013*59^2: [502893109, 782278169, 838155181]; (Lemma 6.2, Lemma 6.3) for each: [(False, False), (True, True), (True, True)]
+OK       m=59, l=4013: the test fails with the least R and succeeds with the second one
+failed checks: none

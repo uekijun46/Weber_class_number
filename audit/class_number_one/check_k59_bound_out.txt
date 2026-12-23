@@ -1,0 +1,18 @@
+psi(1) = 0.9999993
+h R (from the units)         = 6.801569546071079e+84      record: [6.80156954607108e+84 +/- 9.95e+68]
+split primes below 1e6: 1317, inert primes below 2000: 299
+G_M^psi (line c = 0.3720703125) = 2.3207074877566e+73   record: [2.32070748776e+73 +/- 3.44e+61]
+G_M^psi (line c = 0.42)         = 2.3207074877582e+73   (the integral does not depend on c; integrand at t = 3: 7.49e-50)
+zeta_K(1.01) = 38.42311525, zeta_K(1.02) = 19.29307238
+weighted negative part max(0, -g(y^2/D)) y^(2 sigma_1), sigma_1 = 101/200, on a grid of log10 y (step 0.25) from 6 to 89.5:
+   largest on the grid: 10^70.4352 at log10 y = 32.25      record: 10^70.446 at log10 N = 32.363
+   at log10 y = 32.363: 10^70.438
+   this value times zeta_K(1.01) = 1.05348e+72      record: NEG (finite range) <= 1.07311e+72, target: negative terms <= 1.0733e72
+psi(1) h R / (4 (G - 1.0733e72))            = 76823370873.2   (with the rounded bound of the target for the negative terms)
+psi(1) h R / (4 (G - NEG)) with NEG at the two ends of the balls of the record: from 76823005404.5 to 76823019635.0
+   record: h < [7.682301962e+10 +/- 2.62], target: h < 7.6823020e10
+OK
+
+real	15m38.986s
+user	15m37.015s
+sys	0m0.267s

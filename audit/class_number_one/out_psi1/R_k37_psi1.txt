@@ -1,0 +1,12 @@
+k_37: split primes from relations/k37_1/span_primes.txt (3832); Y0 = 347609; inert < 2000: 293
+psi(u) = (1)u^0;  psi(1) = 1 = 1
+P(z) = (4z-1)psi(2z) coefficients: ['-1', '4']
+hR = [4.17279488646551e+44 +/- 2.17e+29]
+scan [10^5.5411, 10^48.271] in log10 N, step 0.015625: {'npos': 2191, 'nneg': 1208, 'namb': 1, 'nevals': 8130}, 13s
+intervals with possible negative values: 1209, right ends from 10^5.5567 to 10^14.1076
+G_M^psi = [9.81474544734e+39 +/- 3.61e+27]  (line c = 0.4033203125, 59s)
+largest weighted negative parts (log10 value, log10 N): [(36.815, np.float64(13.329)), (36.748, np.float64(12.822)), (36.639, np.float64(13.833)), (36.606, np.float64(12.314)), (36.424, np.float64(11.806))]
+NEG <= [2.56206e+37 +/- 2.45e+30] (finite range, sigma = 103/200) + [2.60335e+33 +/- 3.36e+27] (N >= 10^48.271, sigma' = 51/100)
+R >= [39156488985716939714436982001844289953018.862745 +/- 1.66e-7]   (G/psi(1) = [9.8147454e+39 +/- 4.74e+31], NEG/G = [0.002611 +/- 3.16e-7])
+h < [10656.71360 +/- 1.43e-6]   (log10 = 4.0276)
+total time 90s

@@ -1,0 +1,7 @@
+OK       p=7 n=1: characters by conductor {49: 6} (Lemma 2.1(1): True); Reg(C) = 35256.68973693789519675266, sqrt(D) prod|L(1,chi)| = 35256.68973693789519675266, relative difference 9.46e-51
+OK       p=3 n=2: characters by conductor {9: 2, 27: 6} (Lemma 2.1(1): True); Reg(C) = 40934.03294431194192549439, sqrt(D) prod|L(1,chi)| = 40934.03294431194192549439, relative difference 1.08e-50
+OK       p=3 n=3: characters by conductor {9: 2, 27: 6, 81: 18} (Lemma 2.1(1): True); Reg(C) = 4629248046441715917429.171, sqrt(D) prod|L(1,chi)| = 4629248046441715917429.171, relative difference 2.0e-50
+OK       p=5 n=2: characters by conductor {25: 4, 125: 20} (Lemma 2.1(1): True); Reg(C) = 97275095800320687710903.28, sqrt(D) prod|L(1,chi)| = 97275095800320687710903.28, relative difference 2.48e-50
+OK       p=3 n=4: characters by conductor {9: 2, 27: 6, 81: 18, 243: 54} (Lemma 2.1(1): True); Reg(C) = 9.834722714489683365647423e+85, sqrt(D) prod|L(1,chi)| = 9.834722714489683365647423e+85, relative difference 5.57e-51
+OK       p=7 n=2: characters by conductor {49: 6, 343: 42} (Lemma 2.1(1): True); Reg(C) = 2.700529014394037541308776e+58, sqrt(D) prod|L(1,chi)| = 2.700529014394037541308776e+58, relative difference 1.73e-50
+failed checks: none

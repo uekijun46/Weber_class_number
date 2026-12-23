@@ -1,0 +1,81 @@
+== m = 31 (file:first_layers/k31_1/span_cert.txt)
+OK       m=31: r: got 24689
+OK       m=31: |T| (split primes in the stated factorizations): got 2498
+OK       m=31: max |c|: got 2
+OK       m=31: support: got (3, 8)
+OK       m=31: coefficients a_i in {-1, 1}: got True
+OK       m=31: number of split primes below Y = 1000000: got 2498
+OK       m=31: T contains every split prime below Y: got True
+   m=31: Y = 1000000 is a round limit, not a split prime
+   m=31: least and largest element of T: 229, 999961; primes in the factorizations that are not split (and not p): 0; largest exponent of a split prime: 5
+== m = 37 (file:relations/k37_1/span_cert.txt)
+OK       m=37: r: got 6039
+OK       m=37: |T| (split primes in the stated factorizations): got 3832
+OK       m=37: max |c|: got 2
+OK       m=37: support: got (3, 7)
+OK       m=37: coefficients a_i in {-1, 1}: got True
+OK       m=37: T contains every split prime below Y: got True
+OK       m=37: Y is a split prime that is not in T: got True
+   m=37: least and largest element of T: 691, 984681211; primes in the factorizations that are not split (and not p): 0; largest exponent of a split prime: 3
+== m = 41 (file:relations/k41_1/span_cert.txt)
+OK       m=41: r: got 7800
+OK       m=41: |T| (split primes in the stated factorizations): got 4434
+OK       m=41: max |c|: got 2
+OK       m=41: support: got (3, 8)
+OK       m=41: coefficients a_i in {-1, 1}: got True
+OK       m=41: T contains every split prime below Y: got True
+OK       m=41: Y is a split prime that is not in T: got True
+   m=41: least and largest element of T: 313, 980133437; primes in the factorizations that are not split (and not p): 0; largest exponent of a split prime: 4
+== m = 43 (file:relations/k43_1/span_cert.txt)
+OK       m=43: r: got 5371
+OK       m=43: |T| (split primes in the stated factorizations): got 3528
+OK       m=43: max |c|: got 2
+OK       m=43: support: got (3, 8)
+OK       m=43: coefficients a_i in {-1, 1}: got True
+OK       m=43: T contains every split prime below Y: got True
+OK       m=43: Y is a split prime that is not in T: got True
+   m=43: least and largest element of T: 19, 942172381; primes in the factorizations that are not split (and not p): 0; largest exponent of a split prime: 12
+== m = 47 (file:relations/k47_1/span_cert2.txt)
+OK       m=47: r: got 13107
+OK       m=47: |T| (split primes in the stated factorizations): got 9154
+OK       m=47: max |c|: got 2
+OK       m=47: support: got (3, 8)
+OK       m=47: coefficients a_i in {-1, 1}: got True
+OK       m=47: T contains every split prime below Y: got True
+OK       m=47: Y is a split prime that is not in T: got True
+   m=47: least and largest element of T: 53, 997698613; primes in the factorizations that are not split (and not p): 0; largest exponent of a split prime: 9
+== m = 53 (git:origin/k53-data:k53data/cert_k53_163976.txt.gz)
+OK       m=53: SHA-256 of the certificate: got 83daf04c443412375f9822c04f689ecd30351e389daf142b41827b5f625c6045
+OK       m=53: r: got 163976
+OK       m=53: |T| (split primes in the stated factorizations): got 126761
+OK       m=53: max |c|: got 6
+OK       m=53: support: got (8, 10)
+OK       m=53: coefficients a_i in {-1, 1}: got True
+OK       m=53: number of split primes below Y = 1000000: got 1457
+OK       m=53: T contains every split prime below Y: got True
+   m=53: Y = 1000000 is a round limit, not a split prime
+   m=53: least and largest element of T: 521, 9999872683; primes in the factorizations that are not split (and not p): 0; largest exponent of a split prime: 4
+== m = 125 (git:origin/k125-data:k125data/cert_k125_407525.txt.gz)
+OK       m=125: SHA-256 of the certificate: got 7c55f2cd0ce485fb6414e9b582e5d976fd806c4b5a4812224d029a07e4fbc7fb
+OK       m=125: r: got 407525
+OK       m=125: |T| (split primes in the stated factorizations): got 251373
+OK       m=125: max |c|: got 2
+OK       m=125: support: got (4, 7)
+OK       m=125: coefficients a_i in {-1, 1}: got True
+OK       m=125: number of split primes below Y = 31620443: got 15677
+OK       m=125: T contains every split prime below Y: got True
+OK       m=125: Y is a split prime that is not in T: got True
+   m=125: least and largest element of T: 443, 9999822499; primes in the factorizations that are not split (and not p): 1; largest exponent of a split prime: 7
+== m = 59 (rebuilt certificate)
+OK       m=59: SHA-256 of the certificate: got 509a5e1efe6295e7125cee956435fdffdeba48218490bbd2bd83f9ca7dfe8c32
+OK       m=59: r: got 69863
+OK       m=59: |T| (split primes in the stated factorizations): got 58566
+OK       m=59: max |c|: got 6
+OK       m=59: support: got (7, 11)
+OK       m=59: coefficients a_i in {-1, 1}: got True
+OK       m=59: number of split primes below Y = 1000000: got 1317
+OK       m=59: T contains every split prime below Y: got True
+   m=59: Y = 1000000 is a round limit, not a split prime
+   m=59: least and largest element of T: 53, 9995772967; primes in the factorizations that are not split (and not p): 0; largest exponent of a split prime: 11
+
+failed checks: none
