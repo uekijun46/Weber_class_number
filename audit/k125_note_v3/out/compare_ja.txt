@@ -1,0 +1,97 @@
+same  environments (sequence): EN 114, JA 114
+same  labels (sequence): EN 40, JA 40
+same  citations with optional arguments (sequence): EN 63, JA 63
+DIFF  references by \cref and \eqref (sequence, lists split): EN 103, JA 103
+same  bibliography items (key and text): EN 23, JA 23
+same  \texttt strings (multiset): EN 71, JA 71
+DIFF  formulas (multiset): EN 1189, JA 1218
+     only EN: 2
+     only EN: 4
+     only EN: W_k=\prod_{j=0}^{124}v_j^{\,t_{kj}}\ne1\quad\text{forevery}k\in\{1,\dots,124\}\text{with}5\nmidk
+     only EN: \ell<10^8
+     only EN: \ell\ne5
+     only EN: \phi\colonA^T\to\operatorname{Cl}
+     only EN: b_0=\frac{183881567}{1250000},\quadb_1=-\frac{1195938079}{500000},\quadb_2=\frac{853604753}{50000},\\b_3=-\frac{6857090559}{100000},\\b_4=\frac{102518291}{625},\\b_5=-\frac{1113212989}{5000},\quadb_6=\frac{1350178311}{10000}
+     only EN: r\ne5
+     only JA: 0
+     only JA: 0
+     only JA: 0
+     only JA: 0
+     only JA: 0
+     only JA: 0
+     only JA: 0
+     only JA: 0
+     only JA: 0
+     only JA: 0
+     only JA: 0
+     only JA: 0
+     only JA: 0
+     only JA: 0
+     only JA: 0
+     only JA: 10^8
+     only JA: 5
+     only JA: 5
+     only JA: 5\nmidk
+     only JA: A^T\to\operatorname{Cl}
+     only JA: K
+     only JA: K
+     only JA: K
+     only JA: R
+     only JA: W_k=\prod_{j=0}^{124}v_j^{\,t_{kj}}\ne1
+     only JA: \alpha
+     only JA: \ell
+     only JA: \ell
+     only JA: \phi
+     only JA: b_0=\frac{183881567}{1250000},\quadb_1=-\frac{1195938079}{500000},\quadb_2=\frac{853604753}{50000},\\b_3=-\frac{6857090559}{100000},\quadb_4=\frac{102518291}{625},\\b_5=-\frac{1113212989}{5000},\quadb_6=\frac{1350178311}{10000}
+     only JA: k\in\{1,\dots,124\}
+     only JA: l
+     only JA: l
+     only JA: m
+     only JA: m
+     only JA: n/d
+     only JA: r
+numbers: EN 1268, JA 1349; in EN and not in JA (with multiplicity): none
+         in JA and not in EN (with multiplicity): ['0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '10', '12', '12', '12', '19', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '4', '4', '4', '4', '4', '4', '5', '5']
+--- statement by statement (formulas as multisets, then numbers as multisets)
+statements: EN 28, JA 28
+  lemma lem:field:
+     formula only JA: K
+  remark rem:k5:
+     formula only EN: \ell\ne5
+     formula only JA: 5
+     formula only JA: \ell
+  lemma lem:nonsplit:
+     formula only JA: K
+  lemma lem:module:
+     formula only JA: 0
+  lemma lem:vector:
+     formula only EN: r\ne5
+     formula only JA: 0
+     formula only JA: 5
+     formula only JA: r
+  definition def:vector:
+     formula only JA: \alpha
+  lemma lem:pivot:
+     formula only JA: 0
+  remark rem:det:
+     formula only JA: l
+  remark rem:search:
+     formula only JA: 0
+     formula only JA: 0
+  proposition prop:family:
+     formula only JA: 0
+  proposition prop:lower:
+     formula only JA: 0
+  remark rem:psi:
+     formula only EN: 4
+  lemma lem:split:
+     formula only EN: W_k=\prod_{j=0}^{124}v_j^{\,t_{kj}}\ne1\quad\text{forevery}k\in\{1,\dots,124\}\text{with}5\nmidk
+     formula only JA: 5\nmidk
+     formula only JA: W_k=\prod_{j=0}^{124}v_j^{\,t_{kj}}\ne1
+     formula only JA: k\in\{1,\dots,124\}
+  remark rem:lindiv:
+     formula only EN: \ell<10^8
+     formula only JA: 10^8
+     formula only JA: \ell
+statements with a difference: 14
+sections with a difference in the sequence of structural comparisons: 2

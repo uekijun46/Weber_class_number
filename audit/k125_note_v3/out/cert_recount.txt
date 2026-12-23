@@ -1,0 +1,22 @@
+ok   sha256 of the certificate is 7c55f2cd...fbc7fb
+ok   407525 elements   [407525]
+ok   c in {-2, ..., 2}   [{-2: 31634, -1: 96944, 0: 150628, 1: 97468, 2: 30851}]
+ok   a_i in {-1, 1}   [[-1, 1]]
+ok   the number of nonzero a_i is 4, 5, 6, or 7   [{4: 1828, 5: 12952, 6: 108509, 7: 284236}]
+ok   split primes (q = 1, 182, 443, 624 mod 625) in the stated factorizations: 251373   [251373]
+ok   least 443, largest 9999822499   [(443, 9999822499)]
+ok   every one of them occurs in at least 2 elements   [minimum 2]
+ok   sha256 of this list as 64-bit integers is e46857c6...9e5e8e (the value printed by det_np_n.py)
+ok   sha256 of the text list with the heading for the name cert_all_b.txt is d76f5cb7...ea7505
+ok   with another name in the heading this checksum is different
+ok   all 15677 split primes below 31620443 occur   [15677]
+ok   all 5333 split primes below 10^7 occur
+ok   the least split prime that does not occur is 31620443   [[31620443]]
+ok   split primes above 10^7 in one element: at most 3   [{0: 4895, 1: 42564, 2: 142500, 3: 217566}]
+ok   4789839557 does not occur
+ok   largest split prime below 10^10
+    primes that are not split and not 5 in the factorizations: {193: 2}
+    largest exponent of a split prime: 7
+    elements all of whose split primes have an exponent divisible by 5 (candidates for a zero vector): 1
+        0 | 0:1 2:1 73:1 79:1 116:1 | 5^5 1249^5
+NG = 0
