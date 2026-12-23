@@ -27,7 +27,7 @@ This field is the third layer of the cyclotomic $\mathbb{Z}_5$-extension of $\ma
 The proof does not assume the generalized Riemann hypothesis.
 It combines three known methods.
 First, linear algebra over $\mathbb{Z}[e^{2\pi i/125}]$ with $407525$ elements shows that the prime ideals above $251373$ split prime numbers, among them all split prime numbers below $3 \cdot 10^7$, are principal.
-Second, a family of identities that generalizes an identity of Friedman gives the upper bound $9.5691 \cdot 10^9$ for the class number.
+Second, a family of identities of Friedman gives the upper bound $9.5691 \cdot 10^9$ for the class number.
 Third, a criterion with cyclotomic units excludes every prime number that could divide the class number below this bound.
 \end{abstract}
 
@@ -58,7 +58,7 @@ We find elements of $O_K$ whose norms are products of small prime numbers, and w
 This is the method of \cite[Section 8]{Ue} and \cite[Section 5]{k53} for first layers; we use only those results of \cite[Section 8]{Ue} that do not assume the generalized Riemann hypothesis (see the beginning of \cref{sec:principal}).
 For the third layer, the module structure requires $h(k_{5^2}) = 1$, and this ring has rank $100$ over $\mathbb{Z}$.
 \item The identity of Friedman \cite{Fr89} gives a lower bound for the regulator, and hence an upper bound for the class number.
-We use the family of identities of \cite[Section 3]{k53}, which contains the identity of Friedman and depends on a polynomial $\psi$; the way in which we use it is based on the method of Grantham and Smith \cite{GS26}.
+We use the family of identities of \cite[Section 3]{k53}, which is a special case of \cite[Theorem 2.1]{Fr89} and depends on a polynomial $\psi$; the way in which we use it is based on the method of Grantham and Smith \cite{GS26}.
 If the prime ideals above all split prime numbers below $10^7$ are principal, then $h(K) < 9.5691 \cdot 10^9$ (\cref{prop:bound}).
 \item Let $\ell$ be a prime number that divides $h(K)$, and let $f$ denote the order of $\ell$ modulo $125$.
 Then $\ell \ne 5$ and $\ell^f$ divides $h(K)$, so that $\ell^f < 9.5691 \cdot 10^9$.
@@ -505,7 +505,7 @@ With the substitution $s = 2z$, the term of $\mathfrak{a}$ is
 Dividing by $2^{n-1}$ gives the assertion.
 \end{proof}
 
-For $\psi = 1$, this is the identity of Friedman \cite[Theorem A]{Fr89}.
+This is the special case $P(s) = (2s - 1)\psi(s)$ of an identity of Friedman \cite[Theorem 2.1]{Fr89}; for $\psi = 1$, it is \cite[Theorem A]{Fr89}.
 
 Now let $n = 125$ and $g = g_{125}^\psi$.
 Let $\mathcal{P}$ be a finite set of principal prime ideals of $O_K$, let $\mathcal{M}$ denote the set of all products of elements of $\mathcal{P}$, and put
@@ -753,7 +753,7 @@ We have not checked MathSciNet or zbMATH for this question.
 
 The methods are known.
 The use of many relations at once is the principle of the algorithms that compute class groups from relations, such as those of Hafner and McCurley \cite{HM89} and Buchmann \cite{Bu90}; here it is applied as in \cite[Section 8]{Ue} and \cite{k53}.
-The upper bound follows Friedman \cite{Fr89} and Grantham and Smith \cite{GS26}, with the family of identities of \cite{k53}.
+The upper bound follows Friedman \cite{Fr89} and Grantham and Smith \cite{GS26}, with the family of identities of \cite[Theorem 2.1]{Fr89} in the form of \cite{k53}.
 The criterion with cyclotomic units is of the type used by Fukuda and Komatsu \cite{FK3} and by Morisawa \cite{Mo12}; we use it in the form of \cite[Lemma 2.2]{lindiv}.
 
 \section{Verification} \label{sec:verification}

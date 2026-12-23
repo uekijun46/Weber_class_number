@@ -58,7 +58,7 @@ $\mathbb{Q}(e^{2\pi i/625})$の$125$次の部分体の類数が$1$であるこ�
 証明は一般Riemann予想を仮定しない．
 証明は既知の3つの方法を組み合わせる．
 第一に，$407525$個の元を使う$\mathbb{Z}[e^{2\pi i/125}]$上の線形代数によって，完全分解する$251373$個の素数の上の素イデアルが単項であることを示す；これらの素数は，$3 \cdot 10^7$より小さく完全分解する素数をすべて含む．
-第二に，Friedmanの恒等式を一般化した恒等式の族が，類数の上界$9.5691 \cdot 10^9$を与える．
+第二に，Friedmanの恒等式の族が，類数の上界$9.5691 \cdot 10^9$を与える．
 第三に，この上界のもとで類数を割りうる素数を，円単数による判定法ですべて除く．
 \end{abstract}
 
@@ -88,7 +88,7 @@ $K = k_{5^3}$とおく．
 これは1番目のlayerに対する\cite[Section 8]{Ue}と\cite[Section 5]{k53}の方法である；\cite[Section 8]{Ue}のうち，一般Riemann予想を仮定しない結果だけを使う（\cref{sec:principal}の冒頭を見よ）．
 3番目のlayerでは，加群の構造に$h(k_{5^2}) = 1$が必要であり，この環は$\mathbb{Z}$上の階数が$100$である．
 \item Friedmanの恒等式\cite{Fr89}は単数規準の下界を与え，したがって類数の上界を与える．
-\cite[Section 3]{k53}の恒等式の族を使う；これはFriedmanの恒等式を含み，多項式$\psi$に依存する．その使い方はGranthamとSmith \cite{GS26}の方法にもとづく．
+\cite[Section 3]{k53}の恒等式の族を使う；これは\cite[Theorem 2.1]{Fr89}の特別な場合で，多項式$\psi$に依存する．その使い方はGranthamとSmith \cite{GS26}の方法にもとづく．
 $10^7$より小さく完全分解するすべての素数の上の素イデアルが単項ならば，$h(K) < 9.5691 \cdot 10^9$である（\cref{prop:bound}）．
 \item $\ell$を$h(K)$を割る素数とし，$125$を法とする$\ell$の位数を$f$で表す．
 このとき$\ell \ne 5$であり，$\ell^f$は$h(K)$を割るので，$\ell^f < 9.5691 \cdot 10^9$である．
@@ -541,7 +541,7 @@ $s = 1$と$s = 0$での留数は$2^{n-1} R(L) \phi(1)$と$-2^{n-1} R(L) \phi(0)$
 $2^{n-1}$で割ると主張を得る．
 \end{proof}
 
-$\psi = 1$のとき，これはFriedmanの恒等式\cite[Theorem A]{Fr89}である．
+これはFriedmanの恒等式\cite[Theorem 2.1]{Fr89}で$P(s) = (2s - 1)\psi(s)$とした特別な場合であり，$\psi = 1$のときは\cite[Theorem A]{Fr89}である．
 
 以下，$n = 125$，$g = g_{125}^\psi$とする．
 $\mathcal{P}$を$O_K$の単項な素イデアルの有限集合とし，$\mathcal{P}$の元のすべての積の集合を$\mathcal{M}$で表し，
@@ -792,7 +792,7 @@ $\ell < 10^8$には，チェックサムが\texttt{8eddcc31}で始まる版を�
 
 方法は既知である．
 多くの関係式を同時に使うことは，HafnerとMcCurley \cite{HM89}やBuchmann \cite{Bu90}のような，関係式から類群を計算するアルゴリズムの原理である；ここでは\cite[Section 8]{Ue}と\cite{k53}のように適用した．
-上界はFriedman \cite{Fr89}とGrantham--Smith \cite{GS26}に従い，\cite{k53}の恒等式の族を使う．
+上界はFriedman \cite{Fr89}とGrantham--Smith \cite{GS26}に従い，\cite{k53}の形に書いた\cite[Theorem 2.1]{Fr89}の恒等式の族を使う．
 円単数による判定法は，FukudaとKomatsu \cite{FK3}，Morisawa \cite{Mo12}が使ったのと同じ型のものである；ここでは\cite[Lemma 2.2]{lindiv}の形で使う．
 
 \section{検証} \label{sec:verification}

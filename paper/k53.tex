@@ -26,7 +26,7 @@ We prove that the subfield of degree $53$ of $\mathbb{Q}(e^{2\pi i/53^2})$ has c
 The proof does not assume the generalized Riemann hypothesis.
 It has three parts.
 First, a computation with about $1.7$ million elements shows that the prime ideals above $126761$ split prime numbers, among them all split prime numbers below $10^6$, are principal.
-Second, a variant of an identity of Friedman, with a modified kernel, gives the upper bound $7.7426 \cdot 10^9$ for the class number.
+Second, an identity of Friedman, with a kernel that depends on a polynomial, gives the upper bound $7.7426 \cdot 10^9$ for the class number.
 Third, every prime number $\ell$ that could divide the class number below this bound is excluded by a criterion with cyclotomic units; this concerns $79192515$ prime numbers $\ell \equiv 1 \pmod{53}$.
 \end{abstract}
 
@@ -138,7 +138,8 @@ With the substitution $s = 2z$, the term of $\mathfrak{a}$ is
 Dividing by $2^{n-1}$ gives the assertion.
 \end{proof}
 
-For $\psi = 1$, this is the identity of Friedman \cite[Theorem A]{Fr89} in the form of \cite[Proposition 3.1]{FL}.
+\Cref{prop:family} is the special case $P(s) = (2s - 1)\psi(s)$ of an identity of Friedman \cite[Theorem 2.1]{Fr89}, for a totally real field whose different is principal.
+For $\psi = 1$, it is \cite[Theorem A]{Fr89} in the form of \cite[Proposition 3.1]{FL}.
 We checked \cref{prop:family} numerically for $k_3$, $k_5$, and $k_7$, which have class number $1$, with a polynomial $\psi$ of degree $4$ in $s - 1/2$: the sum over all nonzero ideals agrees with $\psi(1)\,h(L) R(L)$ to at least $10$ digits.
 
 Now let $K = k_{53}$, $n = p = 53$, and $g = g_p^\psi$.

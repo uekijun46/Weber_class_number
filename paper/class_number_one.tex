@@ -15,7 +15,7 @@
 
 \title[Twelve layers of class number one]{Class number one for twelve layers of cyclotomic $\mathbb{Z}_p$-extensions of $\mathbb{Q}$}
 % \author{}   % to be decided
-\date{December 23, 2026 (first draft of the combined note; not yet checked by a person)}
+\date{December 24, 2026 (first draft of the combined note, revised; not yet checked by a person)}
 
 \emergencystretch=1.5em
 
@@ -86,7 +86,7 @@ For the other fields, the factorizations are regarded as vectors over the ring $
 If the prime ideals of step 1 are principal, then an analytic inequality gives an upper bound for $h(K)$.
 For $m \in \{23, 29, 7^2, 3^4\}$, we use the inequality of Miller \cite{Mi14}.
 For the other fields, we use the method of Grantham and Smith \cite{GS26}: an identity of Friedman \cite{Fr89} expresses the regulator as a sum over the principal ideals, so that the products of the principal prime ideals of step 1 give a lower bound for the regulator.
-For $m \in \{53, 59, 5^3\}$, the original kernel of this identity does not suffice, and we use a variant of the identity with a modified kernel (\cref{prop:family}).
+For $m \in \{53, 59, 5^3\}$, this identity does not suffice, and we use a more general identity of the same paper \cite[Theorem 2.1]{Fr89}, in which the kernel depends on a polynomial (\cref{prop:family}).
 \item \emph{Excluding prime numbers.}
 Let $\ell$ be a prime number that divides $h(K)$, and let $f$ denote the order of $\ell$ modulo $m$.
 By a result of Masley and van der Linden, the number $\ell^f$ divides $h(K)$.
@@ -528,7 +528,7 @@ $3^4$ & $100$ & $4.9369737417$ & $1.2646927462$ & $0.0438183$ & $99.8767$ \\
 \label{tab:miller}
 \end{table}
 
-\subsection{An identity of Friedman with a modified kernel}
+\subsection{The identities of Friedman}
 
 For a positive integer $d$, an even polynomial $\psi$ in $s - 1/2$ with real coefficients, and a real number $y > 0$, put
 \[
@@ -546,7 +546,9 @@ Then
 where $\mathfrak{a}$ runs over the nonzero principal ideals of $O_L$, and the series converges absolutely.
 \end{proposition}
 
-For $\psi = 1$, this is the identity of Friedman \cite[Theorem A]{Fr89} in the form used in \cite[Section 3.1]{GS26}.
+\Cref{prop:family} is the special case $P(s) = (2s - 1)\psi(s)$ of an identity of Friedman \cite[Theorem 2.1]{Fr89}, for a totally real field whose different is principal.
+For $\psi = 1$, it is \cite[Theorem A]{Fr89}, in the form used in \cite[Section 3.1]{GS26}.
+We include a proof in the present notation.
 
 \begin{proof}
 Let $\zeta_C(s) = \sum_{\mathfrak{a}} N(\mathfrak{a})^{-s}$ denote the partial zeta function of the class $C$ of principal ideals, and put $\Lambda_C(s) = ( \sqrt{D_L} \, \pi^{-d/2} )^s \, \Gamma(s/2)^d \, \zeta_C(s)$.
@@ -798,7 +800,7 @@ Let $m$ be one of the other eight values, and let $B$ be as in \cref{prop:ell}.
 By \cref{prop:boundfriedman}, we have $\ell^f < B$, so that $\ell = 2$ by \cref{prop:ell}.
 The order of $2$ modulo $m$ is $5$, $36$, $20$, $14$, $23$, $52$, $58$, and $100$ for $m = 31$, $37$, $41$, $43$, $47$, $53$, $59$, and $5^3$.
 Hence $2^f > B$ unless $m \in \{31, 43\}$.
-For $m \in \{31, 43\}$, the class number $h(k_m)$ is odd: Ichimura and Nakajima \cite{IN10} proved that the $2$-part of the class group of the cyclotomic $\mathbb{Z}_p$-extension of $\mathbb{Q}$ is trivial if $p < 500$, the class group of this extension is the direct limit of the class groups of the fields $k_{p^j}$, and the map from the $2$-part of the class group of $k_p$ to that of $k_{p^j}$ is injective for every $j$, since its composite with the norm map is multiplication by $p^{j-1}$.
+For $m \in \{31, 43\}$, the class number $h(k_m)$ is odd: Ichimura and Nakajima \cite[Proposition 1]{IN10} proved that the $2$-part of the class group of the cyclotomic $\mathbb{Z}_p$-extension of $\mathbb{Q}$ is trivial if $p$ is an odd prime number with $p < 500$, the class group of this extension is the direct limit of the class groups of the fields $k_{p^j}$, and the map from the $2$-part of the class group of $k_p$ to that of $k_{p^j}$ is injective for every $j$, since its composite with the norm map is multiplication by $p^{j-1}$.
 This is a contradiction.
 Hence $h(k_m) = 1$.
 \end{proof}
@@ -829,17 +831,18 @@ We assume that the numerical library computes each entry of a product of matrice
 For $m = 59$, the condition is $58 \cdot 2^{47} < 2^{53}$.
 
 \subsection*{The literature}
-% TODO: MathSciNet for m = 47, 53, 59, 5^3 (not reachable from the working environment); see docs/literature_search_2026-12-24.md.
 For the statement after \cref{thm:main} that the class numbers were not known before, we checked the following sources in December 2026.
 \begin{itemize}
 \item Tables 1 and 2 of \cite{Mi15b}, and the list of computed layers in \cite[Section 1.1]{Gr21}.
 \item zbMATH Open: the publications from 2014 on that cite one of $26$ papers on this subject, among them \cite{Ma78, vdL82, Mi14, Mi14b, Mi15b, Gr21}; these are $108$ publications. We also searched by keywords and by authors.
 \item arXiv: the listings of the section Number Theory from September to December 2026, and searches by keywords and by authors.
-\item MathSciNet, in November 2026, for $m \in \{37, 41, 43, 7^2\}$ only.
+\item MathSciNet, on December 24, 2026: the publications that cite one of $13$ papers on this subject, among them \cite{Ma78, vdL82, Mi14, Mi14b, Mi15b, Gr21, IN10}, in their lists of references or in their reviews; these are $103$ publications, of which $55$ are from 2014 on. We also searched by keywords, by classification, and by authors; these searches gave $359$ publications.
 \end{itemize}
 For $m \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$, we found no determination of $h(k_m)$, with or without the generalized Riemann hypothesis, and no announcement.
 For $m = 3^4$, we found the proof under the generalized Riemann hypothesis in \cite{vdL82} and the announcement in \cite[Section 4]{GS26}; for $m = 23$, the repository \cite{Ch26}, whose first version is dated November 18, 2026.
-The searches in zbMATH Open and arXiv concern titles, abstracts, and reviews, and not the full texts.
+The searches in zbMATH Open, MathSciNet, and arXiv concern titles, abstracts, and reviews, and not the full texts.
+We compared the statements that we quote from \cite{Fr89, IN10, GS26, Ma78} with the original papers.
+We could not obtain \cite{Co12}; what we say about it follows \cite{Mi15b} and \cite[Section 1]{Gr21}.
 What we say about the preprint \cite{GS26} refers to its first version of December 2, 2026.
 
 \subsection*{Verification and the use of AI}
