@@ -1,0 +1,180 @@
+python 3.13.18, python-flint 0.9.0, numpy 2.5.3
+
+=== l=13 d=3 B=6 Y=150, known class number h=1 ===
+--- span.py:      (cd ../relations && python3 -O span_test.py 13 3 6 150 1)
+relations verified (norms and prime ideal factorizations): 1754; primes: 10
+(a) T: 10 primes (smallest 5, largest 131); rows: 1730
+(b) pivots: 10; remaining: 0 primes, 0 rows
+field of degree 3 and conductor 13: 1754 relations, T has 10 primes (smallest [5, 31, 47, 53, 73, 79, 83, 103]); gcd of step (c): 1
+expected: gcd 1 or a power of 3
+TEST PASSED
+exit status 0
+--- span_fast.py: python3 -O span_fast_test.py 13 3 6 150 1
+relations verified (norms and prime ideal factorizations): 1754; primes: 10
+(a) T: 10 primes (smallest 5, largest 131); rows: 1730
+(b) pivots: 10; remaining: 0 primes, 0 rows
+field of degree 3 and conductor 13: 1754 relations, T has 10 primes (smallest [5, 31, 47, 53, 73, 79, 83, 103]); gcd of step (c): 1
+expected: gcd 1 or a power of 3
+TEST PASSED  (span_fast.py; the gcd 1 is equal to the class number 1)
+exit status 0
+
+=== l=163 d=3 B=6 Y=150, known class number h=4 ===
+--- span.py:      (cd ../relations && python3 -O span_test.py 163 3 6 150 4)
+relations verified (norms and prime ideal factorizations): 933; primes: 10
+(a) T: 10 primes (smallest 5, largest 127); rows: 920
+(b) pivots: 9; remaining: 1 primes, 566 rows
+[566 lines "(c) set ..."; the last one:]
+(c) set 566 of 1 rows: Nm(det) has 2 digits (1 auxiliary primes); gcd so far = 4
+field of degree 3 and conductor 163: 933 relations, T has 10 primes (smallest [5, 13, 17, 23, 31, 37, 53, 59]); gcd of step (c): 4
+expected: gcd greater than 1 and not a power of 3 (class number 4)
+TEST PASSED
+exit status 0
+--- span_fast.py: python3 -O span_fast_test.py 163 3 6 150 4
+relations verified (norms and prime ideal factorizations): 933; primes: 10
+(a) T: 10 primes (smallest 5, largest 127); rows: 920
+(b) pivots: 9; remaining: 1 primes, 566 rows
+[566 lines "(c) set ..."; the last one:]
+(c) set 566 of 1 rows: Nm(det) has 2 digits (1 auxiliary primes); gcd so far = 4
+field of degree 3 and conductor 163: 933 relations, T has 10 primes (smallest [5, 13, 17, 23, 31, 37, 53, 59]); gcd of step (c): 4
+expected: gcd greater than 1 and not a power of 3 (class number 4)
+TEST PASSED  (span_fast.py; the gcd 4 is equal to the class number 4)
+exit status 0
+
+=== l=313 d=3 B=6 Y=150, known class number h=7 ===
+--- span.py:      (cd ../relations && python3 -O span_test.py 313 3 6 150 7)
+relations verified (norms and prime ideal factorizations): 694; primes: 12
+(a) T: 12 primes (smallest 5, largest 113); rows: 675
+(b) pivots: 11; remaining: 1 primes, 224 rows
+[224 lines "(c) set ..."; the last one:]
+(c) set 224 of 1 rows: Nm(det) has 1 digits (1 auxiliary primes); gcd so far = 7
+field of degree 3 and conductor 313: 694 relations, T has 12 primes (smallest [5, 7, 19, 23, 53, 61, 71, 73]); gcd of step (c): 7
+expected: gcd greater than 1 and not a power of 3 (class number 7)
+TEST PASSED
+exit status 0
+--- span_fast.py: python3 -O span_fast_test.py 313 3 6 150 7
+relations verified (norms and prime ideal factorizations): 694; primes: 12
+(a) T: 12 primes (smallest 5, largest 113); rows: 675
+(b) pivots: 11; remaining: 1 primes, 224 rows
+[224 lines "(c) set ..."; the last one:]
+(c) set 224 of 1 rows: Nm(det) has 1 digits (1 auxiliary primes); gcd so far = 7
+field of degree 3 and conductor 313: 694 relations, T has 12 primes (smallest [5, 7, 19, 23, 53, 61, 71, 73]); gcd of step (c): 7
+expected: gcd greater than 1 and not a power of 3 (class number 7)
+TEST PASSED  (span_fast.py; the gcd 7 is equal to the class number 7)
+exit status 0
+
+=== l=349 d=3 B=6 Y=150, known class number h=4 ===
+--- span.py:      (cd ../relations && python3 -O span_test.py 349 3 6 150 4)
+relations verified (norms and prime ideal factorizations): 800; primes: 15
+(a) T: 15 primes (smallest 11, largest 139); rows: 798
+(b) pivots: 14; remaining: 1 primes, 364 rows
+[364 lines "(c) set ..."; the last one:]
+(c) set 364 of 1 rows: Nm(det) has 2 digits (1 auxiliary primes); gcd so far = 4
+field of degree 3 and conductor 349: 800 relations, T has 15 primes (smallest [11, 17, 31, 37, 41, 47, 53, 61]); gcd of step (c): 4
+expected: gcd greater than 1 and not a power of 3 (class number 4)
+TEST PASSED
+exit status 0
+--- span_fast.py: python3 -O span_fast_test.py 349 3 6 150 4
+relations verified (norms and prime ideal factorizations): 800; primes: 15
+(a) T: 15 primes (smallest 11, largest 139); rows: 798
+(b) pivots: 14; remaining: 1 primes, 364 rows
+[364 lines "(c) set ..."; the last one:]
+(c) set 364 of 1 rows: Nm(det) has 2 digits (1 auxiliary primes); gcd so far = 4
+field of degree 3 and conductor 349: 800 relations, T has 15 primes (smallest [11, 17, 31, 37, 41, 47, 53, 61]); gcd of step (c): 4
+expected: gcd greater than 1 and not a power of 3 (class number 4)
+TEST PASSED  (span_fast.py; the gcd 4 is equal to the class number 4)
+exit status 0
+
+=== l=191 d=5 B=3 Y=300, known class number h=11 ===
+--- span.py:      (cd ../relations && python3 -O span_test.py 191 5 3 300 11)
+relations verified (norms and prime ideal factorizations): 1484; primes: 12
+(a) T: 12 primes (smallest 5, largest 257); rows: 1480
+(b) pivots: 11; remaining: 1 primes, 1103 rows
+[1103 lines "(c) set ..."; the last one:]
+(c) set 1103 of 1 rows: Nm(det) has 3 digits (1 auxiliary primes); gcd so far = 11
+field of degree 5 and conductor 191: 1484 relations, T has 12 primes (smallest [5, 11, 31, 37, 41, 107, 139, 197]); gcd of step (c): 11
+expected: gcd greater than 1 and not a power of 5 (class number 11)
+TEST PASSED
+exit status 0
+--- span_fast.py: python3 -O span_fast_test.py 191 5 3 300 11
+relations verified (norms and prime ideal factorizations): 1484; primes: 12
+(a) T: 12 primes (smallest 5, largest 257); rows: 1480
+(b) pivots: 11; remaining: 1 primes, 1103 rows
+[1103 lines "(c) set ..."; the last one:]
+(c) set 1103 of 1 rows: Nm(det) has 3 digits (1 auxiliary primes); gcd so far = 11
+field of degree 5 and conductor 191: 1484 relations, T has 12 primes (smallest [5, 11, 31, 37, 41, 107, 139, 197]); gcd of step (c): 11
+expected: gcd greater than 1 and not a power of 5 (class number 11)
+TEST PASSED  (span_fast.py; the gcd 11 is equal to the class number 11)
+exit status 0
+
+=== l=401 d=5 B=3 Y=300, known class number h=1 ===
+--- span.py:      (cd ../relations && python3 -O span_test.py 401 5 3 300 1)
+relations verified (norms and prime ideal factorizations): 184; primes: 8
+(a) T: 8 primes (smallest 29, largest 293); rows: 184
+(b) pivots: 8; remaining: 0 primes, 0 rows
+field of degree 5 and conductor 401: 184 relations, T has 8 primes (smallest [29, 83, 151, 157, 179, 199, 239, 293]); gcd of step (c): 1
+expected: gcd 1 or a power of 5
+TEST PASSED
+exit status 0
+--- span_fast.py: python3 -O span_fast_test.py 401 5 3 300 1
+relations verified (norms and prime ideal factorizations): 184; primes: 8
+(a) T: 8 primes (smallest 29, largest 293); rows: 184
+(b) pivots: 8; remaining: 0 primes, 0 rows
+field of degree 5 and conductor 401: 184 relations, T has 8 primes (smallest [29, 83, 151, 157, 179, 199, 239, 293]); gcd of step (c): 1
+expected: gcd 1 or a power of 5
+TEST PASSED  (span_fast.py; the gcd 1 is equal to the class number 1)
+exit status 0
+
+=== l=941 d=5 B=3 Y=300, known class number h=16 ===
+--- span.py:      (cd ../relations && python3 -O span_test.py 941 5 3 300 16)
+FAILED: 223: no irreducible polynomial found
+exit status 1
+--- span_fast.py: python3 -O span_fast_test.py 941 5 3 300 16
+relations verified (norms and prime ideal factorizations): 105; primes: 11
+(a) T: 11 primes (smallest 37, largest 293); rows: 105
+(b) pivots: 10; remaining: 1 primes, 53 rows
+[53 lines "(c) set ..."; the last one:]
+(c) set 53 of 1 rows: Nm(det) has 2 digits (1 auxiliary primes); gcd so far = 16
+field of degree 5 and conductor 941: 105 relations, T has 11 primes (smallest [37, 73, 83, 97, 131, 167, 191, 223]); gcd of step (c): 16
+expected: gcd greater than 1 and not a power of 5 (class number 16)
+TEST PASSED  (span_fast.py; the gcd 16 is equal to the class number 16)
+exit status 0
+
+=== l=491 d=7 B=2 Y=300, known class number h=8 ===
+--- span.py:      (cd ../relations && python3 -O span_test.py 491 7 2 300 8)
+relations verified (norms and prime ideal factorizations): 103; primes: 8
+(a) T: 8 primes (smallest 41, largest 283); rows: 103
+(b) pivots: 7; remaining: 1 primes, 85 rows
+[85 lines "(c) set ..."; the last one:]
+(c) set 85 of 1 rows: Nm(det) has 4 digits (1 auxiliary primes); gcd so far = 8
+field of degree 7 and conductor 491: 103 relations, T has 8 primes (smallest [41, 101, 181, 197, 223, 251, 257, 283]); gcd of step (c): 8
+expected: gcd greater than 1 and not a power of 7 (class number 8)
+TEST PASSED
+exit status 0
+--- span_fast.py: python3 -O span_fast_test.py 491 7 2 300 8
+relations verified (norms and prime ideal factorizations): 103; primes: 8
+(a) T: 8 primes (smallest 41, largest 283); rows: 103
+(b) pivots: 7; remaining: 1 primes, 85 rows
+[85 lines "(c) set ..."; the last one:]
+(c) set 85 of 1 rows: Nm(det) has 4 digits (1 auxiliary primes); gcd so far = 8
+field of degree 7 and conductor 491: 103 relations, T has 8 primes (smallest [41, 101, 181, 197, 223, 251, 257, 283]); gcd of step (c): 8
+expected: gcd greater than 1 and not a power of 7 (class number 8)
+TEST PASSED  (span_fast.py; the gcd 8 is equal to the class number 8)
+exit status 0
+
+=== l=71 d=7 B=2 Y=300, known class number h=1 ===
+--- span.py:      (cd ../relations && python3 -O span_test.py 71 7 2 300 1)
+relations verified (norms and prime ideal factorizations): 2709; primes: 7
+(a) T: 7 primes (smallest 5, largest 283); rows: 2709
+(b) pivots: 7; remaining: 0 primes, 0 rows
+field of degree 7 and conductor 71: 2709 relations, T has 7 primes (smallest [5, 17, 137, 167, 199, 227, 283]); gcd of step (c): 1
+expected: gcd 1 or a power of 7
+TEST PASSED
+exit status 0
+--- span_fast.py: python3 -O span_fast_test.py 71 7 2 300 1
+relations verified (norms and prime ideal factorizations): 2709; primes: 7
+(a) T: 7 primes (smallest 5, largest 283); rows: 2709
+(b) pivots: 7; remaining: 0 primes, 0 rows
+field of degree 7 and conductor 71: 2709 relations, T has 7 primes (smallest [5, 17, 137, 167, 199, 227, 283]); gcd of step (c): 1
+expected: gcd 1 or a power of 7
+TEST PASSED  (span_fast.py; the gcd 1 is equal to the class number 1)
+exit status 0
