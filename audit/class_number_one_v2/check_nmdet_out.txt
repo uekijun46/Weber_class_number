@@ -1,0 +1,10 @@
+m=53 set 1: |Nm det| digits 43113 (claim 43113)
+m=53 set 2: |Nm det| digits 44278 (claim 44278)
+m=53: gcd = 1
+m=53 set 1: residues kept 23534 (claim of primes used 23534), indices 0..23533, contiguous True, distinct True, all primes < 2^31 True, log10(prod l) = 219555.1, residues disagreeing with the kept integer: 0
+m=53 set 2: residues kept 24000 (claim of primes used 24000), indices 0..23999, contiguous True, distinct True, all primes < 2^31 True, log10(prod l) = 223901.3, residues disagreeing with the kept integer: 0
+m=53: conflicting duplicate residues: 0
+m=59 set 1: |Nm det| digits 48686 (claim 48686)
+m=59 set 2: |Nm det| digits 50453 (claim 50453)
+m=59: gcd = 1
+m=59 set 1: residues kept 28943 (claim of primes used 28943), indices 0..28942, contiguous True, distinct True, all primes < 2^31 True, log10(prod l) = 269987.9, residues disagreeing with the kept integer: 0
