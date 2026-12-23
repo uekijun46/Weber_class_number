@@ -519,3 +519,17 @@ Tohoku 2009（HH09）での使われ方（2026-12-11 にアップロードされ
 - M. Aoki, T. Fukuda, An algorithm for computing $p$-class groups of abelian number fields, ANTS VII, LNCS 4076 (2006), 56–71。
 - K. Horie, Primary components of the ideal class group of an Iwasawa-theoretical abelian number field, J. Math. Soc. Japan 59 (2007), 811–824（HH09 の文献 [7]。ノートの議論に直接は要らない）。
 - [Ho02] と [Ho05T] は、上に挙げた箇所以外の証明を読んでいない。
+
+## 追記（2026-12-24）：原典との照合と先行結果の検索
+
+利用者の指示で、引用している主張を原典と照合し、12 個の体の類数の先行結果を検索した。記録は別のファイルにある。
+
+- `docs/literature_originals_2026-12-24.md`：原典との照合（Grantham–Smith、Masley 1978、Gras、Yoshizaki、Miller の arXiv 版は全文。Friedman 1989、Ichimura–Nakajima、Coates、Fukuda–Komatsu III、Neukirch は届かず、zbMATH のレビューなどによる）。
+- `docs/literature_search_2026-12-24.md`：先行結果の検索（zbMATH Open、arXiv、GitHub、HAL）。MathSciNet は届かない。
+
+この文書の前の記述のうち、今回の照合で改めるべき点：
+
+- 70 行の表の「$k_{2^7}$：GRH、Miller」：無条件の証明が Grantham–Smith (arXiv:2612.04342v1, Theorem 1.1) にある。
+- 134〜135 行（$k_{3^3}$ の典拠は Masley 1978 ではない）：Masley の Table 2（p. 314）に導手 81、次数 27 の行があり、$h=1$ とある。Theorem 3.2 の文面は導手 70 未満だが、表は 100 未満の素数冪の導手を扱う。
+- Gras の文献（265 行など「Gras の概説 (HAL hal-02935539)」）：出版版は G. Gras, Tate–Shafarevich groups in the cyclotomic $\hat{\mathbb{Z}}$-extension and Weber's class number problem, J. Number Theory 228 (2021), 219–252（Dropbox の PDF で題名と §1.1 を確認）。
+- 吉崎の概説：Hyuga Yoshizaki, Weber's class number problem and its variants, arXiv:2211.15201、Springer Proc. Math. Stat. 456 (2025), 363–379。数体については $p=2$ だけを扱う。
