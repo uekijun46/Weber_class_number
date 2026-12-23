@@ -37,7 +37,7 @@ For each positive integer $m$, let $k_m$ denote the unique subfield of degree $m
 If $p$ is a prime number and $n$ is a positive integer, then $k_{p^n}$ is the $n$-th layer of the cyclotomic $\mathbb{Z}_p$-extension of $\mathbb{Q}$.
 This field is denoted by $\mathbb{B}_{p,n}$ in \cite{Mi15b}.
 
-Weber \cite{We86} proved that $h(k_{2^n})$ is odd for every $n$ and that $h(k_{2^n}) = 1$ if $n \le 3$.
+Weber \cite{We86} proved that $h(k_{2^n})$ is odd for every $n$.
 Whether $h(k_{2^n}) = 1$ holds for every $n$ is known as Weber's class number problem.
 Coates \cite{Co12} asked whether $h(k_{p^n}) = 1$ holds for every prime number $p$ and every positive integer $n$.
 Without any hypothesis, the equality $h(k_{p^n}) = 1$ was known for
@@ -54,6 +54,7 @@ Then the class number of $k_m$ is $1$.
 \end{theorem}
 
 The proof does not assume the generalized Riemann hypothesis.
+A proof of the extended Riemann hypothesis for the Dedekind zeta functions of totally real fields was recently announced in the preprint \cite{Li26}; we do not use it.
 For $m = 23$, an unconditional proof is claimed in the software repository \cite{Ch26}; to our knowledge, it has not yet appeared in a refereed publication, and our proof does not depend on it (\cref{rem:23}).
 To our knowledge, for $m \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$ the class number of $k_m$ was not known before, even under the generalized Riemann hypothesis; \cref{sec:record} states which sources we checked.
 Grantham and Smith state in \cite[Section 4]{GS26} that, in a manuscript in preparation, they have checked or determined the class number of every maximal real subfield of a cyclotomic field whose degree is less than $128$.
@@ -198,7 +199,8 @@ The extension $k_{p^n}/\mathbb{Q}$ is cyclic of degree $p^n$, and $p$ is the onl
 Hence the assertion follows from a theorem of Iwasawa \cite{Iw56}; see \cite[Theorem 10.4]{Wa97}.
 \end{proof}
 
-The following is a consequence of \cite[Theorems 6 and 8]{vdL82}; it is the general form of the rank corollary of Masley \cite[Corollary 2.15]{Ma78}.
+The following is the rank corollary of Masley \cite[Corollary 2.15]{Ma78}; see also \cite[Theorems 6 and 8]{vdL82}.
+We include a short proof.
 
 \begin{proposition}[Masley, van der Linden] \label{prop:masley}
 Let $E/F$ be a cyclic extension of number fields of degree $d$, and let $\ell$ be a prime number that does not divide $d$.
@@ -871,6 +873,8 @@ This draft has not been checked by a person.
 \bibitem{Jo17} F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, IEEE Trans. Comput. \textbf{66} (2017), 1281--1292.
 
 \bibitem{Jo18} F.~Johansson, Numerical integration in arbitrary-precision ball arithmetic, in: Mathematical Software -- ICMS 2018, Lecture Notes in Comput. Sci. \textbf{10931}, Springer, Cham, 2018, pp.~255--263.
+
+\bibitem{Li26} B.~Liu, On the extended Riemann hypothesis for totally real and CM fields, preprint, arXiv:2612.00545v2, 2026.
 
 \bibitem{Ma78} J.~M.~Masley, Class numbers of real cyclic number fields with small conductor, Compositio Math. \textbf{37} (1978), 297--319.
 
