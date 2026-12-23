@@ -38,7 +38,7 @@ k_59 = the subfield of degree 59 of Q(zeta_{59^2}) (first layer of the cyclotomi
    - l = 1 mod 59, 3 <= l < 8.1e10: all 58,012,365 primes pass Lemma U (n = 1) — `k53/luf.c` with p = 59, Actions run
      49458751963, 80 intervals, no gaps, checksum 9699556223614920363.  Cross-check in the working environment:
      for the 452 primes l < 3e5, `k53/luf.c` and `first_layers/lu1.py` give the same checksum (5076409483752).
-   - f = 2 (l = -1 mod 59, l < 2.78e5): 422 primes pass (`k59/lu_small_f59.py`, output `k59/lu_small_f59_out.txt`).
+   - f = 2 (l = -1 mod 59, l^2 < 76823019622, that is l <= 277063): 422 primes pass (`k59/lu_small_f59.py`, output `k59/lu_small_f59_out.txt`).
    - f = 29: the smallest prime of order 29 mod 59 is 3 (2 has order 58), and 3^29 > 7.7e10, so none.  l = 2: f = 58 and 2^58 > 7.7e10.  l = 59: Iwasawa's theorem.
 4. Hence h(k_59) < 7.69e10 and no prime divides h: **h(k_59) = 1**.
 
