@@ -1,5 +1,7 @@
-# parameters of .github/workflows/archive.yml (k_53: step (a)(b) dense run, residues, combine, T list, luf; k53/RESULT.md)
-BRANCH=k53-data
-DIR=k53cert
-RUNS=47592715595 47598703084 47603140196 47628595709 47638348543 47643229987 47553753699
+# parameters of .github/workflows/archive.yml
+# (k_53, done in run 51298836595: BRANCH=k53-data DIR=k53cert RUNS=47592715595 47598703084 47603140196 47628595709 47638348543 47643229987 47553753699 SKIP=dense.pkl)
+# k_{5^3}: the verification run of k125/RESULT.md
+BRANCH=k125-data
+DIR=k125cert
+RUNS=47698608508
 SKIP=dense.pkl
