@@ -9,7 +9,9 @@
 #     find r).  The program checks deg m >= 1, m | Phi_M and that every S_i is a constant c_i modulo m.  Then for any
 #     irreducible factor m' of m, t -> t mod m' is a ring homomorphism Z[zeta] = Z[t]/(Phi_M) -> F_q[t]/(m') (a field) with
 #     eta_i -> c_i, and its kernel is a prime ideal above q: this is fact (2) with R_i = c_i (m' need not be known, m need
-#     not be irreducible).  Check: sum_i R_i = 0.  If no such m is found, periods_irred() is used: span.py's construction
+#     not be irreducible).  Check: sum_i R_i = 0 (in general sum_i R_i = F.sum_eta = sum_i eta_i if the field object has this
+#     attribute; verify.K has not, so for k_p the check is sum_i R_i = 0; only span_fast_test.py sets it, audit item B2).
+#     If no such m is found, periods_irred() is used: span.py's construction
 #     (same m, same z), with Ben-Or's test as a prefilter before Rabin's test, and R_i = sum_k Tr(z^(g^i h_k)), h_k
 #     representatives of H/<q> (q lies in H because q splits; Tr by Newton's identities).
 #     The prime above q may differ from span.py's; then the column of q is multiplied by a unit x^s, which changes neither
@@ -87,7 +89,7 @@ def periods(F,q):                                     # fact (2): R_i = phi(eta_
                 if c.degree()>0: R=None; break
                 R.append(int(c[0]) if c.degree()==0 else 0)
             if R is not None:
-                need(sum(R)%q==0,"%d: sum of the periods"%q); return R
+                need((sum(R)-getattr(F,"sum_eta",0))%q==0,"%d: sum of the periods"%q); return R
     return periods_irred(F,q)
 def periods_irred(F,q):                               # R_i = phi(eta_i) in F_q, construction of span.py (see the header)
     M,p=F.M,F.p; need(is_prime(q) and F.split(q),"%d is not a split prime"%q)
@@ -103,7 +105,7 @@ def periods_irred(F,q):                               # R_i = phi(eta_i) in F_q,
         zp=[1]
         for _ in range(M-1): zp.append(zp[-1]*z%q)
         R=[sum(zp[e] for e in ex)%q for ex in F.exps]
-        need(sum(R)%q==0,"%d: sum of the periods"%q); return R
+        need((sum(R)-getattr(F,"sum_eta",0))%q==0,"%d: sum of the periods"%q); return R
     m=None; base=min(q,200)
     for k in range(1,20000):
         co=[]; v=k
@@ -138,7 +140,7 @@ def periods_irred(F,q):                               # R_i = phi(eta_i) in F_q,
     for i in range(F.N):
         gi=pow(g,i,M)
         R.append(sum(tr(z.pow_mod(gi*h%M,m)) for h in reps)%q)
-    need(sum(R)%q==0,"%d: sum of the periods"%q)
+    need((sum(R)-getattr(F,"sum_eta",0))%q==0,"%d: sum of the periods"%q)
     return R
 def read_cert(F,fn):                                  # as span.py
     p=F.p; first=True
