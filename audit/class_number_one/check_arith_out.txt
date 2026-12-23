@@ -1,0 +1,163 @@
+== generators g of (Z/M)^x, M = p^(n+1): least primitive root (as relations/field.py chooses) vs the target, section 2
+OK       g for m=23: got 5
+OK       g for m=29: got 2
+OK       g for m=31: got 3
+OK       g for m=37: got 2
+OK       g for m=41: got 6
+OK       g for m=43: got 3
+OK       g for m=47: got 5
+OK       g for m=49: got 3
+OK       g for m=53: got 2
+OK       g for m=59: got 2
+OK       g for m=81: got 2
+OK       g for m=125: got 2
+== Lemma 2.1(1): e = sum_{j=1..n} (j+1)(p-1)p^(j-1); conductor-discriminant count done directly from characters
+OK       e formula = direct count, m=23: got 44
+OK       e = 2(p-1), m=23: got 44
+OK       e formula = direct count, m=29: got 56
+OK       e for m=29 (source value): got 56
+OK       e = 2(p-1), m=29: got 56
+OK       e formula = direct count, m=31: got 60
+OK       e = 2(p-1), m=31: got 60
+OK       e formula = direct count, m=37: got 72
+OK       e = 2(p-1), m=37: got 72
+OK       e formula = direct count, m=41: got 80
+OK       e = 2(p-1), m=41: got 80
+OK       e formula = direct count, m=43: got 84
+OK       e = 2(p-1), m=43: got 84
+OK       e formula = direct count, m=47: got 92
+OK       e = 2(p-1), m=47: got 92
+OK       e formula = direct count, m=49: got 138
+OK       e for m=49 (source value): got 138
+OK       e formula = direct count, m=53: got 104
+OK       e = 2(p-1), m=53: got 104
+OK       e formula = direct count, m=59: got 116
+OK       e = 2(p-1), m=59: got 116
+OK       e formula = direct count, m=81: got 364
+OK       e for m=81 (source value): got 364
+OK       e formula = direct count, m=125: got 468
+OK       e for m=125 (source value): got 468
+== Table 3 (tab:miller): log rd(k_m) rounded up to 10 decimals; 2c sqrt(pi)/(d B) with the rounded B
+   pi/2 + gamma + log 8pi = [5.37218341922567 +/- 4.42e-15]
+OK       log rd(k_23) rounded up (10 decimals): got 5.9983367610
+   m=23: 2c sqrt(pi)/(dB) with the rounded B = [30.1353457 +/- 3.05e-8], target h < 30.1354, consistent: True
+   m=23: the partial sum must be >= [2.1990441641 +/- 2.57e-11] (source: 81: 0.8733014006, 49: 1.4113091085, 29: 2.6238431599)
+OK       log rd(k_29) rounded up (10 decimals): got 6.5023643614
+   m=29: 2c sqrt(pi)/(dB) with the rounded B = [42.7876797 +/- 2.64e-8], target h < 42.7877, consistent: True
+   m=29: the partial sum must be >= [2.6238431247 +/- 2.57e-11] (source: 81: 0.8733014006, 49: 1.4113091085, 29: 2.6238431599)
+OK       log rd(k_49) rounded up (10 decimals): got 5.4803183790
+   m=49: 2c sqrt(pi)/(dB) with the rounded B = [152.064078 +/- 4.41e-7], target h < 152.0639, consistent: True
+   m=49: the partial sum must be >= [1.4113090423 +/- 2.57e-11] (source: 81: 0.8733014006, 49: 1.4113091085, 29: 2.6238431599)
+OK       log rd(k_81) rounded up (10 decimals): got 4.9369737417
+   m=81: 2c sqrt(pi)/(dB) with the rounded B = [99.8767470 +/- 3.60e-8], target h < 99.8767, consistent: True
+   m=81: the partial sum must be >= [0.87330136867 +/- 4.34e-12] (source: 81: 0.8733014006, 49: 1.4113091085, 29: 2.6238431599)
+== section 7, first four fields: t = least prime = 1 mod m; primes l not dividing m with l^2 < t; orders; l^f > t
+OK       t for m=23: got 47
+OK       primes l with l^2 < t, m=23: got [2, 3, 5]
+OK       orders mod 23: got [11, 11, 22]
+OK       l^f > t for all, m=23: got True
+OK       bound < t, m=23: got True
+OK       t for m=29: got 59
+OK       primes l with l^2 < t, m=29: got [2, 3, 5, 7]
+OK       orders mod 29: got [28, 28, 14, 7]
+OK       l^f > t for all, m=29: got True
+OK       bound < t, m=29: got True
+OK       t for m=49: got 197
+OK       primes l with l^2 < t, m=49: got [2, 3, 5, 11, 13]
+OK       orders mod 49: got [21, 42, 42, 21, 14]
+OK       l^f > t for all, m=49: got True
+OK       bound < t, m=49: got True
+OK       t for m=81: got 163
+OK       primes l with l^2 < t, m=81: got [2, 5, 7, 11]
+OK       orders mod 81: got [54, 54, 27, 54]
+OK       l^f > t for all, m=81: got True
+OK       bound < t, m=81: got True
+== section 7, the other eight fields: order of 2 mod m and 2^f against the bound B
+OK       order of 2 mod 31: got 5
+OK       order of 2 mod 37: got 36
+OK       order of 2 mod 41: got 20
+OK       order of 2 mod 43: got 14
+OK       order of 2 mod 47: got 23
+OK       order of 2 mod 53: got 52
+OK       order of 2 mod 59: got 58
+OK       order of 2 mod 125: got 100
+OK       the m with 2^f <= B: got [31, 43]
+== Table 5 (tab:ell), m <= 47: odd primes l != p with l^f < B
+OK       m=31: number with l = 1 mod m: got 2
+OK       m=31: number with f >= 2: got 1
+OK       m=31: the primes with f >= 2: got {5: 3}
+OK       m=31: largest l: got 373
+OK       m=31: Table 1, last column: got 3
+OK       m=37: number with l = 1 mod m: got 37
+OK       m=37: number with f >= 2: got 1
+OK       m=37: the primes with f >= 2: got {73: 2}
+OK       m=37: largest l: got 10657
+OK       m=37: Table 1, last column: got 38
+OK       m=41: number with l = 1 mod m: got 165
+OK       m=41: number with f >= 2: got 2
+OK       m=41: the primes with f >= 2: got {3: 8, 163: 2}
+OK       m=41: largest l: got 66749
+OK       m=41: Table 1, last column: got 167
+OK       m=43: number with l = 1 mod m: got 165
+OK       m=43: number with f >= 2: got 1
+OK       m=43: the primes with f >= 2: got {257: 2}
+OK       m=43: largest l: got 66221
+OK       m=43: Table 1, last column: got 166
+OK       m=47: number with l = 1 mod m: got 293
+OK       m=47: number with f >= 2: got 1
+OK       m=47: the primes with f >= 2: got {281: 2}
+OK       m=47: largest l: got 146359
+OK       m=47: Table 1, last column: got 294
+OK       sum 79192515 + 528: got 79193043
+OK       sum 58012365 + 422: got 58012787
+OK       sum 4549954 + 89: got 4550043
+OK       sum 57641 + 4492313: got 4549954
+== m = 53: odd primes l != 53 with f >= 2
+OK       m=53: number with f >= 2 and l^f < 10^11: got 528
+   m=53: number with f >= 2 and l^f < 7.7426e9 (the bound B): 166; orders that occur below 10^11: [2, 4]
+== m = 59
+OK       m=59: number with f >= 2 and l^f < B: got 422
+   m=59: with l^f < (2.78e5)^2: 423; with l^f < 8.1e10: 436; orders that occur: [2]
+OK       m=59: divisors of 58: got [1, 2, 29, 58]
+OK       m=59: least prime of order 29: got 3
+OK       m=59: 3^29 > B: got True
+OK       m=59: least odd prime of order 58 has l^58 > B: got True
+== m = 5^3
+OK       m=125: number with f >= 2 and l^f < B: got 89
+OK       m=125: orders that occur: got [2, 4]
+OK       m=125: the primes with f = 4: got [193, 307]
+OK       m=125: number with f = 2, all = 124 mod 125, largest: got (87, True, 97499)
+OK       m=125: every odd prime l < 100, l != 5, has f >= 5 and l^f > B: got True
+OK       m=125: f >= 5 and l^f < B imply l < 100 (99^5 < B < 100^5): got True
+OK       m=125: l^4 = 1 mod 125 for the 89 primes: got True
+OK       m=125: orders of 2, 3, 7: got [100, 100, 20]
+== Corollary 1.2: the prime powers m <= 59
+OK       prime powers <= 59 = (known list minus 2^6, 2^7) + the ten new ones: got [2, 3, 4, 5, 7, 8, 9, 11, 13, 16, 17, 19, 23, 25, 27, 29, 31, 32, 37, 41, 43, 47, 49, 53, 59]
+OK       number of prime powers <= 59: got 25
+OK       the twelve fields of Theorem 1.1 minus the ten = {3^4, 5^3}: got [81, 125]
+== section 8: 58 * 2^47 < 2^53, and the general condition (p-1) 2^31 2^16 < 2^53
+OK       58 * 2^47 < 2^53: got True
+OK       52 * 2^47 < 2^53: got True
+== psi(1) and the sums of the negative terms (sources: paper/k53.tex, paper/k125.tex, kernel2/out/R_k59_1e6_deg4.txt)
+OK       psi_4(1): got 9999993/10000000
+OK       psi_12(1): got 5120000067/5120000000
+OK       m=53: 6.9766e60 + 1.2130e58 <= 6.9888e60: got True
+OK       m=125: 4.6305e106 + 3.9702e94 <= 4.6306e106: got True
+OK       m=59: (1.07311e72 + 2.05e66) + (8.67534e67 + 1.03e61) <= 1.0733e72: got True
+OK       m=59: lower end of [2.32070748776e73 +/- 3.44e61] >= 2.3207074e73: got True
+OK       m=59: upper end of [7.682301962e10 +/- 2.62] < 7.6823020e10: got True
+OK       m=53: 3.15516724645e62 - 4e50 >= 3.1551672e62: got True
+OK       m=125: 6.19380474943e114 - 3.1e102 >= 6.1938047e114: got True
+OK       m=53: 7.74252248e9 < 7.7426e9: got True
+OK       m=125: 9.569090556e9 < 9.5691e9: got True
+   the bound that the ROUNDED columns of Table 4 give (psi(1) hR / (4 (G - NEG))); hR from the sources:
+   m=53: 7.74252597e+09; target h < 7.7426e+09; the rounded columns give the last column
+   m=59: 7.68233739e+10; target h < 7.682302e+10; the rounded columns DO NOT give the last column
+   m=125: 9.56909063e+09; target h < 9.5691e+09; the rounded columns give the last column
+   m=31: 445.157873; target h < 445.158; the rounded columns give the last column
+   m=37: 10731.5527; target h < 10731.548; the rounded columns DO NOT give the last column
+   m=41: 67081.7082; target h < 67081.618; the rounded columns DO NOT give the last column
+   m=43: 67100.6238; target h < 67100.6; the rounded columns DO NOT give the last column
+   m=47: 146459.902; target h < 146459.914; the rounded columns give the last column
+
+failed checks: none

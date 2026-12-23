@@ -1,0 +1,77 @@
+== split primes: Table 1, Proposition 4.4, proof of Proposition 5.6, and the source notes
+OK       k_23: split primes below 5e7: got 130425
+OK       k_23: split primes below 3e4: got 150
+OK       k_{7^2}: split primes <= 2.2e7: got 28381
+OK       k_{7^2}: least split primes: got [19, 1373, 1697, 1733]
+OK       k_29: split primes below 1e5: got 327
+OK       k_29: least split primes: got [41, 137, 467, 571]
+OK       k_{3^4}: split primes below 1e7: got 8160
+OK       k_{3^4}: least split primes: got [487, 971, 1459, 2917]
+OK       8160 + 16041617: got 16049777
+OK       327 + 6548934: got 6549261
+OK       29834 + 1: got 29835
+OK       k_31: split primes below 1e6: got 2498
+OK       k_31: least split prime above 1e6 (Y_0): got 1000849
+OK       k_53: split primes below 1e6: got 1457
+OK       k_53: least split prime above 1e6 (Y_0): got 1000003
+OK       k_59: split primes below 1e6: got 1317
+OK       k_59: least split prime above 1e6 (Y_0): got 1001023
+OK       k_31: least split primes: got [229, 439, 521]
+OK       k_53: least split primes: got [521, 1009, 1153]
+OK       k_59: least split primes: got [53, 137]
+OK       k_{5^3}: split primes below 1e6: got 619
+OK       k_{5^3}: split primes below 1e7: got 5333
+OK       k_{5^3}: split primes below 31620443: got 15677
+OK       k_{5^3}: least split prime above 1e7 (Y_0): got 10002943
+OK       k_{5^3}: least split primes: got [443, 1249, 1693]
+OK       k_{5^3}: 31620443 is a split prime: got True
+   time 0 s
+== the sets T of m = 31, ..., 47 (files of the repository) and Y = least split prime outside T (Table 2, Table 4)
+OK       k_31: |T| in first_layers/k31_1/span_primes.txt: got 2498
+OK       k_31: every element of T is a split prime: got True
+OK       k_31: least split prime outside T: got 1000849
+OK       k_37: |T| in relations/k37_1/span_primes.txt: got 3832
+OK       k_37: every element of T is a split prime: got True
+OK       k_37: least split prime outside T: got 347609
+OK       k_37: elements of T below 1e6 (source table): got 2049
+OK       k_41: |T| in relations/k41_1/span_primes.txt: got 4434
+OK       k_41: every element of T is a split prime: got True
+OK       k_41: least split prime outside T: got 597133
+OK       k_41: elements of T below 1e6 (source table): got 1865
+OK       k_43: |T| in relations/k43_1/span_primes.txt: got 3528
+OK       k_43: every element of T is a split prime: got True
+OK       k_43: least split prime outside T: got 359129
+OK       k_43: elements of T below 1e6 (source table): got 1832
+OK       k_47: |T| in relations/k47_1/span_primes2.txt: got 9154
+OK       k_47: every element of T is a split prime: got True
+OK       k_47: least split prime outside T: got 1000793
+OK       k_47: elements of T below 1e6 (source table): got 1671
+OK       k_47: number of split primes below 1e6 = 1671 (T contains all of them): got 1671
+== primes that are not split, by residue degree (numbers in the proofs of the source notes)
+OK       k_53: inert primes below 2000: got 297
+OK       k_59: inert primes below 2000: got 299
+   k_31: inert primes below 2000: 293
+   k_37: inert primes below 2000: 293
+   k_41: inert primes below 2000: 293
+   k_43: inert primes below 2000: 299
+   k_47: inert primes below 2000: 296
+OK       k_{5^3}: primes below 1e5 of residue degree 5: got 297
+OK       k_{5^3}: primes below 1e4 of residue degree 25: got 199
+OK       k_{5^3}: primes below 2000 of residue degree 125: got 244
+OK       first layers: 2^31 > the largest Y_0 (no inert prime ideal has norm below Y_0): got True
+OK       k_{5^3}: q^5 < 10002943 implies q < 1e5, and 2^25 > 10002943: got True
+== primes l = 1 mod m (Table 5)
+OK       m=5^3: l = 1 mod 125 below 1e8: got 57641
+OK       m=5^3: l = 1 mod 125 in [1e8, 1e10): got 4492313
+OK       m=5^3: total: got 4549954
+   time 1 s
+OK       m=59: l = 1 mod 59 below 8.1e10: got 58012365
+   time 17 s
+OK       m=53: l = 1 mod 53 below 1e11: got 79192515
+   time 25 s
+OK       k_29: split primes below 4e9: got 6549261
+   time 1 s
+OK       k_{3^4}: split primes below 3e10: got 16049777
+   time 6 s
+
+failed checks: none
