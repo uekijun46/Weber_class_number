@@ -46,8 +46,7 @@ p^n \in \{2, 2^2, 2^3, 2^4, 2^5, 2^6,\ 3, 3^2, 3^3,\ 5, 5^2,\ 7,\ 11,\ 13,\ 17,\
 \]
 these results are due to Weber, Cohn, Bauer, Masley, van der Linden, and Miller; see \cite[Table 1 and Theorem 7]{Mi15b} and \cite{Co60, Ba69, Ma78, vdL82, Mi14, Mi14b}.
 Under the generalized Riemann hypothesis, the equality was known in addition for $p^n \in \{2^7, 3^4, 23, 29, 31\}$; see \cite[Table 1 and Table 2]{Mi15b}, \cite[Theorem 2]{vdL82}, and \cite{Co12}.
-% TODO: check the following sentence against the original of [GS26]; we have not read it (docs/audit_class_number_one.md, B1).
-The field $k_{2^7}$ is the maximal real subfield of $\mathbb{Q}(e^{2\pi i/512})$, and the recent preprint of Grantham and Smith \cite{GS26} treats its class number without this hypothesis.
+Recently, Grantham and Smith \cite[Theorem 1.1]{GS26} proved the equality for $p^n = 2^7$ without this hypothesis; the field $k_{2^7}$ is the maximal real subfield of $\mathbb{Q}(e^{2\pi i/512})$.
 
 \begin{theorem} \label{thm:main}
 Let $m \in \{23,\ 29,\ 31,\ 37,\ 41,\ 43,\ 47,\ 7^2,\ 53,\ 59,\ 3^4,\ 5^3\}$.
@@ -57,15 +56,17 @@ Then the class number of $k_m$ is $1$.
 The proof does not assume the generalized Riemann hypothesis.
 For $m = 23$, an unconditional proof is claimed in the software repository \cite{Ch26}; to our knowledge, it has not yet appeared in a refereed publication, and our proof does not depend on it (\cref{rem:23}).
 To our knowledge, for $m \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$ the class number of $k_m$ was not known before, even under the generalized Riemann hypothesis; \cref{sec:record} states which sources we checked.
+Grantham and Smith state in \cite[Section 4]{GS26} that, in a manuscript in preparation, they have checked or determined the class number of every maximal real subfield of a cyclotomic field whose degree is less than $128$.
+Among the twelve fields of \cref{thm:main}, only $k_{3^4} = \mathbb{Q}(e^{2\pi i/243})^+$ is such a field.
 
 \begin{corollary} \label{cor:main}
 Let $m$ be a prime power.
-If $m \le 59$, or if $m \in \{2^6, 3^4, 5^3\}$, then $h(k_m) = 1$.
+If $m \le 59$, or if $m \in \{2^6, 2^7, 3^4, 5^3\}$, then $h(k_m) = 1$.
 \end{corollary}
 
 \begin{proof}
 The prime powers $m \le 59$ are the elements of the list above other than $2^6$, together with $23$, $29$, $31$, $37$, $41$, $43$, $47$, $7^2$, $53$, and $59$.
-Hence the assertion follows from the known results and \cref{thm:main}.
+Hence the assertion follows from the known results, from \cite[Theorem 1.1]{GS26} for $m = 2^7$, and from \cref{thm:main}.
 \end{proof}
 
 The methods of this note are known.
@@ -601,8 +602,8 @@ Summing over all nonzero ideals gives the assertion.
 
 \begin{remark} \label{rem:shape}
 We do not use any statement on the sign or on the monotonicity of the function $g$.
-% TODO: the next sentence describes [GS26, Theorem A.1] as recorded in paper/first_layers.tex; not checked against the original.
-For $\psi = 1$, Grantham and Smith \cite{GS26} use such a statement for $g_d^1$; the bounds of this note for $m \le 47$ were first obtained in that way, with slightly larger values, and the present bounds do not depend on it.
+For $\psi = 1$, Grantham and Smith prove such a statement \cite[Theorem A.1]{GS26}: for every integer $d \ge 2$, the function $g_d^1$ has exactly one zero in $(0, \infty)$, it increases strictly up to a single maximum, and it decreases strictly after it.
+The bounds of this note for $m \le 47$ were first obtained with this theorem, with slightly larger values; the present bounds do not depend on it.
 \end{remark}
 
 \begin{proposition} \label{prop:boundfriedman}
@@ -826,12 +827,12 @@ We assume that the numerical library computes each entry of a product of matrice
 For $m = 59$, the condition is $58 \cdot 2^{47} < 2^{53}$.
 
 \subsection*{The literature}
-% TODO: MathSciNet and zbMATH for m = 47, 53, 59, 5^3; the original of [GS26].
+% TODO: MathSciNet for m = 47, 53, 59, 5^3 (see docs/literature_search_2026-12-24.md for zbMATH and arXiv).
 For the statement after \cref{thm:main} that the class numbers were not known before, we checked the following sources.
 For all eight values of $m$: Tables 1 and 2 of \cite{Mi15b}.
 For $m \in \{37, 41, 43, 7^2\}$: in addition, searches in MathSciNet in November 2026.
 For $m \in \{47, 53, 59, 5^3\}$: in addition, web searches in November and December 2026; we have not yet checked MathSciNet or zbMATH for these four values.
-We have not read the preprint \cite{GS26} itself; what we say about it relies on its title and on secondary records.
+What we say about the preprint \cite{GS26} refers to its first version of December 2, 2026.
 
 \subsection*{Verification and the use of AI}
 % TODO: state who checked what; human verification has not been done yet.
