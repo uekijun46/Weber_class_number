@@ -44,7 +44,7 @@
 
 \title{$\mathbb{Q}$の円分$\mathbb{Z}_p$拡大の12個のlayerの類数は$1$である}
 \author{植木 潤\thanks{お茶の水女子大学 理学部 数学科．\texttt{uekijun46@gmail.com}}}
-\date{2026年12月24日（統合ノートの第1稿を2回の監査の後に改訂したものの日本語版．人による確認はまだ）}
+\date{2026年12月24日（草稿，日本語版）}
 
 \renewcommand{\labelenumi}{(\theenumi)}
 \renewcommand{\tablename}{表}
@@ -404,8 +404,8 @@ J_q(\alpha) = \{ j \in \mathbb{Z}/N\mathbb{Z} \mid \alpha \in \sigma^{-j}(\mathf
 
 \begin{proposition} \label{prop:span}
 $T$を完全分解する素数の有限集合とし，$\alpha_1, \dots, \alpha_r$を$T$について許容的な$O_K$の元とする．
-$v(\alpha_1), \dots, v(\alpha_r)$で生成される$A^T$の部分加群を$\Lambda$と書く．
-$A^T$における$\Lambda$の指数が有限で$p$の冪であるならば，$T$に属する素数はすべて解決済みである．
+$v(\alpha_1), \dots, v(\alpha_r)$で生成される$A^T$の部分加群を$\mathcal{L}$と書く．
+$A^T$における$\mathcal{L}$の指数が有限で$p$の冪であるならば，$T$に属する素数はすべて解決済みである．
 \end{proposition}
 
 \begin{proof}
@@ -414,38 +414,38 @@ $\alpha$を$T$について許容的な元とする．
 条件(2)により，イデアル$\alpha O_K$は，$j \in J_q(\alpha)$についてのイデアル$\sigma^{-j}(\mathfrak{q}_q)$，$\mathfrak{p}$の冪，および完全分解する素数でない素数の上にある素イデアルの積である．
 あとの2種類のイデアルは\cref{lem:field,lem:nonsplit}により単項である．
 したがって，\cref{lem:module}により$\phi(v(\alpha)) = 0$である．
-ゆえに$\phi$は$\Lambda$の上で消え，$\phi$の像は$A^T/\Lambda$の商であり，$A^T/\Lambda$の位数は$p$の冪である．
+ゆえに$\phi$は$\mathcal{L}$の上で消え，$\phi$の像は$A^T/\mathcal{L}$の商であり，$A^T/\mathcal{L}$の位数は$p$の冪である．
 \cref{prop:iwasawa}により，像は自明である．
 したがって，すべての$q \in T$について$\mathfrak{q}_q$は単項であり，その共役も単項である．
 \end{proof}
 
-$\Lambda$の指数は次の2つの補題で決める．
+$\mathcal{L}$の指数は次の2つの補題で決める．
 
 \begin{lemma} \label{lem:pivot}
 $T$を有限集合，$V$を$A^T$の有限部分集合とし，$q_0 \in T$，$v_0 \in V$とする．
 $v_0$における$e_{q_0}$の係数$u$が$A$の単元であると仮定する．
 $v \ne v_0$である$v \in V$のそれぞれについて，$v$における$e_{q_0}$の係数を$b_v$と書き，$v' = v - b_v u^{-1} v_0 \in A^{T \setminus \{q_0\}}$とおく．
-$V$で生成される$A^T$の部分加群を$\Lambda$と書き，元$v'$で生成される$A^{T \setminus \{q_0\}}$の部分加群を$\Lambda'$と書く．
-このとき，$A$加群$A^T/\Lambda$と$A^{T \setminus \{q_0\}}/\Lambda'$は同型である．
+$V$で生成される$A^T$の部分加群を$\mathcal{L}$と書き，元$v'$で生成される$A^{T \setminus \{q_0\}}$の部分加群を$\mathcal{L}'$と書く．
+このとき，$A$加群$A^T/\mathcal{L}$と$A^{T \setminus \{q_0\}}/\mathcal{L}'$は同型である．
 \end{lemma}
 
 \begin{proof}
-包含から導かれる準同型$A^{T \setminus \{q_0\}} \to A^T/\Lambda$は，$u$が単元で$v_0 \in \Lambda$であるから，全射である．
-加群$\Lambda$は$v_0$と元$v'$で生成され，元$b v_0 + \sum_v b'_v v'$が$A^{T \setminus \{q_0\}}$に属するのは，$b = 0$であるとき，かつそのときに限る．
-したがって核は$\Lambda'$である．
+包含から導かれる準同型$A^{T \setminus \{q_0\}} \to A^T/\mathcal{L}$は，$u$が単元で$v_0 \in \mathcal{L}$であるから，全射である．
+加群$\mathcal{L}$は$v_0$と元$v'$で生成され，元$b v_0 + \sum_v b'_v v'$が$A^{T \setminus \{q_0\}}$に属するのは，$b = 0$であるとき，かつそのときに限る．
+したがって核は$\mathcal{L}'$である．
 \end{proof}
 
 \begin{lemma} \label{lem:det}
-$t$を正の整数，$\Lambda$を$A^t$の部分加群とし，$C_1, \dots, C_k$を，成分が$A$に属し，行が$\Lambda$に属する$t$次の正方行列とする．
+$t$を正の整数，$\mathcal{L}$を$A^t$の部分加群とし，$C_1, \dots, C_k$を，成分が$A$に属し，行が$\mathcal{L}$に属する$t$次の正方行列とする．
 整数$\operatorname{Nm}(\det C_1), \dots, \operatorname{Nm}(\det C_k)$の最大公約数を$d$と書く．
-$d \ne 0$ならば，$A^t$における$\Lambda$の指数は有限で，$d$を割る．
+$d \ne 0$ならば，$A^t$における$\mathcal{L}$の指数は有限で，$d$を割る．
 \end{lemma}
 
 \begin{proof}
 $C$を，これらの行列のうち$\operatorname{Nm}(\det C) \ne 0$であるものの一つとする．
 $A^t$から$A^t$への$\mathbb{Z}$線形写像$y \mapsto yC$の行列式は$\prod_\iota \det \iota(C) = \operatorname{Nm}(\det C)$である；ここで$\iota$は$\mathbb{Q}(\omega)$の$\mathbb{C}$への埋め込みを動く．
 したがって，その像の$A^t$における指数は$|\operatorname{Nm}(\det C)|$である．
-像は$\Lambda$に含まれるので，$\Lambda$の指数は有限で，$\operatorname{Nm}(\det C)$を割る．
+像は$\mathcal{L}$に含まれるので，$\mathcal{L}$の指数は有限で，$\operatorname{Nm}(\det C)$を割る．
 これがそのような行列のすべてについて成り立つので，指数は$d$を割る．
 \end{proof}
 
@@ -497,7 +497,7 @@ Gauss周期の像$\rho_i = \sum_{a \in H} z^{g^i a}$は$\mathbb{F}_q$に属し�
 $m \le 47$では，これらの行列のいくつかについて$\operatorname{Nm}(\det C_i)$を計算する；零でない値の桁数は\cref{tab:joint}に述べたとおりである．
 $m \in \{53, 59, 5^3\}$では，これらの行列のうち2個だけについて$\operatorname{Nm}(\det C_i)$を計算し，表はこの2個の値の桁数を述べている．
 表の値の最大公約数は，$m = 31$では$31$であり，ほかのすべての場合に$1$である．
-\cref{lem:det,lem:pivot}により，$\Lambda$の指数はこの最大公約数を割る．
+\cref{lem:det,lem:pivot}により，$\mathcal{L}$の指数はこの最大公約数を割る．
 $Y$についての主張は，集合$T$について直接確かめる．
 \end{proof}
 
@@ -591,13 +591,13 @@ $\psi = 1$のとき，これは\cite[Section 3.1]{GranthamSmith2026-arXiv}で使
 このノートの記号での証明をつける．
 
 \begin{proof}
-単項イデアルの類の部分ゼータ関数を$\zeta_0(s) = \sum_{\mathfrak{a}} N(\mathfrak{a})^{-s}$と書き，$\Lambda_0(s) = ( \sqrt{D_L} \, \pi^{-d/2} )^s \, \Gamma(s/2)^d \, \zeta_0(s)$とおく．
-Heckeの定理\cite[Chapter VII, Theorem 5.9]{Neukirch}により，関数$\Lambda_0$は$\mathbb{C}$上有理型で，その極は$s = 0$と$s = 1$における$1$位の極だけであり，$\Lambda_0(s) = \Lambda_{\mathfrak{d}}(1 - s)$が成り立つ；ここで$\mathfrak{d}$は$L$の共役差積であり，$\Lambda_{\mathfrak{d}}$は$\mathfrak{d}$の類について同じ方法で定義される関数である．
-共役差積が単項であるから，$\Lambda_{\mathfrak{d}} = \Lambda_0$である．
-$\Lambda_0$の$s = 1$における留数は$2^{d-1} R(L)$であり，$s = 0$における留数は$-2^{d-1} R(L)$である．
+$\xi(s) = ( \sqrt{D_L} \, \pi^{-d/2} )^s \, \Gamma(s/2)^d \sum_{\mathfrak{a}} N(\mathfrak{a})^{-s}$とおく；ここで$\mathfrak{a}$は$O_L$の零でない単項イデアルを動く；これは単項イデアルの類の完備化した部分ゼータ関数である．
+Heckeの定理\cite[Chapter VII, Theorem 5.9]{Neukirch}により，関数$\xi$は$\mathbb{C}$上の有理型関数に延長され，その極は$s = 0$と$s = 1$における$1$位の極だけであり，$\xi(s) = \xi_{\mathfrak{d}}(1 - s)$が成り立つ；ここで$\mathfrak{d}$は$L$の共役差積であり，$\xi_{\mathfrak{d}}$は$\mathfrak{d}$の類に属するイデアルを使って同じ方法で定義される関数である．
+共役差積が単項であるから，$\xi_{\mathfrak{d}} = \xi$である．
+$\xi$の$s = 1$における留数は$2^{d-1} R(L)$であり，$s = 0$における留数は$-2^{d-1} R(L)$である．
 
 $P(s) = (2s - 1)\psi(s)$とおくと，$P(1 - s) = -P(s)$，$P(1) = -P(0) = \psi(1)$である．
-$c' > 1$を実数とし，$I = \frac{1}{2\pi i} \int_{\operatorname{Re} s = c'} \Lambda_0(s) P(s) \, ds$とおく．
+$c' > 1$を実数とし，$I = \frac{1}{2\pi i} \int_{\operatorname{Re} s = c'} \xi(s) P(s) \, ds$とおく．
 積分路を$\operatorname{Re} s = 1 - c'$に移す；$\Gamma(s/2)^d$が縦の帯の上で指数的に減衰するので，これは許される．
 2つの留数はどちらも$2^{d-1} R(L) \psi(1)$に等しい．
 新しい積分路の上では，置き換え$s \mapsto 1 - s$と関数等式により，積分は$-I$である．
@@ -890,16 +890,20 @@ zbMATH Open，MathSciNet，arXivでの検索は，題名，要旨，レビュー
 \cite{Coates2012ICCM}は入手できなかった；それについて述べたことは\cite{Miller2015JNT}と\cite[Section 1]{Gras2021JNT}による．
 プレプリント\cite{GranthamSmith2026-arXiv}について述べたことは，2026年12月2日の最初の版についてのものである．
 
-\subsection*{検証とAIの利用}
-% TODO: 誰が何を確かめたかを書く．人による確認はまだ行っていない．
-プログラム，監査，およびこの原稿は，Claude（Anthropic）の支援を受けて作った．
-それぞれの体について，プログラムを書いていない別のセッションがプログラムを監査し，その所見をリポジトリのファイル\texttt{docs/audit\_*.md}に報告した．
+\subsection*{検証の状況}
+それぞれの体について，プログラムを書いていないClaudeのセッションがプログラムを監査し，その所見をリポジトリのファイル\texttt{docs/audit\_*.md}に報告した．
 主張を壊す誤りを見つけた監査はない．
 証明にかかわる所見には対応した；小さな所見のいくつかは記録だけである．
 監査は，多くの量を自分のプログラムで計算し直したが，全部ではない：$m \in \{53, 59\}$では，\cref{rem:det}の$l$を法とする値の大部分を計算し直しておらず，これらについて記録は実行のログによる；$m = 59$では，監査は\cref{prop:boundfriedman}のプログラムを実行し直したが，$G_{\mathcal{M}}^\psi$を独立には計算し直していない；$m \le 47$では，\cref{tab:friedman}の上界は，2026年12月23日に，$m = 53$について監査を受けたプログラムで計算し直した．
 2026年12月23日の第1稿の監査は\texttt{docs/audit\_class\_number\_one.md}に，2026年12月24日の版の監査は\texttt{docs/audit\_class\_number\_one\_v2.md}にある．
 2回目の監査の後の変更は，監査を受けていない．
-この原稿は，人による確認を受けていない．
+
+\section*{謝辞}
+Weberの類数問題の専門家として知見を提供してくださった吉崎彪雅氏に感謝する．
+
+\section*{AIの利用}
+プログラム，監査，およびこのノートの文章は，著者が指示したセッションで，Claude（Anthropic）を使って作った．
+このノートの内容についての責任は著者にある．
 
 \bibliographystyle{amsalpha}
 \bibliography{class_number_one}

@@ -67,3 +67,10 @@ MathSciNet での確認と原典の照合（`docs/literature_mathscinet_chat_202
 - **C11（語の二重使用）.** kernel は準同型の核だけにした（恒等式の「核」は「多項式 $\psi$ に依存する」「$\psi=1$ という選択」に）。residue は留数と剰余次数（residue degree）だけにし、$l$ を法とする値は「values modulo $l$」にした。index は部分群の指数だけにした。height は「elements with small coefficients」に、表 2 の support は列の見出し「$a_i\ne0$」にした。the data は序で定義した（元の一覧）。表 2 の説明の「The data of」は「The parameters of」にした。
 - **C11（記号の二重使用）のうち直したもの.** 命題 3.2 の拡大 $E/F$ → $L/F$（中間体は $L'$）、その証明の $B$ → $W$、$\gamma$ → $\delta$。命題 4.3 の $A<X$ → $Q_0<Q_1$。命題 5.3 の証明の類 $C$、$C'$ をやめて $\zeta_0$、$\Lambda_0$、$\Lambda_{\mathfrak d}$ にし、$\phi$ → $P$（命題の後の文の $P(s)=(2s-1)\psi(s)$ と同じ文字）。省略記号 $g=g_N^\psi$ をやめて $g_N^\psi$ と書いた。円単数の群 $C$ → $C_K$。命題 6.4 と第 7 節の上界 $B$ → $B_m$。これで $A$ は環、$C_i$ は行列、$E$ は単数群、$X$ は多項式の変数、$B$ は Miller の不等式の量だけになった。
 - **C11 のうち残したもの.** 添字や引数で区別がつくもの（$A_1,A_2$、$\sigma_1,\sigma_2$、$R(K)$ と補題 6.2 の素数 $R$、$g$ と $g_d^\psi$、$t$ と $t_{kj}$、$d$ と $d_j$、$N$ と $N(\mathfrak a)$、$N_{\mathrm{far}}$）、証明の中だけで使うもの（$\phi$、$I$、$V$、$\rho$、$z$、$c$、$r$）、標準的な記号（$\pi$）。
+
+### 利用者の指摘による変更（2026-12-24 午前）
+
+- **記号.** 命題 5.3 の証明の $\zeta_0$、$\Lambda_0$、$\Lambda_{\mathfrak d}$ をやめ、完備化した部分ゼータ関数を $\xi$、$\xi_{\mathfrak d}$ と書いた（岩澤理論では $\Lambda$ は岩澤代数、このノートでは $\zeta$ は 1 の冪根）。同じ理由で、第 4 節の部分加群 $\Lambda$、$\Lambda'$ を $\mathcal{L}$、$\mathcal{L}'$ にした。$\Lambda$ はノートからなくなった。Dedekind ゼータ関数 $\zeta_K$ は残る。
+- **「人による確認はまだ」の記述を削った**（日付の行と第 8 節。利用者の判断：利用者とやり取りしながら作っており、検証がプログラムによるものであることは本文から分かる）。日付の行は「December 24, 2026 (draft)」。
+- **第 8 節の最後の小節を分けた.** 「Status of the verification」（監査の範囲と、計算し直していないもの）は第 8 節に残し、「Use of AI」は番号のない節にした（Claude を使ったこと、著者が指示したこと、内容の責任は著者にあること）。
+- **謝辞**（番号のない節）：Hyuga Yoshizaki、Weber の類数問題の専門家としての知見の提供に。日本語版の氏名の漢字は利用者の確認待ち。
