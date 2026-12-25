@@ -97,3 +97,16 @@ MathSciNet での確認と原典の照合（`docs/literature_mathscinet_chat_202
 - 変更箇所に印を付けた PDF（latexdiff、桁区切りは印から外した）を利用者に送った。リポジトリには置いていない。
 
 していないこと：日本語版、監査、第 2 弾（例、プログラムの検査の箇条書き、$\psi$ の係数の表、時間）、「検証の状況」の表（監査の記録を読んでセルごとに根拠を付ける必要がある）、GRH をめぐる記述の拡張（利用者の判断待ち。今は「[Liu26] を使わない」の 1 文のまま）。
+
+### 追記（2026-12-25 夜）：GRH についての記述
+
+利用者の指示：「GRH については解けたという報告がある (cite…)。今回、GRH のもとで追加で得られた結果は無い。くらい書けば済む」。序の Related work の最初の文を次の 2 文に替えた。
+
+> Proofs of the Riemann hypothesis for the Dedekind zeta functions of totally real fields were recently reported [Axi26, Liu26]. In this note, we obtain no further result under the generalized Riemann hypothesis.
+
+- 引用は 2 件にした。[Liu26]（arXiv:2612.00545、前からある）と、新しく [Axi26]：Axiom Math, The Extended Riemann Hypothesis for Dedekind zeta functions of totally real fields, Hexagon preprint 2611.01389v1（2026-11-29）。題名、著者の欄、日付は hexagonmath.org のページで読んだ。Lean のリポジトリ `github.com/AxiomMath/erh-totally-real` の README も読んだ（出版済みの 3 個の定理を公理として入れる、と書いてある）。どちらも中身の正しさは判断していない。
+- 語は「the Riemann hypothesis for the Dedekind zeta functions of totally real fields」にした（2 件とも題名は Extended Riemann Hypothesis。ノートのほかの箇所の generalized Riemann hypothesis と混ぜないため）。
+- LAIF の項目（$k_{2^7}$）と、Alpöge と Claude による Dirichlet $L$ 関数の場合の Lean の証明は引用していない。
+- 「we do not use it」は削った（概要と定理の直後に「GRH を仮定しない」とある）。
+
+合わせて、文献が 1 件増えて 22 ページになったので、内容を変えずに 21 ページに戻した：系 1.2 の証明を 1 文にした（表 1 と定理 1.1 の一覧を指す）、第 2 節と第 8 節の冒頭の文を削った、監査の報告のファイル名の文を短くした（前からあった Overfull 2 個も消えた）。`paper/class_number_one.bbl` を作り直した（26 件）。
