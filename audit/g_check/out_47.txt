@@ -1,0 +1,6 @@
+k_47: N = 47, D = 47^92; settled split primes used: 9154 (not split or not prime: 0)
+prime numbers below 2000 that are not split: 296
+T = [2.7300000 +/- 3e-12]; integral over [0, T]: real part [7.37955627778439485708125032268e+71 +/- 1.09e+41]; tail <= [0.00102880 +/- 3.92e-9]
+G = [1.669054738946178889222879e+57 +/- 1.03e+31]   (237 s, line Re z = 1/2, 9451 different norms)
+the note states G >= 1.6690547e57: the enclosure lies above this number: True
+PASS

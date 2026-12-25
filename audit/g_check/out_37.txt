@@ -1,0 +1,6 @@
+k_37: N = 37, D = 37^72; settled split primes used: 3832 (not split or not prime: 0)
+prime numbers below 2000 that are not split: 293
+T = [3.4600000 +/- 3e-12]; integral over [0, T]: real part [4.23778337220137802305787066728e+51 +/- 4.50e+21]; tail <= [3.16385e-26 +/- 2.39e-32]
+G = [9.814745447343602859261828e+39 +/- 4.54e+14]   (81 s, line Re z = 1/2, 4126 different norms)
+the note states G >= 9.8147454e39: the enclosure lies above this number: True
+PASS

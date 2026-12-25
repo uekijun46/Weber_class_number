@@ -1,0 +1,6 @@
+k_43: N = 43, D = 43^84; settled split primes used: 3528 (not split or not prime: 0)
+prime numbers below 2000 that are not split: 299
+T = [2.9800000 +/- 3e-12]; integral over [0, T]: real part [9.2568045537578876446751918193e+63 +/- 5.68e+34]; tail <= [2.14914e-12 +/- 4.10e-19]
+G = [3.349819512473309729337411e+50 +/- 4.02e+25]   (95 s, line Re z = 1/2, 3828 different norms)
+the note states G >= 3.3498195e50: the enclosure lies above this number: True
+PASS

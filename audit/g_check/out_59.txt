@@ -1,0 +1,6 @@
+k_59: N = 59, D = 59^116; settled split primes used: 1317 (not split or not prime: 0)
+prime numbers below 2000 that are not split: 299
+T = [2.1700000 +/- 3e-12]; integral over [0, T]: real part [4.2028125494534621412990575044e+91 +/- 5.09e+62]; tail <= [1.10036e+27 +/- 4.32e+21]
+G = [2.320707487756567123152233e+73 +/- 4.35e+48]   (35 s, line Re z = 1/2, 1617 different norms)
+the note states G >= 2.3207074e73: the enclosure lies above this number: True
+PASS

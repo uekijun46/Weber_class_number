@@ -1,0 +1,6 @@
+k_125: N = 125, D = 5^468; settled split primes used: 5333 (not split or not prime: 0)
+prime numbers of residue degree 5 below 10^5, 25 below 10^4, 125 below 2000: {5: 297, 25: 199, 125: 244}
+T = [1.0300000 +/- 3e-12]; integral over [0, T]: real part [8.2766929015684536080067140e+152 +/- 2.86e+126]; tail <= [5.31245e+103 +/- 1.67e+97]
+G = [6.193804749426954083163467e+114 +/- 1.19e+89]   (113 s, line Re z = 1/2, 6074 different norms)
+the note states G >= 6.1938047e114: the enclosure lies above this number: True
+PASS
