@@ -121,19 +121,19 @@ For the other eight fields, each prime number $\ell$ with $\ell^f$ below the bou
 \toprule
 $m$ & settled split primes (step 1) & step 2 & $h(k_m) <$ & $\ell$ tested \\
 \midrule
-$23$ & all $q < 5 \cdot 10^7$ ($130425$) & Miller & $30.1354$ & none \\
-$29$ & all $q < 4 \cdot 10^9$ ($6549261$) & Miller & $42.7877$ & none \\
-$7^2$ & all $q \le 2.2 \cdot 10^7$ ($28381$) & Miller & $152.0639$ & none \\
-$3^4$ & all $q < 3 \cdot 10^{10}$ ($16049777$) & Miller & $99.8767$ & none \\
+$23$ & all $q < 5 \cdot 10^7$ ($130\,425$) & Miller & $30.1354$ & none \\
+$29$ & all $q < 4 \cdot 10^9$ ($6\,549\,261$) & Miller & $42.7877$ & none \\
+$7^2$ & all $q \le 2.2 \cdot 10^7$ ($28\,381$) & Miller & $152.0639$ & none \\
+$3^4$ & all $q < 3 \cdot 10^{10}$ ($16\,049\,777$) & Miller & $99.8767$ & none \\
 \midrule
 $31$ & all $q < 10^6$ ($2498$) & $\psi = 1$ & $444.9206$ & $3$ \\
-$37$ & $3832$ primes, all $q < 347609$ & $\psi = 1$ & $10656.72$ & $38$ \\
-$41$ & $4434$ primes, all $q < 597133$ & $\psi = 1$ & $65647.61$ & $167$ \\
-$43$ & $3528$ primes, all $q < 359129$ & $\psi = 1$ & $66467.43$ & $166$ \\
-$47$ & $9154$ primes, all $q < 1000793$ & $\psi = 1$ & $144939.68$ & $294$ \\
-$53$ & $126761$ primes, all $q < 10^6$ & $\psi \ne 1$ & $7.7426 \cdot 10^9$ & $79193043$ \\
-$59$ & $58566$ primes, all $q < 10^6$ & $\psi \ne 1$ & $7.6823020 \cdot 10^{10}$ & $58012787$ \\
-$5^3$ & $251373$ primes, all $q < 31620443$ & $\psi \ne 1$ & $9.5691 \cdot 10^9$ & $4550043$ \\
+$37$ & $3832$ primes, all $q < 347\,609$ & $\psi = 1$ & $10\,656.72$ & $38$ \\
+$41$ & $4434$ primes, all $q < 597\,133$ & $\psi = 1$ & $65\,647.61$ & $167$ \\
+$43$ & $3528$ primes, all $q < 359\,129$ & $\psi = 1$ & $66\,467.43$ & $166$ \\
+$47$ & $9154$ primes, all $q < 1\,000\,793$ & $\psi = 1$ & $144\,939.68$ & $294$ \\
+$53$ & $126\,761$ primes, all $q < 10^6$ & $\psi \ne 1$ & $7.7426 \cdot 10^9$ & $79\,193\,043$ \\
+$59$ & $58\,566$ primes, all $q < 10^6$ & $\psi \ne 1$ & $7.6823020 \cdot 10^{10}$ & $58\,012\,787$ \\
+$5^3$ & $251\,373$ primes, all $q < 31\,620\,443$ & $\psi \ne 1$ & $9.5691 \cdot 10^9$ & $4\,550\,043$ \\
 \bottomrule
 \end{tabular}
 \caption{The three steps for each field. In the second column, $q$ runs over the split primes of $k_m$, and a split prime is \emph{settled} if the prime ideals above it are principal. The third column shows the inequality of step 2: that of Miller, or the identity of Friedman with the polynomial $\psi$ of \cref{prop:family}. The last column counts the odd prime numbers $\ell$ to which \cref{lem:units} was applied; see \cref{tab:ell}.}
@@ -328,10 +328,10 @@ More generally, a list of relations $\alpha_1, \dots, \alpha_t$ for split primes
 
 \begin{proposition} \label{prop:one}
 \begin{enumerate}
-\item Every split prime $q < 5 \cdot 10^7$ of $k_{23}$ is settled; there are $130425$ of them.
-\item Every split prime $q < 4 \cdot 10^9$ of $k_{29}$ is settled; there are $6549261$ of them.
-\item There is a set $S_7$ of $29835$ settled split primes of $k_{7^2}$ that contains all $28381$ split primes $q \le 2.2 \cdot 10^7$.
-\item Every split prime $q < 3 \cdot 10^{10}$ of $k_{3^4}$ is settled; there are $16049777$ of them.
+\item Every split prime $q < 5 \cdot 10^7$ of $k_{23}$ is settled; there are $130\,425$ of them.
+\item Every split prime $q < 4 \cdot 10^9$ of $k_{29}$ is settled; there are $6\,549\,261$ of them.
+\item There is a set $S_7$ of $29\,835$ settled split primes of $k_{7^2}$ that contains all $28\,381$ split primes $q \le 2.2 \cdot 10^7$.
+\item Every split prime $q < 3 \cdot 10^{10}$ of $k_{3^4}$ is settled; there are $16\,049\,777$ of them.
 \end{enumerate}
 \end{proposition}
 
@@ -344,15 +344,15 @@ We show that $19$ is settled as follows.
 The certificate gives eight elements of $O_K$ whose norms have the form $\pm 7^a 19^k$, and for each of them exactly $k$ of the $49$ prime ideals above $19$ contain the element.
 Hence each of the $8 \cdot 49$ conjugates of these elements gives a vector in $\{0, 1\}^{49}$ that describes a principal product of prime ideals above $19$.
 These vectors generate $\mathbb{Z}^{49}$; this is verified by a Hermite normal form.
-The certificate then gives a list of $29834$ relations, arranged as described after \cref{prop:range}.
+The certificate then gives a list of $29\,834$ relations, arranged as described after \cref{prop:range}.
 
-(4) The certificate gives a list of $8699$ relations arranged in this way, which settles all $8160$ split primes below $10^7$, and relations as in \cref{prop:range} with $Q_0 = 10^7$ for the $16041617$ split primes $q$ with $10^7 \le q < 3 \cdot 10^{10}$.
+(4) The certificate gives a list of $8699$ relations arranged in this way, which settles all $8160$ split primes below $10^7$, and relations as in \cref{prop:range} with $Q_0 = 10^7$ for the $16\,041\,617$ split primes $q$ with $10^7 \le q < 3 \cdot 10^{10}$.
 
 In all cases, a program verifies each relation: it computes the norm of the element exactly, it checks the stated factorization, and it proves that the factors are prime numbers.
 \end{proof}
 
 \begin{remark} \label{rem:23}
-For $k_{23}$, the repository \cite{Chakkour2026b23} obtains relations for $99167$ split primes below $5 \cdot 10^7$ and for $55$ larger split primes by an exhaustive search, and it deduces $h(k_{23}) < 37.72$ from the inequality of Miller.
+For $k_{23}$, the repository \cite{Chakkour2026b23} obtains relations for $99\,167$ split primes below $5 \cdot 10^7$ and for $55$ larger split primes by an exhaustive search, and it deduces $h(k_{23}) < 37.72$ from the inequality of Miller.
 Our relations were found independently, by lattice reduction for each split prime.
 The elements of norm $\pm q$ for the small split primes of $k_{23}$ and $k_{29}$ were computed with PARI/GP \cite{PARI}, whose function \texttt{bnfinit} assumes the generalized Riemann hypothesis.
 This does not affect the proof, since the proof uses only the elements themselves, and their norms are verified.
@@ -465,17 +465,17 @@ Consequently, every prime number in $T$ is settled.
 \toprule
 $m$ & $r$ & $|T|$ & $Y$ & $|c| \le$ & $a_i \ne 0$ & $t$ & digits of the values $\operatorname{Nm}(\det C_i)$ \\
 \midrule
-$31$ & $24689$ & $2498$ & $10^6$ & $2$ & $3$ to $8$ & $60$ & $409$, $470$ (gcd $31$) \\
-$37$ & $6039$ & $3832$ & $347609$ & $2$ & $3$ to $7$ & $120$ & $2916$, $3168$ \\
-$41$ & $7800$ & $4434$ & $597133$ & $2$ & $3$ to $8$ & $120$ & $3094$, $3591$, $3821$, $3959$ \\
-$43$ & $5371$ & $3528$ & $359129$ & $2$ & $3$ to $8$ & $120$ & $3858$, $4236$ \\
-$47$ & $13107$ & $9154$ & $1000793$ & $2$ & $3$ to $8$ & $126$ & $5444$, $5841$ \\
-$53$ & $163976$ & $126761$ & $10^6$ & $6$ & $8$ to $10$ & $862$ & $43113$, $44278$ \\
-$59$ & $69863$ & $58566$ & $10^6$ & $6$ & $7$ to $11$ & $823$ & $48686$, $50453$ \\
-$5^3$ & $407525$ & $251373$ & $31620443$ & $2$ & $4$ to $7$ & $313$ & $16956$, $22268$ \\
+$31$ & $24\,689$ & $2498$ & $10^6$ & $2$ & $3$ to $8$ & $60$ & $409$, $470$ (gcd $31$) \\
+$37$ & $6039$ & $3832$ & $347\,609$ & $2$ & $3$ to $7$ & $120$ & $2916$, $3168$ \\
+$41$ & $7800$ & $4434$ & $597\,133$ & $2$ & $3$ to $8$ & $120$ & $3094$, $3591$, $3821$, $3959$ \\
+$43$ & $5371$ & $3528$ & $359\,129$ & $2$ & $3$ to $8$ & $120$ & $3858$, $4236$ \\
+$47$ & $13\,107$ & $9154$ & $1\,000\,793$ & $2$ & $3$ to $8$ & $126$ & $5444$, $5841$ \\
+$53$ & $163\,976$ & $126\,761$ & $10^6$ & $6$ & $8$ to $10$ & $862$ & $43\,113$, $44\,278$ \\
+$59$ & $69\,863$ & $58\,566$ & $10^6$ & $6$ & $7$ to $11$ & $823$ & $48\,686$, $50\,453$ \\
+$5^3$ & $407\,525$ & $251\,373$ & $31\,620\,443$ & $2$ & $4$ to $7$ & $313$ & $16\,956$, $22\,268$ \\
 \bottomrule
 \end{tabular}
-\caption{The parameters of \cref{prop:joint}. The sixth column shows the number of elements $i \in \mathbb{Z}/N\mathbb{Z}$ with $a_i \ne 0$. After $|T| - t$ steps of \cref{lem:pivot}, there remain $t$ elements of $T$, and \cref{lem:det} is applied to matrices of size $t$. For $m \in \{31, 53, 59\}$, the least split prime that does not belong to $T$ is $1000849$, $6835883$, and $3187489$, respectively; for the other fields, it is $Y$.}
+\caption{The parameters of \cref{prop:joint}. The sixth column shows the number of elements $i \in \mathbb{Z}/N\mathbb{Z}$ with $a_i \ne 0$. After $|T| - t$ steps of \cref{lem:pivot}, there remain $t$ elements of $T$, and \cref{lem:det} is applied to matrices of size $t$. For $m \in \{31, 53, 59\}$, the least split prime that does not belong to $T$ is $1\,000\,849$, $6\,835\,883$, and $3\,187\,489$, respectively; for the other fields, it is $Y$.}
 \label{tab:joint}
 \end{table}
 
@@ -504,7 +504,7 @@ The integers $\operatorname{Nm}(\det C_i)$ are computed by the Chinese remainder
 Let $l \equiv 1 \pmod{N}$ be a prime number, and let $w \in \mathbb{F}_l$ be an element of order $N$.
 The maps $x \mapsto w^e$ with $e \in (\mathbb{Z}/N\mathbb{Z})^\times$ are the ring homomorphisms $A \to \mathbb{F}_l$, so that $\operatorname{Nm}(\det C_i) \bmod l$ is the product of the determinants of the $\varphi(N)$ reductions of $C_i$.
 A bound of Hadamard type for $|\operatorname{Nm}(\det C_i)|$ shows how many prime numbers $l$ are needed.
-For $m = 59$, the bounds have $269981$ and $275109$ digits, and $28943$ and $29493$ prime numbers $l < 2^{31}$ were used.
+For $m = 59$, the bounds have $269\,981$ and $275\,109$ digits, and $28\,943$ and $29\,493$ prime numbers $l < 2^{31}$ were used.
 The values $\operatorname{Nm}(\det C_i) \bmod l$ for different $l$ were computed in many separate processes.
 The program that combines them checks that the value for every required $l$ is present and that the number obtained is less than the bound, and it computes the values modulo $4$ further prime numbers and checks that they agree with the number obtained.
 For $m = 5^3$, the program computes the coefficients of $\det C_i \in A$ in the same way and then the norm as a resultant.
@@ -513,9 +513,9 @@ For $m = 5^3$, the program computes the coefficients of $\det C_i \in A$ in the 
 \begin{remark} \label{rem:search}
 The elements were found by a search, which is not part of the proof.
 For $m \in \{53, 59, 5^3\}$, we kept the elements whose norm is a product of a power of $p$, of split primes below a bound ($10^6$ for $m \in \{53, 59\}$ and $10^7$ for $m = 5^3$), of at most three further split primes below $10^{10}$, and, for $m = 5^3$, of prime numbers that are not split primes.
-This gave $1685352$, $1316150$, and $1333955$ elements, respectively.
+This gave $1\,685\,352$, $1\,316\,150$, and $1\,333\,955$ elements, respectively.
 We then removed, repeatedly, every element with a split prime that occurs in no other element, and every element that does not satisfy condition (2) of \cref{def:vector}.
-For $m = 59$, the least split primes are $53$ and $137$, and many elements fail condition (2) at these primes: of the $111590$ elements that survive the first removal, $69863$ remain at the end.
+For $m = 59$, the least split primes are $53$ and $137$, and many elements fail condition (2) at these primes: of the $111\,590$ elements that survive the first removal, $69\,863$ remain at the end.
 \end{remark}
 
 \section{Upper bounds for the class number} \label{sec:bound}
@@ -661,14 +661,14 @@ For each $m$ in \cref{tab:friedman}, the class number of $k_m$ is less than the 
 \toprule
 $m$ & $\psi$ & $Y_0$ & $G_{\mathcal{M}}^\psi \ge$ & negative terms $\le$ & $h(k_m) <$ \\
 \midrule
-$31$ & $1$ & $1000849$ & $3.4715515 \cdot 10^{31}$ & $2.5855 \cdot 10^{28}$ & $444.9206$ \\
-$37$ & $1$ & $347609$ & $9.8147454 \cdot 10^{39}$ & $2.5624 \cdot 10^{37}$ & $10656.72$ \\
-$41$ & $1$ & $597133$ & $1.4432763 \cdot 10^{46}$ & $6.0749 \cdot 10^{43}$ & $65647.61$ \\
-$43$ & $1$ & $359129$ & $3.3498195 \cdot 10^{50}$ & $6.5812 \cdot 10^{47}$ & $66467.43$ \\
-$47$ & $1$ & $1000793$ & $1.6690547 \cdot 10^{57}$ & $1.8346 \cdot 10^{54}$ & $144939.68$ \\
-$53$ & $\psi_4$ & $1000003$ & $3.1551672 \cdot 10^{62}$ & $6.9888 \cdot 10^{60}$ & $7.7426 \cdot 10^9$ \\
-$59$ & $\psi_4$ & $1001023$ & $2.3207074 \cdot 10^{73}$ & $1.0733 \cdot 10^{72}$ & $7.6823020 \cdot 10^{10}$ \\
-$5^3$ & $\psi_{12}$ & $10002943$ & $6.1938047 \cdot 10^{114}$ & $4.6306 \cdot 10^{106}$ & $9.5691 \cdot 10^9$ \\
+$31$ & $1$ & $1\,000\,849$ & $3.4715515 \cdot 10^{31}$ & $2.5855 \cdot 10^{28}$ & $444.9206$ \\
+$37$ & $1$ & $347\,609$ & $9.8147454 \cdot 10^{39}$ & $2.5624 \cdot 10^{37}$ & $10\,656.72$ \\
+$41$ & $1$ & $597\,133$ & $1.4432763 \cdot 10^{46}$ & $6.0749 \cdot 10^{43}$ & $65\,647.61$ \\
+$43$ & $1$ & $359\,129$ & $3.3498195 \cdot 10^{50}$ & $6.5812 \cdot 10^{47}$ & $66\,467.43$ \\
+$47$ & $1$ & $1\,000\,793$ & $1.6690547 \cdot 10^{57}$ & $1.8346 \cdot 10^{54}$ & $144\,939.68$ \\
+$53$ & $\psi_4$ & $1\,000\,003$ & $3.1551672 \cdot 10^{62}$ & $6.9888 \cdot 10^{60}$ & $7.7426 \cdot 10^9$ \\
+$59$ & $\psi_4$ & $1\,001\,023$ & $2.3207074 \cdot 10^{73}$ & $1.0733 \cdot 10^{72}$ & $7.6823020 \cdot 10^{10}$ \\
+$5^3$ & $\psi_{12}$ & $10\,002\,943$ & $6.1938047 \cdot 10^{114}$ & $4.6306 \cdot 10^{106}$ & $9.5691 \cdot 10^9$ \\
 \bottomrule
 \end{tabular}
 \caption{The bounds of \cref{prop:boundfriedman}. The fifth column is an upper bound for $A_1\zeta_K(2\sigma_1) + A_2\zeta_K(2\sigma_2)$. Every entry is rounded in the safe direction, and the last column is computed from the values before rounding.}
@@ -686,17 +686,17 @@ The number $Y_0$ is the least split prime that does not belong to $T'$, and ever
 
 The polynomials are $\psi = 1$ for $m \in \{31, 37, 41, 43, 47\}$,
 \[
-\psi_4 = \frac{156567}{2500000} + \frac{398679}{100000} u^2 - \frac{2373}{2500} u^4 , \qquad u = s - \frac{1}{2} ,
+\psi_4 = \frac{156\,567}{2\,500\,000} + \frac{398\,679}{100\,000} u^2 - \frac{2373}{2500} u^4 , \qquad u = s - \frac{1}{2} ,
 \]
 for $m \in \{53, 59\}$, and $\psi_{12} = \sum_{k=0}^{6} b_k u^{2k}$ for $m = 5^3$, with
 \begin{gather*}
-b_0 = \tfrac{183881567}{1250000} , \quad
-b_1 = -\tfrac{1195938079}{500000} , \quad
-b_2 = \tfrac{853604753}{50000} , \quad
-b_3 = -\tfrac{6857090559}{100000} , \\
-b_4 = \tfrac{102518291}{625} , \quad
-b_5 = -\tfrac{1113212989}{5000} , \quad
-b_6 = \tfrac{1350178311}{10000} .
+b_0 = \tfrac{183\,881\,567}{1\,250\,000} , \quad
+b_1 = -\tfrac{1\,195\,938\,079}{500\,000} , \quad
+b_2 = \tfrac{853\,604\,753}{50\,000} , \quad
+b_3 = -\tfrac{6\,857\,090\,559}{100\,000} , \\
+b_4 = \tfrac{102\,518\,291}{625} , \quad
+b_5 = -\tfrac{1\,113\,212\,989}{5000} , \quad
+b_6 = \tfrac{1\,350\,178\,311}{10\,000} .
 \end{gather*}
 The product $h(K)R(K)$ is enclosed by Arb from \eqref{eq:cnf}, and $G_{\mathcal{M}}^\psi$ is enclosed by the rigorous integration of Arb in \eqref{eq:mellin}.
 The numbers $\sigma_1$ and $\sigma_2$ lie between $101/200$ and $13/25$; for example, $\sigma_1 = 101/200$ and $\sigma_2 = 51/100$ for $m \in \{53, 59\}$.
@@ -798,23 +798,23 @@ If $\ell^f < B_m$, then $\ell$ does not divide $h(k_m)$.
 $m$ & $\ell \equiv 1 \pmod{m}$ & $f \ge 2$ & remarks \\
 \midrule
 $31$ & $2$ & $1$ & $\ell = 5$ has $f = 3$; largest $\ell$ is $373$ \\
-$37$ & $37$ & $1$ & $\ell = 73$ has $f = 2$; largest $\ell$ is $10657$ \\
-$41$ & $165$ & $2$ & $\ell = 3$ has $f = 8$, $\ell = 163$ has $f = 2$; largest $66749$ \\
-$43$ & $165$ & $1$ & $\ell = 257$ has $f = 2$; largest $\ell$ is $66221$ \\
-$47$ & $293$ & $1$ & $\ell = 281$ has $f = 2$; largest $\ell$ is $146359$ \\
-$53$ & $79192515$ & $528$ & all $\ell$ with $\ell^f < 10^{11}$; $f \in \{2, 4\}$ \\
-$59$ & $58012365$ & $422$ & all $\ell \equiv 1 \pmod{59}$ below $8.1 \cdot 10^{10}$; $f = 2$ \\
-$5^3$ & $4549954$ & $89$ & all $\ell \equiv 1 \pmod{125}$ below $10^{10}$; $f \in \{2, 4\}$ \\
+$37$ & $37$ & $1$ & $\ell = 73$ has $f = 2$; largest $\ell$ is $10\,657$ \\
+$41$ & $165$ & $2$ & $\ell = 3$ has $f = 8$, $\ell = 163$ has $f = 2$; largest $66\,749$ \\
+$43$ & $165$ & $1$ & $\ell = 257$ has $f = 2$; largest $\ell$ is $66\,221$ \\
+$47$ & $293$ & $1$ & $\ell = 281$ has $f = 2$; largest $\ell$ is $146\,359$ \\
+$53$ & $79\,192\,515$ & $528$ & all $\ell$ with $\ell^f < 10^{11}$; $f \in \{2, 4\}$ \\
+$59$ & $58\,012\,365$ & $422$ & all $\ell \equiv 1 \pmod{59}$ below $8.1 \cdot 10^{10}$; $f = 2$ \\
+$5^3$ & $4\,549\,954$ & $89$ & all $\ell \equiv 1 \pmod{125}$ below $10^{10}$; $f \in \{2, 4\}$ \\
 \bottomrule
 \end{tabular}
-\caption{The numbers of prime numbers $\ell$ to which \cref{lem:units} was applied. The remarks give the ranges that were tested and the orders $f$ of the prime numbers in the third column. For $m \in \{31, 37, 41, 43, 47\}$ and for $m = 53$, the ranges are larger than \cref{prop:ell} requires.}
+\caption{The numbers of prime numbers $\ell$ to which \cref{lem:units} was applied. For $m \in \{53, 59, 5^3\}$, the remarks give the ranges that were tested; for the other values of $m$, the proof gives them. The remarks also give the orders $f$ of the prime numbers in the third column. For $m = 53$, the range is larger than \cref{prop:ell} requires.}
 \label{tab:ell}
 \end{table}
 
 \begin{proof}
 For each $\ell$ counted in \cref{tab:ell}, a program finds a prime number $R \equiv 1 \pmod{2\ell M}$, proves that it is prime, and checks that the two polynomials of \cref{lem:units} are coprime.
 For $m \in \{53, 59, 5^3\}$ and $\ell \equiv 1 \pmod{m}$, it uses \cref{lem:split}; the test succeeded with the first prime number $R$ that the program used, except for $m = 59$ and $\ell = 4013$, where the second one was needed.
-The prime numbers counted in the table include all odd prime numbers $\ell \nmid m$ with $\ell^f < B_m$; for $m \in \{31, 37, 41, 43, 47\}$, they are those with $\ell^f$ below $445.158$, $10731.548$, $67081.618$, $67100.600$, and $146459.914$, respectively, which are slightly larger than $B_m$.
+The prime numbers counted in the table include all odd prime numbers $\ell \nmid m$ with $\ell^f < B_m$; for $m \in \{31, 37, 41, 43, 47\}$, they are those with $\ell^f$ below $445.158$, $10\,731.548$, $67\,081.618$, $67\,100.600$, and $146\,459.914$, respectively, which are slightly larger than $B_m$.
 For $m = 53$, the possible orders are $1$, $2$, $4$, $13$, $26$, and $52$; if $f \ge 13$ and $\ell^f < B_m$, then $\ell \in \{3, 5\}$, and both of these prime numbers have order $52$.
 For $m = 59$, the possible orders are $1$, $2$, $29$, and $58$, and the least prime number of order $29$ is $3$, with $3^{29} > B_m$.
 For $m = 5^3$, every odd prime number $\ell \ne 5$ with $\ell^f < B_m$ has $f \in \{1, 2, 4\}$; this is checked directly, since $f \ge 5$ implies $\ell < 100$.
