@@ -164,7 +164,10 @@ They are available, together with the programs, at
 \subsection*{Related work}
 Proofs of the Riemann hypothesis for the Dedekind zeta functions of totally real fields were recently reported \cite{AxiomMath2026ERH-Hexagon, Liu2026ERH-arXiv}.
 This note contains no result that assumes the generalized Riemann hypothesis.
-For $m = 23$, the software repository \cite{Chakkour2026b23} claims an unconditional proof; we found no paper that contains it, and our proof does not depend on it (\cref{rem:23}).
+For $m = 23$, the software repository \cite{Chakkour2026b23} claims an unconditional proof; we found no paper that contains it.
+It uses relations of the same kind as in \cref{sec:one}, for elements $c + \sum_i a_i \eta_i$ whose coefficients all lie in $\{-1, 0, 1\}$.
+We read this repository in November 2026, before we wrote the programs of \cref{sec:principal}; it showed us that elements with such small coefficients give enough relations in a field of degree $23$.
+Our proof for $m = 23$ uses our own relations and does not use the data of the repository (\cref{rem:23}).
 Grantham and Smith \cite[Theorem 1.1]{GranthamSmith2026-arXiv} proved the equality $h(k_{2^7}) = 1$ without the generalized Riemann hypothesis; the field $k_{2^7}$ is the maximal real subfield of $\mathbb{Q}(e^{2\pi i/512})$.
 They state in \cite[Section 4]{GranthamSmith2026-arXiv} that, in a manuscript in preparation, they have checked or determined the class number of the maximal real subfield of every cyclotomic field for which this subfield has degree less than $128$, and of some such subfields of degree less than $512$.
 Among the twelve fields of \cref{thm:main}, only $k_{3^4} = \mathbb{Q}(e^{2\pi i/243})^+$ is the maximal real subfield of a cyclotomic field; its degree is $81$.
@@ -359,8 +362,8 @@ In all cases, a program verifies each relation: it computes the norm of the elem
 \end{proof}
 
 \begin{remark} \label{rem:23}
-For $k_{23}$, the repository \cite{Chakkour2026b23} obtains relations for $99\,167$ split primes below $5 \cdot 10^7$ and for $55$ larger split primes by an exhaustive search, and it deduces $h(k_{23}) < 37.72$ from the inequality of Miller.
-Our relations were found independently, by lattice reduction for each split prime.
+For $k_{23}$, the repository \cite{Chakkour2026b23} obtains relations for $99\,167$ split primes below $5 \cdot 10^7$ and for $55$ larger split primes by an exhaustive search over the elements whose coefficients lie in $\{-1, 0, 1\}$, and it deduces $h(k_{23}) < 37.72$ from the inequality of Miller.
+Our relations were computed with our own programs, by lattice reduction for each split prime; we did not use the relations of the repository.
 The elements of norm $\pm q$ for the small split primes of $k_{23}$ and $k_{29}$ were computed with PARI/GP \cite{PARI}, whose function \texttt{bnfinit} assumes the generalized Riemann hypothesis.
 This does not affect the proof, since the proof uses only the elements themselves, and their norms are verified.
 \end{remark}
