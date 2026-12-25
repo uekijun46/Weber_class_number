@@ -17,16 +17,17 @@
 \author{Jun Ueki}
 \address{Department of Mathematics, Faculty of Science, Ochanomizu University, 2-1-1 Otsuka, Bunkyo-ku, Tokyo 112-8610, Japan}
 \email{uekijun46@gmail.com}
-\date{December 24, 2026 (draft)}
+\date{December 25, 2026 (draft)}
 
 \emergencystretch=1.5em
 
 \begin{document}
 
 \begin{abstract}
-For a positive integer $m$, let $k_m$ denote the subfield of degree $m$ of the cyclotomic $\hat{\mathbb{Z}}$-extension of $\mathbb{Q}$.
+For a prime number $p$ and a positive integer $n$, let $k_{p^n}$ denote the $n$-th layer of the cyclotomic $\mathbb{Z}_p$-extension of $\mathbb{Q}$.
 We prove that $k_m$ has class number $1$ for $m \in \{23, 29, 31, 37, 41, 43, 47, 7^2, 53, 59, 3^4, 5^3\}$.
 The proofs do not assume the generalized Riemann hypothesis.
+To our knowledge, for eight of these twelve fields the class number was not known before, even under this hypothesis.
 Together with the known results, it follows that $k_m$ has class number $1$ for every prime power $m \le 59$.
 Each proof has three steps: many prime ideals are shown to be principal, an analytic inequality then bounds the class number, and the prime numbers below this bound are excluded.
 \end{abstract}
@@ -38,17 +39,11 @@ Each proof has three steps: many prime ideals are shown to be principal, an anal
 For each positive integer $m$, let $k_m$ denote the unique subfield of degree $m$ of the cyclotomic $\hat{\mathbb{Z}}$-extension of $\mathbb{Q}$, and let $h(k_m)$ denote its class number.
 If $p$ is a prime number and $n$ is a positive integer, then $k_{p^n}$ is the $n$-th layer of the cyclotomic $\mathbb{Z}_p$-extension of $\mathbb{Q}$.
 This field is denoted by $\mathbb{B}_{p,n}$ in \cite{Miller2015JNT}.
+In this note, we consider only the case that $m$ is a power of a prime number.
 
 Weber \cite{HWeber1886} proved that $h(k_{2^n})$ is odd for every $n$.
 Whether $h(k_{2^n}) = 1$ holds for every $n$ is known as Weber's class number problem.
 Coates \cite{Coates2012ICCM} asked whether $h(k_{p^n}) = 1$ holds for every prime number $p$ and every positive integer $n$.
-Without any hypothesis, the equality $h(k_{p^n}) = 1$ was known for
-\[
-p^n \in \{2, 2^2, 2^3, 2^4, 2^5, 2^6,\ 3, 3^2, 3^3,\ 5, 5^2,\ 7,\ 11,\ 13,\ 17,\ 19\} ;
-\]
-these results are due to Weber, Cohn, Bauer, Masley, van der Linden, and Miller; see \cite[Table 1 and Theorem 7]{Miller2015JNT} and \cite{Cohn1960NumerMath, Bauer1969JNT, Masley1978Compositio, vanderLinden1982MathComp, Miller2014ActaArith, Miller2014JCM}.
-Under the generalized Riemann hypothesis, the equality was known in addition for $p^n \in \{2^7, 3^4, 23, 29, 31\}$; see \cite[Table 1 and Table 2]{Miller2015JNT}, \cite[Theorem 2]{vanderLinden1982MathComp}, and \cite{Coates2012ICCM}.
-Recently, Grantham and Smith \cite[Theorem 1.1]{GranthamSmith2026-arXiv} proved the equality for $p^n = 2^7$ without this hypothesis; the field $k_{2^7}$ is the maximal real subfield of $\mathbb{Q}(e^{2\pi i/512})$.
 
 \begin{theorem} \label{thm:main}
 Let $m \in \{23,\ 29,\ 31,\ 37,\ 41,\ 43,\ 47,\ 7^2,\ 53,\ 59,\ 3^4,\ 5^3\}$.
@@ -56,11 +51,29 @@ Then the class number of $k_m$ is $1$.
 \end{theorem}
 
 The proof does not assume the generalized Riemann hypothesis.
-A proof of the extended Riemann hypothesis for the Dedekind zeta functions of totally real fields was recently announced in the preprint \cite{Liu2026ERH-arXiv}; we do not use it.
-For $m = 23$, an unconditional proof is claimed in the software repository \cite{Chakkour2026b23}; to our knowledge, it has not yet appeared in a refereed publication, and our proof does not depend on it (\cref{rem:23}).
-To our knowledge, for $m \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$ the class number of $k_m$ was not known before, even under the generalized Riemann hypothesis; \cref{sec:record} states which sources we checked.
-Grantham and Smith state in \cite[Section 4]{GranthamSmith2026-arXiv} that, in a manuscript in preparation, they have checked or determined the class number of the maximal real subfield of every cyclotomic field for which this subfield has degree less than $128$, and of some such subfields of degree less than $512$.
-Among the twelve fields of \cref{thm:main}, only $k_{3^4} = \mathbb{Q}(e^{2\pi i/243})^+$ is the maximal real subfield of a cyclotomic field; its degree is $81$.
+\Cref{tab:known} shows the prime powers $m$ for which the equality $h(k_m) = 1$ was known before.
+To our knowledge, for $m \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$ the class number of $k_m$ was not known before, even under the generalized Riemann hypothesis.
+For $m \in \{23, 29, 31, 3^4\}$, it was known under this hypothesis.
+\Cref{sec:record} states which sources we checked, and the end of this introduction describes recent related work.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llll}
+\toprule
+$p$ & without hypothesis & under the hypothesis & \cref{thm:main} \\
+\midrule
+$2$ & $2, 2^2, 2^3, 2^4, 2^5, 2^6$, and $2^7$ \cite{GranthamSmith2026-arXiv} & $2^7$ & \\
+$3$ & $3, 3^2, 3^3$ & $3^4$ & $3^4$ \\
+$5$ & $5, 5^2$ & & $5^3$ \\
+$7$ & $7$ & & $7^2$ \\
+$11$ to $19$ & $11, 13, 17, 19$ & & \\
+$23$ to $31$ & & $23, 29, 31$ & $23, 29, 31$ \\
+$37$ to $59$ & & & $37, 41, 43, 47, 53, 59$ \\
+\bottomrule
+\end{tabular}
+\caption{The prime powers $m = p^n$ for which the equality $h(k_m) = 1$ was known before this note, and those of \cref{thm:main}. The second column shows the results without any hypothesis; they are due to Weber, Cohn, Bauer, Masley, van der Linden, and Miller, see \cite[Table 1 and Theorem 7]{Miller2015JNT} and \cite{Cohn1960NumerMath, Bauer1969JNT, Masley1978Compositio, vanderLinden1982MathComp, Miller2014ActaArith, Miller2014JCM}, and to Grantham and Smith for $m = 2^7$ \cite[Theorem 1.1]{GranthamSmith2026-arXiv}. The third column shows the results under the generalized Riemann hypothesis; see \cite[Table 1 and Table 2]{Miller2015JNT}, \cite[Theorem 2]{vanderLinden1982MathComp}, and \cite{Coates2012ICCM}.}
+\label{tab:known}
+\end{table}
 
 \begin{corollary} \label{cor:main}
 Let $m$ be a prime power.
@@ -68,11 +81,11 @@ If $m \le 59$, or if $m \in \{2^6, 2^7, 3^4, 5^3\}$, then $h(k_m) = 1$.
 \end{corollary}
 
 \begin{proof}
-The prime powers $m \le 59$ are the elements of the list above other than $2^6$, together with $23$, $29$, $31$, $37$, $41$, $43$, $47$, $7^2$, $53$, and $59$.
+The prime powers $m \le 59$ are the entries of the second column of \cref{tab:known} other than $2^6$ and $2^7$, together with $23$, $29$, $31$, $37$, $41$, $43$, $47$, $7^2$, $53$, and $59$.
 Hence the assertion follows from the known results, from \cite[Theorem 1.1]{GranthamSmith2026-arXiv} for $m = 2^7$, and from \cref{thm:main}.
 \end{proof}
 
-The methods of this note are known.
+The ingredients of the proofs are known.
 Let $K$ be one of the twelve fields. A \emph{split prime} of $K$ is a prime number that splits completely in $K$.
 Each proof has three steps.
 \begin{enumerate}
@@ -83,11 +96,12 @@ We use elements $\alpha = c + \sum_i a_i \eta_i$ of the ring of integers, where 
 The factorization of the ideal generated by $\alpha$ gives an equation between the classes of prime ideals.
 This is the principle of the algorithms that compute class groups from relations \cite{HafnerMcCurley1989JAMS, Buchmann1990}.
 For $m \in \{23, 29, 7^2, 3^4\}$, the relations are used one at a time (\cref{sec:one}).
-For the other fields, the factorizations are regarded as vectors over the ring $\mathbb{Z}[e^{2\pi i/m}]$, and exact linear algebra over this ring shows that the classes are trivial (\cref{sec:joint}).
+For the other eight fields, the factorizations are regarded as vectors over the ring $\mathbb{Z}[e^{2\pi i/m}]$, and exact linear algebra over this ring shows that the classes are trivial (\cref{sec:joint}).
+By a theorem of Iwasawa, it suffices that these vectors generate a submodule whose index is a power of $p$.
 \item \emph{An upper bound.}
 If the prime ideals of step 1 are principal, then an analytic inequality gives an upper bound for $h(K)$.
 For $m \in \{23, 29, 7^2, 3^4\}$, we use the inequality of Miller \cite{Miller2014ActaArith}.
-For the other fields, we use the method of Grantham and Smith \cite{GranthamSmith2026-arXiv}: an identity of Friedman \cite{Friedman1989Invent} expresses the regulator as a sum over the principal ideals, so that the products of the principal prime ideals of step 1 give a lower bound for the regulator.
+For the other eight fields, we use the method of Grantham and Smith \cite{GranthamSmith2026-arXiv}: an identity of Friedman \cite{Friedman1989Invent} expresses the regulator as a sum over the principal ideals, so that the products of the principal prime ideals of step 1 give a lower bound for the regulator.
 For $m \in \{53, 59, 5^3\}$, we use a more general identity of the same paper \cite[Theorem 2.1]{Friedman1989Invent}, which depends on a polynomial $\psi$ (\cref{prop:family}).
 For $m = 53$, the first identity gives no bound with our prime ideals (\cref{rem:psi}).
 \item \emph{Excluding prime numbers.}
@@ -95,7 +109,7 @@ Let $\ell$ be a prime number that divides $h(K)$.
 Then $\ell \ne p$ by a theorem of Iwasawa; let $f$ denote the order of $\ell$ modulo $m$.
 By a result of Masley and van der Linden, the number $\ell^f$ divides $h(K)$.
 For $m \in \{23, 29, 7^2, 3^4\}$, the bound of step 2 is smaller than every such number $\ell^f$.
-For the other fields, each prime number $\ell$ with $\ell^f$ below the bound is excluded by a criterion with cyclotomic units (\cref{lem:units}).
+For the other eight fields, each prime number $\ell$ with $\ell^f$ below the bound is excluded by a criterion with cyclotomic units (\cref{lem:units}).
 \end{enumerate}
 \Cref{tab:summary} shows the three steps for each field.
 
@@ -126,23 +140,31 @@ $5^3$ & $251373$ primes, all $q < 31620443$ & $\psi \ne 1$ & $9.5691 \cdot 10^9$
 \label{tab:summary}
 \end{table}
 
-The amount of computation grows quickly with $m$.
-For the first four fields, the inequality of Miller requires all split primes up to a large bound, and these are found one at a time.
-For $m \ge 31$, the norms of the elements with small coefficients are too large for this, and the inequality of Miller would require split primes up to about $10^{11}$ or more.
+For $m \in \{23, 29, 7^2, 3^4\}$, the inequality of Miller requires that all split primes up to a large bound are settled, and they are settled one at a time.
+For the other eight fields, the norms of the elements with small coefficients are too large for this; for $m = 31$, for example, the inequality of Miller would require split primes up to about $10^{11}$ or more.
 The identity of Friedman needs far fewer prime ideals, but its bound is large, so that step 3 becomes a computation.
 For $m \in \{53, 59, 5^3\}$, step 1 is the main part of the work: it uses about $7 \cdot 10^4$ to $4 \cdot 10^5$ elements, chosen among more than $10^6$ elements that were found by a search.
 
+In each proof, a computer verifies finitely many statements.
+We call the lists of the elements of step 1 the \emph{certificates}, and we call the programs that verify them the \emph{verifiers}.
+For each field, a verifier proves from a certificate that the prime numbers of a finite set are settled (\cref{prop:one,prop:joint}).
+A second program proves the inequality for $h(k_m)$ (\cref{prop:boundmiller,prop:boundfriedman}).
+For the eight fields of \cref{tab:joint}, a third program applies the criterion of step 3 to each of finitely many prime numbers $\ell$ (\cref{prop:ell}).
 All inequalities are proved with exact integer arithmetic, with exact arithmetic modulo prime numbers, or with the ball arithmetic of Arb \cite{Johansson2017IEEE, Johansson2018ICMS}, which is part of FLINT \cite{FLINT}.
 Floating point numbers were used only in the searches, to choose parameters, and, as described in \cref{sec:record}, to multiply integers within the range where such products are exact.
-The lists of elements are too large to be printed.
-We call them \emph{the data}.
+The certificates are too large to be printed.
 They are available, together with the programs, at
 \begin{center}
 \url{https://github.com/uekijun46/Weber_class_number}
 \end{center}
+\Cref{sec:record} describes these records and the audits of the programs.
 
-This note combines four earlier notes, which contain more details and remain in the folder \texttt{paper} of the repository: \texttt{k49\_k81.tex} (for $m \in \{23, 29, 7^2, 3^4\}$), \texttt{first\_layers.tex} (for $31 \le m \le 47$), \texttt{k53.tex}, and \texttt{k125.tex}.
-The case $m = 59$ is written here for the first time.
+\subsection*{Related work}
+A proof of the extended Riemann hypothesis for the Dedekind zeta functions of totally real fields was recently announced in the preprint \cite{Liu2026ERH-arXiv}; we do not use it.
+For $m = 23$, the software repository \cite{Chakkour2026b23} claims an unconditional proof; we found no paper that contains it, and our proof does not depend on it (\cref{rem:23}).
+Grantham and Smith \cite[Theorem 1.1]{GranthamSmith2026-arXiv} proved the equality $h(k_{2^7}) = 1$ without the generalized Riemann hypothesis; the field $k_{2^7}$ is the maximal real subfield of $\mathbb{Q}(e^{2\pi i/512})$.
+They state in \cite[Section 4]{GranthamSmith2026-arXiv} that, in a manuscript in preparation, they have checked or determined the class number of the maximal real subfield of every cyclotomic field for which this subfield has degree less than $128$, and of some such subfields of degree less than $512$.
+Among the twelve fields of \cref{thm:main}, only $k_{3^4} = \mathbb{Q}(e^{2\pi i/243})^+$ is the maximal real subfield of a cyclotomic field; its degree is $81$.
 
 \section{The fields} \label{sec:field}
 
