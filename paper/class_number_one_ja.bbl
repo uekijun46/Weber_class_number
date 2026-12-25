@@ -5,7 +5,12 @@
   \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
 }
 \providecommand{\href}[2]{#2}
-\begin{thebibliography}{{PAR}}
+\begin{thebibliography}{{Axi}26}
+
+\bibitem[{Axi}26]{AxiomMath2026ERH-Hexagon}
+{Axiom Math}, \emph{The extended {R}iemann hypothesis for {D}edekind zeta
+  functions of totally real fields}, preprint. Hexagon 2611.01389v1, November
+  2026.
 
 \bibitem[Bau69]{Bauer1969JNT}
 Helmut Bauer, \emph{Numerische {B}estimmung von {K}lassenzahlen reeller
