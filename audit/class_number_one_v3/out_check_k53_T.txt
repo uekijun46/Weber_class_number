@@ -1,0 +1,3 @@
+|T| = 126761 PASS (table 126761)
+least split prime not in T = 6835883 PASS (caption 6835883)
+all elements split primes: PASS

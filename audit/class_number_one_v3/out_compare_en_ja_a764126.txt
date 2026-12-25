@@ -1,0 +1,67 @@
+EN: labels 50 (duplicates []); undefined cref/eqref targets []; cite keys not in bib []; bib keys never cited []
+JA: labels 50 (duplicates []); undefined cref/eqref targets []; cite keys not in bib []; bib keys never cited []
+== labels: EN 50, JA 50; multiset equal; order equal
+== cite (optional arg, keys): EN 50, JA 50; multiset equal; order different
+== cref targets: EN 84, JA 84; multiset equal; order different
+== eqref: EN 5, JA 5; multiset equal; order equal
+== display formulas (exact): EN 20, JA 20; multiset DIFFERENT; order different
+   EN only [1]: A = \mathbb{Z}[x]/(\Phi_N(x)) , \qquad \Phi_N(x) = \sum_{i=0}^{p-1} x^{i p^{n-1}} .
+   EN only [1]: A_1 &= \sup \bigl\{ \max(0, -g(y^2/D)) \, y^{2\sigma_1} \bigm| y \in [Y_0, N_{\mathrm{far}}) \bigr\} , \\ A_2 &= \sup \bigl\{ \max(0, -g(y^2/D)) \, y^{2\sigma_2} \bigm| y \in [N_{\mathrm{far}}, \infty) \bigr\} .
+   EN only [1]: B = \frac{\pi}{2} + \gamma + \log 8\pi - \log \operatorname{rd}(L) - I(c) + 2 \sum_{q \in S} \sum_{k=1}^{\infty} \frac{\log q}{q^{k/2}} F(k \log q) .
+   EN only [1]: G_{\mathcal{M}}^\psi = \sum_{\mathfrak{a} \in \mathcal{M}} g\bigl( N(\mathfrak{a})^2/D \bigr) .
+   EN only [1]: \alpha \in \sigma^{-j}(\mathfrak{q}_q) \iff c + \sum_i a_i \rho_{i+j} = 0 \ \text{ in } \mathbb{F}_q .
+   EN only [1]: \bigl( \tau^j(\eta) \bmod \mathfrak{r} \bigr)^{(R-1)/\ell} = \beta^{d_j} .
+   EN only [1]: \eta = \frac{\tau(\pi)}{\pi} = \prod_{a \in H} \frac{1 - \zeta^{(1+p)a}}{1 - \zeta^a} .
+   EN only [1]: \eta_i = \sum_{a \in H} \zeta^{g^i a} \in O_K .
+   EN only [1]: \label{eq:cnf} h(K) R(K) = \frac{\sqrt{D}}{2^{N-1}} \prod_\chi L(1, \chi) ,
+   EN only [1]: \label{eq:mellin} G_{\mathcal{M}}^\psi = \frac{1}{2^N \pi} \operatorname{Re} \int_0^\infty \Bigl( \frac{\pi^N}{D} \Bigr)^{-z} (4z - 1)\psi(2z)\Gamma(z)^N \prod_{\mathfrak{q} \in \mathcal{P}} \bigl( 1 - N(\mathfrak{q})^{-2z} \bigr)^{-1} dt ,
+   EN only [1]: \prod_{j=0}^{N-1} v_j^{\,t_{kj}} \ne 1 \quad \text{for every } k \in \{1, \dots, N - 1\} \text{ with } p \nmid k .
+   EN only [1]: \psi(1) \, R(K) \ge 4 \bigl( G_{\mathcal{M}}^\psi - A_1 \zeta_K(2\sigma_1) - A_2 \zeta_K(2\sigma_2) \bigr) ,
+   EN only [1]: \psi(1) \, R(L) = 4 \sum_{\mathfrak{a}} g_d^\psi\bigl( N(\mathfrak{a})^2 / D_L \bigr) ,
+   EN only [1]: b_0 = \tfrac{183881567}{1250000} , \quad b_1 = -\tfrac{1195938079}{500000} , \quad b_2 = \tfrac{853604753}{50000} , \quad b_3 = -\tfrac{6857090559}{100000} , \\ b_4 = \tfrac{102518291}{625} , \quad b_5 = -\tfrac{1113212989}{5000} , \quad b_6 = \tfrac{1350178311}{10000} .
+   EN only [1]: g_d^\psi(y) = \frac{1}{2^d} \cdot \frac{1}{2\pi i} \int_{c - i\infty}^{c + i\infty} (\pi^d y)^{-z} (4z - 1) \, \psi(2z) \, \Gamma(z)^d \, dz ,
+   EN only [1]: h(K) \le \frac{\psi(1) \, h(K)R(K)}{4\bigl( G_{\mathcal{M}}^\psi - A_1\zeta_K(2\sigma_1) - A_2\zeta_K(2\sigma_2) \bigr)} .
+   EN only [1]: p^n \in \{2, 2^2, 2^3, 2^4, 2^5, 2^6,\ 3, 3^2, 3^3,\ 5, 5^2,\ 7,\ 11,\ 13,\ 17,\ 19\} ;
+   JA only [1]: A = \mathbb{Z}[x]/(\Phi_N(x)) , \qquad \Phi_N(x) = \sum_{i=0}^{p-1} x^{i p^{n-1}}
+   JA only [1]: A_1 &= \sup \bigl\{ \max(0, -g(y^2/D)) \, y^{2\sigma_1} \bigm| y \in [Y_0, N_{\mathrm{far}}) \bigr\} , \\ A_2 &= \sup \bigl\{ \max(0, -g(y^2/D)) \, y^{2\sigma_2} \bigm| y \in [N_{\mathrm{far}}, \infty) \bigr\}
+   JA only [1]: B = \frac{\pi}{2} + \gamma + \log 8\pi - \log \operatorname{rd}(L) - I(c) + 2 \sum_{q \in S} \sum_{k=1}^{\infty} \frac{\log q}{q^{k/2}} F(k \log q)
+   JA only [1]: G_{\mathcal{M}}^\psi = \sum_{\mathfrak{a} \in \mathcal{M}} g\bigl( N(\mathfrak{a})^2/D \bigr)
+   JA only [1]: \alpha \in \sigma^{-j}(\mathfrak{q}_q) \iff c + \sum_i a_i \rho_{i+j} = 0 \ \text{ in } \mathbb{F}_q
+   JA only [1]: \bigl( \tau^j(\eta) \bmod \mathfrak{r} \bigr)^{(R-1)/\ell} = \beta^{d_j}
+   JA only [1]: \eta = \frac{\tau(\pi)}{\pi} = \prod_{a \in H} \frac{1 - \zeta^{(1+p)a}}{1 - \zeta^a}
+   JA only [1]: \eta_i = \sum_{a \in H} \zeta^{g^i a} \in O_K
+   JA only [1]: \label{eq:cnf} h(K) R(K) = \frac{\sqrt{D}}{2^{N-1}} \prod_\chi L(1, \chi)
+   JA only [1]: \label{eq:mellin} G_{\mathcal{M}}^\psi = \frac{1}{2^N \pi} \operatorname{Re} \int_0^\infty \Bigl( \frac{\pi^N}{D} \Bigr)^{-z} (4z - 1)\psi(2z)\Gamma(z)^N \prod_{\mathfrak{q} \in \mathcal{P}} \bigl( 1 - N(\mathfrak{q})^{-2z} \bigr)^{-1} dt
+   JA only [1]: \prod_{j=0}^{N-1} v_j^{\,t_{kj}} \ne 1
+   JA only [1]: \psi(1) \, R(K) \ge 4 \bigl( G_{\mathcal{M}}^\psi - A_1 \zeta_K(2\sigma_1) - A_2 \zeta_K(2\sigma_2) \bigr)
+   JA only [1]: \psi(1) \, R(L) = 4 \sum_{\mathfrak{a}} g_d^\psi\bigl( N(\mathfrak{a})^2 / D_L \bigr)
+   JA only [1]: b_0 = \tfrac{183881567}{1250000} , \quad b_1 = -\tfrac{1195938079}{500000} , \quad b_2 = \tfrac{853604753}{50000} , \quad b_3 = -\tfrac{6857090559}{100000} , \\ b_4 = \tfrac{102518291}{625} , \quad b_5 = -\tfrac{1113212989}{5000} , \quad b_6 = \tfrac{1350178311}{10000}
+   JA only [1]: g_d^\psi(y) = \frac{1}{2^d} \cdot \frac{1}{2\pi i} \int_{c - i\infty}^{c + i\infty} (\pi^d y)^{-z} (4z - 1) \, \psi(2z) \, \Gamma(z)^d \, dz
+   JA only [1]: h(K) \le \frac{\psi(1) \, h(K)R(K)}{4\bigl( G_{\mathcal{M}}^\psi - A_1\zeta_K(2\sigma_1) - A_2\zeta_K(2\sigma_2) \bigr)}
+   JA only [1]: p^n \in \{2, 2^2, 2^3, 2^4, 2^5, 2^6,\ 3, 3^2, 3^3,\ 5, 5^2,\ 7,\ 11,\ 13,\ 17,\ 19\}
+== display formulas (final punctuation stripped): EN 20, JA 20; multiset DIFFERENT; order different
+   EN only [1]: \prod_{j=0}^{N-1} v_j^{\,t_{kj}} \ne 1 \quad \text{for every } k \in \{1, \dots, N - 1\} \text{ with } p \nmid k
+   JA only [1]: \prod_{j=0}^{N-1} v_j^{\,t_{kj}} \ne 1
+== inline math: EN 1387, JA 1397; multiset DIFFERENT
+   JA only [3]: 1
+   JA only [1]: 2
+   JA only [1]: A^T/\Lambda
+   JA only [1]: d/d'
+   JA only [1]: k \in \{1, \dots, N - 1\}
+   JA only [2]: m
+   JA only [1]: p \nmid k
+== texttt: EN 20, JA 21; multiset DIFFERENT; order different
+   JA only [1]: uekijun46@gmail.com
+== url: EN 1, JA 1; multiset equal; order equal
+== environments: EN 80, JA 80; multiset equal; order equal
+== numbers outside math: EN 169, JA 209; multiset DIFFERENT
+   EN only [1]: 1
+   JA only [1]: 11
+   JA only [9]: 12
+   JA only [13]: 2
+   JA only [8]: 3
+   JA only [2]: 4
+   JA only [2]: 5
+   JA only [5]: 8
+   JA only [1]: 9
+== thin spaces between digits: EN 0, JA 0

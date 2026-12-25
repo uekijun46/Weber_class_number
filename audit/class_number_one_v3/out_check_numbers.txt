@@ -1,0 +1,39 @@
+PASS tested range for m=31 exceeds B_m 445.158 > 444.9206
+PASS tested range for m=37 exceeds B_m 10731.548 > 10656.72
+PASS tested range for m=41 exceeds B_m 67081.618 > 65647.61
+PASS tested range for m=43 exceeds B_m 67100.6 > 66467.43
+PASS tested range for m=47 exceeds B_m 146459.914 > 144939.68
+PASS tab:ell counts m=31 below 445.158 computed l=1 mod m: 2, f>=2: 1 [(5, 3)], largest 373; table 2,1 (l=5 f=3; largest 373)
+     (for comparison, below B_m=444.9206: 2, 1; primes counted with B_m<=l^f<tested: [])
+PASS tab:ell counts m=37 below 10731.548 computed l=1 mod m: 37, f>=2: 1 [(73, 2)], largest 10657; table 37,1 (73 f=2; largest 10657)
+     (for comparison, below B_m=10656.72: 36, 1; primes counted with B_m<=l^f<tested: [10657])
+PASS tab:ell counts m=41 below 67081.618 computed l=1 mod m: 165, f>=2: 2 [(3, 8), (163, 2)], largest 66749; table 165,2 (3 f=8, 163 f=2; largest 66749)
+     (for comparison, below B_m=65647.61: 163, 2; primes counted with B_m<=l^f<tested: [65929, 66749])
+PASS tab:ell counts m=43 below 67100.6 computed l=1 mod m: 165, f>=2: 1 [(257, 2)], largest 66221; table 165,1 (257 f=2; largest 66221)
+     (for comparison, below B_m=66467.43: 165, 1; primes counted with B_m<=l^f<tested: [])
+PASS tab:ell counts m=47 below 146459.914 computed l=1 mod m: 293, f>=2: 1 [(281, 2)], largest 146359; table 293,1 (281 f=2; largest 146359)
+     (for comparison, below B_m=144939.68: 289, 1; primes counted with B_m<=l^f<tested: [145043, 145513, 146077, 146359])
+PASS m=53 possible orders 1,2,4,13,26,52 [1, 2, 4, 13, 26, 52]
+PASS m=53: odd primes l != 53 with l^13 < B_53 are {3,5} found [3, 5]
+PASS m=53: there is no odd l with f>=13 and l^f < B_53 (3^52, 5^52 > B) found []
+PASS m=53: 3 and 5 have order 52 
+PASS m=59: possible orders 1,2,29,58 
+PASS m=59: least prime of order 29 is 3 and 3^29 > B_59 least 3, 3^29=68630377364883
+PASS m=125: no odd l != 5 with f>=5 and l^f<B []
+PASS m=125: f>=5 and l^f<B implies l<100 (100^5 > B) 
+PASS orders of 2 [5, 36, 20, 14, 23, 52, 58, 100]
+PASS 2^f > B_m unless m in {31,43} 
+PASS m=31: least split prime >= 10^6 is 1000849 1000849
+PASS m=31: split primes < 10^6 number 2498 (= |T|) 2498
+PASS m=59: |T| = 58566 58566
+PASS m=59: all elements of T are split primes []
+PASS m=59: least split prime not in T is 3187489 3187489
+PASS m=59: T contains all 1317 split primes < 10^6 1317, 1317
+PASS cor:main: every prime power <= 59 covered 25 prime powers; missing []
+PASS cor:main: {64,128,81,125} covered 
+PASS tab:known col2 = a764126 unconditional list + 2^7 (GS) 
+PASS tab:known col3 = a764126 GRH list {2^7,3^4,23,29,31} 
+PASS Q(zeta_243)^+ has degree 81 = phi(243)/2 
+PASS Q(zeta_512)^+ has degree 128 (k_{2^7}) 
+
+SUMMARY 32 PASS of 32 ; FAIL: []
