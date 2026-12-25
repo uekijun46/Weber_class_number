@@ -484,20 +484,21 @@ $5^3$ & $407\,525$ & $251\,373$ & $31\,620\,443$ & $2$ & $4$ to $7$ & $313$ & $1
 The last assertion follows from \cref{prop:span}.
 The other assertions are verified by a program, as follows.
 
-For every element, the program verifies the norm and its factorization into prime numbers.
-For every split prime $q$ in a factorization, it fixes $\mathfrak{q}_q$ once, as the intersection with $O_K$ of the kernel of a ring homomorphism from $\mathbb{Z}[\zeta]$ to a finite field of characteristic $q$ that sends $\zeta$ to an element $z$ of order $M$.
+\begin{enumerate}
+\item[(a)] For every element, the program verifies the norm and its factorization into prime numbers.
+\item[(b)] For every split prime $q$ in a factorization, the program fixes $\mathfrak{q}_q$ once, as the intersection with $O_K$ of the kernel of a ring homomorphism from $\mathbb{Z}[\zeta]$ to a finite field of characteristic $q$ that sends $\zeta$ to an element $z$ of order $M$.
 The images $\rho_i = \sum_{a \in H} z^{g^i a}$ of the Gaussian periods lie in $\mathbb{F}_q$, and for $\alpha = c + \sum_i a_i \eta_i$ we have
 \[
 \alpha \in \sigma^{-j}(\mathfrak{q}_q) \iff c + \sum_i a_i \rho_{i+j} = 0 \ \text{ in } \mathbb{F}_q .
 \]
 With this test, the program determines the sets $J_q(\alpha)$ and checks condition (2) of \cref{def:vector}.
-
-Then the program applies \cref{lem:pivot} repeatedly, each time with a unit of the form $\pm x^j$, until $t$ elements of $T$ remain, and it forms square matrices $C_i$ of size $t$ from disjoint sets of the remaining vectors.
+\item[(c)] The program then applies \cref{lem:pivot} repeatedly, each time with a unit of the form $\pm x^j$, until $t$ elements of $T$ remain, and it forms square matrices $C_i$ of size $t$ from disjoint sets of the remaining vectors.
 For $m \in \{31, 37, 41, 43, 47\}$, it computes $\operatorname{Nm}(\det C_i)$ for a few of these matrices; those values that are not zero have the numbers of digits stated in \cref{tab:joint}.
 For $m \in \{53, 59, 5^3\}$, it computes $\operatorname{Nm}(\det C_i)$ for two of these matrices only, and the table states the numbers of digits of these two values.
 The greatest common divisor of the values in the table is $31$ for $m = 31$, and it is $1$ in all other cases.
 By \cref{lem:det,lem:pivot}, the index of $\mathcal{L}$ divides this greatest common divisor.
-The statement on $Y$ is checked directly on the set $T$.
+\item[(d)] The statement on $Y$ is checked directly on the set $T$.
+\end{enumerate}
 \end{proof}
 
 \begin{remark} \label{rem:det}
@@ -678,13 +679,17 @@ $5^3$ & $\psi_{12}$ & $10\,002\,943$ & $6.1938047 \cdot 10^{114}$ & $4.6306 \cdo
 
 \begin{proof}
 We apply \cref{prop:lower}.
-The set $\mathcal{P}$ consists of $\mathfrak{p}$, of the prime ideals above a set $T'$ of settled split primes, and of prime ideals above prime numbers that are not split primes; all of them are principal by \cref{lem:field,lem:nonsplit,prop:joint}.
+
+\emph{The set $\mathcal{P}$.}
+This set consists of $\mathfrak{p}$, of the prime ideals above a set $T'$ of settled split primes, and of prime ideals above prime numbers that are not split primes; all of them are principal by \cref{lem:field,lem:nonsplit,prop:joint}.
 For $m \in \{31, 37, 41, 43, 47\}$, the set $T'$ is the set $T$ of \cref{prop:joint}.
 For $m \in \{53, 59\}$, it is the set of the split primes below $10^6$ ($1457$ and $1317$ primes), and for $m = 5^3$ it is the set of the $5333$ split primes below $10^7$.
 For $m \ne 5^3$, we add the ideals $qO_K$ for the prime numbers $q < 2000$ with $q \ne p$ that are not split primes.
 For $m = 5^3$, we add the prime ideals above the prime numbers $q < 10^5$ of residue degree $5$, above the prime numbers $q < 10^4$ of residue degree $25$, and the ideals $qO_K$ for the prime numbers $q < 2000$ of residue degree $125$.
 The number $Y_0$ is the least split prime that does not belong to $T'$, and every prime ideal of norm less than $Y_0$ belongs to $\mathcal{P}$.
 
+\emph{The polynomials.}
+The polynomials $\psi_4$ and $\psi_{12}$ below were chosen by a numerical optimization (\cref{rem:psi}).
 The polynomials are $\psi = 1$ for $m \in \{31, 37, 41, 43, 47\}$,
 \[
 \psi_4 = \frac{156\,567}{2\,500\,000} + \frac{398\,679}{100\,000} u^2 - \frac{2373}{2500} u^4 , \qquad u = s - \frac{1}{2} ,
@@ -699,6 +704,8 @@ b_4 = \tfrac{102\,518\,291}{625} , \quad
 b_5 = -\tfrac{1\,113\,212\,989}{5000} , \quad
 b_6 = \tfrac{1\,350\,178\,311}{10\,000} .
 \end{gather*}
+
+\emph{The enclosures.}
 The product $h(K)R(K)$ is enclosed by Arb from \eqref{eq:cnf}, and $G_{\mathcal{M}}^\psi$ is enclosed by the rigorous integration of Arb in \eqref{eq:mellin}.
 The numbers $\sigma_1$ and $\sigma_2$ lie between $101/200$ and $13/25$; for example, $\sigma_1 = 101/200$ and $\sigma_2 = 51/100$ for $m \in \{53, 59\}$.
 The numbers $A_1$ and $A_2$ are bounded as described in \cref{rem:neg}, in the same way for all eight fields.
