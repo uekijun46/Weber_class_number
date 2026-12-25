@@ -157,3 +157,16 @@ MathSciNet での確認と原典の照合（`docs/literature_mathscinet_chat_202
 確かめたこと：ビルドは clean、Overfull 0、どちらも 22 ページ。`paper/tools/mathdiff.py`：定理類、別行立ての式、表の行に差なし。`paper/tools/enja.py`：ラベル 51/51、引用の鍵 76/76、cref 109/109。**この対応と、命題 4.11・5.6 の証明の形の変更（6dc3c35）は、監査を受けていない。**
 
 記録の訂正：謝辞の日本語表記「吉崎彪雅」は、利用者が 2026-12-25 に「漢字は大丈夫です」と確認した（上のほうの「利用者の確認待ち」は古い）。
+
+## 2026-12-25 深夜：利用者の指示による追加（a65b5cb の後）
+
+利用者の指示：GRH の文は新しい案にする。削るのは一通り足したあとで考える（形になったら利用者が印刷して読む）。「検証の状況」は論文に書く類のものか、という問い。
+
+英語版と日本語版の両方に入れた。
+
+- **GRH の文**：「This note contains no result that assumes the generalized Riemann hypothesis.」（監査 v3 の C9 (ii) の案）。
+- **例 2 個**。定義 4.1 の後：$k_{23}$ の $\alpha=-\eta_1+\eta_{16}-\eta_{17}-\eta_{19}+\eta_{20}$、$N(\alpha)=7669\cdot246319\cdot1047779$（3 個とも完全分解素数。証明書 `relations/k23_1/rows_1000000_25000000.txt` の $q=1047779$ の行）。定義 4.7 の後：$k_{31}$ の $\alpha=-2+\eta_0+\eta_2+\eta_{17}-\eta_{25}$、$N(\alpha)=-85903\cdot478139\cdot926633$（`first_layers/k31_1/span_cert.txt` の行）、$v(\alpha)=x^{j_1}e_{q_1}+x^{j_2}e_{q_2}+x^{j_3}e_{q_3}$（指数は $\mathfrak{q}_q$ の選び方によるので数では書いていない）。2 個のノルム、素数であること、完全分解すること、$q^2$ で割れないことは、`paper/tools/example_norms.py`（整数だけの厳密な計算）で確かめた（利用者の Mac の Claude Science で実行、run_cx479pectvg0zd2gdpaqx4wwcm）。
+- **計算時間**（第 8 節の小節 Running times）：記録にある 3 個だけ。$k_{7^2}$ の検証器 約 9 秒（`relations/README.md`）、$k_{23}$ の探索 2 コアで 228 秒を「約 4 分」（同、ログは保存されていない）、$m=5^3$ の探索 約 25 コア時間（`k125/RESULT.md`、`CLAUDE.md`）。ほかの体の時間は記録がそろっていないので書いていない。
+- **「検証の状況」**：小節の名前を Audits（監査）にし、稿の日付と「3 回目の監査の後の変更は監査を受けていない」の文を「The text of this note was audited three times in the same way; the last audit examined a version of December 25, 2026.」の 1 文に替えた。プログラムの監査と、計算し直していない点の箇条書きは残した。「検証の状況」の表は作らない（経過の記録はリポジトリの監査の報告にある）。
+
+確かめたこと：ビルドは clean、Overfull 0、どちらも 22 ページ。`mathdiff.py`：定理類、別行立ての式、表の行に差なし。`enja.py`：ラベル 51/51、引用の鍵 76/76、cref 110/110。**a65b5cb とこの追加は監査を受けていない。**

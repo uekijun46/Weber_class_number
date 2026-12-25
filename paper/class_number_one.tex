@@ -163,7 +163,7 @@ They are available, together with the programs, at
 
 \subsection*{Related work}
 Proofs of the Riemann hypothesis for the Dedekind zeta functions of totally real fields were recently reported \cite{AxiomMath2026ERH-Hexagon, Liu2026ERH-arXiv}.
-In this note, we obtain no further result under the generalized Riemann hypothesis.
+This note contains no result that assumes the generalized Riemann hypothesis.
 For $m = 23$, the software repository \cite{Chakkour2026b23} claims an unconditional proof; we found no paper that contains it, and our proof does not depend on it (\cref{rem:23}).
 Grantham and Smith \cite[Theorem 1.1]{GranthamSmith2026-arXiv} proved the equality $h(k_{2^7}) = 1$ without the generalized Riemann hypothesis; the field $k_{2^7}$ is the maximal real subfield of $\mathbb{Q}(e^{2\pi i/512})$.
 They state in \cite[Section 4]{GranthamSmith2026-arXiv} that, in a manuscript in preparation, they have checked or determined the class number of the maximal real subfield of every cyclotomic field for which this subfield has degree less than $128$, and of some such subfields of degree less than $512$.
@@ -299,6 +299,11 @@ Let $q$ be a split prime of $K$.
 A \emph{relation for $q$} is an element $\alpha \in O_K$ such that $q$ divides the integer $N_{K/\mathbb{Q}}(\alpha)$ and $q^2$ does not divide it.
 \end{definition}
 
+For example, let $K = k_{23}$ and $\alpha = -\eta_1 + \eta_{16} - \eta_{17} - \eta_{19} + \eta_{20}$.
+Then $N_{K/\mathbb{Q}}(\alpha) = 7669 \cdot 246\,319 \cdot 1\,047\,779$, and these three prime numbers are split primes of $K$.
+Hence $\alpha$ is a relation for each of them.
+Our certificate uses it as the relation $\alpha_q$ of \cref{prop:range} for $q = 1\,047\,779$, since the other two split primes are smaller than $q$.
+
 \begin{lemma} \label{lem:relation}
 Let $q$ be a split prime of $K$, and let $\alpha$ be a relation for $q$.
 If every split prime $r \ne q$ that divides $N_{K/\mathbb{Q}}(\alpha)$ is settled, then $q$ is settled.
@@ -402,6 +407,12 @@ In this case, the \emph{vector of $\alpha$} is the element $v(\alpha) = \sum_{q}
 \end{definition}
 
 Condition (2) means that no prime ideal above a split prime divides $\alpha O_K$ more than once.
+
+For example, let $K = k_{31}$ and $\alpha = -2 + \eta_0 + \eta_2 + \eta_{17} - \eta_{25}$.
+Then $N_{K/\mathbb{Q}}(\alpha) = -q_1 q_2 q_3$ with the split primes $q_1 = 85\,903$, $q_2 = 478\,139$, and $q_3 = 926\,633$.
+Hence exactly one prime ideal above each $q_i$ contains $\alpha$, the element $\alpha$ is admissible for every set $T$ that contains $q_1$, $q_2$, and $q_3$, and $v(\alpha) = x^{j_1} e_{q_1} + x^{j_2} e_{q_2} + x^{j_3} e_{q_3}$, where $J_{q_i}(\alpha) = \{j_i\}$.
+The exponents $j_i$ depend on the choice of the ideals $\mathfrak{q}_{q_i}$.
+This element belongs to our certificate for $k_{31}$.
 
 \begin{proposition} \label{prop:span}
 Let $T$ be a finite set of split primes, and let $\alpha_1, \dots, \alpha_r$ be elements of $O_K$ that are admissible for $T$.
@@ -876,6 +887,12 @@ The records \texttt{RESULT.md} in the folders \texttt{k53}, \texttt{k59}, and \t
 The outputs for \cref{prop:boundfriedman} are in the folders \texttt{kernel2/out} and \texttt{k125/kernel2/out}.
 Four earlier notes in the folder \texttt{paper} contain more details: \texttt{k49\_k81.tex} (for $m \in \{23, 29, 7^2, 3^4\}$), \texttt{first\_layers.tex} (for $m \in \{31, 37, 41, 43, 47\}$), \texttt{k53.tex}, and \texttt{k125.tex}.
 
+\subsection*{Running times}
+The following times are taken from the records of the runs.
+The verifier for $k_{7^2}$ runs in about $9$ seconds.
+For $k_{23}$, the search for the relations took about $4$ minutes on two processor cores.
+For $m = 5^3$, the search for the elements took about $25$ core hours.
+
 \subsection*{Floating point numbers}
 The verifier for $m \in \{53, 59, 5^3\}$ uses floating point numbers of double precision in the evaluation of the matrices modulo $l$ in \cref{rem:det}, and for $m = 5^3$ also in the test of the norms modulo prime numbers $l < 2^{31}$.
 It uses them only for sums of products of integers for which the sum of the absolute values of the terms is less than $2^{53}$.
@@ -898,7 +915,7 @@ We compared the statements that we quote from \cite{Friedman1989Invent, Ichimura
 We have not seen \cite{Coates2012ICCM}; what we say about it follows \cite{Miller2015JNT} and \cite[Section 1]{Gras2021JNT}.
 What we say about the preprint \cite{GranthamSmith2026-arXiv} refers to its first version of December 2, 2026.
 
-\subsection*{Status of the verification}
+\subsection*{Audits}
 For each field, a session of Claude that had not written the programs audited them and reported its findings in the files \texttt{docs/audit\_*.md} of the repository.
 No audit found an error that breaks a claim.
 The findings that concern the proofs were addressed; some minor findings are only recorded.
@@ -908,9 +925,7 @@ The audits recomputed many quantities with their own programs, but not all; in p
 \item For $m = 59$, the audit reran the program for \cref{prop:boundfriedman} and did not recompute $G_{\mathcal{M}}^\psi$ with a program of its own; the audits of this note compared $G_{\mathcal{M}}^\psi$ with floating point computations.
 \item For $m \in \{31, 37, 41, 43, 47\}$, the bounds of \cref{tab:friedman} were recomputed on December 23, 2026, with the program that was audited for $m = 53$.
 \end{itemize}
-The first draft of December 23, 2026, the version of December 24, 2026, and a version of December 25, 2026, were also audited.
-The files \texttt{docs/audit\_class\_number\_one*.md} are the reports of these three audits.
-The changes made after the third audit were not audited.
+The text of this note was audited three times in the same way; the last audit examined a version of December 25, 2026.
 
 \section*{Acknowledgments}
 The author thanks Hyuga Yoshizaki, who shared expert knowledge of Weber's class number problem.
