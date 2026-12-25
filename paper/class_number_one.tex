@@ -17,7 +17,7 @@
 \author{Jun Ueki}
 \address{Department of Mathematics, Faculty of Science, Ochanomizu University, 2-1-1 Otsuka, Bunkyo-ku, Tokyo 112-8610, Japan}
 \email{uekijun46@gmail.com}
-\date{December 25, 2026 (draft)}
+\date{December 26, 2026 (draft)}
 
 \emergencystretch=1.5em
 
@@ -919,12 +919,7 @@ What we say about the preprint \cite{GranthamSmith2026-arXiv} refers to its firs
 For each field, a session of Claude that had not written the programs audited them and reported its findings in the files \texttt{docs/audit\_*.md} of the repository.
 No audit found an error that breaks a claim.
 The findings that concern the proofs were addressed; some minor findings are only recorded.
-The audits recomputed many quantities with their own programs, but not all; in particular:
-\begin{itemize}
-\item For $m \in \{53, 59\}$, the audits did not recompute most of the values modulo $l$ of \cref{rem:det}; for these values, the record relies on the logs of the runs.
-\item For $m = 59$, the audit reran the program for \cref{prop:boundfriedman} and did not recompute $G_{\mathcal{M}}^\psi$ with a program of its own; the audits of this note compared $G_{\mathcal{M}}^\psi$ with floating point computations.
-\item For $m \in \{31, 37, 41, 43, 47\}$, the bounds of \cref{tab:friedman} were recomputed on December 23, 2026, with the program that was audited for $m = 53$.
-\end{itemize}
+The audits recomputed many quantities with their own programs, but not all; the file \texttt{docs/recomputed.md} states what was recomputed and what was not.
 The text of this note was audited three times in the same way; the last audit examined a version of December 25, 2026.
 
 \section*{Acknowledgments}

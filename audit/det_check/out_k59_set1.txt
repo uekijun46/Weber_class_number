@@ -1,0 +1,43 @@
+p = 59, n = 823, set 1; largest |coefficient| has 18 bits; D has 48686 digits
+a nonzero integer below 2^161733 has at most 5577 prime factors above 2^29
+l = 682385387: computed 274171586, stored integer mod l 274171586, equal; own elimination and FLINT agree on all 58 determinants
+l = 756401831: computed 391067963, stored integer mod l 391067963, equal
+l = 1029080951: computed 253970244, stored integer mod l 253970244, equal
+l = 843783191: computed 667096914, stored integer mod l 667096914, equal
+l = 1040459219: computed 887510511, stored integer mod l 887510511, equal
+l = 994702831: computed 585984709, stored integer mod l 585984709, equal
+l = 552872363: computed 453314560, stored integer mod l 453314560, equal
+l = 712886263: computed 511914703, stored integer mod l 511914703, equal
+l = 715081181: computed 602773834, stored integer mod l 602773834, equal
+l = 872389813: computed 698321900, stored integer mod l 698321900, equal
+l = 672829747: computed 455817070, stored integer mod l 455817070, equal
+l = 1023118883: computed 276108652, stored integer mod l 276108652, equal
+l = 1066004449: computed 158009866, stored integer mod l 158009866, equal
+l = 827034979: computed 416211529, stored integer mod l 416211529, equal
+l = 891733553: computed 325525483, stored integer mod l 325525483, equal
+l = 1010325559: computed 364889208, stored integer mod l 364889208, equal
+l = 542955643: computed 228042712, stored integer mod l 228042712, equal
+l = 682904587: computed 222995118, stored integer mod l 222995118, equal
+l = 677813359: computed 288115394, stored integer mod l 288115394, equal
+l = 836943203: computed 46797280, stored integer mod l 46797280, equal
+l = 889364821: computed 827650830, stored integer mod l 827650830, equal
+l = 553172201: computed 124304124, stored integer mod l 124304124, equal
+l = 550423981: computed 13074973, stored integer mod l 13074973, equal
+l = 761226379: computed 97530425, stored integer mod l 97530425, equal
+l = 726262507: computed 447640635, stored integer mod l 447640635, equal
+l = 870042911: computed 242959237, stored integer mod l 242959237, equal
+l = 948828679: computed 432353433, stored integer mod l 432353433, equal
+l = 944126143: computed 18743433, stored integer mod l 18743433, equal
+l = 752605771: computed 206684766, stored integer mod l 206684766, equal
+l = 783580417: computed 116952615, stored integer mod l 116952615, equal
+l = 831112351: computed 229153033, stored integer mod l 229153033, equal
+l = 1064344189: computed 566765768, stored integer mod l 566765768, equal
+l = 1057870591: computed 1051409747, stored integer mod l 1051409747, equal
+l = 910280911: computed 793338455, stored integer mod l 793338455, equal
+l = 766852501: computed 16096940, stored integer mod l 16096940, equal
+l = 1070356643: computed 7828548, stored integer mod l 7828548, equal
+l = 1011361363: computed 831996286, stored integer mod l 831996286, equal
+l = 587968631: computed 331806896, stored integer mod l 331806896, equal
+l = 543027623: computed 108891284, stored integer mod l 108891284, equal
+l = 622791847: computed 342725102, stored integer mod l 342725102, equal
+PASS: 40 of 40 prime numbers give the stored integer

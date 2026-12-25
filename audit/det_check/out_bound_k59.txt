@@ -1,0 +1,5 @@
+p = 59, n = 823; prime numbers l = 1 (mod p) of the form l = k p + 1 with 9099506 <= k < 18199013: P = 452022
+set 1: D has 48686 digits; H has 315389 digits; |D| <= H: True; F = 36127; F / P = 0.0799; (F / P)^40 <= 10^-43
+set 2: D has 50453 digits; H has 320498 digits; |D| <= H: True; F = 36712; F / P = 0.0812; (F / P)^24 <= 10^-26
+gcd of the two stored integers = 1; it is a power of p: True
+PASS

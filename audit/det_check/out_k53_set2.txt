@@ -1,0 +1,27 @@
+p = 53, n = 862, set 2; largest |coefficient| has 15 bits; D has 44278 digits
+a nonzero integer below 2^147090 has at most 5072 prime factors above 2^29
+l = 958411297: computed 292230899, stored integer mod l 292230899, equal; own elimination and FLINT agree on all 52 determinants
+l = 567167947: computed 202126742, stored integer mod l 202126742, equal
+l = 577059019: computed 51946279, stored integer mod l 51946279, equal
+l = 921283949: computed 852356196, stored integer mod l 852356196, equal
+l = 884217869: computed 752336506, stored integer mod l 752336506, equal
+l = 693810281: computed 329799858, stored integer mod l 329799858, equal
+l = 601382203: computed 307418144, stored integer mod l 307418144, equal
+l = 683686009: computed 620664726, stored integer mod l 620664726, equal
+l = 1062267659: computed 52311453, stored integer mod l 52311453, equal
+l = 699957751: computed 114660114, stored integer mod l 114660114, equal
+l = 1042907713: computed 281530212, stored integer mod l 281530212, equal
+l = 593110069: computed 407080372, stored integer mod l 407080372, equal
+l = 936019327: computed 56060900, stored integer mod l 56060900, equal
+l = 928976369: computed 558205364, stored integer mod l 558205364, equal
+l = 905591179: computed 859326363, stored integer mod l 859326363, equal
+l = 760052119: computed 334998092, stored integer mod l 334998092, equal
+l = 942456071: computed 660697958, stored integer mod l 660697958, equal
+l = 992978957: computed 39073814, stored integer mod l 39073814, equal
+l = 706874887: computed 322726143, stored integer mod l 322726143, equal
+l = 1006179773: computed 264686241, stored integer mod l 264686241, equal
+l = 629440297: computed 331214021, stored integer mod l 331214021, equal
+l = 651604367: computed 455137997, stored integer mod l 455137997, equal
+l = 592480853: computed 484919413, stored integer mod l 484919413, equal
+l = 664692187: computed 547889228, stored integer mod l 547889228, equal
+PASS: 24 of 24 prime numbers give the stored integer

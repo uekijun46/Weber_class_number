@@ -1,0 +1,11 @@
+83daf04c443412375f9822c04f689ecd30351e389daf142b41827b5f625c6045  cert.txt
+start (a)(b) 14:34:50
+relations verified (norms and prime ideal factorizations): 163976; primes: 126761
+  [time in periods: 1956.5 s]
+(a) T: 126761 primes (smallest 521, largest 9999872683); rows: 163976
+(b) pivots: 125899; remaining: 862 primes, 3848 rows
+(c) not computed here: remaining matrix written to ../dense.pkl (span_fast2.py; determinants by det_np.py)
+  T: 126761 primes, 1457 of them below 10^6
+6948c26ffe412b9a47a8d764e5dc5276f4a23119ed76c60aeba8be16b19f0ada  dense.pkl
+5224016f1b7df76779a1f3f60006f7622aaec2dca93ddb44a164b44d81190367  primes.txt
+DONE53 15:48:02

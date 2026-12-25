@@ -10,11 +10,12 @@ the result with D mod l.  These prime numbers are not those of the original comp
 evaluation is done with 64-bit integers only (no floating point numbers), and for the first J prime numbers (default 1)
 the determinants are computed twice: by FLINT (nmod_mat) and by an elimination written here.  No assert is used.
 
-If D is not Nm det C_b, then D - Nm det C_b is a nonzero integer of absolute value at most 2 * 10^(digits of the bound),
-so it has at most (bits / 29) prime factors above 2^29; the output states this number and the number of candidates."""
+The second line of the output counts the prime factors above 2^29 of an integer of the size of D.  For the strength of
+this check the size of Nm det C_b matters as well: see bound.py, which uses a bound of Hadamard type."""
 import sys, pickle, random, math
 import numpy as np
 from flint import nmod_mat
+if hasattr(sys, "set_int_max_str_digits"): sys.set_int_max_str_digits(0)
 
 def is_prime(n):                      # deterministic Miller-Rabin for n < 3,215,031,751 (bases 2, 3, 5, 7)
     if n < 2: return False

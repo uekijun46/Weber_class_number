@@ -1,0 +1,5 @@
+set 0 norm of the determinant: 4348850706965266613352245494831
+PASS: 5 of 5 prime numbers give the stored integer
+set 1 norm of the determinant: 69191934177804242282257406161
+PASS: 5 of 5 prime numbers give the stored integer
+wrong integer: FAIL: 0 of 3 prime numbers give the stored integer

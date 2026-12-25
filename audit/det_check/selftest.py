@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Self-test of check_nmdet.py on a small example: p = 5, a random 6 x 6 matrix over Z[x]/(Phi_5), two sets.
 The norm of the determinant is computed here exactly in another way (determinant over Z[x], then the resultant with Phi_5)."""
-import pickle, random, subprocess, sys
+import os, pickle, random, subprocess, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
 import numpy as np
 from flint import fmpz_poly
 p, n = 5, 6; rnd = random.Random(1)
@@ -25,9 +26,9 @@ for b in range(2):
     Nm = int(Phi.resultant(dpoly))             # Phi is monic: the resultant is the product of dpoly at the roots of Phi
     open(f"/tmp/selftest_nm{b}.txt", "w").write(f"selftest {b} {abs(Nm)}\n")
     print("set", b, "norm of the determinant:", Nm)
-    out = subprocess.run([sys.executable, "check_nmdet.py", "/tmp/selftest.pkl", str(b), f"/tmp/selftest_nm{b}.txt", "5", "7", "2"], capture_output=True, text=True)
+    out = subprocess.run([sys.executable, HERE + "/check_nmdet.py", "/tmp/selftest.pkl", str(b), f"/tmp/selftest_nm{b}.txt", "5", "7", "2"], capture_output=True, text=True)
     print(out.stdout.strip().splitlines()[-1])
 # a wrong integer must be rejected
 open("/tmp/selftest_bad.txt", "w").write("selftest 0 123456789\n")
-out = subprocess.run([sys.executable, "check_nmdet.py", "/tmp/selftest.pkl", "0", "/tmp/selftest_bad.txt", "3", "7", "0"], capture_output=True, text=True)
+out = subprocess.run([sys.executable, HERE + "/check_nmdet.py", "/tmp/selftest.pkl", "0", "/tmp/selftest_bad.txt", "3", "7", "0"], capture_output=True, text=True)
 print("wrong integer:", out.stdout.strip().splitlines()[-1])

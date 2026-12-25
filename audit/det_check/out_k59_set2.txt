@@ -1,0 +1,27 @@
+p = 59, n = 823, set 2; largest |coefficient| has 18 bits; D has 50453 digits
+a nonzero integer below 2^167603 has at most 5779 prime factors above 2^29
+l = 1009445161: computed 58746205, stored integer mod l 58746205, equal; own elimination and FLINT agree on all 58 determinants
+l = 1051567031: computed 294006518, stored integer mod l 294006518, equal
+l = 917214119: computed 254189855, stored integer mod l 254189855, equal
+l = 640386473: computed 21714412, stored integer mod l 21714412, equal
+l = 956884067: computed 373200835, stored integer mod l 373200835, equal
+l = 972253567: computed 115467403, stored integer mod l 115467403, equal
+l = 886112977: computed 663800785, stored integer mod l 663800785, equal
+l = 607419751: computed 550254664, stored integer mod l 550254664, equal
+l = 901654049: computed 886438542, stored integer mod l 886438542, equal
+l = 737045819: computed 310912716, stored integer mod l 310912716, equal
+l = 848502601: computed 765873788, stored integer mod l 765873788, equal
+l = 839346037: computed 44982224, stored integer mod l 44982224, equal
+l = 573596939: computed 101015221, stored integer mod l 101015221, equal
+l = 1064780789: computed 1030389696, stored integer mod l 1030389696, equal
+l = 1058909699: computed 1008156743, stored integer mod l 1008156743, equal
+l = 598837493: computed 542824123, stored integer mod l 542824123, equal
+l = 616456781: computed 10001501, stored integer mod l 10001501, equal
+l = 765806549: computed 402807769, stored integer mod l 402807769, equal
+l = 789482423: computed 763989408, stored integer mod l 763989408, equal
+l = 986993419: computed 114886762, stored integer mod l 114886762, equal
+l = 846390047: computed 344056002, stored integer mod l 344056002, equal
+l = 818505703: computed 255412703, stored integer mod l 255412703, equal
+l = 545465149: computed 251348561, stored integer mod l 251348561, equal
+l = 906139229: computed 367517075, stored integer mod l 367517075, equal
+PASS: 24 of 24 prime numbers give the stored integer
