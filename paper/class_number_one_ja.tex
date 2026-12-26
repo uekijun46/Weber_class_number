@@ -161,14 +161,14 @@ $m \in \{53, 59, 5^3\}$では，第1段が作業の主な部分である：探�
 2個目のプログラムが$h(k_m)$についての不等式を証明する（\cref{prop:boundmiller,prop:boundfriedman}）．
 \cref{tab:joint}の8個の体では，さらに別のプログラムが，有限個の素数$\ell$のそれぞれに第3段の判定法を適用する（\cref{prop:ell}）．
 すべての不等式は，整数の厳密な計算，素数を法とする厳密な計算，またはArb \cite{Johansson2017IEEE, Johansson2018ICMS}の球演算で証明する；ArbはFLINT \cite{FLINT}の一部である．
-浮動小数は，探索，パラメータの選択，および，\cref{sec:record}に述べるように，積が厳密になる範囲での整数の乗算にだけ使った．
+浮動小数は，探索，パラメータの選択，および，\cref{rem:det}に述べるように，積が厳密になる範囲での整数の乗算にだけ使った．
 証明書は大きすぎて印刷できない．
 それらは，プログラムとともに，
 \begin{center}
 \url{https://github.com/uekijun46/Weber_class_number}
 \end{center}
 にある．
-これらの記録は\cref{sec:record}に述べる．
+証明書の置き場所は\cref{rem:data}に述べる．
 
 \subsection{これまでの結果と関連する研究} \label{sec:earlier}
 このノートより前に，等式$h(k_m) = 1$の次の場合が，一般Riemann予想を仮定せずに証明されていた；この段落の最後の2文を除き，帰属は\cite[Table 1]{Miller2015JNT}に従う．
@@ -546,6 +546,27 @@ $m = 59$では，上界は$269\,981$桁と$275\,109$桁であり，$28\,943$個�
 異なる$l$についての値$\operatorname{Nm}(\det C_i) \bmod l$は，多くの別々のプロセスで計算した．
 それらを合わせるプログラムは，必要なすべての$l$について値があること，得られた数が上界より小さいことを確かめ，さらに$4$個の素数を法とする値を計算して，得られた数と合うことを確かめる．
 $m = 5^3$では，プログラムは同じ方法で$\det C_i \in A$の係数を計算し，その後，ノルムを終結式として計算する．
+
+$m \in \{53, 59, 5^3\}$の検証器は，上に述べた行列を$l$を法として評価するところで倍精度の浮動小数を使い，$m = 5^3$では，素数$l < 2^{31}$を法とするノルムの判定にも使う．
+浮動小数を使うのは，整数の積の和であって，項の絶対値の和が$2^{53}$より小さいものについてだけである．
+数値計算のライブラリは，行列の積のそれぞれの成分を，加算をどのように並べるにせよ，成分の積を足し合わせて計算すると仮定する；このとき，どの部分和も厳密に表される整数である．
+$m = 59$では，条件は$58 \cdot 2^{47} < 2^{53}$である．
+\end{remark}
+
+\begin{remark} \label{rem:data}
+証明書と検証器は，\cref{sec:intro}に挙げたリポジトリにある．
+$m \in \{29, 3^4\}$では，\cref{prop:range}の関係式はリポジトリのリリースのファイルであり，リポジトリそのものがそのチェックサムを含む．
+$m \in \{53, 59, 5^3\}$では，探索で見つけた元はブランチ\texttt{k53-data}，\texttt{k59-data}，\texttt{k125-data}にあり，証明書はそこからプログラムで作る；$m = 5^3$では，その後，このプログラムの出力から5個の元を取り除く；これはそのブランチに記録してある．
+これら3個の証明書のSHA-256チェックサムは
+\begin{center}
+\footnotesize
+\begin{tabular}{rl}
+$53$ & \texttt{83daf04c443412375f9822c04f689ecd30351e389daf142b41827b5f625c6045} \\
+$59$ & \texttt{509a5e1efe6295e7125cee956435fdffdeba48218490bbd2bd83f9ca7dfe8c32} \\
+$5^3$ & \texttt{7c55f2cd0ce485fb6414e9b582e5d976fd806c4b5a4812224d029a07e4fbc7fb}
+\end{tabular}
+\end{center}
+である．
 \end{remark}
 
 \internal{\begin{remark} \label{rem:search}
@@ -896,23 +917,11 @@ $m \in \{31, 43\}$では，類数$h(k_m)$は奇数である：IchimuraとNakajim
 したがって$h(k_m) = 1$である．
 \end{proof}
 
+% この節は内部メモだけからなる．投稿する版では見出しごと消す．
 \section{計算の記録} \label{sec:record}
 
-\subsection*{データ}
-証明書と検証器は，\cref{sec:intro}に挙げたリポジトリにある．
-$m \in \{29, 3^4\}$では，\cref{prop:range}の関係式はリポジトリのリリースのファイルであり，リポジトリそのものがそのチェックサムを含む．
-$m \in \{53, 59, 5^3\}$では，探索で見つけた元はブランチ\texttt{k53-data}，\texttt{k59-data}，\texttt{k125-data}にあり，証明書はそこからプログラムで作る；$m = 5^3$では，その後，このプログラムの出力から5個の元を取り除く；これはそのブランチに記録してある．
-これら3個の証明書のSHA-256チェックサムは
-\begin{center}
-\footnotesize
-\begin{tabular}{rl}
-$53$ & \texttt{83daf04c443412375f9822c04f689ecd30351e389daf142b41827b5f625c6045} \\
-$59$ & \texttt{509a5e1efe6295e7125cee956435fdffdeba48218490bbd2bd83f9ca7dfe8c32} \\
-$5^3$ & \texttt{7c55f2cd0ce485fb6414e9b582e5d976fd806c4b5a4812224d029a07e4fbc7fb}
-\end{tabular}
-\end{center}
-である．
-\internal{\cref{rem:det}の$l$を法とする値，整数$\operatorname{Nm}(\det C_i)$，実行のログは，同じブランチに保存してある．
+\internal{\textbf{データ．}
+\cref{rem:det}の$l$を法とする値，整数$\operatorname{Nm}(\det C_i)$，実行のログは，\cref{rem:data}に挙げたブランチに保存してある．
 フォルダ\texttt{k53}，\texttt{k59}，\texttt{k125}の記録\texttt{RESULT.md}が，実行の一覧を載せている．
 \cref{prop:boundfriedman}の出力は，フォルダ\texttt{kernel2/out}と\texttt{k125/kernel2/out}にある．
 フォルダ\texttt{paper}にある以前の4個のノートは，より詳しい：\texttt{k49\_k81.tex}（$m \in \{23, 29, 7^2, 3^4\}$），\texttt{first\_layers.tex}（$m \in \{31, 37, 41, 43, 47\}$），\texttt{k53.tex}，\texttt{k125.tex}．}
@@ -922,12 +931,6 @@ $5^3$ & \texttt{7c55f2cd0ce485fb6414e9b582e5d976fd806c4b5a4812224d029a07e4fbc7fb
 $k_{7^2}$の検証器は約$9$秒で終わる．
 $k_{23}$では，関係式の探索は2個のコアで約$4$分かかった．
 $m = 5^3$では，元の探索は約$25$コア時間かかった．}
-
-\subsection*{浮動小数}
-$m \in \{53, 59, 5^3\}$の検証器は，\cref{rem:det}の行列を$l$を法として評価するところで倍精度の浮動小数を使い，$m = 5^3$では，素数$l < 2^{31}$を法とするノルムの判定にも使う．
-浮動小数を使うのは，整数の積の和であって，項の絶対値の和が$2^{53}$より小さいものについてだけである．
-数値計算のライブラリは，行列の積のそれぞれの成分を，加算をどのように並べるにせよ，成分の積を足し合わせて計算すると仮定する；このとき，どの部分和も厳密に表される整数である．
-$m = 59$では，条件は$58 \cdot 2^{47} < 2^{53}$である．
 
 \internal{\textbf{文献．}
 \cref{sec:earlier}の，類数がこれまで知られていなかったという記述のために，2026年12月に次の資料を確かめた．

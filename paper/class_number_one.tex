@@ -129,13 +129,13 @@ For each field, a verifier proves from a certificate that the prime numbers of a
 A second program proves the inequality for $h(k_m)$ (\cref{prop:boundmiller,prop:boundfriedman}).
 For the eight fields of \cref{tab:joint}, further programs apply the criterion of step 3 to each of finitely many prime numbers $\ell$ (\cref{prop:ell}).
 All inequalities are proved with exact integer arithmetic, with exact arithmetic modulo prime numbers, or with the ball arithmetic of Arb \cite{Johansson2017IEEE, Johansson2018ICMS}, which is part of FLINT \cite{FLINT}.
-Floating point numbers were used only in the searches, to choose parameters, and, as described in \cref{sec:record}, to multiply integers within the range where such products are exact.
+Floating point numbers were used only in the searches, to choose parameters, and, as described in \cref{rem:det}, to multiply integers within the range where such products are exact.
 The certificates are too large to be printed.
 They are available, together with the programs, at
 \begin{center}
 \url{https://github.com/uekijun46/Weber_class_number}
 \end{center}
-\Cref{sec:record} describes these records.
+\Cref{rem:data} describes where the certificates are.
 
 \subsection{Earlier results and related work} \label{sec:earlier}
 Before this note, the following cases of the equality $h(k_m) = 1$ were proved without the generalized Riemann hypothesis; except for the last two sentences of this paragraph, we follow the attributions of \cite[Table 1]{Miller2015JNT}.
@@ -511,6 +511,26 @@ For $m = 59$, the bounds have $269\,981$ and $275\,109$ digits, and $28\,943$ an
 The values $\operatorname{Nm}(\det C_i) \bmod l$ for different $l$ were computed in many separate processes.
 The program that combines them checks that the value for every required $l$ is present and that the number obtained is less than the bound, and it computes the values modulo $4$ further prime numbers and checks that they agree with the number obtained.
 For $m = 5^3$, the program computes the coefficients of $\det C_i \in A$ in the same way and then the norm as a resultant.
+
+The verifier for $m \in \{53, 59, 5^3\}$ uses floating point numbers of double precision in the evaluation of the matrices modulo $l$ described above, and for $m = 5^3$ also in the test of the norms modulo prime numbers $l < 2^{31}$.
+It uses them only for sums of products of integers for which the sum of the absolute values of the terms is less than $2^{53}$.
+We assume that the numerical library computes each entry of a product of matrices by adding up the products of the entries, however the additions are arranged; then every partial sum is an integer that is represented exactly.
+For $m = 59$, the condition is $58 \cdot 2^{47} < 2^{53}$.
+\end{remark}
+
+\begin{remark} \label{rem:data}
+The certificates and the verifiers belong to the repository named in \cref{sec:intro}.
+For $m \in \{29, 3^4\}$, the relations of \cref{prop:range} are files of a release of the repository, and the repository itself contains their checksums.
+For $m \in \{53, 59, 5^3\}$, the elements found by the search are on the branches \texttt{k53-data}, \texttt{k59-data}, and \texttt{k125-data}, and the certificates are built from them by a program; for $m = 5^3$, five elements of the output of this program are then removed, as recorded on that branch.
+The SHA-256 checksums of these three certificates are
+\begin{center}
+\footnotesize
+\begin{tabular}{rl}
+$53$ & \texttt{83daf04c443412375f9822c04f689ecd30351e389daf142b41827b5f625c6045} \\
+$59$ & \texttt{509a5e1efe6295e7125cee956435fdffdeba48218490bbd2bd83f9ca7dfe8c32} \\
+$5^3$ & \texttt{7c55f2cd0ce485fb6414e9b582e5d976fd806c4b5a4812224d029a07e4fbc7fb}
+\end{tabular}
+\end{center}
 \end{remark}
 
 \internal{\begin{remark} \label{rem:search}
@@ -856,22 +876,11 @@ This is a contradiction.
 Hence $h(k_m) = 1$.
 \end{proof}
 
+% This section consists of internal notes only; remove it, with its heading, from the submitted version.
 \section{The record of the computations} \label{sec:record}
 
-\subsection*{Data}
-The certificates and the verifiers belong to the repository named in \cref{sec:intro}.
-For $m \in \{29, 3^4\}$, the relations of \cref{prop:range} are files of a release of the repository, and the repository itself contains their checksums.
-For $m \in \{53, 59, 5^3\}$, the elements found by the search are on the branches \texttt{k53-data}, \texttt{k59-data}, and \texttt{k125-data}, and the certificates are built from them by a program; for $m = 5^3$, five elements of the output of this program are then removed, as recorded on that branch.
-The SHA-256 checksums of these three certificates are
-\begin{center}
-\footnotesize
-\begin{tabular}{rl}
-$53$ & \texttt{83daf04c443412375f9822c04f689ecd30351e389daf142b41827b5f625c6045} \\
-$59$ & \texttt{509a5e1efe6295e7125cee956435fdffdeba48218490bbd2bd83f9ca7dfe8c32} \\
-$5^3$ & \texttt{7c55f2cd0ce485fb6414e9b582e5d976fd806c4b5a4812224d029a07e4fbc7fb}
-\end{tabular}
-\end{center}
-\internal{The values modulo $l$ of \cref{rem:det}, the integers $\operatorname{Nm}(\det C_i)$, and the logs of the runs are kept on the same branches.
+\internal{\textbf{Data.}
+The values modulo $l$ of \cref{rem:det}, the integers $\operatorname{Nm}(\det C_i)$, and the logs of the runs are kept on the branches named in \cref{rem:data}.
 The records \texttt{RESULT.md} in the folders \texttt{k53}, \texttt{k59}, and \texttt{k125} list the runs.
 The outputs for \cref{prop:boundfriedman} are in the folders \texttt{kernel2/out} and \texttt{k125/kernel2/out}.
 Four earlier notes in the folder \texttt{paper} contain more details: \texttt{k49\_k81.tex} (for $m \in \{23, 29, 7^2, 3^4\}$), \texttt{first\_layers.tex} (for $m \in \{31, 37, 41, 43, 47\}$), \texttt{k53.tex}, and \texttt{k125.tex}.}
@@ -881,12 +890,6 @@ The following times are taken from the records of the runs.
 The verifier for $k_{7^2}$ runs in about $9$ seconds.
 For $k_{23}$, the search for the relations took about $4$ minutes on two processor cores.
 For $m = 5^3$, the search for the elements took about $25$ core hours.}
-
-\subsection*{Floating point numbers}
-The verifier for $m \in \{53, 59, 5^3\}$ uses floating point numbers of double precision in the evaluation of the matrices modulo $l$ in \cref{rem:det}, and for $m = 5^3$ also in the test of the norms modulo prime numbers $l < 2^{31}$.
-It uses them only for sums of products of integers for which the sum of the absolute values of the terms is less than $2^{53}$.
-We assume that the numerical library computes each entry of a product of matrices by adding up the products of the entries, however the additions are arranged; then every partial sum is an integer that is represented exactly.
-For $m = 59$, the condition is $58 \cdot 2^{47} < 2^{53}$.
 
 \internal{\textbf{The literature.}
 For the statement in \cref{sec:earlier} that the class numbers were not known before, we checked the following sources in December 2026.
