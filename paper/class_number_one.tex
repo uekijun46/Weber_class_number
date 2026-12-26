@@ -129,10 +129,7 @@ For the eight fields of \cref{tab:joint}, further programs apply the criterion o
 All inequalities are proved with exact integer arithmetic, with exact arithmetic modulo prime numbers, or with the ball arithmetic of Arb \cite{Johansson2017IEEE, Johansson2018ICMS}, which is part of FLINT \cite{FLINT}.
 Floating point numbers were used only in the searches, to choose parameters, and, as described in \cref{rem:det}, to multiply integers within the range where such products are exact.
 The certificates are too large to be printed.
-They are available, together with the programs, at
-\begin{center}
-\url{https://github.com/uekijun46/Weber_class_number}
-\end{center}
+They are available, together with the programs, in the repository \cite{Ueki2026repo}.
 \Cref{rem:data} describes where the certificates are.
 
 \subsection{Earlier results and related work} \label{sec:earlier}
@@ -520,7 +517,7 @@ For $p^n = 59$, the condition is $58 \cdot 2^{47} < 2^{53}$.
 \end{remark}
 
 \begin{remark} \label{rem:data}
-The certificates and the verifiers belong to the repository named in \cref{sec:intro}.
+The certificates and the verifiers belong to the repository \cite{Ueki2026repo}.
 For $p^n \in \{29, 3^4\}$, the relations of \cref{prop:range} are files of a release of the repository, and the repository itself contains their checksums.
 For $p^n \in \{53, 59, 5^3\}$, the elements found by the search are on the branches \texttt{k53-data}, \texttt{k59-data}, and \texttt{k125-data}, and the certificates are built from them by a program; for $p^n = 5^3$, five elements of the output of this program are then removed, as recorded on that branch.
 The SHA-256 checksums of these three certificates are

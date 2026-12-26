@@ -162,11 +162,7 @@ $p^n \in \{53, 59, 5^3\}$では，第1段が作業の主な部分である：探
 すべての不等式は，整数の厳密な計算，素数を法とする厳密な計算，またはArb \cite{Johansson2017IEEE, Johansson2018ICMS}の球演算で証明する；ArbはFLINT \cite{FLINT}の一部である．
 浮動小数は，探索，パラメータの選択，および，\cref{rem:det}に述べるように，積が厳密になる範囲での整数の乗算にだけ使った．
 証明書は大きすぎて印刷できない．
-それらは，プログラムとともに，
-\begin{center}
-\url{https://github.com/uekijun46/Weber_class_number}
-\end{center}
-にある．
+それらは，プログラムとともに，リポジトリ\cite{Ueki2026repo}にある．
 証明書の置き場所は\cref{rem:data}に述べる．
 
 \subsection{これまでの結果と関連する研究} \label{sec:earlier}
@@ -556,7 +552,7 @@ $p^n = 59$では，条件は$58 \cdot 2^{47} < 2^{53}$である．
 \end{remark}
 
 \begin{remark} \label{rem:data}
-証明書と検証器は，\cref{sec:intro}に挙げたリポジトリにある．
+証明書と検証器は，リポジトリ\cite{Ueki2026repo}にある．
 $p^n \in \{29, 3^4\}$では，\cref{prop:range}の関係式はリポジトリのリリースのファイルであり，リポジトリそのものがそのチェックサムを含む．
 $p^n \in \{53, 59, 5^3\}$では，探索で見つけた元はブランチ\texttt{k53-data}，\texttt{k59-data}，\texttt{k125-data}にあり，証明書はそこからプログラムで作る；$p^n = 5^3$では，その後，このプログラムの出力から5個の元を取り除く；これはそのブランチに記録してある．
 これら3個の証明書のSHA-256チェックサムは
