@@ -53,7 +53,7 @@
 \renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
 \renewcommand{\tablename}{表}
 \newcommand{\internal}[1]{\par\medskip\noindent
-\fbox{\parbox{0.95\linewidth}{\small\textbf{内部メモ．公表する版には入れない．}\\ #1}}\par\medskip}
+\fbox{\parbox{0.95\linewidth}{\small\textbf{編集メモ．}#1}}\par\medskip}
 %\renewcommand{\internal}[1]{}  % 公表する版では消す
 
 \emergencystretch=3em
@@ -64,12 +64,12 @@
 
 \begin{abstract}
 素数$p$と正の整数$n$に対して，$\mathbb{Q}$の円分$\mathbb{Z}_p$拡大の$p^n$次のlayerを$k_{p^n}$と書く．
-$p^n$が$23 \le p \le 59$である素数$p$か，$7^2$，$3^4$，$5^3$のどれかであるとき，$k_{p^n}$の類数が$1$であることを，一般Riemann予想を仮定せずに証明する．
+$p^n$が$23 \le p \le 59$である素数$p$か，$7^2$，$3^4$，$5^3$のどれかであるとき，$k_{p^n}$の類数が$1$であることを，一般化Riemann予想を仮定せずに証明する．
 どの証明も3段からなる：多くの素イデアルが単項であることを示し，そのもとで解析的な不等式が類数を上から抑え，この上界より小さい素数を除く．
 \end{abstract}
 
-{\renewcommand{\thefootnote}{}\footnotetext{日付：\today\ \now（UTC）．\\
-2020 Mathematics Subject Classification：11R29（主），11R18，11R23，11Y40（副）．\\ キーワード：Weberの類数問題，円分$\mathbb{Z}_p$拡大，類数，Friedmanの恒等式，円単数．}}
+{\renewcommand{\thefootnote}{}\footnotetext{\textit{Date:} \the\year-\ifnum\month<10 0\fi\the\month-\ifnum\day<10 0\fi\the\day\ \ \now\ (UTC). \\
+\textit{2020 Mathematics Subject Classification.} 11R29 (primary); 11R18, 11R23, 11Y40 (secondary).\\ \textit{Keywords.} Weber's class number problem, cyclotomic $\mathbb{Z}_p$-extension, class number, identity of Friedman, cyclotomic unit.}}
 
 {\small \setcounter{tocdepth}{2}\tableofcontents}
 
@@ -85,9 +85,9 @@ $p$が素数で$n$が正の整数ならば，$k_{p^n}$は$\mathbb{Q}$の円分$\
 Weber \cite{HWeber1886}は，すべての$n$について$h(k_{2^n})$が奇数であることを証明した．
 すべての$n$について$h(k_{2^n}) = 1$が成り立つかという問いは，Weberの類数問題とよばれる．
 Coates \cite{Coates2012ICCM}は，すべての素数$p$とすべての正の整数$n$について$h(k_{p^n}) = 1$が成り立つかを問うた．
-このノートより前に，等式$h(k_m) = 1$は，一般Riemann予想を仮定せずに，$m \le 19$を満たすすべての素数冪$m$と$m \in \{5^2, 3^3, 2^5, 2^6, 2^7\}$について証明され，最近$m = 23$についてChakkour \cite{Chakkour2026b23}が証明した．
-また一般Riemann予想のもとでは，$m \in \{29, 31, 3^4\}$についても証明されていた（\cref{sec:earlier}）．
-このノートでは，一般Riemann予想を仮定せずに次の定理を証明する．
+このノートより前に，等式$h(k_m) = 1$は，一般化Riemann予想（GRH）を仮定せずに，$m \le 19$を満たすすべての素数冪$m$と$m \in \{5^2, 3^3, 2^5, 2^6, 2^7\}$について証明され，最近$m = 23$についてChakkour \cite{Chakkour2026b23}が証明した．
+またGRHのもとでは，$m \in \{29, 31, 3^4\}$についても証明されていた（\cref{sec:earlier}）．
+このノートでは，GRHを仮定せずに次の定理を証明する．
 
 \begin{theorem} \label{thm:main}
 $m \in \{23,\ 29,\ 31,\ 37,\ 41,\ 43,\ 47,\ 7^2,\ 53,\ 59,\ 3^4,\ 5^3\}$とする．
@@ -170,16 +170,16 @@ $m \in \{53, 59, 5^3\}$では，第1段が作業の主な部分である：探�
 証明書の置き場所は\cref{rem:data}に述べる．
 
 \subsection{これまでの結果と関連する研究} \label{sec:earlier}
-このノートより前に，等式$h(k_m) = 1$の次の場合が，一般Riemann予想を仮定せずに証明されていた；この段落の最後の2文を除き，帰属は\cite[Table 1]{Miller2015JNT}に従う．
+このノートより前に，等式$h(k_m) = 1$の次の場合が，GRHを仮定せずに証明されていた（\cite[Table 1]{Miller2015JNT}を参照）．
 $m \in \{2, 3, 2^2\}$の場合は古典的である．
 Cohn \cite{Cohn1960NumerMath}が$m = 2^3$の場合を，Bauer \cite{Bauer1969JNT}が$m \in \{2^4, 3^2, 5, 7\}$の場合を，Masley \cite{Masley1978Compositio}が$m = 3^3$の場合を，van der Linden \cite{vanderLinden1982MathComp}が$m = 2^5$の場合を証明した．
 Millerは，$m = 2^6$の場合\cite{Miller2014ActaArith}，$m \in \{5^2, 11\}$の場合\cite{Miller2014JCM}，$m \in \{13, 17, 19\}$の場合\cite[Theorem 1.8]{Miller2015JNT}を証明した．
 GranthamとSmithが$m = 2^7$の場合を証明した\cite[Theorem 1.1]{GranthamSmith2026-arXiv}．
 Chakkourが$m = 23$の場合を証明した\cite{Chakkour2026b23}．
 
-一般Riemann予想のもとでは，等式は，$m = 3^4$についてvan der Linden \cite[Theorem 2]{vanderLinden1982MathComp}が，$m = 23$について\cite{Coates2012ICCM}で，$m \in \{29, 31\}$についてMiller \cite[Table 2]{Miller2015JNT}が，$m = 2^7$についてMiller \cite{Miller2014ActaArith}が証明した．
-$m = 23$と$m = 2^7$の場合は，上に述べたように，その後この予想を仮定せずに証明された．
-我々の知るかぎり，$m \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$については，$k_m$の類数は，一般Riemann予想のもとでも，これまで知られていなかった．
+GRHのもとでは，等式は，$m = 3^4$についてvan der Linden \cite[Theorem 2]{vanderLinden1982MathComp}が，$m = 23$について\cite{Coates2012ICCM}で，$m \in \{29, 31\}$についてMiller \cite[Table 2]{Miller2015JNT}が，$m = 2^7$についてMiller \cite{Miller2014ActaArith}が証明した．
+$m = 23$と$m = 2^7$の場合は，上に述べたように，その後GRHを仮定せずに証明された．
+我々の知るかぎり，$m \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$については，$k_m$の類数は，GRHのもとでも，これまで知られていなかった．
 \internal{この記述のためにどの資料を確かめたかは\cref{sec:record}に述べる．}
 
 $m = 23$についてのChakkourの証明は，Millerの不等式と，係数がすべて$\{-1, 0, 1\}$に属する元$c + \sum_i a_i \eta_i$についての，\cref{sec:one}と同じ種類の関係式を使う．
@@ -191,7 +191,7 @@ GranthamとSmithの体$k_{2^7}$は$\mathbb{Q}(e^{2\pi i/512})$の最大実部分
 \cref{thm:main}の12個の体のうち，円分体の最大実部分体であるものは$k_{3^4} = \mathbb{Q}(e^{2\pi i/243})^+$だけである；その次数は$81$である．
 
 総実体のDedekindゼータ関数についてのRiemann予想の証明が，最近報告された\cite{AxiomMath2026ERH-Hexagon, Liu2026ERH-arXiv}．
-このノートには，一般Riemann予想を仮定する結果はない．
+このノートには，GRHを仮定する結果はない．
 
 \section{体} \label{sec:field}
 
@@ -382,7 +382,7 @@ $19$が解決済みであることを次のように示す．
 \begin{remark} \label{rem:23}
 $k_{23}$については，リポジトリ\cite{Chakkour2026b23}が，$5 \cdot 10^7$より小さい$99\,167$個の完全分解する素数と，それより大きい$55$個の完全分解する素数について，係数が$\{-1, 0, 1\}$に属する元の全数探索で関係式を得て，Millerの不等式から$h(k_{23}) < 37.72$を導いている．
 我々の関係式は，我々自身のプログラムで，完全分解する素数ごとの格子の簡約によって計算した；このリポジトリの関係式は使っていない．
-$k_{23}$と$k_{29}$の小さい完全分解する素数についてのノルム$\pm q$の元は，PARI/GP \cite{PARI}で計算した；その関数\texttt{bnfinit}は一般Riemann予想を仮定する．
+$k_{23}$と$k_{29}$の小さい完全分解する素数についてのノルム$\pm q$の元は，PARI/GP \cite{PARI}で計算した；その関数\texttt{bnfinit}はGRHを仮定する．
 これは証明に影響しない；証明は元そのものだけを使い，そのノルムは検証されるからである．
 \end{remark}
 
@@ -940,8 +940,8 @@ $m = 5^3$では，元の探索は約$25$コア時間かかった．}
 \item arXiv：2026年9月から2026年12月23日までのNumber Theoryの部門の一覧，およびキーワードと著者による検索．
 \end{itemize}
 リポジトリのファイル\texttt{docs/literature*.md}が，検索とその結果を載せている．
-$m \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$については，一般Riemann予想の有無にかかわらず，$h(k_m)$を決定したものも，その予告も見つからなかった．
-$m = 3^4$については，\cite{vanderLinden1982MathComp}にある一般Riemann予想のもとでの証明と，\cite[Section 4]{GranthamSmith2026-arXiv}の予告が見つかった；$m = 23$については，リポジトリ\cite{Chakkour2026b23}が見つかり，その最初の版の日付は2026年11月18日である．
+$m \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$については，GRHの有無にかかわらず，$h(k_m)$を決定したものも，その予告も見つからなかった．
+$m = 3^4$については，\cite{vanderLinden1982MathComp}にあるGRHのもとでの証明と，\cite[Section 4]{GranthamSmith2026-arXiv}の予告が見つかった；$m = 23$については，リポジトリ\cite{Chakkour2026b23}が見つかり，その最初の版の日付は2026年11月18日である．
 zbMATH Open，MathSciNet，arXivでの検索は，題名，要旨，レビューを対象とし，本文は対象としない．
 \cite{Friedman1989Invent, IchimuraNakajima2010AbhHamburg, GranthamSmith2026-arXiv, Masley1978Compositio, Miller2014JCM, Neukirch, Washington}から引用した主張は，原典と照合した．
 \cite{Coates2012ICCM}は見ていない；それについて述べたことは\cite{Miller2015JNT}と\cite[Section 1]{Gras2021JNT}による．

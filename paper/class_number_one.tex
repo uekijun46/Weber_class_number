@@ -19,8 +19,7 @@
 \numberwithin{equation}{section}
 \renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
 \newcommand{\internal}[1]{\par\medskip\noindent
-\fbox{\parbox{0.95\linewidth}{\small\textbf{Internal note, not for the
-published version.}\\ #1}}\par\medskip}
+\fbox{\parbox{0.95\linewidth}{\small\textbf{Editorial note.} #1}}\par\medskip}
 %\renewcommand{\internal}[1]{}  % suppressed in the submitted version
 \emergencystretch=3em
 
@@ -53,9 +52,9 @@ In this note, we consider only the case that $m = p^n$ is a power of a prime num
 Weber \cite{HWeber1886} proved that $h(k_{2^n})$ is odd for every $n$.
 Whether $h(k_{2^n}) = 1$ holds for every $n$ is known as Weber's class number problem.
 Coates \cite{Coates2012ICCM} asked whether $h(k_{p^n}) = 1$ holds for every prime number $p$ and every positive integer $n$.
-Before this note, the equality $h(k_m) = 1$ was proved without the generalized Riemann hypothesis for every prime power $m \le 19$, for $m \in \{5^2, 3^3, 2^5, 2^6, 2^7\}$, and recently for $m = 23$ by Chakkour \cite{Chakkour2026b23}.
-Under the generalized Riemann hypothesis, it was also proved for $m \in \{29, 31, 3^4\}$ (\cref{sec:earlier}).
-In this note, we prove the following theorem without assuming the generalized Riemann hypothesis.
+Before this note, the equality $h(k_m) = 1$ was proved without the generalized Riemann hypothesis (GRH) for every prime power $m \le 19$, for $m \in \{5^2, 3^3, 2^5, 2^6, 2^7\}$, and recently for $m = 23$ by Chakkour \cite{Chakkour2026b23}.
+Under GRH, it was also proved for $m \in \{29, 31, 3^4\}$ (\cref{sec:earlier}).
+In this note, we prove the following theorem without assuming GRH.
 
 \begin{theorem} \label{thm:main}
 Let $m \in \{23,\ 29,\ 31,\ 37,\ 41,\ 43,\ 47,\ 7^2,\ 53,\ 59,\ 3^4,\ 5^3\}$.
@@ -137,16 +136,16 @@ They are available, together with the programs, at
 \Cref{rem:data} describes where the certificates are.
 
 \subsection{Earlier results and related work} \label{sec:earlier}
-Before this note, the following cases of the equality $h(k_m) = 1$ were proved without the generalized Riemann hypothesis; except for the last two sentences of this paragraph, we follow the attributions of \cite[Table 1]{Miller2015JNT}.
+Before this note, the following cases of the equality $h(k_m) = 1$ were proved without GRH (cf.\ \cite[Table 1]{Miller2015JNT}).
 The cases $m \in \{2, 3, 2^2\}$ are classical.
 Cohn \cite{Cohn1960NumerMath} proved the case $m = 2^3$, Bauer \cite{Bauer1969JNT} the cases $m \in \{2^4, 3^2, 5, 7\}$, Masley \cite{Masley1978Compositio} the case $m = 3^3$, and van der Linden \cite{vanderLinden1982MathComp} the case $m = 2^5$.
 Miller proved the cases $m = 2^6$ \cite{Miller2014ActaArith}, $m \in \{5^2, 11\}$ \cite{Miller2014JCM}, and $m \in \{13, 17, 19\}$ \cite[Theorem 1.8]{Miller2015JNT}.
 Grantham and Smith proved the case $m = 2^7$ \cite[Theorem 1.1]{GranthamSmith2026-arXiv}.
 Chakkour proved the case $m = 23$ \cite{Chakkour2026b23}.
 
-Under the generalized Riemann hypothesis, the equality was proved for $m = 3^4$ by van der Linden \cite[Theorem 2]{vanderLinden1982MathComp}, for $m = 23$ in \cite{Coates2012ICCM}, for $m \in \{29, 31\}$ by Miller \cite[Table 2]{Miller2015JNT}, and for $m = 2^7$ by Miller \cite{Miller2014ActaArith}.
-The cases $m = 23$ and $m = 2^7$ were later proved without this hypothesis, as stated above.
-To our knowledge, for $m \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$, the class number of $k_m$ was not known before, even under the generalized Riemann hypothesis.
+Under GRH, the equality was proved for $m = 3^4$ by van der Linden \cite[Theorem 2]{vanderLinden1982MathComp}, for $m = 23$ in \cite{Coates2012ICCM}, for $m \in \{29, 31\}$ by Miller \cite[Table 2]{Miller2015JNT}, and for $m = 2^7$ by Miller \cite{Miller2014ActaArith}.
+The cases $m = 23$ and $m = 2^7$ were later proved without GRH, as stated above.
+To our knowledge, for $m \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$, the class number of $k_m$ was not known before, even under GRH.
 \internal{\Cref{sec:record} states which sources we checked for this statement.}
 
 The proof of Chakkour for $m = 23$ uses the inequality of Miller and relations of the same kind as in \cref{sec:one}, for elements $c + \sum_i a_i \eta_i$ whose coefficients all lie in $\{-1, 0, 1\}$.
@@ -158,7 +157,7 @@ They state in \cite[Section 4]{GranthamSmith2026-arXiv} that, in a manuscript in
 Among the twelve fields of \cref{thm:main}, only $k_{3^4} = \mathbb{Q}(e^{2\pi i/243})^+$ is the maximal real subfield of a cyclotomic field; its degree is $81$.
 
 Proofs of the Riemann hypothesis for the Dedekind zeta functions of totally real fields were recently reported \cite{AxiomMath2026ERH-Hexagon, Liu2026ERH-arXiv}.
-This note contains no result that assumes the generalized Riemann hypothesis.
+This note contains no result that assumes GRH.
 
 \section{The fields} \label{sec:field}
 
@@ -349,7 +348,7 @@ In all cases, a program verifies each relation: it computes the norm of the elem
 \begin{remark} \label{rem:23}
 For $k_{23}$, the repository \cite{Chakkour2026b23} obtains relations for $99\,167$ split primes below $5 \cdot 10^7$ and for $55$ larger split primes by an exhaustive search over the elements whose coefficients lie in $\{-1, 0, 1\}$, and it deduces $h(k_{23}) < 37.72$ from the inequality of Miller.
 Our relations were computed with our own programs, by lattice reduction for each split prime; we did not use the relations of the repository.
-The elements of norm $\pm q$ for the small split primes of $k_{23}$ and $k_{29}$ were computed with PARI/GP \cite{PARI}, whose function \texttt{bnfinit} assumes the generalized Riemann hypothesis.
+The elements of norm $\pm q$ for the small split primes of $k_{23}$ and $k_{29}$ were computed with PARI/GP \cite{PARI}, whose function \texttt{bnfinit} assumes GRH.
 This does not affect the proof, since the proof uses only the elements themselves, and their norms are verified.
 \end{remark}
 
@@ -899,8 +898,8 @@ For the statement in \cref{sec:earlier} that the class numbers were not known be
 \item arXiv: the listings of the section Number Theory from September 2026 to December 23, 2026, and searches by keywords and by authors.
 \end{itemize}
 The files \texttt{docs/literature*.md} of the repository list the searches and their results.
-For $m \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$, we found no determination of $h(k_m)$, with or without the generalized Riemann hypothesis, and no announcement.
-For $m = 3^4$, we found the proof under the generalized Riemann hypothesis in \cite{vanderLinden1982MathComp} and the announcement in \cite[Section 4]{GranthamSmith2026-arXiv}; for $m = 23$, the repository \cite{Chakkour2026b23}, whose first version is dated November 18, 2026.
+For $m \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$, we found no determination of $h(k_m)$, with or without GRH, and no announcement.
+For $m = 3^4$, we found the proof under GRH in \cite{vanderLinden1982MathComp} and the announcement in \cite[Section 4]{GranthamSmith2026-arXiv}; for $m = 23$, the repository \cite{Chakkour2026b23}, whose first version is dated November 18, 2026.
 The searches in zbMATH Open, MathSciNet, and arXiv concern titles, abstracts, and reviews, and not the full texts.
 We compared the statements that we quote from \cite{Friedman1989Invent, IchimuraNakajima2010AbhHamburg, GranthamSmith2026-arXiv, Masley1978Compositio, Miller2014JCM, Neukirch, Washington} with the originals.
 We have not seen \cite{Coates2012ICCM}; what we say about it follows \cite{Miller2015JNT} and \cite[Section 1]{Gras2021JNT}.
