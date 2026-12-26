@@ -160,7 +160,7 @@ $p^n \in \{53, 59, 5^3\}$では，第1段が作業の主な部分である：探
 すべての不等式は，整数の厳密な計算，素数を法とする厳密な計算，またはArb \cite{Johansson2017IEEE, Johansson2018ICMS}の球演算で証明する；ArbはFLINT \cite{FLINT}の一部である．
 浮動小数は，探索，パラメータの選択，および浮動小数の計算で厳密になる整数の積（\cref{rem:det}）にだけ使った．
 証明書は大きすぎて印刷できない．
-それらは，プログラムとともに，リポジトリ\cite{Ueki2026repo}にある．
+それらは，プログラムとともに，リポジトリ\cite{Ueki-class-number-one-repo}にある．
 証明書の置き場所は\cref{rem:data}に述べる．
 
 \subsection{これまでの結果と関連する研究} \label{sec:earlier}
@@ -565,7 +565,7 @@ $p^n = 59$では，条件は$58 \cdot 2^{47} < 2^{53}$である．
 \end{remark}
 
 \begin{remark} \label{rem:data}
-証明書と検証器は，リポジトリ\cite{Ueki2026repo}にある．
+証明書と検証器は，リポジトリ\cite{Ueki-class-number-one-repo}にある．
 $p^n \in \{53, 59, 5^3\}$についての証明書のSHA-256チェックサムは次のとおりである．
 \begin{center}
 \footnotesize
@@ -963,7 +963,7 @@ $p^n = 59$では，最小の完全分解する素数は$53$と$137$であり，�
 
 
 \textbf{データ．}
-大きなデータのファイルは，リポジトリ\cite{Ueki2026repo}のリリース\texttt{data-2026-12}にある．
+大きなデータのファイルは，リポジトリ\cite{Ueki-class-number-one-repo}のリリース\texttt{data-2026-12}にある．
 $p^n \in \{29, 3^4\}$では，\cref{prop:range}の関係式はこのリリースのファイルであり，リポジトリがそのチェックサムを含む．
 $p^n \in \{53, 59, 5^3\}$では，探索で見つけた元も同じリリースにあり，証明書はそこからプログラムで作る；$p^n = 5^3$では，その後，このプログラムの出力から5個の元を取り除く；これはそこに記録してある．
 \cref{rem:det}の$l$を法とする値と実行のログは同じリリースにある；整数$\operatorname{Nm}(\det C_i)$，最大公約数の確認の出力，実行の記録\texttt{RESULT.md}は，リポジトリのフォルダ\texttt{records}にある．
