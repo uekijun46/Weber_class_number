@@ -75,7 +75,7 @@ $p^n$が$23 \le p \le 59$である素数$p$か，$7^2$，$3^4$，$5^3$のどれ�
 
 \section{序} \label{sec:intro}
 
-\subsection{結果と手法} \label{sec:results}
+\subsection{主結果と証明の概略} \label{sec:results}
 
 正の整数$m$に対して，$\mathbb{Q}$の円分$\hat{\mathbb{Z}}$拡大の$m$次のただ一つの部分体を$k_m$と書き，その類数を$h(k_m)$と書く．
 $p$が素数で$n$が正の整数ならば，$k_{p^n}$は$\mathbb{Q}$の円分$\mathbb{Z}_p$拡大の$n$番目のlayerである．
@@ -240,9 +240,9 @@ h(K) R(K) = \frac{\sqrt{D}}{2^{m-1}} \prod_\chi L(1, \chi)
 \end{equation}
 である；ここで$\chi$は，$G$の自明でない$m - 1$個の指標を，原始的なDirichlet指標とみなして動く．
 
-\section{既知の結果} \label{sec:known}
+\section{準備} \label{sec:known}
 
-この節では，岩澤の定理とMasleyとvan der Lindenの結果を述べ，12個の体のそれぞれについて，どの真部分体も類数が$1$であることを示す．
+この節では，3段が使う既知の事実をまとめる：岩澤の定理，Masleyとvan der Lindenの結果，および12個の体の真部分体の類数である．
 
 \begin{proposition}[岩澤] \label{prop:iwasawa}
 素数$p$は$h(k_{p^n})$を割らない．
@@ -568,13 +568,13 @@ $5^3$ & \texttt{7c55f2cd0ce485fb6414e9b582e5d976fd806c4b5a4812224d029a07e4fbc7fb
 である．
 \end{remark}
 
-\internal{\begin{remark} \label{rem:search}
+\internal{\textbf{探索．}
 元は探索で見つけた；探索は証明の一部ではない．
 $m \in \{53, 59, 5^3\}$では，ノルムが，$p$の冪，ある限界（$m \in \{53, 59\}$では$10^6$，$m = 5^3$では$10^7$）より小さい完全分解する素数，$10^{10}$より小さいほかの完全分解する素数高々3個，および，$m = 5^3$では完全分解する素数でない素数の積である元を残した．
 これにより，それぞれ$1\,685\,352$個，$1\,316\,150$個，$1\,333\,955$個の元を得た．
 次に，ほかのどの元にも現れない完全分解する素数をもつ元と，\cref{def:vector}の条件(2)をみたさない元を，繰り返し取り除いた．
 $m = 59$では，最小の完全分解する素数は$53$と$137$であり，多くの元がこれらの素数で条件(2)をみたさない：最初の除去で残る$111\,590$個の元のうち，最後に残るのは$69\,863$個である．
-\end{remark}}
+}
 
 \section{類数の上界} \label{sec:bound}
 
