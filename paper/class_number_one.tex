@@ -52,18 +52,13 @@ Weber \cite{HWeber1886} proved that $h(k_{2^n})$ is odd for every $n$.
 Whether $h(k_{2^n}) = 1$ holds for every $n$ is known as Weber's class number problem.
 Coates \cite{Coates2012ICCM} asked whether $h(k_{p^n}) = 1$ holds for every prime number $p$ and every positive integer $n$.
 Before this note, the equality $h(k_m) = 1$ was proved without the generalized Riemann hypothesis for every prime power $m \le 19$, for $m \in \{5^2, 3^3, 2^5, 2^6, 2^7\}$, and recently for $m = 23$ by Chakkour \cite{Chakkour2026b23}.
+Under the generalized Riemann hypothesis, it was also proved for $m \in \{29, 31, 3^4\}$ (\cref{sec:earlier}).
 In this note, we prove the following theorem without assuming the generalized Riemann hypothesis.
 
 \begin{theorem} \label{thm:main}
 Let $m \in \{23,\ 29,\ 31,\ 37,\ 41,\ 43,\ 47,\ 7^2,\ 53,\ 59,\ 3^4,\ 5^3\}$.
 Then the class number of $k_m$ is $1$.
 \end{theorem}
-
-For $m = 23$, the theorem is due to Chakkour, and our computation is a second verification of his result.
-For the other eleven values of $m$, the theorem is new to our knowledge.
-For $m \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$, the class number of $k_m$ was not known before, even under the generalized Riemann hypothesis, and for $m \in \{29, 31, 3^4\}$, it was known only under this hypothesis.
-The end of this introduction gives the details of the earlier results and describes recent related work.
-\internal{\Cref{sec:record} states which sources we checked for this statement.}
 
 The ingredients of the proofs are known.
 Let $K = k_m$ be one of the twelve fields.
@@ -140,8 +135,10 @@ They are available, together with the programs, at
 \end{center}
 \Cref{sec:record} describes these records.
 
-\subsection*{Earlier results and related work}
+\subsection{Earlier results and related work} \label{sec:earlier}
 \Cref{tab:known} shows the prime powers $m$ for which the equality $h(k_m) = 1$ was known before this note.
+To our knowledge, for $m \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$, the class number of $k_m$ was not known before, even under the generalized Riemann hypothesis.
+\internal{\Cref{sec:record} states which sources we checked for this statement.}
 
 \begin{table}[ht]
 \centering
@@ -896,7 +893,7 @@ We assume that the numerical library computes each entry of a product of matrice
 For $m = 59$, the condition is $58 \cdot 2^{47} < 2^{53}$.
 
 \internal{\textbf{The literature.}
-For the statement after \cref{thm:main} that the class numbers were not known before, we checked the following sources in December 2026.
+For the statement in \cref{sec:earlier} that the class numbers were not known before, we checked the following sources in December 2026.
 \begin{itemize}
 \item Tables 1 and 2 of \cite{Miller2015JNT}, and the list of computed layers in \cite[Section 1.1]{Gras2021JNT}.
 \item zbMATH Open: the publications from 2014 on that cite one of the main papers on this subject, among them \cite{Masley1978Compositio, vanderLinden1982MathComp, Miller2014ActaArith, Miller2014JCM, Miller2015JNT, Gras2021JNT}. We also searched by keywords and by authors.
