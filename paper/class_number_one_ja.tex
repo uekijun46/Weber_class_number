@@ -78,9 +78,9 @@ $p^n$が$23 \le p \le 59$である素数$p$か，$7^2$，$3^4$，$5^3$のどれ�
 \subsection{主結果と証明の概略} \label{sec:results}
 
 正の整数$m$に対して，$\mathbb{Q}$の円分$\hat{\mathbb{Z}}$拡大の$m$次のただ一つの部分体を$k_m$と書き，その類数を$h(k_m)$と書く．
+このノートでは，$m$が素数冪である場合だけを扱う．
 $p$が素数で$n$が正の整数ならば，$k_{p^n}$は$\mathbb{Q}$の円分$\mathbb{Z}_p$拡大の$n$番目のlayerである．
 この体は\cite{Miller2015JNT}では$\mathbb{B}_{p,n}$と書かれている．
-このノートでは，$m = p^n$が素数$p$の冪である場合だけを扱う．
 
 Weber \cite{HWeber1886}は，すべての$n$について$h(k_{2^n})$が奇数であることを証明した．
 すべての$n$について$h(k_{2^n}) = 1$が成り立つかという問いは，Weberの類数問題とよばれる．
@@ -199,46 +199,46 @@ $m$を\cref{thm:main}の12個の次数の一つとする；素数$p$は奇数で
 複素数$e^{2\pi i/p^{n+1}}$を$\zeta$と書く．
 $\mathbb{Q}(\zeta)/\mathbb{Q}$のGalois群は，$a$が$\zeta \mapsto \zeta^a$として作用する位数$(p-1)p^n$の巡回群$(\mathbb{Z}/p^{n+1}\mathbb{Z})^\times$である．
 その位数$p - 1$の部分群を$H$と書く．
-$H$の固定体は$\mathbb{Q}(\zeta)$の$m$次のただ一つの部分体であるから，体$k_m$である；これを$K$と書く．
-$H$は$-1$を含むので$K$は総実であり，$K$の部分体は$0 \le j \le n$についての体$k_{p^j}$である；ここで$k_1 = \mathbb{Q}$である．
-$K$の整数環を$O_K$と書き，位数$m$の巡回群$\operatorname{Gal}(K/\mathbb{Q})$を$G$と書く．
+$H$の固定体は$\mathbb{Q}(\zeta)$の$m$次のただ一つの部分体であるから，体$k_m$である．
+$H$は$-1$を含むので$k_m$は総実であり，$k_m$の部分体は$0 \le j \le n$についての体$k_{p^j}$である；ここで$k_1 = \mathbb{Q}$である．
+$k_m$の整数環を$O_{k_m}$と書き，位数$m$の巡回群$\operatorname{Gal}(k_m/\mathbb{Q})$を$G$と書く．
 
 $g$を$(\mathbb{Z}/p^{n+1}\mathbb{Z})^\times$の生成元とする．
 $g^m \in H$であるから，$i \in \mathbb{Z}/m\mathbb{Z}$に対してGauss周期
 \[
-\eta_i = \sum_{a \in H} \zeta^{g^i a} \in O_K
+\eta_i = \sum_{a \in H} \zeta^{g^i a} \in O_{k_m}
 \]
 が定まる．
-$\mathbb{Q}(\zeta)$の自己同型$\zeta \mapsto \zeta^g$の$K$への制限を$\sigma$と書く．
+$\mathbb{Q}(\zeta)$の自己同型$\zeta \mapsto \zeta^g$の$k_m$への制限を$\sigma$と書く．
 このとき$\sigma$は$G$を生成し，すべての$i \in \mathbb{Z}/m\mathbb{Z}$について$\sigma(\eta_i) = \eta_{i+1}$である．
 証明書では，$m \in \{23, 47\}$で$g = 5$，$m = 41$で$g = 6$，$m \in \{31, 43, 7^2\}$で$g = 3$，ほかの体で$g = 2$を使う．
 
 \begin{lemma} \label{lem:field}
 \begin{enumerate}
-\item $K$の判別式は$D = p^e$である；ここで$e = \sum_{j=1}^{n} (j+1)(p-1)p^{j-1}$である．
+\item $k_m$の判別式は$D = p^e$である；ここで$e = \sum_{j=1}^{n} (j+1)(p-1)p^{j-1}$である．
 \item $q \ne p$を素数とする．
-$K$における$q$の剰余次数は，$(\mathbb{Z}/p^{n+1}\mathbb{Z})^\times/H$における$q$の類の位数である．
-とくに，$q$が$K$で完全分解するのは，$q^{p-1} \equiv 1 \pmod{p^{n+1}}$であるとき，かつそのときに限る．
-\item 素数$p$は$K$で完全分岐する．
-$p$の上にある$K$の素イデアル$\mathfrak{p}$は$\pi = \prod_{a \in H} (1 - \zeta^a)$で生成され，$N_{K/\mathbb{Q}}(\pi) = p$である．
-\item $K$に含まれる$1$の冪根は$\pm 1$だけであり，$K$の共役差積は$\mathfrak{p}$の冪であるから，単項である．
+$k_m$における$q$の剰余次数は，$(\mathbb{Z}/p^{n+1}\mathbb{Z})^\times/H$における$q$の類の位数である．
+とくに，$q$が$k_m$で完全分解するのは，$q^{p-1} \equiv 1 \pmod{p^{n+1}}$であるとき，かつそのときに限る．
+\item 素数$p$は$k_m$で完全分岐する．
+$p$の上にある$k_m$の素イデアル$\mathfrak{p}$は$\pi = \prod_{a \in H} (1 - \zeta^a)$で生成され，$N_{k_m/\mathbb{Q}}(\pi) = p$である．
+\item $k_m$に含まれる$1$の冪根は$\pm 1$だけであり，$k_m$の共役差積は$\mathfrak{p}$の冪であるから，単項である．
 \item $c$と$a_i$（$i \in \mathbb{Z}/m\mathbb{Z}$）を整数とし，$\alpha = c + \sum_i a_i \eta_i$とおく．
-このとき$N_{K/\mathbb{Q}}(\alpha) = \prod_{j \in \mathbb{Z}/m\mathbb{Z}} ( c + \sum_{i} a_i \eta_{i+j} )$であり，$|N_{K/\mathbb{Q}}(\alpha)| \le ( |c| + (p-1) \sum_i |a_i| )^m$である．
+このとき$N_{k_m/\mathbb{Q}}(\alpha) = \prod_{j \in \mathbb{Z}/m\mathbb{Z}} ( c + \sum_{i} a_i \eta_{i+j} )$であり，$|N_{k_m/\mathbb{Q}}(\alpha)| \le ( |c| + (p-1) \sum_i |a_i| )^m$である．
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 これらは円分体の部分体についての標準的な事実である；\cite[Chapters 2 and 3]{Washington}を見よ．
-(1)については，$K$に付随するDirichlet指標の群は，$1 \le j \le n$について，導手$p^{j+1}$の指標をちょうど$(p-1)p^{j-1}$個含み，主張は導手判別式公式から従う．
-(3)については，元$\pi$は$1 - \zeta$の$\mathbb{Q}(\zeta)$から$K$へのノルムである．
+(1)については，$k_m$に付随するDirichlet指標の群は，$1 \le j \le n$について，導手$p^{j+1}$の指標をちょうど$(p-1)p^{j-1}$個含み，主張は導手判別式公式から従う．
+(3)については，元$\pi$は$1 - \zeta$の$\mathbb{Q}(\zeta)$から$k_m$へのノルムである．
 \end{proof}
 
-\cref{lem:field}(2)により，$K$で完全分解する素数は，$q^{p-1} \equiv 1 \pmod{p^{n+1}}$をみたす素数$q \ne p$である．
-素数$q$が解決済みであるとは，$q$の上にある$K$の素イデアルがすべて単項であることであった．
-$K$の単数規準を$R(K)$と書く．
+\cref{lem:field}(2)により，$k_m$で完全分解する素数は，$q^{p-1} \equiv 1 \pmod{p^{n+1}}$をみたす素数$q \ne p$である．
+素数$q$が解決済みであるとは，$q$の上にある$k_m$の素イデアルがすべて単項であることであった．
+$k_m$の単数規準を$R(k_m)$と書く．
 解析的類数公式は
 \begin{equation} \label{eq:cnf}
-h(K) R(K) = \frac{\sqrt{D}}{2^{m-1}} \prod_\chi L(1, \chi)
+h(k_m) R(k_m) = \frac{\sqrt{D}}{2^{m-1}} \prod_\chi L(1, \chi)
 \end{equation}
 である；ここで$\chi$は，$G$の自明でない$m - 1$個の指標を，原始的なDirichlet指標とみなして動く．
 
@@ -289,23 +289,23 @@ Millerは$\mathbb{Q}(e^{2\pi i/125})^+$の類数が$1$であることを証明�
 \cref{prop:sub}により，\cref{thm:main}の12個の体のそれぞれについて，その真の部分体の類数はどれも$1$である．
 
 \begin{corollary} \label{cor:rank}
-$\ell$を$h(K)$を割る素数とする．
-このとき$\ell \ne p$であり，$\ell^f$は$h(K)$を割る；ここで$f$は$(\mathbb{Z}/m\mathbb{Z})^\times$における$\ell$の位数である．
+$\ell$を$h(k_m)$を割る素数とする．
+このとき$\ell \ne p$であり，$\ell^f$は$h(k_m)$を割る；ここで$f$は$(\mathbb{Z}/m\mathbb{Z})^\times$における$\ell$の位数である．
 \end{corollary}
 
 \begin{proof}
-これは\cref{prop:iwasawa}と，$L = K$，$F = \mathbb{Q}$についての\cref{prop:masley}から従う．
+これは\cref{prop:iwasawa}と，$L = k_m$，$F = \mathbb{Q}$についての\cref{prop:masley}から従う．
 \end{proof}
 
 \begin{lemma} \label{lem:nonsplit}
-$r \ne p$を，$K$の完全分解する素数でない素数とする．
+$r \ne p$を，$k_m$の完全分解する素数でない素数とする．
 このとき$r$は解決済みである．
 \end{lemma}
 
 \begin{proof}
-$K$における$r$の分解体は$K$の真の部分体であるから，その類数は$1$である．
-この体の$r$の上にある素イデアルはどれも$K$で惰性する．
-したがって，$r$の上にある$K$の素イデアルはどれも，分解体の単項イデアルで生成される．
+$k_m$における$r$の分解体は$k_m$の真の部分体であるから，その類数は$1$である．
+この体の$r$の上にある素イデアルはどれも$k_m$で惰性する．
+したがって，$r$の上にある$k_m$の素イデアルはどれも，分解体の単項イデアルで生成される．
 \end{proof}
 
 \section{単項な素イデアル} \label{sec:principal}
@@ -318,23 +318,23 @@ $K$における$r$の分解体は$K$の真の部分体であるから，その�
 この節では，完全分解する素数$q$のそれぞれを，1個の元で解決済みにする：その元のノルムは$q$でちょうど1回割り切れ，ノルムを割るほかの完全分解する素数はすでに解決済みである．
 
 \begin{definition} \label{def:relation}
-$q$を$K$の完全分解する素数とする．
-\emph{$q$の関係式}とは，元$\alpha \in O_K$であって，$q$が整数$N_{K/\mathbb{Q}}(\alpha)$を割り，$q^2$がそれを割らないものをいう．
+$q$を$k_m$の完全分解する素数とする．
+\emph{$q$の関係式}とは，元$\alpha \in O_{k_m}$であって，$q$が整数$N_{k_m/\mathbb{Q}}(\alpha)$を割り，$q^2$がそれを割らないものをいう．
 \end{definition}
 
-たとえば，$K = k_{23}$，$\alpha = -\eta_1 + \eta_{16} - \eta_{17} - \eta_{19} + \eta_{20}$とする．
-このとき$N_{K/\mathbb{Q}}(\alpha) = 7669 \cdot 246\,319 \cdot 1\,047\,779$であり，この3個の素数は$K$の完全分解する素数である．
+たとえば，$m = 23$，$\alpha = -\eta_1 + \eta_{16} - \eta_{17} - \eta_{19} + \eta_{20}$とする．
+このとき$N_{k_m/\mathbb{Q}}(\alpha) = 7669 \cdot 246\,319 \cdot 1\,047\,779$であり，この3個の素数は$k_m$の完全分解する素数である．
 したがって$\alpha$は，そのどれについても関係式である．
 我々の証明書は，これを$q = 1\,047\,779$についての\cref{prop:range}の関係式$\alpha_q$として使う；ほかの2個の完全分解する素数が$q$より小さいからである．
 
 \begin{lemma} \label{lem:relation}
-$q$を$K$の完全分解する素数とし，$\alpha$を$q$の関係式とする．
-$N_{K/\mathbb{Q}}(\alpha)$を割る完全分解する素数$r \ne q$がすべて解決済みであるならば，$q$は解決済みである．
+$q$を$k_m$の完全分解する素数とし，$\alpha$を$q$の関係式とする．
+$N_{k_m/\mathbb{Q}}(\alpha)$を割る完全分解する素数$r \ne q$がすべて解決済みであるならば，$q$は解決済みである．
 \end{lemma}
 
 \begin{proof}
-$q$の上にある$K$の素イデアルのノルムはどれも$q$である．
-したがって，$q$の上にある素イデアルのうち$\alpha$を含むものはちょうど一つであり，それを$\mathfrak{q}$とすると，$\alpha O_K = \mathfrak{q}\mathfrak{a}$である；ここで$\mathfrak{a}$は，$N_{K/\mathbb{Q}}(\alpha)$を割る素数$r \ne q$の上にある素イデアルの積である．
+$q$の上にある$k_m$の素イデアルのノルムはどれも$q$である．
+したがって，$q$の上にある素イデアルのうち$\alpha$を含むものはちょうど一つであり，それを$\mathfrak{q}$とすると，$\alpha O_{k_m} = \mathfrak{q}\mathfrak{a}$である；ここで$\mathfrak{a}$は，$N_{k_m/\mathbb{Q}}(\alpha)$を割る素数$r \ne q$の上にある素イデアルの積である．
 そのような$r$はどれも解決済みである：$r = p$ならば\cref{lem:field}により，$r$が完全分解する素数でなければ\cref{lem:nonsplit}により，それ以外は仮定による．
 したがって$\mathfrak{q}$は単項であり，その共役も単項である．
 \end{proof}
@@ -342,19 +342,19 @@ $q$の上にある$K$の素イデアルのノルムはどれも$q$である．
 \begin{proposition} \label{prop:range}
 $Q_0 < Q_1$を正の実数とする．
 完全分解する素数$q < Q_0$はすべて解決済みであると仮定する．
-さらに，$Q_0 \le q < Q_1$である完全分解する素数$q$のそれぞれに対して，$q$の関係式$\alpha_q$であって，$N_{K/\mathbb{Q}}(\alpha_q)$を割る完全分解する素数$r \ne q$がすべて$r < q$をみたすものがあると仮定する．
+さらに，$Q_0 \le q < Q_1$である完全分解する素数$q$のそれぞれに対して，$q$の関係式$\alpha_q$であって，$N_{k_m/\mathbb{Q}}(\alpha_q)$を割る完全分解する素数$r \ne q$がすべて$r < q$をみたすものがあると仮定する．
 このとき，完全分解する素数$q < Q_1$はすべて解決済みである．
 \end{proposition}
 
 \begin{proof}
 主張が偽であると仮定し，$Q_1$より小さい完全分解する素数のうち解決済みでない最小のものを$q$と書く．
-このとき$q \ge Q_0$であり，$N_{K/\mathbb{Q}}(\alpha_q)$を割る完全分解する素数$r \ne q$は，$q$の選び方により，すべて解決済みである．
+このとき$q \ge Q_0$であり，$N_{k_m/\mathbb{Q}}(\alpha_q)$を割る完全分解する素数$r \ne q$は，$q$の選び方により，すべて解決済みである．
 これは\cref{lem:relation}に矛盾する．
 \end{proof}
 
 \cref{prop:range}では，$q$についての条件はほかの関係式を参照しない．
 したがって，完全分解する素数の互いに交わらない区間ごとに，別々に確かめることができる．
-より一般に，完全分解する素数$q_1, \dots, q_t$の関係式の一覧$\alpha_1, \dots, \alpha_t$は，すべての$i$について，$N_{K/\mathbb{Q}}(\alpha_i)$を割る完全分解する素数$r \ne q_i$がどれも$q_1, \dots, q_{i-1}$の一つであるか，すでに解決済みと分かっているならば，これらの素数が解決済みであることを示す．
+より一般に，完全分解する素数$q_1, \dots, q_t$の関係式の一覧$\alpha_1, \dots, \alpha_t$は，すべての$i$について，$N_{k_m/\mathbb{Q}}(\alpha_i)$を割る完全分解する素数$r \ne q_i$がどれも$q_1, \dots, q_{i-1}$の一つであるか，すでに解決済みと分かっているならば，これらの素数が解決済みであることを示す．
 
 \begin{proposition} \label{prop:one}
 \begin{enumerate}
@@ -366,12 +366,12 @@ $Q_0 < Q_1$を正の実数とする．
 \end{proposition}
 
 \begin{proof}
-(1)，(2) $3 \cdot 10^4$より小さい$k_{23}$の完全分解する素数$150$個と，$10^5$より小さい$k_{29}$の完全分解する素数$327$個については，証明書が，ノルムの絶対値が$q$である$O_K$の元を与える．
+(1)，(2) $3 \cdot 10^4$より小さい$k_{23}$の完全分解する素数$150$個と，$10^5$より小さい$k_{29}$の完全分解する素数$327$個については，証明書が，ノルムの絶対値が$q$である$O_{k_m}$の元を与える．
 ほかの完全分解する素数については，証明書が，それぞれ$Q_0 = 3 \cdot 10^4$，$Q_0 = 10^5$として，\cref{prop:range}の形の関係式を与える．
 
 (3) $k_{7^2}$の最小の完全分解する素数は$19$であり，係数の小さい元の大部分のノルムを割る．
 $19$が解決済みであることを次のように示す．
-証明書は，ノルムが$\pm 7^a 19^k$の形である$O_K$の元を8個与え，そのそれぞれについて，$19$の上にある$49$個の素イデアルのうちちょうど$k$個がその元を含む．
+証明書は，ノルムが$\pm 7^a 19^k$の形である$O_{k_m}$の元を8個与え，そのそれぞれについて，$19$の上にある$49$個の素イデアルのうちちょうど$k$個がその元を含む．
 したがって，これらの元の$8 \cdot 49$個の共役のそれぞれが，$19$の上にある素イデアルの単項な積を表す$\{0, 1\}^{49}$のベクトルを与える．
 これらのベクトルは$\mathbb{Z}^{49}$を生成する；これはHermite標準形で確かめる．
 次に証明書は，\cref{prop:range}の後に述べた形に並べた$29\,834$個の関係式の一覧を与える．
@@ -401,45 +401,45 @@ A = \mathbb{Z}[x]/(\Phi_m(x)) , \qquad \Phi_m(x) = \sum_{i=0}^{p-1} x^{i p^{n-1}
 環$A$は$\mathbb{Z}[\omega]$に同型である．
 $a \in A$に対して，$a$の像の$\mathbb{Q}(\omega)/\mathbb{Q}$についてのノルムを$\operatorname{Nm}(a)$と書く．
 有限集合$T$に対して，基底$(e_q)_{q \in T}$をもつ自由$A$加群を$A^T$と書く．
-$K$の類群を加法的に書いて$\operatorname{Cl}$とし，イデアル$\mathfrak{a}$の類を$[\mathfrak{a}]$と書く．
+$k_m$の類群を加法的に書いて$\operatorname{Cl}$とし，イデアル$\mathfrak{a}$の類を$[\mathfrak{a}]$と書く．
 
 \begin{lemma} \label{lem:module}
-$\operatorname{Cl}$の上の$A$加群の構造であって，$O_K$の零でないすべてのイデアル$\mathfrak{a}$について$x \cdot [\mathfrak{a}] = [\sigma^{-1}(\mathfrak{a})]$となるものが，ただ一つある．
+$\operatorname{Cl}$の上の$A$加群の構造であって，$O_{k_m}$の零でないすべてのイデアル$\mathfrak{a}$について$x \cdot [\mathfrak{a}] = [\sigma^{-1}(\mathfrak{a})]$となるものが，ただ一つある．
 \end{lemma}
 
 \begin{proof}
 群$\operatorname{Cl}$は$\mathbb{Z}[x]/(x^m - 1)$の上の加群である；ここで$x$は$\sigma^{-1}$として作用する．
-元$\Phi_m(\sigma^{-1})$は$\operatorname{Gal}(K/k_{p^{n-1}})$のノルム元である．
-$K$のどのイデアルの$k_{p^{n-1}}$へのノルムも単項であるから，この元は$\operatorname{Cl}$に零として作用する；$k_{p^{n-1}}$の類数が$1$であることを思い出そう．
+元$\Phi_m(\sigma^{-1})$は$\operatorname{Gal}(k_m/k_{p^{n-1}})$のノルム元である．
+$k_m$のどのイデアルの$k_{p^{n-1}}$へのノルムも単項であるから，この元は$\operatorname{Cl}$に零として作用する；$k_{p^{n-1}}$の類数が$1$であることを思い出そう．
 \end{proof}
 
-完全分解する素数$q$のそれぞれについて，$q$の上にある$K$の素イデアル$\mathfrak{q}_q$を一つ固定する．
+完全分解する素数$q$のそれぞれについて，$q$の上にある$k_m$の素イデアル$\mathfrak{q}_q$を一つ固定する．
 $q$の上にある素イデアルは，$j \in \mathbb{Z}/m\mathbb{Z}$についての相異なる$m$個のイデアル$\sigma^{-j}(\mathfrak{q}_q)$である．
 
 \begin{definition} \label{def:vector}
 $T$を完全分解する素数の有限集合とする．
-元$\alpha \in O_K$は，次の2つの条件が成り立つとき，\emph{$T$について許容的}であるという．
+元$\alpha \in O_{k_m}$は，次の2つの条件が成り立つとき，\emph{$T$について許容的}であるという．
 \begin{enumerate}
-\item $N_{K/\mathbb{Q}}(\alpha)$を割る完全分解する素数はすべて$T$に属する．
-\item $N_{K/\mathbb{Q}}(\alpha)$を割る完全分解する素数$q$のそれぞれについて，集合
+\item $N_{k_m/\mathbb{Q}}(\alpha)$を割る完全分解する素数はすべて$T$に属する．
+\item $N_{k_m/\mathbb{Q}}(\alpha)$を割る完全分解する素数$q$のそれぞれについて，集合
 \[
 J_q(\alpha) = \{ j \in \mathbb{Z}/m\mathbb{Z} \mid \alpha \in \sigma^{-j}(\mathfrak{q}_q) \}
 \]
-の元の個数は，$N_{K/\mathbb{Q}}(\alpha)$における$q$の指数に等しい．
+の元の個数は，$N_{k_m/\mathbb{Q}}(\alpha)$における$q$の指数に等しい．
 \end{enumerate}
-このとき，\emph{$\alpha$のベクトル}とは，$A^T$の元$v(\alpha) = \sum_{q} ( \sum_{j \in J_q(\alpha)} x^j ) e_q$をいう；ここで$q$は$N_{K/\mathbb{Q}}(\alpha)$を割る完全分解する素数を動く．
+このとき，\emph{$\alpha$のベクトル}とは，$A^T$の元$v(\alpha) = \sum_{q} ( \sum_{j \in J_q(\alpha)} x^j ) e_q$をいう；ここで$q$は$N_{k_m/\mathbb{Q}}(\alpha)$を割る完全分解する素数を動く．
 \end{definition}
 
-条件(2)は，完全分解する素数の上にあるどの素イデアルも$\alpha O_K$を2回以上割らないことを意味する．
+条件(2)は，完全分解する素数の上にあるどの素イデアルも$\alpha O_{k_m}$を2回以上割らないことを意味する．
 
-たとえば，$K = k_{31}$，$\alpha = -2 + \eta_0 + \eta_2 + \eta_{17} - \eta_{25}$とする．
-このとき$N_{K/\mathbb{Q}}(\alpha) = -q_1 q_2 q_3$であり，$q_1 = 85\,903$，$q_2 = 478\,139$，$q_3 = 926\,633$は完全分解する素数である．
+たとえば，$m = 31$，$\alpha = -2 + \eta_0 + \eta_2 + \eta_{17} - \eta_{25}$とする．
+このとき$N_{k_m/\mathbb{Q}}(\alpha) = -q_1 q_2 q_3$であり，$q_1 = 85\,903$，$q_2 = 478\,139$，$q_3 = 926\,633$は完全分解する素数である．
 したがって，それぞれの$q_i$の上にある素イデアルのうち$\alpha$を含むものはちょうど一つであり，元$\alpha$は，$q_1$，$q_2$，$q_3$を含むどの集合$T$についても許容的で，$v(\alpha) = x^{j_1} e_{q_1} + x^{j_2} e_{q_2} + x^{j_3} e_{q_3}$である；ここで$J_{q_i}(\alpha) = \{j_i\}$である．
 指数$j_i$は，イデアル$\mathfrak{q}_{q_i}$の選び方による．
 この元は，$k_{31}$についての我々の証明書に属する．
 
 \begin{proposition} \label{prop:span}
-$T$を完全分解する素数の有限集合とし，$\alpha_1, \dots, \alpha_r$を$T$について許容的な$O_K$の元とする．
+$T$を完全分解する素数の有限集合とし，$\alpha_1, \dots, \alpha_r$を$T$について許容的な$O_{k_m}$の元とする．
 $v(\alpha_1), \dots, v(\alpha_r)$で生成される$A^T$の部分加群を$\mathcal{L}$と書く．
 $A^T$における$\mathcal{L}$の指数が有限で$p$の冪であるならば，$T$に属する素数はすべて解決済みである．
 \end{proposition}
@@ -447,7 +447,7 @@ $A^T$における$\mathcal{L}$の指数が有限で$p$の冪であるならば�
 \begin{proof}
 $e_q$を$[\mathfrak{q}_q]$に写す$A$加群の準同型を$\phi \colon A^T \to \operatorname{Cl}$と書く．
 $\alpha$を$T$について許容的な元とする．
-条件(2)により，イデアル$\alpha O_K$は，$j \in J_q(\alpha)$についてのイデアル$\sigma^{-j}(\mathfrak{q}_q)$，$\mathfrak{p}$の冪，および完全分解する素数でない素数の上にある素イデアルの積である．
+条件(2)により，イデアル$\alpha O_{k_m}$は，$j \in J_q(\alpha)$についてのイデアル$\sigma^{-j}(\mathfrak{q}_q)$，$\mathfrak{p}$の冪，および完全分解する素数でない素数の上にある素イデアルの積である．
 あとの2種類のイデアルは\cref{lem:field,lem:nonsplit}により単項である．
 したがって，\cref{lem:module}により$\phi(v(\alpha)) = 0$である．
 ゆえに$\phi$は$\mathcal{L}$の上で消え，$\phi$の像は$A^T/\mathcal{L}$の商であり，$A^T/\mathcal{L}$の位数は$p$の冪である．
@@ -489,7 +489,7 @@ $A$の元$\pm x^j$は単元であり，\cref{lem:pivot}はそのような単元$
 ベクトルはどの段階で捨ててもよい；捨てても指数は増えるだけだからである．
 
 \begin{proposition} \label{prop:joint}
-\cref{tab:joint}のそれぞれの$m$について，$K = k_m$の完全分解する素数の有限集合$T$と，$a_i \in \{-1, 0, 1\}$である$c + \sum_i a_i \eta_i$の形の元$\alpha_1, \dots, \alpha_r \in O_K$であって，$|T|$と$r$が表の数であり，これらの元が$T$について許容的で，そのベクトルで生成される部分加群の指数が$1$であるものがある；ただし$m = 31$では指数は$31$を割る．
+\cref{tab:joint}のそれぞれの$m$について，$k_m$の完全分解する素数の有限集合$T$と，$a_i \in \{-1, 0, 1\}$である$c + \sum_i a_i \eta_i$の形の元$\alpha_1, \dots, \alpha_r \in O_{k_m}$であって，$|T|$と$r$が表の数であり，これらの元が$T$について許容的で，そのベクトルで生成される部分加群の指数が$1$であるものがある；ただし$m = 31$では指数は$31$を割る．
 集合$T$は，表の$Y$について，完全分解する素数$q < Y$をすべて含む．
 その結果，$T$に属する素数はすべて解決済みである．
 \end{proposition}
@@ -522,7 +522,7 @@ $5^3$ & $407\,525$ & $251\,373$ & $31\,620\,443$ & $2$ & $4$から$7$ & $313$ & 
 
 \begin{enumerate}
 \item[(a)] プログラムは，すべての元について，ノルムとその素因数分解を検証する．
-\item[(b)] 分解に現れる完全分解する素数$q$のそれぞれについて，プログラムは$\mathfrak{q}_q$を一度だけ固定する；それは，$\mathbb{Z}[\zeta]$から標数$q$の有限体への環準同型であって$\zeta$を位数$p^{n+1}$の元$z$に写すものの核と，$O_K$との共通部分である．
+\item[(b)] 分解に現れる完全分解する素数$q$のそれぞれについて，プログラムは$\mathfrak{q}_q$を一度だけ固定する；それは，$\mathbb{Z}[\zeta]$から標数$q$の有限体への環準同型であって$\zeta$を位数$p^{n+1}$の元$z$に写すものの核と，$O_{k_m}$との共通部分である．
 Gauss周期の像$\rho_i = \sum_{a \in H} z^{g^i a}$は$\mathbb{F}_q$に属し，$\alpha = c + \sum_i a_i \eta_i$について
 \[
 \alpha \in \sigma^{-j}(\mathfrak{q}_q) \iff c + \sum_i a_i \rho_{i+j} = 0 \ \text{ in } \mathbb{F}_q
@@ -665,9 +665,9 @@ $c' > 1$を実数とし，$I = \frac{1}{2\pi i} \int_{\operatorname{Re} s = c'} 
 直線$\operatorname{Re} s = c'$の上では，Dirichlet級数を項ごとに積分してよく，$s = 2z$とすると，$\mathfrak{a}$の項は$2^{d+1} g_d^\psi( N(\mathfrak{a})^2 / D_L )$である．
 \end{proof}
 
-ここで$K$を\cref{tab:joint}の8個の体の一つとする．
-\cref{lem:field}により，\cref{prop:family}の仮定は$L = K$について成り立つ．
-$\mathcal{P}$を$O_K$の単項な素イデアルの有限集合とし，$\mathcal{P}$の元の積の全体を$\mathcal{M}$と書いて，
+ここで$m$を\cref{tab:joint}の8個の値の一つとする．
+\cref{lem:field}により，\cref{prop:family}の仮定は$L = k_m$について成り立つ．
+$\mathcal{P}$を$O_{k_m}$の単項な素イデアルの有限集合とし，$\mathcal{P}$の元の積の全体を$\mathcal{M}$と書いて，
 \[
 G_{\mathcal{M}}^\psi = \sum_{\mathfrak{a} \in \mathcal{M}} g_m^\psi\bigl( N(\mathfrak{a})^2/D \bigr)
 \]
@@ -679,7 +679,7 @@ G_{\mathcal{M}}^\psi = \frac{1}{2^m \pi} \operatorname{Re} \int_0^\infty \Bigl( 
 を得る；ここで$z = c + it$である．
 
 \begin{proposition} \label{prop:lower}
-$Y_0 \ge 1$を実数とし，ノルムが$Y_0$より小さい$O_K$の零でない素イデアルがすべて$\mathcal{P}$に属するとする．
+$Y_0 \ge 1$を実数とし，ノルムが$Y_0$より小さい$O_{k_m}$の零でない素イデアルがすべて$\mathcal{P}$に属するとする．
 $N_{\mathrm{far}} > Y_0$と$\sigma_1, \sigma_2 > 1/2$を実数とする．
 \begin{align*}
 A_1 &= \sup \bigl\{ \max(0, -g_m^\psi(y^2/D)) \, y^{2\sigma_1} \bigm| y \in [Y_0, N_{\mathrm{far}}) \bigr\} , \\
@@ -688,12 +688,12 @@ A_2 &= \sup \bigl\{ \max(0, -g_m^\psi(y^2/D)) \, y^{2\sigma_2} \bigm| y \in [N_{
 とおく．
 $\psi(1) > 0$ならば，
 \[
-\psi(1) \, R(K) \ge 4 \bigl( G_{\mathcal{M}}^\psi - A_1 \zeta_K(2\sigma_1) - A_2 \zeta_K(2\sigma_2) \bigr)
+\psi(1) \, R(k_m) \ge 4 \bigl( G_{\mathcal{M}}^\psi - A_1 \zeta_{k_m}(2\sigma_1) - A_2 \zeta_{k_m}(2\sigma_2) \bigr)
 \]
-が成り立つ；ここで$\zeta_K$は$K$のDedekindゼータ関数である．
+が成り立つ；ここで$\zeta_{k_m}$は$k_m$のDedekindゼータ関数である．
 右辺が正ならば，\eqref{eq:cnf}により，
 \[
-h(K) \le \frac{\psi(1) \, h(K)R(K)}{4\bigl( G_{\mathcal{M}}^\psi - A_1\zeta_K(2\sigma_1) - A_2\zeta_K(2\sigma_2) \bigr)}
+h(k_m) \le \frac{\psi(1) \, h(k_m)R(k_m)}{4\bigl( G_{\mathcal{M}}^\psi - A_1\zeta_{k_m}(2\sigma_1) - A_2\zeta_{k_m}(2\sigma_2) \bigr)}
 \]
 が成り立つ．
 \end{proposition}
@@ -733,7 +733,7 @@ $59$ & $\psi_4$ & $1\,001\,023$ & $2.3207074 \cdot 10^{73}$ & $1.0733 \cdot 10^{
 $5^3$ & $\psi_{12}$ & $10\,002\,943$ & $6.1938047 \cdot 10^{114}$ & $4.6306 \cdot 10^{106}$ & $9.5691 \cdot 10^9$ \\
 \bottomrule
 \end{tabular}
-\caption{\cref{prop:boundfriedman}の上界．第5列は$A_1\zeta_K(2\sigma_1) + A_2\zeta_K(2\sigma_2)$の上界である．どの値も安全な向きに丸めてあり，最後の列は丸める前の値から計算した．}
+\caption{\cref{prop:boundfriedman}の上界．第5列は$A_1\zeta_{k_m}(2\sigma_1) + A_2\zeta_{k_m}(2\sigma_2)$の上界である．どの値も安全な向きに丸めてあり，最後の列は丸める前の値から計算した．}
 \label{tab:friedman}
 \end{table}
 
@@ -744,8 +744,8 @@ $5^3$ & $\psi_{12}$ & $10\,002\,943$ & $6.1938047 \cdot 10^{114}$ & $4.6306 \cdo
 この集合は，$\mathfrak{p}$，解決済みの完全分解する素数の集合$T'$の上にある素イデアル，および完全分解する素数でない素数の上にある素イデアルからなる；これらはすべて，\cref{lem:field,lem:nonsplit}と\cref{prop:joint}により単項である．
 $m \in \{31, 37, 41, 43, 47\}$では，集合$T'$は\cref{prop:joint}の集合$T$である．
 $m \in \{53, 59\}$では，$10^6$より小さい完全分解する素数の集合（$1457$個と$1317$個）であり，$m = 5^3$では，$10^7$より小さい$5333$個の完全分解する素数の集合である．
-$m \ne 5^3$では，完全分解する素数でない素数$q < 2000$，$q \ne p$についてのイデアル$qO_K$を加える．
-$m = 5^3$では，剰余次数$5$の素数$q < 10^5$の上にある素イデアル，剰余次数$25$の素数$q < 10^4$の上にある素イデアル，および剰余次数$125$の素数$q < 2000$についてのイデアル$qO_K$を加える．
+$m \ne 5^3$では，完全分解する素数でない素数$q < 2000$，$q \ne p$についてのイデアル$qO_{k_m}$を加える．
+$m = 5^3$では，剰余次数$5$の素数$q < 10^5$の上にある素イデアル，剰余次数$25$の素数$q < 10^4$の上にある素イデアル，および剰余次数$125$の素数$q < 2000$についてのイデアル$qO_{k_m}$を加える．
 数$Y_0$は$T'$に属さない最小の完全分解する素数であり，ノルムが$Y_0$より小さい素イデアルはすべて$\mathcal{P}$に属する．
 
 \emph{多項式．}
@@ -767,7 +767,7 @@ b_6 = \tfrac{1\,350\,178\,311}{10\,000}
 である．
 
 \emph{包む計算．}
-積$h(K)R(K)$は\eqref{eq:cnf}からArbで包み，$G_{\mathcal{M}}^\psi$は\eqref{eq:mellin}にArbの厳密な数値積分を使って包む．
+積$h(k_m)R(k_m)$は\eqref{eq:cnf}からArbで包み，$G_{\mathcal{M}}^\psi$は\eqref{eq:mellin}にArbの厳密な数値積分を使って包む．
 数$\sigma_1$と$\sigma_2$は$101/200$と$13/25$の間にある；たとえば$m \in \{53, 59\}$では$\sigma_1 = 101/200$，$\sigma_2 = 51/100$である．
 数$A_1$と$A_2$は，\cref{rem:neg}に述べるように，8個の体すべてについて同じ方法で上から抑える．
 それぞれの計算のパラメータは，リポジトリにあるその出力ファイルに記録してある．
@@ -792,33 +792,33 @@ $m = 59$では，多項式$\psi_4$は$m = 53$について選んだものであ�
 この節では，\cref{tab:friedman}の8個の体について第3段を行う．
 \cref{lem:units}は円単数による判定法であり，\cref{prop:ell}は，それを第2段の上界より小さい素数に適用した結果を述べる．
 
-$\mathbb{Q}(\zeta)$の自己同型$\zeta \mapsto \zeta^{1+p}$の$K$への制限を$\tau$と書く；これは$G$を生成する．
+$\mathbb{Q}(\zeta)$の自己同型$\zeta \mapsto \zeta^{1+p}$の$k_m$への制限を$\tau$と書く；これは$G$を生成する．
 \[
 \eta = \frac{\tau(\pi)}{\pi} = \prod_{a \in H} \frac{1 - \zeta^{(1+p)a}}{1 - \zeta^a}
 \]
 とおく．
-$\tau(\pi)$と$\pi$は同じイデアル$\mathfrak{p}$を生成するので，元$\eta$は$K$の単数である．
-$K$の単数群を$E$と書き，$-1$と$\eta$の共役で生成される$E$の部分群を$C_K$と書く．
+$\tau(\pi)$と$\pi$は同じイデアル$\mathfrak{p}$を生成するので，元$\eta$は$k_m$の単数である．
+$k_m$の単数群を$E$と書き，$-1$と$\eta$の共役で生成される$E$の部分群を$C_{k_m}$と書く．
 
 \begin{lemma} \label{lem:index}
-$E$における$C_K$の指数は$2^{m-1} h(K)$である．
+$E$における$C_{k_m}$の指数は$2^{m-1} h(k_m)$である．
 \end{lemma}
 
 \begin{proof}
-$C_K$の単数規準は，$G$の自明でない指標$\chi$にわたる数$\sum_{\rho \in G} \chi(\rho) \log|\rho(\pi)|$の積の絶対値である；これは群行列式についてのDedekindの公式から従う．
+$C_{k_m}$の単数規準は，$G$の自明でない指標$\chi$にわたる数$\sum_{\rho \in G} \chi(\rho) \log|\rho(\pi)|$の積の絶対値である；これは群行列式についてのDedekindの公式から従う．
 $\chi$の導手が$p^{j+1}$ならば，この数は$\sum_{b} \chi(b) \log|1 - \zeta_j^b|$である；ここで$1 \le j \le n$，$\zeta_j = e^{2\pi i/p^{j+1}}$であり，$b$は$(\mathbb{Z}/p^{j+1}\mathbb{Z})^\times$を動く；その絶対値は$p^{(j+1)/2} |L(1, \bar\chi)|$である\cite[Theorem 4.9]{Washington}．
-したがって，\cref{lem:field}(1)と\eqref{eq:cnf}により，$C_K$の単数規準は$2^{m-1} h(K) R(K)$である．
+したがって，\cref{lem:field}(1)と\eqref{eq:cnf}により，$C_{k_m}$の単数規準は$2^{m-1} h(k_m) R(k_m)$である．
 \end{proof}
 
 \begin{lemma} \label{lem:units}
 $\ell \ne p$を奇素数とする．
-$R$を$R \equiv 1 \pmod{2\ell p^{n+1}}$をみたす素数，$\mathfrak{r}$を$R$の上にある$K$の素イデアルとし，$\beta \in \mathbb{F}_R^\times$を位数$\ell$の元とする．
+$R$を$R \equiv 1 \pmod{2\ell p^{n+1}}$をみたす素数，$\mathfrak{r}$を$R$の上にある$k_m$の素イデアルとし，$\beta \in \mathbb{F}_R^\times$を位数$\ell$の元とする．
 $j \in \mathbb{Z}/m\mathbb{Z}$に対して，$d_j \in \mathbb{Z}/\ell\mathbb{Z}$を
 \[
 \bigl( \tau^j(\eta) \bmod \mathfrak{r} \bigr)^{(R-1)/\ell} = \beta^{d_j}
 \]
 で定める．
-多項式$\sum_{j=0}^{m-1} d_j X^j$と$\Phi_m(X)$が$\mathbb{F}_\ell[X]$で互いに素ならば，$\ell$は$h(K)$を割らない．
+多項式$\sum_{j=0}^{m-1} d_j X^j$と$\Phi_m(X)$が$\mathbb{F}_\ell[X]$で互いに素ならば，$\ell$は$h(k_m)$を割らない．
 \end{lemma}
 
 \begin{proof}
@@ -827,11 +827,11 @@ $\ell^{p-1} \equiv 1 \pmod{m}$をみたす素数$\ell$については，これ�
 $(\varepsilon \bmod \mathfrak{r})^{(R-1)/\ell} = \beta^{\vartheta(\varepsilon)}$で定まる準同型を$\vartheta \colon E \to \mathbb{Z}/\ell\mathbb{Z}$と書く；これは$\pm E^\ell$の上で消える．
 $\ell \ne p$であるから，$X$が$\tau$として作用する環$\mathbb{Z}_\ell[X]/(X^m - 1)$は，極大イデアルが$\ell$で生成される離散付値環の積であり，$\mathbb{Z}_\ell[X]/(\Phi_m(X))$の因子は，$\ell$を法とする$\Phi_m$の既約因子$P_1, P_2, \dots$に対応する．
 加群$V = (E/\{\pm 1\}) \otimes \mathbb{Z}_\ell$は，Dirichletの定理により，$\mathbb{Z}_\ell[X]/(\sum_{j=0}^{m-1} X^j)$の上の階数$1$の自由加群である．
-$\ell$が$h(K)$を割ると仮定する．
-$V$と$C_K$の像の，$X^{p^{n-1}} - 1$の因子に属する部分は，体$k_{p^{n-1}}$についての対応する加群である；$\eta$の$k_{p^{n-1}}$へのノルムが，同じ方法で定義されるその体の単数だからである；さらに$h(k_{p^{n-1}}) = 1$である．
-$n = 1$のときは，これらの部分は零であり，以下では$K$についての\cref{lem:index}だけを使う．
+$\ell$が$h(k_m)$を割ると仮定する．
+$V$と$C_{k_m}$の像の，$X^{p^{n-1}} - 1$の因子に属する部分は，体$k_{p^{n-1}}$についての対応する加群である；$\eta$の$k_{p^{n-1}}$へのノルムが，同じ方法で定義されるその体の単数だからである；さらに$h(k_{p^{n-1}}) = 1$である．
+$n = 1$のときは，これらの部分は零であり，以下では$k_m$についての\cref{lem:index}だけを使う．
 \cref{lem:index}とその証明は，$j \ge 1$であるすべての体$k_{p^j}$について成り立つ．
-したがって，$K$と$k_{p^{n-1}}$についての\cref{lem:index}により，ある番号$i$があって，$\Phi_m$の因子$P_i$についての$\eta$の成分は生成元でなく，したがって$V$の成分の$\ell$倍に属する．
+したがって，$k_m$と$k_{p^{n-1}}$についての\cref{lem:index}により，ある番号$i$があって，$\Phi_m$の因子$P_i$についての$\eta$の成分は生成元でなく，したがって$V$の成分の$\ell$倍に属する．
 $\sum_{j=0}^{m-1} a_j X^j$の$\ell$を法とする還元が$(X^m - 1)/P_i$になるように，整数$a_j$を選ぶ．
 このとき$\prod_j \tau^j(\eta)^{a_j} \in \pm E^\ell$であるから，すべての$k \in \mathbb{Z}/m\mathbb{Z}$について$\sum_j a_j d_{j+k} = 0$である．
 これは，$\mathbb{F}_\ell[X]/(X^m - 1)$において$P_i(X)$が$\sum_j d_j X^{m-j}$を割ることを意味する．
