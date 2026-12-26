@@ -78,24 +78,24 @@ $p^n$が$23 \le p \le 59$である素数$p$か，$7^2$，$3^4$，$5^3$のどれ�
 \subsection{主結果と証明の概略} \label{sec:results}
 
 正の整数$m$に対して，$\mathbb{Q}$の円分$\hat{\mathbb{Z}}$拡大の$m$次のただ一つの部分体を$k_m$と書き，その類数を$h(k_m)$と書く．
-このノートでは，$m$が素数冪である場合だけを扱う．
-$p$が素数で$n$が正の整数ならば，$k_{p^n}$は$\mathbb{Q}$の円分$\mathbb{Z}_p$拡大の$n$番目のlayerである．
+このノートでは，$p$を素数，$n$を正の整数として，体$k_{p^n}$だけを扱う．
+体$k_{p^n}$は$\mathbb{Q}$の円分$\mathbb{Z}_p$拡大の$n$番目のlayerである．
 この体は\cite{Miller2015JNT}では$\mathbb{B}_{p,n}$と書かれている．
 
 Weber \cite{HWeber1886}は，すべての$n$について$h(k_{2^n})$が奇数であることを証明した．
 すべての$n$について$h(k_{2^n}) = 1$が成り立つかという問いは，Weberの類数問題とよばれる．
 Coates \cite{Coates2012ICCM}は，すべての素数$p$とすべての正の整数$n$について$h(k_{p^n}) = 1$が成り立つかを問うた．
-このノートより前に，等式$h(k_m) = 1$は，一般化Riemann予想（GRH）を仮定せずに，$m \le 19$を満たすすべての素数冪$m$と$m \in \{5^2, 3^3, 2^5, 2^6, 2^7\}$について証明され，最近$m = 23$についてChakkour \cite{Chakkour2026b23}が証明した．
-またGRHのもとでは，$m \in \{29, 31, 3^4\}$についても証明されていた（\cref{sec:earlier}）．
+このノートより前に，等式$h(k_{p^n}) = 1$は，一般化Riemann予想（GRH）を仮定せずに，$p^n \le 19$を満たすすべての素数冪$p^n$と$p^n \in \{5^2, 3^3, 2^5, 2^6, 2^7\}$について証明され，最近$p^n = 23$についてChakkour \cite{Chakkour2026b23}が証明した．
+またGRHのもとでは，$p^n \in \{29, 31, 3^4\}$についても証明されていた（\cref{sec:earlier}）．
 このノートでは，GRHを仮定せずに次の定理を証明する．
 
 \begin{theorem} \label{thm:main}
-$m \in \{23,\ 29,\ 31,\ 37,\ 41,\ 43,\ 47,\ 7^2,\ 53,\ 59,\ 3^4,\ 5^3\}$とする．
-このとき$k_m$の類数は$1$である．
+$p^n \in \{23,\ 29,\ 31,\ 37,\ 41,\ 43,\ 47,\ 7^2,\ 53,\ 59,\ 3^4,\ 5^3\}$とする．
+このとき$k_{p^n}$の類数は$1$である．
 \end{theorem}
 
 証明の材料は既知のものである．
-以下，\emph{完全分解する素数}といえば，$k_m$で完全分解する素数を指す；素数は，その上にある$k_m$の素イデアルがすべて単項であるとき，\emph{解決済み}であるという．
+以下，\emph{完全分解する素数}といえば，$k_{p^n}$で完全分解する素数を指す；素数は，その上にある$k_{p^n}$の素イデアルがすべて単項であるとき，\emph{解決済み}であるという．
 どの証明も3段からなる．
 \begin{enumerate}
 \item \emph{単項な素イデアル．}
@@ -104,20 +104,20 @@ $m \in \{23,\ 29,\ 31,\ 37,\ 41,\ 43,\ 47,\ 7^2,\ 53,\ 59,\ 3^4,\ 5^3\}$とす�
 整数環の元$\alpha = c + \sum_i a_i \eta_i$を使う；ここで$\eta_i$はGauss周期，$c$と$a_i$は小さい整数であり，そのノルムを素因数分解する．
 $\alpha$が生成するイデアルの分解は，素イデアルの類の間の等式を与える．
 これは，関係式から類群を計算するアルゴリズム\cite{HafnerMcCurley1989JAMS, Buchmann1990}の原理である．
-$m \in \{23, 29, 7^2, 3^4\}$では，関係式を一つずつ使う（\cref{sec:one}）；Chakkour \cite{Chakkour2026b23}は，$m = 23$について関係式をこのように使った．
-ほかの8個の体では，分解を環$\mathbb{Z}[e^{2\pi i/m}]$の上のベクトルとみなし，この環の上の厳密な線形代数によって類が自明であることを示す（\cref{sec:joint}）．
-岩澤の定理により，これらのベクトルが生成する部分加群の指数が，$m$を割る素数$p$の冪であれば足りる．
+$p^n \in \{23, 29, 7^2, 3^4\}$では，関係式を一つずつ使う（\cref{sec:one}）；Chakkour \cite{Chakkour2026b23}は，$p^n = 23$について関係式をこのように使った．
+ほかの8個の体では，分解を環$\mathbb{Z}[e^{2\pi i/p^n}]$の上のベクトルとみなし，この環の上の厳密な線形代数によって類が自明であることを示す（\cref{sec:joint}）．
+岩澤の定理により，これらのベクトルが生成する部分加群の指数が，$p^n$を割る素数$p$の冪であれば足りる．
 \item \emph{上界．}
-第1段の素イデアルが単項ならば，解析的な不等式が$h(k_m)$の上界を与える．
-$m \in \{23, 29, 7^2, 3^4\}$では，Millerの不等式\cite{Miller2014ActaArith}を使う．
+第1段の素イデアルが単項ならば，解析的な不等式が$h(k_{p^n})$の上界を与える．
+$p^n \in \{23, 29, 7^2, 3^4\}$では，Millerの不等式\cite{Miller2014ActaArith}を使う．
 ほかの8個の体では，GranthamとSmithの方法\cite{GranthamSmith2026-arXiv}を使う：Friedmanの恒等式\cite{Friedman1989Invent}は単数規準を単項イデアルにわたる和として表すので，第1段の単項な素イデアルの積が単数規準の下界を与える．
-$m \in \{53, 59, 5^3\}$では，同じ論文のより一般の恒等式\cite[Theorem 2.1]{Friedman1989Invent}を使う；これは多項式$\psi$に依存する（\cref{prop:family}）．
-$m = 53$では，浮動小数の計算によれば，最初の恒等式は我々の素イデアルについて上界を与えない（\cref{rem:psi}）．
+$p^n \in \{53, 59, 5^3\}$では，同じ論文のより一般の恒等式\cite[Theorem 2.1]{Friedman1989Invent}を使う；これは多項式$\psi$に依存する（\cref{prop:family}）．
+$p^n = 53$では，浮動小数の計算によれば，最初の恒等式は我々の素イデアルについて上界を与えない（\cref{rem:psi}）．
 \item \emph{素数の除外．}
-$\ell$を$h(k_m)$を割る素数とする．
-岩澤の定理により$\ell \ne p$である；$\ell$の$m$を法とする位数を$f$と書く．
-Masleyとvan der Lindenの結果により，数$\ell^f$は$h(k_m)$を割る．
-$m \in \{23, 29, 7^2, 3^4\}$では，第2段の上界はそのような数$\ell^f$のどれよりも小さい．
+$\ell$を$h(k_{p^n})$を割る素数とする．
+岩澤の定理により$\ell \ne p$である；$\ell$の$p^n$を法とする位数を$f$と書く．
+Masleyとvan der Lindenの結果により，数$\ell^f$は$h(k_{p^n})$を割る．
+$p^n \in \{23, 29, 7^2, 3^4\}$では，第2段の上界はそのような数$\ell^f$のどれよりも小さい．
 ほかの8個の体では，$\ell^f$が上界より小さい素数$\ell$のそれぞれを，円単数による判定法（\cref{lem:units}）で除く．
 \end{enumerate}
 \cref{tab:summary}は，それぞれの体についての3段を示す．
@@ -128,7 +128,7 @@ $m \in \{23, 29, 7^2, 3^4\}$では，第2段の上界はそのような数$\ell^
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{clllr}
 \toprule
-$m$ & 解決済みの完全分解する素数（第1段） & 第2段 & $h(k_m) <$ & 判定した$\ell$ \\
+$p^n$ & 解決済みの完全分解する素数（第1段） & 第2段 & $h(k_{p^n}) <$ & 判定した$\ell$ \\
 \midrule
 $23$ & すべての$q < 5 \cdot 10^7$（$130\,425$個） & Miller & $30.1354$ & なし \\
 $29$ & すべての$q < 4 \cdot 10^9$（$6\,549\,261$個） & Miller & $42.7877$ & なし \\
@@ -145,19 +145,19 @@ $59$ & $58\,566$個，すべての$q < 10^6$ & $\psi \ne 1$ & $7.6823020 \cdot 1
 $5^3$ & $251\,373$個，すべての$q < 31\,620\,443$ & $\psi \ne 1$ & $9.5691 \cdot 10^9$ & $4\,550\,043$ \\
 \bottomrule
 \end{tabular}
-\caption{それぞれの体についての3段．第2列で，$q$は$k_m$で完全分解する素数を動き，完全分解する素数は，その上にある素イデアルが単項であるとき解決済みであるという．第3列は第2段の不等式を示す：Millerの不等式か，\cref{prop:family}の多項式$\psi$についてのFriedmanの恒等式である．最後の列は，\cref{lem:units}を適用した奇素数$\ell$の個数である；\cref{tab:ell}を見よ．}
+\caption{それぞれの体についての3段．第2列で，$q$は$k_{p^n}$で完全分解する素数を動き，完全分解する素数は，その上にある素イデアルが単項であるとき解決済みであるという．第3列は第2段の不等式を示す：Millerの不等式か，\cref{prop:family}の多項式$\psi$についてのFriedmanの恒等式である．最後の列は，\cref{lem:units}を適用した奇素数$\ell$の個数である；\cref{tab:ell}を見よ．}
 \label{tab:summary}
 \end{table}
 
-$m \in \{23, 29, 7^2, 3^4\}$では，Millerの不等式は，大きな限界までのすべての完全分解する素数が解決済みであることを必要とし，これらは一つずつ解決済みにする．
-ほかの8個の体では，係数の小さい元のノルムがそのためには大きすぎる；たとえば$m = 31$では，Millerの不等式は約$10^{11}$以上までの完全分解する素数を必要とすると見積もられる．
+$p^n \in \{23, 29, 7^2, 3^4\}$では，Millerの不等式は，大きな限界までのすべての完全分解する素数が解決済みであることを必要とし，これらは一つずつ解決済みにする．
+ほかの8個の体では，係数の小さい元のノルムがそのためには大きすぎる；たとえば$p^n = 31$では，Millerの不等式は約$10^{11}$以上までの完全分解する素数を必要とすると見積もられる．
 Friedmanの恒等式が必要とする素イデアルはずっと少ないが，その上界は大きいので，第3段が計算になる．
-$m \in \{53, 59, 5^3\}$では，第1段が作業の主な部分である：探索で見つけた$10^6$個より多い元の中から選んだ，約$7 \cdot 10^4$個から$4 \cdot 10^5$個の元を使う．
+$p^n \in \{53, 59, 5^3\}$では，第1段が作業の主な部分である：探索で見つけた$10^6$個より多い元の中から選んだ，約$7 \cdot 10^4$個から$4 \cdot 10^5$個の元を使う．
 
 どの証明でも，計算機が有限個の主張を検証する．
 第1段の元の一覧を\emph{証明書}とよび，それを検証するプログラムを\emph{検証器}とよぶ．
 それぞれの体について，検証器が，有限集合の素数が解決済みであることを証明書から証明する（\cref{prop:one,prop:joint}）．
-2個目のプログラムが$h(k_m)$についての不等式を証明する（\cref{prop:boundmiller,prop:boundfriedman}）．
+2個目のプログラムが$h(k_{p^n})$についての不等式を証明する（\cref{prop:boundmiller,prop:boundfriedman}）．
 \cref{tab:joint}の8個の体では，さらに別のプログラムが，有限個の素数$\ell$のそれぞれに第3段の判定法を適用する（\cref{prop:ell}）．
 すべての不等式は，整数の厳密な計算，素数を法とする厳密な計算，またはArb \cite{Johansson2017IEEE, Johansson2018ICMS}の球演算で証明する；ArbはFLINT \cite{FLINT}の一部である．
 浮動小数は，探索，パラメータの選択，および，\cref{rem:det}に述べるように，積が厳密になる範囲での整数の乗算にだけ使った．
@@ -170,21 +170,21 @@ $m \in \{53, 59, 5^3\}$では，第1段が作業の主な部分である：探�
 証明書の置き場所は\cref{rem:data}に述べる．
 
 \subsection{これまでの結果と関連する研究} \label{sec:earlier}
-このノートより前に，等式$h(k_m) = 1$の次の場合が，GRHを仮定せずに証明されていた（\cite[Table 1]{Miller2015JNT}を参照）．
-$m \in \{2, 3, 2^2\}$の場合は古典的である．
-Cohn \cite{Cohn1960NumerMath}が$m = 2^3$の場合を，Bauer \cite{Bauer1969JNT}が$m \in \{2^4, 3^2, 5, 7\}$の場合を，Masley \cite{Masley1978Compositio}が$m = 3^3$の場合を，van der Linden \cite{vanderLinden1982MathComp}が$m = 2^5$の場合を証明した．
-Millerは，$m = 2^6$の場合\cite{Miller2014ActaArith}，$m \in \{5^2, 11\}$の場合\cite{Miller2014JCM}，$m \in \{13, 17, 19\}$の場合\cite[Theorem 1.8]{Miller2015JNT}を証明した．
-GranthamとSmithが$m = 2^7$の場合を証明した\cite[Theorem 1.1]{GranthamSmith2026-arXiv}．
-Chakkourが$m = 23$の場合を証明した\cite{Chakkour2026b23}．
+このノートより前に，等式$h(k_{p^n}) = 1$の次の場合が，GRHを仮定せずに証明されていた（\cite[Table 1]{Miller2015JNT}を参照）．
+$p^n \in \{2, 3, 2^2\}$の場合は古典的である．
+Cohn \cite{Cohn1960NumerMath}が$p^n = 2^3$の場合を，Bauer \cite{Bauer1969JNT}が$p^n \in \{2^4, 3^2, 5, 7\}$の場合を，Masley \cite{Masley1978Compositio}が$p^n = 3^3$の場合を，van der Linden \cite{vanderLinden1982MathComp}が$p^n = 2^5$の場合を証明した．
+Millerは，$p^n = 2^6$の場合\cite{Miller2014ActaArith}，$p^n \in \{5^2, 11\}$の場合\cite{Miller2014JCM}，$p^n \in \{13, 17, 19\}$の場合\cite[Theorem 1.8]{Miller2015JNT}を証明した．
+GranthamとSmithが$p^n = 2^7$の場合を証明した\cite[Theorem 1.1]{GranthamSmith2026-arXiv}．
+Chakkourが$p^n = 23$の場合を証明した\cite{Chakkour2026b23}．
 
-GRHのもとでは，等式は，$m = 3^4$についてvan der Linden \cite[Theorem 2]{vanderLinden1982MathComp}が，$m = 23$について\cite{Coates2012ICCM}で，$m \in \{29, 31\}$についてMiller \cite[Table 2]{Miller2015JNT}が，$m = 2^7$についてMiller \cite{Miller2014ActaArith}が証明した．
-$m = 23$と$m = 2^7$の場合は，上に述べたように，その後GRHを仮定せずに証明された．
-我々の知るかぎり，$m \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$については，$k_m$の類数は，GRHのもとでも，これまで知られていなかった．
+GRHのもとでは，等式は，$p^n = 3^4$についてvan der Linden \cite[Theorem 2]{vanderLinden1982MathComp}が，$p^n = 23$について\cite{Coates2012ICCM}で，$p^n \in \{29, 31\}$についてMiller \cite[Table 2]{Miller2015JNT}が，$p^n = 2^7$についてMiller \cite{Miller2014ActaArith}が証明した．
+$p^n = 23$と$p^n = 2^7$の場合は，上に述べたように，その後GRHを仮定せずに証明された．
+我々の知るかぎり，$p^n \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$については，$k_{p^n}$の類数は，GRHのもとでも，これまで知られていなかった．
 \internal{この記述のためにどの資料を確かめたかは\cref{sec:record}に述べる．}
 
-$m = 23$についてのChakkourの証明は，Millerの不等式と，係数がすべて$\{-1, 0, 1\}$に属する元$c + \sum_i a_i \eta_i$についての，\cref{sec:one}と同じ種類の関係式を使う．
-$m \in \{23, 29, 7^2, 3^4\}$については，このノートの第1段と第2段は同じ方法を使う；我々は，元を全数探索ではなく格子の簡約で見つける．
-$m = 23$については，我々の計算は，我々自身のプログラムで計算した関係式による，その結果の2度目の検証である（\cref{rem:23}）．
+$p^n = 23$についてのChakkourの証明は，Millerの不等式と，係数がすべて$\{-1, 0, 1\}$に属する元$c + \sum_i a_i \eta_i$についての，\cref{sec:one}と同じ種類の関係式を使う．
+$p^n \in \{23, 29, 7^2, 3^4\}$については，このノートの第1段と第2段は同じ方法を使う；我々は，元を全数探索ではなく格子の簡約で見つける．
+$p^n = 23$については，我々の計算は，我々自身のプログラムで計算した関係式による，その結果の2度目の検証である（\cref{rem:23}）．
 
 GranthamとSmithの体$k_{2^7}$は$\mathbb{Q}(e^{2\pi i/512})$の最大実部分体である．
 彼らは\cite[Section 4]{GranthamSmith2026-arXiv}で，準備中の原稿において，最大実部分体の次数が$128$より小さいすべての円分体について，その最大実部分体の類数を確認または決定し，さらに次数が$512$より小さいそのような部分体の一部についても同様である，と述べている．
@@ -195,53 +195,53 @@ GranthamとSmithの体$k_{2^7}$は$\mathbb{Q}(e^{2\pi i/512})$の最大実部分
 
 \section{体\texorpdfstring{$k_{p^n}$}{k(p^n)}とGauss周期} \label{sec:field}
 
-$m = p^n$を\cref{thm:main}の12個の次数の一つとする；素数$p$は奇数である．
+$p^n$を\cref{thm:main}の12個の次数の一つとする；素数$p$は奇数である．
 正の整数$j$に対して，複素数$e^{2\pi i/p^j}$を$\zeta_{p^j}$と書く．
 位数$(p-1)p^n$の巡回群$(\mathbb{Z}/p^{n+1}\mathbb{Z})^\times$を，$\mathbb{Q}(\zeta_{p^{n+1}})/\mathbb{Q}$のGalois群と同一視する：$p$と素な整数$a$の類が自己同型$\zeta_{p^{n+1}} \mapsto \zeta_{p^{n+1}}^a$に対応する．
 $(\mathbb{Z}/p^{n+1}\mathbb{Z})^\times$の位数$p - 1$の部分群を$H$と書く．
 $H$で固定される$\mathbb{Q}(\zeta_{p^{n+1}})$の部分体は$p^n$次のただ一つの部分体であるから，体$k_{p^n}$である．
 $H$は$-1$の類を含むので$k_{p^n}$は総実であり，$k_{p^n}$の部分体は$0 \le j \le n$についての体$k_{p^j}$である；ここで$k_1 = \mathbb{Q}$である．
 Galois群$\operatorname{Gal}(k_{p^n}/\mathbb{Q})$は位数$p^n$の巡回群である．
-$k_m$の整数環を$O_{k_m}$と書く．
+$k_{p^n}$の整数環を$O_{k_{p^n}}$と書く．
 
 $g$を$(\mathbb{Z}/p^{n+1}\mathbb{Z})^\times$の生成元とする．
-$g^m \in H$であるから，$i \in \mathbb{Z}/m\mathbb{Z}$に対してGauss周期
+$g^{p^n} \in H$であるから，$i \in \mathbb{Z}/p^n\mathbb{Z}$に対してGauss周期
 \[
-\eta_i = \sum_{a \in H} \zeta_{p^{n+1}}^{g^i a} \in O_{k_m}
+\eta_i = \sum_{a \in H} \zeta_{p^{n+1}}^{g^i a} \in O_{k_{p^n}}
 \]
 が定まる．
-$\mathbb{Q}(\zeta_{p^{n+1}})$の自己同型$\zeta_{p^{n+1}} \mapsto \zeta_{p^{n+1}}^g$の$k_m$への制限を$\sigma$と書く．
-このとき$\sigma$は$\operatorname{Gal}(k_m/\mathbb{Q})$を生成し，すべての$i \in \mathbb{Z}/m\mathbb{Z}$について$\sigma(\eta_i) = \eta_{i+1}$である．
-証明書では，$m \in \{23, 47\}$で$g = 5$，$m = 41$で$g = 6$，$m \in \{31, 43, 7^2\}$で$g = 3$，ほかの体で$g = 2$を使う．
+$\mathbb{Q}(\zeta_{p^{n+1}})$の自己同型$\zeta_{p^{n+1}} \mapsto \zeta_{p^{n+1}}^g$の$k_{p^n}$への制限を$\sigma$と書く．
+このとき$\sigma$は$\operatorname{Gal}(k_{p^n}/\mathbb{Q})$を生成し，すべての$i \in \mathbb{Z}/p^n\mathbb{Z}$について$\sigma(\eta_i) = \eta_{i+1}$である．
+証明書では，$p^n \in \{23, 47\}$で$g = 5$，$p^n = 41$で$g = 6$，$p^n \in \{31, 43, 7^2\}$で$g = 3$，ほかの体で$g = 2$を使う．
 
 \begin{lemma} \label{lem:field}
 \begin{enumerate}
-\item $k_m$の判別式は$D = p^e$である；ここで$e = \sum_{j=1}^{n} (j+1)(p-1)p^{j-1}$である．
+\item $k_{p^n}$の判別式は$D = p^e$である；ここで$e = \sum_{j=1}^{n} (j+1)(p-1)p^{j-1}$である．
 \item $q \ne p$を素数とする．
-$k_m$における$q$の剰余次数は，$(\mathbb{Z}/p^{n+1}\mathbb{Z})^\times/H$における$q$の類の位数である．
-とくに，$q$が$k_m$で完全分解するのは，$q^{p-1} \equiv 1 \pmod{p^{n+1}}$であるとき，かつそのときに限る．
-\item 素数$p$は$k_m$で完全分岐する．
-$p$の上にある$k_m$の素イデアル$\mathfrak{p}$は$\pi = \prod_{a \in H} (1 - \zeta_{p^{n+1}}^a)$で生成され，$N_{k_m/\mathbb{Q}}(\pi) = p$である．
-\item $k_m$に含まれる$1$の冪根は$\pm 1$だけであり，$k_m$の共役差積は$\mathfrak{p}$の冪であるから，単項である．
-\item $c$と$a_i$（$i \in \mathbb{Z}/m\mathbb{Z}$）を整数とし，$\alpha = c + \sum_i a_i \eta_i$とおく．
-このとき$N_{k_m/\mathbb{Q}}(\alpha) = \prod_{j \in \mathbb{Z}/m\mathbb{Z}} ( c + \sum_{i} a_i \eta_{i+j} )$であり，$|N_{k_m/\mathbb{Q}}(\alpha)| \le ( |c| + (p-1) \sum_i |a_i| )^m$である．
+$k_{p^n}$における$q$の剰余次数は，$(\mathbb{Z}/p^{n+1}\mathbb{Z})^\times/H$における$q$の類の位数である．
+とくに，$q$が$k_{p^n}$で完全分解するのは，$q^{p-1} \equiv 1 \pmod{p^{n+1}}$であるとき，かつそのときに限る．
+\item 素数$p$は$k_{p^n}$で完全分岐する．
+$p$の上にある$k_{p^n}$の素イデアル$\mathfrak{p}$は$\pi = \prod_{a \in H} (1 - \zeta_{p^{n+1}}^a)$で生成され，$N_{k_{p^n}/\mathbb{Q}}(\pi) = p$である．
+\item $k_{p^n}$に含まれる$1$の冪根は$\pm 1$だけであり，$k_{p^n}$の共役差積は$\mathfrak{p}$の冪であるから，単項である．
+\item $c$と$a_i$（$i \in \mathbb{Z}/p^n\mathbb{Z}$）を整数とし，$\alpha = c + \sum_i a_i \eta_i$とおく．
+このとき$N_{k_{p^n}/\mathbb{Q}}(\alpha) = \prod_{j \in \mathbb{Z}/p^n\mathbb{Z}} ( c + \sum_{i} a_i \eta_{i+j} )$であり，$|N_{k_{p^n}/\mathbb{Q}}(\alpha)| \le ( |c| + (p-1) \sum_i |a_i| )^{p^n}$である．
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 これらは円分体の部分体についての標準的な事実である；\cite[Chapters 2 and 3]{Washington}を見よ．
-(1)については，$k_m$に付随するDirichlet指標の群は，$1 \le j \le n$について，導手$p^{j+1}$の指標をちょうど$(p-1)p^{j-1}$個含み，主張は導手判別式公式から従う．
-(3)については，元$\pi$は$1 - \zeta_{p^{n+1}}$の$\mathbb{Q}(\zeta_{p^{n+1}})$から$k_m$へのノルムである．
+(1)については，$k_{p^n}$に付随するDirichlet指標の群は，$1 \le j \le n$について，導手$p^{j+1}$の指標をちょうど$(p-1)p^{j-1}$個含み，主張は導手判別式公式から従う．
+(3)については，元$\pi$は$1 - \zeta_{p^{n+1}}$の$\mathbb{Q}(\zeta_{p^{n+1}})$から$k_{p^n}$へのノルムである．
 \end{proof}
 
-\cref{lem:field}(2)により，$k_m$で完全分解する素数は，$q^{p-1} \equiv 1 \pmod{p^{n+1}}$をみたす素数$q \ne p$である．
-素数$q$が解決済みであるとは，$q$の上にある$k_m$の素イデアルがすべて単項であることであった．
-$k_m$の単数規準を$R(k_m)$と書く．
+\cref{lem:field}(2)により，$k_{p^n}$で完全分解する素数は，$q^{p-1} \equiv 1 \pmod{p^{n+1}}$をみたす素数$q \ne p$である．
+素数$q$が解決済みであるとは，$q$の上にある$k_{p^n}$の素イデアルがすべて単項であることであった．
+$k_{p^n}$の単数規準を$R(k_{p^n})$と書く．
 解析的類数公式は
 \begin{equation} \label{eq:cnf}
-h(k_m) R(k_m) = \frac{\sqrt{D}}{2^{m-1}} \prod_\chi L(1, \chi)
+h(k_{p^n}) R(k_{p^n}) = \frac{\sqrt{D}}{2^{p^n-1}} \prod_\chi L(1, \chi)
 \end{equation}
-である；ここで$\chi$は，$\operatorname{Gal}(k_m/\mathbb{Q})$の自明でない$m - 1$個の指標を，原始的なDirichlet指標とみなして動く．
+である；ここで$\chi$は，$\operatorname{Gal}(k_{p^n}/\mathbb{Q})$の自明でない$p^n - 1$個の指標を，原始的なDirichlet指標とみなして動く．
 
 \section{準備} \label{sec:known}
 
@@ -290,52 +290,52 @@ Millerは$\mathbb{Q}(e^{2\pi i/125})^+$の類数が$1$であることを証明�
 \cref{prop:sub}により，\cref{thm:main}の12個の体のそれぞれについて，その真の部分体の類数はどれも$1$である．
 
 \begin{corollary} \label{cor:rank}
-$\ell$を$h(k_m)$を割る素数とする．
-このとき$\ell \ne p$であり，$\ell^f$は$h(k_m)$を割る；ここで$f$は$(\mathbb{Z}/m\mathbb{Z})^\times$における$\ell$の位数である．
+$\ell$を$h(k_{p^n})$を割る素数とする．
+このとき$\ell \ne p$であり，$\ell^f$は$h(k_{p^n})$を割る；ここで$f$は$(\mathbb{Z}/p^n\mathbb{Z})^\times$における$\ell$の位数である．
 \end{corollary}
 
 \begin{proof}
-これは\cref{prop:iwasawa}と，$L = k_m$，$F = \mathbb{Q}$についての\cref{prop:masley}から従う．
+これは\cref{prop:iwasawa}と，$L = k_{p^n}$，$F = \mathbb{Q}$についての\cref{prop:masley}から従う．
 \end{proof}
 
 \begin{lemma} \label{lem:nonsplit}
-$r \ne p$を，$k_m$の完全分解する素数でない素数とする．
+$r \ne p$を，$k_{p^n}$の完全分解する素数でない素数とする．
 このとき$r$は解決済みである．
 \end{lemma}
 
 \begin{proof}
-$k_m$における$r$の分解体は$k_m$の真の部分体であるから，その類数は$1$である．
-この体の$r$の上にある素イデアルはどれも$k_m$で惰性する．
-したがって，$r$の上にある$k_m$の素イデアルはどれも，分解体の単項イデアルで生成される．
+$k_{p^n}$における$r$の分解体は$k_{p^n}$の真の部分体であるから，その類数は$1$である．
+この体の$r$の上にある素イデアルはどれも$k_{p^n}$で惰性する．
+したがって，$r$の上にある$k_{p^n}$の素イデアルはどれも，分解体の単項イデアルで生成される．
 \end{proof}
 
 \section{単項な素イデアル} \label{sec:principal}
 
 この節では第1段を行う．
-\cref{sec:one}は$m \in \{23, 29, 7^2, 3^4\}$である4個の体$k_m$を扱い（\cref{prop:one}），\cref{sec:joint}はほかの8個の体を扱う（\cref{prop:joint}）．
+\cref{sec:one}は$p^n \in \{23, 29, 7^2, 3^4\}$である4個の体$k_{p^n}$を扱い（\cref{prop:one}），\cref{sec:joint}はほかの8個の体を扱う（\cref{prop:joint}）．
 
 \subsection{関係式を一つずつ使う場合} \label{sec:one}
 
 この節では，完全分解する素数$q$のそれぞれを，1個の元で解決済みにする：その元のノルムは$q$でちょうど1回割り切れ，ノルムを割るほかの完全分解する素数はすでに解決済みである．
 
 \begin{definition} \label{def:relation}
-$q$を$k_m$の完全分解する素数とする．
-\emph{$q$の関係式}とは，元$\alpha \in O_{k_m}$であって，$q$が整数$N_{k_m/\mathbb{Q}}(\alpha)$を割り，$q^2$がそれを割らないものをいう．
+$q$を$k_{p^n}$の完全分解する素数とする．
+\emph{$q$の関係式}とは，元$\alpha \in O_{k_{p^n}}$であって，$q$が整数$N_{k_{p^n}/\mathbb{Q}}(\alpha)$を割り，$q^2$がそれを割らないものをいう．
 \end{definition}
 
-たとえば，$m = 23$，$\alpha = -\eta_1 + \eta_{16} - \eta_{17} - \eta_{19} + \eta_{20}$とする．
-このとき$N_{k_m/\mathbb{Q}}(\alpha) = 7669 \cdot 246\,319 \cdot 1\,047\,779$であり，この3個の素数は$k_m$の完全分解する素数である．
+たとえば，$p^n = 23$，$\alpha = -\eta_1 + \eta_{16} - \eta_{17} - \eta_{19} + \eta_{20}$とする．
+このとき$N_{k_{p^n}/\mathbb{Q}}(\alpha) = 7669 \cdot 246\,319 \cdot 1\,047\,779$であり，この3個の素数は$k_{p^n}$の完全分解する素数である．
 したがって$\alpha$は，そのどれについても関係式である．
 我々の証明書は，これを$q = 1\,047\,779$についての\cref{prop:range}の関係式$\alpha_q$として使う；ほかの2個の完全分解する素数が$q$より小さいからである．
 
 \begin{lemma} \label{lem:relation}
-$q$を$k_m$の完全分解する素数とし，$\alpha$を$q$の関係式とする．
-$N_{k_m/\mathbb{Q}}(\alpha)$を割る完全分解する素数$r \ne q$がすべて解決済みであるならば，$q$は解決済みである．
+$q$を$k_{p^n}$の完全分解する素数とし，$\alpha$を$q$の関係式とする．
+$N_{k_{p^n}/\mathbb{Q}}(\alpha)$を割る完全分解する素数$r \ne q$がすべて解決済みであるならば，$q$は解決済みである．
 \end{lemma}
 
 \begin{proof}
-$q$の上にある$k_m$の素イデアルのノルムはどれも$q$である．
-したがって，$q$の上にある素イデアルのうち$\alpha$を含むものはちょうど一つであり，それを$\mathfrak{q}$とすると，$\alpha O_{k_m} = \mathfrak{q}\mathfrak{a}$である；ここで$\mathfrak{a}$は，$N_{k_m/\mathbb{Q}}(\alpha)$を割る素数$r \ne q$の上にある素イデアルの積である．
+$q$の上にある$k_{p^n}$の素イデアルのノルムはどれも$q$である．
+したがって，$q$の上にある素イデアルのうち$\alpha$を含むものはちょうど一つであり，それを$\mathfrak{q}$とすると，$\alpha O_{k_{p^n}} = \mathfrak{q}\mathfrak{a}$である；ここで$\mathfrak{a}$は，$N_{k_{p^n}/\mathbb{Q}}(\alpha)$を割る素数$r \ne q$の上にある素イデアルの積である．
 そのような$r$はどれも解決済みである：$r = p$ならば\cref{lem:field}により，$r$が完全分解する素数でなければ\cref{lem:nonsplit}により，それ以外は仮定による．
 したがって$\mathfrak{q}$は単項であり，その共役も単項である．
 \end{proof}
@@ -343,19 +343,19 @@ $q$の上にある$k_m$の素イデアルのノルムはどれも$q$である．
 \begin{proposition} \label{prop:range}
 $Q_0 < Q_1$を正の実数とする．
 完全分解する素数$q < Q_0$はすべて解決済みであると仮定する．
-さらに，$Q_0 \le q < Q_1$である完全分解する素数$q$のそれぞれに対して，$q$の関係式$\alpha_q$であって，$N_{k_m/\mathbb{Q}}(\alpha_q)$を割る完全分解する素数$r \ne q$がすべて$r < q$をみたすものがあると仮定する．
+さらに，$Q_0 \le q < Q_1$である完全分解する素数$q$のそれぞれに対して，$q$の関係式$\alpha_q$であって，$N_{k_{p^n}/\mathbb{Q}}(\alpha_q)$を割る完全分解する素数$r \ne q$がすべて$r < q$をみたすものがあると仮定する．
 このとき，完全分解する素数$q < Q_1$はすべて解決済みである．
 \end{proposition}
 
 \begin{proof}
 主張が偽であると仮定し，$Q_1$より小さい完全分解する素数のうち解決済みでない最小のものを$q$と書く．
-このとき$q \ge Q_0$であり，$N_{k_m/\mathbb{Q}}(\alpha_q)$を割る完全分解する素数$r \ne q$は，$q$の選び方により，すべて解決済みである．
+このとき$q \ge Q_0$であり，$N_{k_{p^n}/\mathbb{Q}}(\alpha_q)$を割る完全分解する素数$r \ne q$は，$q$の選び方により，すべて解決済みである．
 これは\cref{lem:relation}に矛盾する．
 \end{proof}
 
 \cref{prop:range}では，$q$についての条件はほかの関係式を参照しない．
 したがって，完全分解する素数の互いに交わらない区間ごとに，別々に確かめることができる．
-より一般に，完全分解する素数$q_1, \dots, q_t$の関係式の一覧$\alpha_1, \dots, \alpha_t$は，すべての$i$について，$N_{k_m/\mathbb{Q}}(\alpha_i)$を割る完全分解する素数$r \ne q_i$がどれも$q_1, \dots, q_{i-1}$の一つであるか，すでに解決済みと分かっているならば，これらの素数が解決済みであることを示す．
+より一般に，完全分解する素数$q_1, \dots, q_t$の関係式の一覧$\alpha_1, \dots, \alpha_t$は，すべての$i$について，$N_{k_{p^n}/\mathbb{Q}}(\alpha_i)$を割る完全分解する素数$r \ne q_i$がどれも$q_1, \dots, q_{i-1}$の一つであるか，すでに解決済みと分かっているならば，これらの素数が解決済みであることを示す．
 
 \begin{proposition} \label{prop:one}
 \begin{enumerate}
@@ -367,12 +367,12 @@ $Q_0 < Q_1$を正の実数とする．
 \end{proposition}
 
 \begin{proof}
-(1)，(2) $3 \cdot 10^4$より小さい$k_{23}$の完全分解する素数$150$個と，$10^5$より小さい$k_{29}$の完全分解する素数$327$個については，証明書が，ノルムの絶対値が$q$である$O_{k_m}$の元を与える．
+(1)，(2) $3 \cdot 10^4$より小さい$k_{23}$の完全分解する素数$150$個と，$10^5$より小さい$k_{29}$の完全分解する素数$327$個については，証明書が，ノルムの絶対値が$q$である$O_{k_{p^n}}$の元を与える．
 ほかの完全分解する素数については，証明書が，それぞれ$Q_0 = 3 \cdot 10^4$，$Q_0 = 10^5$として，\cref{prop:range}の形の関係式を与える．
 
 (3) $k_{7^2}$の最小の完全分解する素数は$19$であり，係数の小さい元の大部分のノルムを割る．
 $19$が解決済みであることを次のように示す．
-証明書は，ノルムが$\pm 7^a 19^k$の形である$O_{k_m}$の元を8個与え，そのそれぞれについて，$19$の上にある$49$個の素イデアルのうちちょうど$k$個がその元を含む．
+証明書は，ノルムが$\pm 7^a 19^k$の形である$O_{k_{p^n}}$の元を8個与え，そのそれぞれについて，$19$の上にある$49$個の素イデアルのうちちょうど$k$個がその元を含む．
 したがって，これらの元の$8 \cdot 49$個の共役のそれぞれが，$19$の上にある素イデアルの単項な積を表す$\{0, 1\}^{49}$のベクトルを与える．
 これらのベクトルは$\mathbb{Z}^{49}$を生成する；これはHermite標準形で確かめる．
 次に証明書は，\cref{prop:range}の後に述べた形に並べた$29\,834$個の関係式の一覧を与える．
@@ -396,51 +396,51 @@ $k_{23}$と$k_{29}$の小さい完全分解する素数についてのノルム$
 
 
 \[
-A = \mathbb{Z}[x]/(\Phi_m(x)) , \qquad \Phi_m(x) = \sum_{i=0}^{p-1} x^{i p^{n-1}}
+A = \mathbb{Z}[x]/(\Phi_{p^n}(x)) , \qquad \Phi_{p^n}(x) = \sum_{i=0}^{p-1} x^{i p^{n-1}}
 \]
 とおく．
-環$A$は$\mathbb{Z}[\zeta_m]$に同型である．
-$a \in A$に対して，$a$の像の$\mathbb{Q}(\zeta_m)/\mathbb{Q}$についてのノルムを$\operatorname{Nm}(a)$と書く．
+環$A$は$\mathbb{Z}[\zeta_{p^n}]$に同型である．
+$a \in A$に対して，$a$の像の$\mathbb{Q}(\zeta_{p^n})/\mathbb{Q}$についてのノルムを$\operatorname{Nm}(a)$と書く．
 有限集合$T$に対して，基底$(e_q)_{q \in T}$をもつ自由$A$加群を$A^T$と書く．
-$k_m$の類群を加法的に書いて$\operatorname{Cl}$とし，イデアル$\mathfrak{a}$の類を$[\mathfrak{a}]$と書く．
+$k_{p^n}$の類群を加法的に書いて$\operatorname{Cl}$とし，イデアル$\mathfrak{a}$の類を$[\mathfrak{a}]$と書く．
 
 \begin{lemma} \label{lem:module}
-$\operatorname{Cl}$の上の$A$加群の構造であって，$O_{k_m}$の零でないすべてのイデアル$\mathfrak{a}$について$x \cdot [\mathfrak{a}] = [\sigma^{-1}(\mathfrak{a})]$となるものが，ただ一つある．
+$\operatorname{Cl}$の上の$A$加群の構造であって，$O_{k_{p^n}}$の零でないすべてのイデアル$\mathfrak{a}$について$x \cdot [\mathfrak{a}] = [\sigma^{-1}(\mathfrak{a})]$となるものが，ただ一つある．
 \end{lemma}
 
 \begin{proof}
-群$\operatorname{Cl}$は$\mathbb{Z}[x]/(x^m - 1)$の上の加群である；ここで$x$は$\sigma^{-1}$として作用する．
-元$\Phi_m(\sigma^{-1})$は$\operatorname{Gal}(k_m/k_{p^{n-1}})$のノルム元である．
-$k_m$のどのイデアルの$k_{p^{n-1}}$へのノルムも単項であるから，この元は$\operatorname{Cl}$に零として作用する；$k_{p^{n-1}}$の類数が$1$であることを思い出そう．
+群$\operatorname{Cl}$は$\mathbb{Z}[x]/(x^{p^n} - 1)$の上の加群である；ここで$x$は$\sigma^{-1}$として作用する．
+元$\Phi_{p^n}(\sigma^{-1})$は$\operatorname{Gal}(k_{p^n}/k_{p^{n-1}})$のノルム元である．
+$k_{p^n}$のどのイデアルの$k_{p^{n-1}}$へのノルムも単項であるから，この元は$\operatorname{Cl}$に零として作用する；$k_{p^{n-1}}$の類数が$1$であることを思い出そう．
 \end{proof}
 
-完全分解する素数$q$のそれぞれについて，$q$の上にある$k_m$の素イデアル$\mathfrak{q}_q$を一つ固定する．
-$q$の上にある素イデアルは，$j \in \mathbb{Z}/m\mathbb{Z}$についての相異なる$m$個のイデアル$\sigma^{-j}(\mathfrak{q}_q)$である．
+完全分解する素数$q$のそれぞれについて，$q$の上にある$k_{p^n}$の素イデアル$\mathfrak{q}_q$を一つ固定する．
+$q$の上にある素イデアルは，$j \in \mathbb{Z}/p^n\mathbb{Z}$についての相異なる$p^n$個のイデアル$\sigma^{-j}(\mathfrak{q}_q)$である．
 
 \begin{definition} \label{def:vector}
 $T$を完全分解する素数の有限集合とする．
-元$\alpha \in O_{k_m}$は，次の2つの条件が成り立つとき，\emph{$T$について許容的}であるという．
+元$\alpha \in O_{k_{p^n}}$は，次の2つの条件が成り立つとき，\emph{$T$について許容的}であるという．
 \begin{enumerate}
-\item $N_{k_m/\mathbb{Q}}(\alpha)$を割る完全分解する素数はすべて$T$に属する．
-\item $N_{k_m/\mathbb{Q}}(\alpha)$を割る完全分解する素数$q$のそれぞれについて，集合
+\item $N_{k_{p^n}/\mathbb{Q}}(\alpha)$を割る完全分解する素数はすべて$T$に属する．
+\item $N_{k_{p^n}/\mathbb{Q}}(\alpha)$を割る完全分解する素数$q$のそれぞれについて，集合
 \[
-J_q(\alpha) = \{ j \in \mathbb{Z}/m\mathbb{Z} \mid \alpha \in \sigma^{-j}(\mathfrak{q}_q) \}
+J_q(\alpha) = \{ j \in \mathbb{Z}/p^n\mathbb{Z} \mid \alpha \in \sigma^{-j}(\mathfrak{q}_q) \}
 \]
-の元の個数は，$N_{k_m/\mathbb{Q}}(\alpha)$における$q$の指数に等しい．
+の元の個数は，$N_{k_{p^n}/\mathbb{Q}}(\alpha)$における$q$の指数に等しい．
 \end{enumerate}
-このとき，\emph{$\alpha$のベクトル}とは，$A^T$の元$v(\alpha) = \sum_{q} ( \sum_{j \in J_q(\alpha)} x^j ) e_q$をいう；ここで$q$は$N_{k_m/\mathbb{Q}}(\alpha)$を割る完全分解する素数を動く．
+このとき，\emph{$\alpha$のベクトル}とは，$A^T$の元$v(\alpha) = \sum_{q} ( \sum_{j \in J_q(\alpha)} x^j ) e_q$をいう；ここで$q$は$N_{k_{p^n}/\mathbb{Q}}(\alpha)$を割る完全分解する素数を動く．
 \end{definition}
 
-条件(2)は，完全分解する素数の上にあるどの素イデアルも$\alpha O_{k_m}$を2回以上割らないことを意味する．
+条件(2)は，完全分解する素数の上にあるどの素イデアルも$\alpha O_{k_{p^n}}$を2回以上割らないことを意味する．
 
-たとえば，$m = 31$，$\alpha = -2 + \eta_0 + \eta_2 + \eta_{17} - \eta_{25}$とする．
-このとき$N_{k_m/\mathbb{Q}}(\alpha) = -q_1 q_2 q_3$であり，$q_1 = 85\,903$，$q_2 = 478\,139$，$q_3 = 926\,633$は完全分解する素数である．
+たとえば，$p^n = 31$，$\alpha = -2 + \eta_0 + \eta_2 + \eta_{17} - \eta_{25}$とする．
+このとき$N_{k_{p^n}/\mathbb{Q}}(\alpha) = -q_1 q_2 q_3$であり，$q_1 = 85\,903$，$q_2 = 478\,139$，$q_3 = 926\,633$は完全分解する素数である．
 したがって，それぞれの$q_i$の上にある素イデアルのうち$\alpha$を含むものはちょうど一つであり，元$\alpha$は，$q_1$，$q_2$，$q_3$を含むどの集合$T$についても許容的で，$v(\alpha) = x^{j_1} e_{q_1} + x^{j_2} e_{q_2} + x^{j_3} e_{q_3}$である；ここで$J_{q_i}(\alpha) = \{j_i\}$である．
 指数$j_i$は，イデアル$\mathfrak{q}_{q_i}$の選び方による．
 この元は，$k_{31}$についての我々の証明書に属する．
 
 \begin{proposition} \label{prop:span}
-$T$を完全分解する素数の有限集合とし，$\alpha_1, \dots, \alpha_r$を$T$について許容的な$O_{k_m}$の元とする．
+$T$を完全分解する素数の有限集合とし，$\alpha_1, \dots, \alpha_r$を$T$について許容的な$O_{k_{p^n}}$の元とする．
 $v(\alpha_1), \dots, v(\alpha_r)$で生成される$A^T$の部分加群を$\mathcal{L}$と書く．
 $A^T$における$\mathcal{L}$の指数が有限で$p$の冪であるならば，$T$に属する素数はすべて解決済みである．
 \end{proposition}
@@ -448,7 +448,7 @@ $A^T$における$\mathcal{L}$の指数が有限で$p$の冪であるならば�
 \begin{proof}
 $e_q$を$[\mathfrak{q}_q]$に写す$A$加群の準同型を$\phi \colon A^T \to \operatorname{Cl}$と書く．
 $\alpha$を$T$について許容的な元とする．
-条件(2)により，イデアル$\alpha O_{k_m}$は，$j \in J_q(\alpha)$についてのイデアル$\sigma^{-j}(\mathfrak{q}_q)$，$\mathfrak{p}$の冪，および完全分解する素数でない素数の上にある素イデアルの積である．
+条件(2)により，イデアル$\alpha O_{k_{p^n}}$は，$j \in J_q(\alpha)$についてのイデアル$\sigma^{-j}(\mathfrak{q}_q)$，$\mathfrak{p}$の冪，および完全分解する素数でない素数の上にある素イデアルの積である．
 あとの2種類のイデアルは\cref{lem:field,lem:nonsplit}により単項である．
 したがって，\cref{lem:module}により$\phi(v(\alpha)) = 0$である．
 ゆえに$\phi$は$\mathcal{L}$の上で消え，$\phi$の像は$A^T/\mathcal{L}$の商であり，$A^T/\mathcal{L}$の位数は$p$の冪である．
@@ -480,7 +480,7 @@ $d \ne 0$ならば，$A^t$における$\mathcal{L}$の指数は有限で，$d$�
 
 \begin{proof}
 $C$を，これらの行列のうち$\operatorname{Nm}(\det C) \ne 0$であるものの一つとする．
-$A^t$から$A^t$への$\mathbb{Z}$線形写像$y \mapsto yC$の行列式は$\prod_\iota \det \iota(C) = \operatorname{Nm}(\det C)$である；ここで$\iota$は$\mathbb{Q}(\zeta_m)$の$\mathbb{C}$への埋め込みを動く．
+$A^t$から$A^t$への$\mathbb{Z}$線形写像$y \mapsto yC$の行列式は$\prod_\iota \det \iota(C) = \operatorname{Nm}(\det C)$である；ここで$\iota$は$\mathbb{Q}(\zeta_{p^n})$の$\mathbb{C}$への埋め込みを動く．
 したがって，その像の$A^t$における指数は$|\operatorname{Nm}(\det C)|$である．
 像は$\mathcal{L}$に含まれるので，$\mathcal{L}$の指数は有限で，$\operatorname{Nm}(\det C)$を割る．
 これがそのような行列のすべてについて成り立つので，指数は$d$を割る．
@@ -490,7 +490,7 @@ $A$の元$\pm x^j$は単元であり，\cref{lem:pivot}はそのような単元$
 ベクトルはどの段階で捨ててもよい；捨てても指数は増えるだけだからである．
 
 \begin{proposition} \label{prop:joint}
-\cref{tab:joint}のそれぞれの$m$について，$k_m$の完全分解する素数の有限集合$T$と，$a_i \in \{-1, 0, 1\}$である$c + \sum_i a_i \eta_i$の形の元$\alpha_1, \dots, \alpha_r \in O_{k_m}$であって，$|T|$と$r$が表の数であり，これらの元が$T$について許容的で，そのベクトルで生成される部分加群の指数が$1$であるものがある；ただし$m = 31$では指数は$31$を割る．
+\cref{tab:joint}のそれぞれの$p^n$について，$k_{p^n}$の完全分解する素数の有限集合$T$と，$a_i \in \{-1, 0, 1\}$である$c + \sum_i a_i \eta_i$の形の元$\alpha_1, \dots, \alpha_r \in O_{k_{p^n}}$であって，$|T|$と$r$が表の数であり，これらの元が$T$について許容的で，そのベクトルで生成される部分加群の指数が$1$であるものがある；ただし$p^n = 31$では指数は$31$を割る．
 集合$T$は，表の$Y$について，完全分解する素数$q < Y$をすべて含む．
 その結果，$T$に属する素数はすべて解決済みである．
 \end{proposition}
@@ -501,7 +501,7 @@ $A$の元$\pm x^j$は単元であり，\cref{lem:pivot}はそのような単元$
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{crrrrrcl}
 \toprule
-$m$ & $r$ & $|T|$ & $Y$ & $|c| \le$ & $a_i \ne 0$ & $t$ & 値$\operatorname{Nm}(\det C_i)$の桁数 \\
+$p^n$ & $r$ & $|T|$ & $Y$ & $|c| \le$ & $a_i \ne 0$ & $t$ & 値$\operatorname{Nm}(\det C_i)$の桁数 \\
 \midrule
 $31$ & $24\,689$ & $2498$ & $10^6$ & $2$ & $3$から$8$ & $60$ & $409$，$470$（最大公約数$31$） \\
 $37$ & $6039$ & $3832$ & $347\,609$ & $2$ & $3$から$7$ & $120$ & $2916$，$3168$ \\
@@ -513,7 +513,7 @@ $59$ & $69\,863$ & $58\,566$ & $10^6$ & $6$ & $7$から$11$ & $823$ & $48\,686$�
 $5^3$ & $407\,525$ & $251\,373$ & $31\,620\,443$ & $2$ & $4$から$7$ & $313$ & $16\,956$，$22\,268$ \\
 \bottomrule
 \end{tabular}
-\caption{\cref{prop:joint}のパラメータ．第6列は，$a_i \ne 0$である元$i \in \mathbb{Z}/m\mathbb{Z}$の個数を示す．\cref{lem:pivot}を$|T| - t$回適用した後，$T$の元が$t$個残り，\cref{lem:det}を$t$次の行列に適用する．$m \in \{31, 53, 59\}$では，$T$に属さない最小の完全分解する素数は，それぞれ$1\,000\,849$，$6\,835\,883$，$3\,187\,489$である；ほかの体では，それは$Y$である．}
+\caption{\cref{prop:joint}のパラメータ．第6列は，$a_i \ne 0$である元$i \in \mathbb{Z}/p^n\mathbb{Z}$の個数を示す．\cref{lem:pivot}を$|T| - t$回適用した後，$T$の元が$t$個残り，\cref{lem:det}を$t$次の行列に適用する．$p^n \in \{31, 53, 59\}$では，$T$に属さない最小の完全分解する素数は，それぞれ$1\,000\,849$，$6\,835\,883$，$3\,187\,489$である；ほかの体では，それは$Y$である．}
 \label{tab:joint}
 \end{table}
 
@@ -523,7 +523,7 @@ $5^3$ & $407\,525$ & $251\,373$ & $31\,620\,443$ & $2$ & $4$から$7$ & $313$ & 
 
 \begin{enumerate}
 \item[(a)] プログラムは，すべての元について，ノルムとその素因数分解を検証する．
-\item[(b)] 分解に現れる完全分解する素数$q$のそれぞれについて，プログラムは$\mathfrak{q}_q$を一度だけ固定する；それは，$\mathbb{Z}[\zeta_{p^{n+1}}]$から標数$q$の有限体への環準同型であって$\zeta_{p^{n+1}}$を位数$p^{n+1}$の元$z$に写すものの核と，$O_{k_m}$との共通部分である．
+\item[(b)] 分解に現れる完全分解する素数$q$のそれぞれについて，プログラムは$\mathfrak{q}_q$を一度だけ固定する；それは，$\mathbb{Z}[\zeta_{p^{n+1}}]$から標数$q$の有限体への環準同型であって$\zeta_{p^{n+1}}$を位数$p^{n+1}$の元$z$に写すものの核と，$O_{k_{p^n}}$との共通部分である．
 Gauss周期の像$\rho_i = \sum_{a \in H} z^{g^i a}$は$\mathbb{F}_q$に属し，$\alpha = c + \sum_i a_i \eta_i$について
 \[
 \alpha \in \sigma^{-j}(\mathfrak{q}_q) \iff c + \sum_i a_i \rho_{i+j} = 0 \ \text{ in } \mathbb{F}_q
@@ -531,9 +531,9 @@ Gauss周期の像$\rho_i = \sum_{a \in H} z^{g^i a}$は$\mathbb{F}_q$に属し�
 が成り立つ．
 この判定で，プログラムは集合$J_q(\alpha)$を決め，\cref{def:vector}の条件(2)を確かめる．
 \item[(c)] 次にプログラムは，毎回$\pm x^j$の形の単元について，$T$の元が$t$個残るまで\cref{lem:pivot}を繰り返し適用し，残ったベクトルの互いに交わらない集合から$t$次の正方行列$C_i$を作る．
-$m \in \{31, 37, 41, 43, 47\}$では，これらの行列のいくつかについて$\operatorname{Nm}(\det C_i)$を計算する；零でない値の桁数は\cref{tab:joint}に述べたとおりである．
-$m \in \{53, 59, 5^3\}$では，これらの行列のうち2個だけについて$\operatorname{Nm}(\det C_i)$を計算し，表はこの2個の値の桁数を述べている．
-表の値の最大公約数は，$m = 31$では$31$であり，ほかのすべての場合に$1$である．
+$p^n \in \{31, 37, 41, 43, 47\}$では，これらの行列のいくつかについて$\operatorname{Nm}(\det C_i)$を計算する；零でない値の桁数は\cref{tab:joint}に述べたとおりである．
+$p^n \in \{53, 59, 5^3\}$では，これらの行列のうち2個だけについて$\operatorname{Nm}(\det C_i)$を計算し，表はこの2個の値の桁数を述べている．
+表の値の最大公約数は，$p^n = 31$では$31$であり，ほかのすべての場合に$1$である．
 \cref{lem:det,lem:pivot}により，$\mathcal{L}$の指数はこの最大公約数を割る．
 \item[(d)] $Y$についての主張は，集合$T$について直接確かめる．
 \end{enumerate}
@@ -541,24 +541,24 @@ $m \in \{53, 59, 5^3\}$では，これらの行列のうち2個だけについ�
 
 \begin{remark} \label{rem:det}
 整数$\operatorname{Nm}(\det C_i)$は中国剰余定理で計算する．
-$l \equiv 1 \pmod{m}$を素数とし，$w \in \mathbb{F}_l$を位数$m$の元とする．
-$e \in (\mathbb{Z}/m\mathbb{Z})^\times$についての写像$x \mapsto w^e$が，環準同型$A \to \mathbb{F}_l$の全体であるから，$\operatorname{Nm}(\det C_i) \bmod l$は，$C_i$の$\varphi(m)$個の還元の行列式の積である．
+$l \equiv 1 \pmod{p^n}$を素数とし，$w \in \mathbb{F}_l$を位数$p^n$の元とする．
+$e \in (\mathbb{Z}/p^n\mathbb{Z})^\times$についての写像$x \mapsto w^e$が，環準同型$A \to \mathbb{F}_l$の全体であるから，$\operatorname{Nm}(\det C_i) \bmod l$は，$C_i$の$\varphi(p^n)$個の還元の行列式の積である．
 $|\operatorname{Nm}(\det C_i)|$についてのHadamard型の上界が，素数$l$が何個必要かを示す．
-$m = 59$では，上界は$269\,981$桁と$275\,109$桁であり，$28\,943$個と$29\,493$個の素数$l < 2^{31}$を使った．
+$p^n = 59$では，上界は$269\,981$桁と$275\,109$桁であり，$28\,943$個と$29\,493$個の素数$l < 2^{31}$を使った．
 異なる$l$についての値$\operatorname{Nm}(\det C_i) \bmod l$は，多くの別々のプロセスで計算した．
 それらを合わせるプログラムは，必要なすべての$l$について値があること，得られた数が上界より小さいことを確かめ，さらに$4$個の素数を法とする値を計算して，得られた数と合うことを確かめる．
-$m = 5^3$では，プログラムは同じ方法で$\det C_i \in A$の係数を計算し，その後，ノルムを終結式として計算する．
+$p^n = 5^3$では，プログラムは同じ方法で$\det C_i \in A$の係数を計算し，その後，ノルムを終結式として計算する．
 
-$m \in \{53, 59, 5^3\}$の検証器は，上に述べた行列を$l$を法として評価するところで倍精度の浮動小数を使い，$m = 5^3$では，素数$l < 2^{31}$を法とするノルムの判定にも使う．
+$p^n \in \{53, 59, 5^3\}$の検証器は，上に述べた行列を$l$を法として評価するところで倍精度の浮動小数を使い，$p^n = 5^3$では，素数$l < 2^{31}$を法とするノルムの判定にも使う．
 浮動小数を使うのは，整数の積の和であって，項の絶対値の和が$2^{53}$より小さいものについてだけである．
 数値計算のライブラリは，行列の積のそれぞれの成分を，加算をどのように並べるにせよ，成分の積を足し合わせて計算すると仮定する；このとき，どの部分和も厳密に表される整数である．
-$m = 59$では，条件は$58 \cdot 2^{47} < 2^{53}$である．
+$p^n = 59$では，条件は$58 \cdot 2^{47} < 2^{53}$である．
 \end{remark}
 
 \begin{remark} \label{rem:data}
 証明書と検証器は，\cref{sec:intro}に挙げたリポジトリにある．
-$m \in \{29, 3^4\}$では，\cref{prop:range}の関係式はリポジトリのリリースのファイルであり，リポジトリそのものがそのチェックサムを含む．
-$m \in \{53, 59, 5^3\}$では，探索で見つけた元はブランチ\texttt{k53-data}，\texttt{k59-data}，\texttt{k125-data}にあり，証明書はそこからプログラムで作る；$m = 5^3$では，その後，このプログラムの出力から5個の元を取り除く；これはそのブランチに記録してある．
+$p^n \in \{29, 3^4\}$では，\cref{prop:range}の関係式はリポジトリのリリースのファイルであり，リポジトリそのものがそのチェックサムを含む．
+$p^n \in \{53, 59, 5^3\}$では，探索で見つけた元はブランチ\texttt{k53-data}，\texttt{k59-data}，\texttt{k125-data}にあり，証明書はそこからプログラムで作る；$p^n = 5^3$では，その後，このプログラムの出力から5個の元を取り除く；これはそのブランチに記録してある．
 これら3個の証明書のSHA-256チェックサムは
 \begin{center}
 \footnotesize
@@ -573,15 +573,15 @@ $5^3$ & \texttt{7c55f2cd0ce485fb6414e9b582e5d976fd806c4b5a4812224d029a07e4fbc7fb
 
 \internal{\textbf{探索．}
 元は探索で見つけた；探索は証明の一部ではない．
-$m \in \{53, 59, 5^3\}$では，ノルムが，$p$の冪，ある限界（$m \in \{53, 59\}$では$10^6$，$m = 5^3$では$10^7$）より小さい完全分解する素数，$10^{10}$より小さいほかの完全分解する素数高々3個，および，$m = 5^3$では完全分解する素数でない素数の積である元を残した．
+$p^n \in \{53, 59, 5^3\}$では，ノルムが，$p$の冪，ある限界（$p^n \in \{53, 59\}$では$10^6$，$p^n = 5^3$では$10^7$）より小さい完全分解する素数，$10^{10}$より小さいほかの完全分解する素数高々3個，および，$p^n = 5^3$では完全分解する素数でない素数の積である元を残した．
 これにより，それぞれ$1\,685\,352$個，$1\,316\,150$個，$1\,333\,955$個の元を得た．
 次に，ほかのどの元にも現れない完全分解する素数をもつ元と，\cref{def:vector}の条件(2)をみたさない元を，繰り返し取り除いた．
-$m = 59$では，最小の完全分解する素数は$53$と$137$であり，多くの元がこれらの素数で条件(2)をみたさない：最初の除去で残る$111\,590$個の元のうち，最後に残るのは$69\,863$個である．
+$p^n = 59$では，最小の完全分解する素数は$53$と$137$であり，多くの元がこれらの素数で条件(2)をみたさない：最初の除去で残る$111\,590$個の元のうち，最後に残るのは$69\,863$個である．
 }
 
 \section{類数の上界} \label{sec:bound}
 
-この節では第2段を行う：\cref{prop:boundmiller}が$m \in \{23, 29, 7^2, 3^4\}$である4個の体$k_m$の上界を与え，\cref{prop:boundfriedman}がほかの8個の体の上界を与える．
+この節では第2段を行う：\cref{prop:boundmiller}が$p^n \in \{23, 29, 7^2, 3^4\}$である4個の体$k_{p^n}$の上界を与え，\cref{prop:boundfriedman}がほかの8個の体の上界を与える．
 
 \subsection{Millerの不等式}
 
@@ -617,7 +617,7 @@ $h(k_{23}) < 30.1354$，$h(k_{29}) < 42.7877$，$h(k_{7^2}) < 152.0639$，$h(k_{
 \centering
 \begin{tabular}{crcccc}
 \toprule
-$m$ & $c$ & $\log \operatorname{rd}(k_m) \le$ & $I(c) \le$ & $B \ge$ & $h(k_m) <$ \\
+$p^n$ & $c$ & $\log \operatorname{rd}(k_{p^n}) \le$ & $I(c) \le$ & $B \ge$ & $h(k_{p^n}) <$ \\
 \midrule
 $23$ & $60$ & $5.9983367610$ & $1.2660224223$ & $0.3068684$ & $30.1354$ \\
 $29$ & $80$ & $6.5023643614$ & $1.2651137825$ & $0.2285484$ & $42.7877$ \\
@@ -666,54 +666,54 @@ $c' > 1$を実数とし，$I = \frac{1}{2\pi i} \int_{\operatorname{Re} s = c'} 
 直線$\operatorname{Re} s = c'$の上では，Dirichlet級数を項ごとに積分してよく，$s = 2z$とすると，$\mathfrak{a}$の項は$2^{d+1} g_d^\psi( N(\mathfrak{a})^2 / D_L )$である．
 \end{proof}
 
-ここで$m$を\cref{tab:joint}の8個の値の一つとする．
-\cref{lem:field}により，\cref{prop:family}の仮定は$L = k_m$について成り立つ．
-$\mathcal{P}$を$O_{k_m}$の単項な素イデアルの有限集合とし，$\mathcal{P}$の元の積の全体を$\mathcal{M}$と書いて，
+ここで$p^n$を\cref{tab:joint}の8個の値の一つとする．
+\cref{lem:field}により，\cref{prop:family}の仮定は$L = k_{p^n}$について成り立つ．
+$\mathcal{P}$を$O_{k_{p^n}}$の単項な素イデアルの有限集合とし，$\mathcal{P}$の元の積の全体を$\mathcal{M}$と書いて，
 \[
-G_{\mathcal{M}}^\psi = \sum_{\mathfrak{a} \in \mathcal{M}} g_m^\psi\bigl( N(\mathfrak{a})^2/D \bigr)
+G_{\mathcal{M}}^\psi = \sum_{\mathfrak{a} \in \mathcal{M}} g_{p^n}^\psi\bigl( N(\mathfrak{a})^2/D \bigr)
 \]
 とおく．
 すべての実数$c > 0$について，和と積分を入れ替えると
 \begin{equation} \label{eq:mellin}
-G_{\mathcal{M}}^\psi = \frac{1}{2^m \pi} \operatorname{Re} \int_0^\infty \Bigl( \frac{\pi^m}{D} \Bigr)^{-z} (4z - 1)\psi(2z)\Gamma(z)^m \prod_{\mathfrak{q} \in \mathcal{P}} \bigl( 1 - N(\mathfrak{q})^{-2z} \bigr)^{-1} dt
+G_{\mathcal{M}}^\psi = \frac{1}{2^{p^n} \pi} \operatorname{Re} \int_0^\infty \Bigl( \frac{\pi^{p^n}}{D} \Bigr)^{-z} (4z - 1)\psi(2z)\Gamma(z)^{p^n} \prod_{\mathfrak{q} \in \mathcal{P}} \bigl( 1 - N(\mathfrak{q})^{-2z} \bigr)^{-1} dt
 \end{equation}
 を得る；ここで$z = c + it$である．
 
 \begin{proposition} \label{prop:lower}
-$Y_0 \ge 1$を実数とし，ノルムが$Y_0$より小さい$O_{k_m}$の零でない素イデアルがすべて$\mathcal{P}$に属するとする．
+$Y_0 \ge 1$を実数とし，ノルムが$Y_0$より小さい$O_{k_{p^n}}$の零でない素イデアルがすべて$\mathcal{P}$に属するとする．
 $N_{\mathrm{far}} > Y_0$と$\sigma_1, \sigma_2 > 1/2$を実数とする．
 \begin{align*}
-A_1 &= \sup \bigl\{ \max(0, -g_m^\psi(y^2/D)) \, y^{2\sigma_1} \bigm| y \in [Y_0, N_{\mathrm{far}}) \bigr\} , \\
-A_2 &= \sup \bigl\{ \max(0, -g_m^\psi(y^2/D)) \, y^{2\sigma_2} \bigm| y \in [N_{\mathrm{far}}, \infty) \bigr\}
+A_1 &= \sup \bigl\{ \max(0, -g_{p^n}^\psi(y^2/D)) \, y^{2\sigma_1} \bigm| y \in [Y_0, N_{\mathrm{far}}) \bigr\} , \\
+A_2 &= \sup \bigl\{ \max(0, -g_{p^n}^\psi(y^2/D)) \, y^{2\sigma_2} \bigm| y \in [N_{\mathrm{far}}, \infty) \bigr\}
 \end{align*}
 とおく．
 $\psi(1) > 0$ならば，
 \[
-\psi(1) \, R(k_m) \ge 4 \bigl( G_{\mathcal{M}}^\psi - A_1 \zeta_{k_m}(2\sigma_1) - A_2 \zeta_{k_m}(2\sigma_2) \bigr)
+\psi(1) \, R(k_{p^n}) \ge 4 \bigl( G_{\mathcal{M}}^\psi - A_1 \zeta_{k_{p^n}}(2\sigma_1) - A_2 \zeta_{k_{p^n}}(2\sigma_2) \bigr)
 \]
-が成り立つ；ここで$\zeta_{k_m}$は$k_m$のDedekindゼータ関数である．
+が成り立つ；ここで$\zeta_{k_{p^n}}$は$k_{p^n}$のDedekindゼータ関数である．
 右辺が正ならば，\eqref{eq:cnf}により，
 \[
-h(k_m) \le \frac{\psi(1) \, h(k_m)R(k_m)}{4\bigl( G_{\mathcal{M}}^\psi - A_1\zeta_{k_m}(2\sigma_1) - A_2\zeta_{k_m}(2\sigma_2) \bigr)}
+h(k_{p^n}) \le \frac{\psi(1) \, h(k_{p^n})R(k_{p^n})}{4\bigl( G_{\mathcal{M}}^\psi - A_1\zeta_{k_{p^n}}(2\sigma_1) - A_2\zeta_{k_{p^n}}(2\sigma_2) \bigr)}
 \]
 が成り立つ．
 \end{proposition}
 
 \begin{proof}
-\cref{prop:family}により，左辺は，零でない単項イデアル$\mathfrak{a}$にわたる$g_m^\psi(N(\mathfrak{a})^2/D)$の和の$4$倍である．
+\cref{prop:family}により，左辺は，零でない単項イデアル$\mathfrak{a}$にわたる$g_{p^n}^\psi(N(\mathfrak{a})^2/D)$の和の$4$倍である．
 $\mathcal{M}$に属するイデアルは単項であり，それらの寄与は$G_{\mathcal{M}}^\psi$である．
 $\mathfrak{a}$を，$\mathcal{M}$に属さない単項イデアルとする．
-このとき$\mathfrak{a}$は$\mathcal{P}$に属さない素因子をもつので，$N(\mathfrak{a}) \ge Y_0$であり，$g_m^\psi(N(\mathfrak{a})^2/D)$は$-A_1 N(\mathfrak{a})^{-2\sigma_1}$以上であるか，$-A_2 N(\mathfrak{a})^{-2\sigma_2}$以上である．
+このとき$\mathfrak{a}$は$\mathcal{P}$に属さない素因子をもつので，$N(\mathfrak{a}) \ge Y_0$であり，$g_{p^n}^\psi(N(\mathfrak{a})^2/D)$は$-A_1 N(\mathfrak{a})^{-2\sigma_1}$以上であるか，$-A_2 N(\mathfrak{a})^{-2\sigma_2}$以上である．
 零でないすべてのイデアルにわたって和を取ると，主張を得る．
 \end{proof}
 
 \begin{remark} \label{rem:shape}
-関数$g_m^\psi$の符号や単調性についての主張は使わない．
+関数$g_{p^n}^\psi$の符号や単調性についての主張は使わない．
 $\psi = 1$については，GranthamとSmithがそのような主張を証明している\cite[Theorem A.1]{GranthamSmith2026-arXiv}：すべての整数$d \ge 2$について，関数$g_d^1$は$(0, \infty)$にちょうど一つの零点をもち，ただ一つの最大点まで狭義に増加し，その後は狭義に減少する．
 \end{remark}
 
 \begin{proposition} \label{prop:boundfriedman}
-\cref{tab:friedman}のそれぞれの$m$について，$k_m$の類数は最後の列の数より小さい．
+\cref{tab:friedman}のそれぞれの$p^n$について，$k_{p^n}$の類数は最後の列の数より小さい．
 \end{proposition}
 
 \begin{table}[ht]
@@ -722,7 +722,7 @@ $\psi = 1$については，GranthamとSmithがそのような主張を証明し
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{ccrccc}
 \toprule
-$m$ & $\psi$ & $Y_0$ & $G_{\mathcal{M}}^\psi \ge$ & 負の項$\le$ & $h(k_m) <$ \\
+$p^n$ & $\psi$ & $Y_0$ & $G_{\mathcal{M}}^\psi \ge$ & 負の項$\le$ & $h(k_{p^n}) <$ \\
 \midrule
 $31$ & $1$ & $1\,000\,849$ & $3.4715515 \cdot 10^{31}$ & $2.5855 \cdot 10^{28}$ & $444.9206$ \\
 $37$ & $1$ & $347\,609$ & $9.8147454 \cdot 10^{39}$ & $2.5624 \cdot 10^{37}$ & $10\,656.72$ \\
@@ -734,7 +734,7 @@ $59$ & $\psi_4$ & $1\,001\,023$ & $2.3207074 \cdot 10^{73}$ & $1.0733 \cdot 10^{
 $5^3$ & $\psi_{12}$ & $10\,002\,943$ & $6.1938047 \cdot 10^{114}$ & $4.6306 \cdot 10^{106}$ & $9.5691 \cdot 10^9$ \\
 \bottomrule
 \end{tabular}
-\caption{\cref{prop:boundfriedman}の上界．第5列は$A_1\zeta_{k_m}(2\sigma_1) + A_2\zeta_{k_m}(2\sigma_2)$の上界である．どの値も安全な向きに丸めてあり，最後の列は丸める前の値から計算した．}
+\caption{\cref{prop:boundfriedman}の上界．第5列は$A_1\zeta_{k_{p^n}}(2\sigma_1) + A_2\zeta_{k_{p^n}}(2\sigma_2)$の上界である．どの値も安全な向きに丸めてあり，最後の列は丸める前の値から計算した．}
 \label{tab:friedman}
 \end{table}
 
@@ -743,19 +743,19 @@ $5^3$ & $\psi_{12}$ & $10\,002\,943$ & $6.1938047 \cdot 10^{114}$ & $4.6306 \cdo
 
 \emph{集合$\mathcal{P}$．}
 この集合は，$\mathfrak{p}$，解決済みの完全分解する素数の集合$T'$の上にある素イデアル，および完全分解する素数でない素数の上にある素イデアルからなる；これらはすべて，\cref{lem:field,lem:nonsplit}と\cref{prop:joint}により単項である．
-$m \in \{31, 37, 41, 43, 47\}$では，集合$T'$は\cref{prop:joint}の集合$T$である．
-$m \in \{53, 59\}$では，$10^6$より小さい完全分解する素数の集合（$1457$個と$1317$個）であり，$m = 5^3$では，$10^7$より小さい$5333$個の完全分解する素数の集合である．
-$m \ne 5^3$では，完全分解する素数でない素数$q < 2000$，$q \ne p$についてのイデアル$qO_{k_m}$を加える．
-$m = 5^3$では，剰余次数$5$の素数$q < 10^5$の上にある素イデアル，剰余次数$25$の素数$q < 10^4$の上にある素イデアル，および剰余次数$125$の素数$q < 2000$についてのイデアル$qO_{k_m}$を加える．
+$p^n \in \{31, 37, 41, 43, 47\}$では，集合$T'$は\cref{prop:joint}の集合$T$である．
+$p^n \in \{53, 59\}$では，$10^6$より小さい完全分解する素数の集合（$1457$個と$1317$個）であり，$p^n = 5^3$では，$10^7$より小さい$5333$個の完全分解する素数の集合である．
+$p^n \ne 5^3$では，完全分解する素数でない素数$q < 2000$，$q \ne p$についてのイデアル$qO_{k_{p^n}}$を加える．
+$p^n = 5^3$では，剰余次数$5$の素数$q < 10^5$の上にある素イデアル，剰余次数$25$の素数$q < 10^4$の上にある素イデアル，および剰余次数$125$の素数$q < 2000$についてのイデアル$qO_{k_{p^n}}$を加える．
 数$Y_0$は$T'$に属さない最小の完全分解する素数であり，ノルムが$Y_0$より小さい素イデアルはすべて$\mathcal{P}$に属する．
 
 \emph{多項式．}
 下の多項式$\psi_4$と$\psi_{12}$は，数値的な最適化で選んだ（\cref{rem:psi}）．
-多項式は，$m \in \{31, 37, 41, 43, 47\}$では$\psi = 1$，$m \in \{53, 59\}$では
+多項式は，$p^n \in \{31, 37, 41, 43, 47\}$では$\psi = 1$，$p^n \in \{53, 59\}$では
 \[
 \psi_4 = \frac{156\,567}{2\,500\,000} + \frac{398\,679}{100\,000} u^2 - \frac{2373}{2500} u^4 , \qquad u = s - \frac{1}{2} ,
 \]
-$m = 5^3$では$\psi_{12} = \sum_{k=0}^{6} b_k u^{2k}$であり，
+$p^n = 5^3$では$\psi_{12} = \sum_{k=0}^{6} b_k u^{2k}$であり，
 \begin{gather*}
 b_0 = \tfrac{183\,881\,567}{1\,250\,000} , \quad
 b_1 = -\tfrac{1\,195\,938\,079}{500\,000} , \quad
@@ -768,24 +768,24 @@ b_6 = \tfrac{1\,350\,178\,311}{10\,000}
 である．
 
 \emph{包む計算．}
-積$h(k_m)R(k_m)$は\eqref{eq:cnf}からArbで包み，$G_{\mathcal{M}}^\psi$は\eqref{eq:mellin}にArbの厳密な数値積分を使って包む．
-数$\sigma_1$と$\sigma_2$は$101/200$と$13/25$の間にある；たとえば$m \in \{53, 59\}$では$\sigma_1 = 101/200$，$\sigma_2 = 51/100$である．
+積$h(k_{p^n})R(k_{p^n})$は\eqref{eq:cnf}からArbで包み，$G_{\mathcal{M}}^\psi$は\eqref{eq:mellin}にArbの厳密な数値積分を使って包む．
+数$\sigma_1$と$\sigma_2$は$101/200$と$13/25$の間にある；たとえば$p^n \in \{53, 59\}$では$\sigma_1 = 101/200$，$\sigma_2 = 51/100$である．
 数$A_1$と$A_2$は，\cref{rem:neg}に述べるように，8個の体すべてについて同じ方法で上から抑える．
 それぞれの計算のパラメータは，リポジトリにあるその出力ファイルに記録してある．
 \end{proof}
 
 \begin{remark} \label{rem:neg}
-点$y$について，値$g_m^\psi(y^2/D)$は留数定理で包む：積分路を左に移し，$\Gamma(z)^m$の極における留数をArbの冪級数で計算し，新しい積分路の上の積分を抑える．
+点$y$について，値$g_{p^n}^\psi(y^2/D)$は留数定理で包む：積分路を左に移し，$\Gamma(z)^{p^n}$の極における留数をArbの冪級数で計算し，新しい積分路の上の積分を抑える．
 $[Y_0, N_{\mathrm{far}})$を，$\log_{10} y$について幅が$1/64$以下の区間で覆い，必要なところでは細分する．
-単調性は使わない：それぞれの区間の上で，$g_m^\psi$を，内部の1点における$1$次のTaylor多項式と剰余項の上界とで下から抑える；剰余項の上界は，導関数の粗い上界から得る．
-$y \ge N_{\mathrm{far}}$については，$|g_m^\psi|$そのものの粗い上界を使う．
+単調性は使わない：それぞれの区間の上で，$g_{p^n}^\psi$を，内部の1点における$1$次のTaylor多項式と剰余項の上界とで下から抑える；剰余項の上界は，導関数の粗い上界から得る．
+$y \ge N_{\mathrm{far}}$については，$|g_{p^n}^\psi|$そのものの粗い上界を使う．
 \end{remark}
 
 \begin{remark} \label{rem:psi}
 多項式$\psi_4$と$\psi_{12}$は，浮動小数による数値的な最適化で選んだ；証明は，それらの選び方に依存しない．
-$m = 53$では，$\psi = 1$という選択は同じ集合$\mathcal{P}$について上界を与えない：浮動小数の計算では，負の項の上界は$G_{\mathcal{M}}^1$の約$2.8$倍である．
+$p^n = 53$では，$\psi = 1$という選択は同じ集合$\mathcal{P}$について上界を与えない：浮動小数の計算では，負の項の上界は$G_{\mathcal{M}}^1$の約$2.8$倍である．
 その理由は，積分\eqref{eq:mellin}の主な部分が$0.8$の近くの点$s = 2z$から来るのに対し，恒等式は$s = 1$で正規化されていることにある．
-$m = 59$では，多項式$\psi_4$は$m = 53$について選んだものである．
+$p^n = 59$では，多項式$\psi_4$は$p^n = 53$について選んだものである．
 \end{remark}
 
 \section{素数の除外} \label{sec:ell}
@@ -793,74 +793,74 @@ $m = 59$では，多項式$\psi_4$は$m = 53$について選んだものであ�
 この節では，\cref{tab:friedman}の8個の体について第3段を行う．
 \cref{lem:units}は円単数による判定法であり，\cref{prop:ell}は，それを第2段の上界より小さい素数に適用した結果を述べる．
 
-$\mathbb{Q}(\zeta_{p^{n+1}})$の自己同型$\zeta_{p^{n+1}} \mapsto \zeta_{p^{n+1}}^{1+p}$の$k_m$への制限を$\tau$と書く；これは$\operatorname{Gal}(k_m/\mathbb{Q})$を生成する．
+$\mathbb{Q}(\zeta_{p^{n+1}})$の自己同型$\zeta_{p^{n+1}} \mapsto \zeta_{p^{n+1}}^{1+p}$の$k_{p^n}$への制限を$\tau$と書く；これは$\operatorname{Gal}(k_{p^n}/\mathbb{Q})$を生成する．
 \[
 \eta = \frac{\tau(\pi)}{\pi} = \prod_{a \in H} \frac{1 - \zeta_{p^{n+1}}^{(1+p)a}}{1 - \zeta_{p^{n+1}}^a}
 \]
 とおく．
-$\tau(\pi)$と$\pi$は同じイデアル$\mathfrak{p}$を生成するので，元$\eta$は$k_m$の単数である．
-$k_m$の単数群を$E$と書き，$-1$と$\eta$の共役で生成される$E$の部分群を$C_{k_m}$と書く．
+$\tau(\pi)$と$\pi$は同じイデアル$\mathfrak{p}$を生成するので，元$\eta$は$k_{p^n}$の単数である．
+$k_{p^n}$の単数群を$E$と書き，$-1$と$\eta$の共役で生成される$E$の部分群を$C_{k_{p^n}}$と書く．
 
 \begin{lemma} \label{lem:index}
-$E$における$C_{k_m}$の指数は$2^{m-1} h(k_m)$である．
+$E$における$C_{k_{p^n}}$の指数は$2^{p^n-1} h(k_{p^n})$である．
 \end{lemma}
 
 \begin{proof}
-$C_{k_m}$の単数規準は，$\operatorname{Gal}(k_m/\mathbb{Q})$の自明でない指標$\chi$にわたる数$\sum_{\rho} \chi(\rho) \log|\rho(\pi)|$の積の絶対値である（$\rho$は$\operatorname{Gal}(k_m/\mathbb{Q})$を動く）；これは群行列式についてのDedekindの公式から従う．
+$C_{k_{p^n}}$の単数規準は，$\operatorname{Gal}(k_{p^n}/\mathbb{Q})$の自明でない指標$\chi$にわたる数$\sum_{\rho} \chi(\rho) \log|\rho(\pi)|$の積の絶対値である（$\rho$は$\operatorname{Gal}(k_{p^n}/\mathbb{Q})$を動く）；これは群行列式についてのDedekindの公式から従う．
 $\chi$の導手が$p^{j+1}$ならば，この数は$\sum_{b} \chi(b) \log|1 - \zeta_{p^{j+1}}^b|$である；ここで$1 \le j \le n$であり，$b$は$(\mathbb{Z}/p^{j+1}\mathbb{Z})^\times$を動く；その絶対値は$p^{(j+1)/2} |L(1, \bar\chi)|$である\cite[Theorem 4.9]{Washington}．
-したがって，\cref{lem:field}(1)と\eqref{eq:cnf}により，$C_{k_m}$の単数規準は$2^{m-1} h(k_m) R(k_m)$である．
+したがって，\cref{lem:field}(1)と\eqref{eq:cnf}により，$C_{k_{p^n}}$の単数規準は$2^{p^n-1} h(k_{p^n}) R(k_{p^n})$である．
 \end{proof}
 
 \begin{lemma} \label{lem:units}
 $\ell \ne p$を奇素数とする．
-$R$を$R \equiv 1 \pmod{2\ell p^{n+1}}$をみたす素数，$\mathfrak{r}$を$R$の上にある$k_m$の素イデアルとし，$\beta \in \mathbb{F}_R^\times$を位数$\ell$の元とする．
-$j \in \mathbb{Z}/m\mathbb{Z}$に対して，$d_j \in \mathbb{Z}/\ell\mathbb{Z}$を
+$R$を$R \equiv 1 \pmod{2\ell p^{n+1}}$をみたす素数，$\mathfrak{r}$を$R$の上にある$k_{p^n}$の素イデアルとし，$\beta \in \mathbb{F}_R^\times$を位数$\ell$の元とする．
+$j \in \mathbb{Z}/p^n\mathbb{Z}$に対して，$d_j \in \mathbb{Z}/\ell\mathbb{Z}$を
 \[
 \bigl( \tau^j(\eta) \bmod \mathfrak{r} \bigr)^{(R-1)/\ell} = \beta^{d_j}
 \]
 で定める．
-多項式$\sum_{j=0}^{m-1} d_j X^j$と$\Phi_m(X)$が$\mathbb{F}_\ell[X]$で互いに素ならば，$\ell$は$h(k_m)$を割らない．
+多項式$\sum_{j=0}^{p^n-1} d_j X^j$と$\Phi_{p^n}(X)$が$\mathbb{F}_\ell[X]$で互いに素ならば，$\ell$は$h(k_{p^n})$を割らない．
 \end{lemma}
 
 \begin{proof}
-$\ell^{p-1} \equiv 1 \pmod{m}$をみたす素数$\ell$については，これは\cite[Lemma 2.2]{Ueki-lindiv}に$h(k_{p^{n-1}}) = 1$を合わせたものである．
+$\ell^{p-1} \equiv 1 \pmod{p^n}$をみたす素数$\ell$については，これは\cite[Lemma 2.2]{Ueki-lindiv}に$h(k_{p^{n-1}}) = 1$を合わせたものである．
 同じ証明がすべての$\ell$に適用できる；それを述べる．
 $(\varepsilon \bmod \mathfrak{r})^{(R-1)/\ell} = \beta^{\vartheta(\varepsilon)}$で定まる準同型を$\vartheta \colon E \to \mathbb{Z}/\ell\mathbb{Z}$と書く；これは$\pm E^\ell$の上で消える．
-$\ell \ne p$であるから，$X$が$\tau$として作用する環$\mathbb{Z}_\ell[X]/(X^m - 1)$は，極大イデアルが$\ell$で生成される離散付値環の積であり，$\mathbb{Z}_\ell[X]/(\Phi_m(X))$の因子は，$\ell$を法とする$\Phi_m$の既約因子$P_1, P_2, \dots$に対応する．
-加群$V = (E/\{\pm 1\}) \otimes \mathbb{Z}_\ell$は，Dirichletの定理により，$\mathbb{Z}_\ell[X]/(\sum_{j=0}^{m-1} X^j)$の上の階数$1$の自由加群である．
-$\ell$が$h(k_m)$を割ると仮定する．
-$V$と$C_{k_m}$の像の，$X^{p^{n-1}} - 1$の因子に属する部分は，体$k_{p^{n-1}}$についての対応する加群である；$\eta$の$k_{p^{n-1}}$へのノルムが，同じ方法で定義されるその体の単数だからである；さらに$h(k_{p^{n-1}}) = 1$である．
-$n = 1$のときは，これらの部分は零であり，以下では$k_m$についての\cref{lem:index}だけを使う．
+$\ell \ne p$であるから，$X$が$\tau$として作用する環$\mathbb{Z}_\ell[X]/(X^{p^n} - 1)$は，極大イデアルが$\ell$で生成される離散付値環の積であり，$\mathbb{Z}_\ell[X]/(\Phi_{p^n}(X))$の因子は，$\ell$を法とする$\Phi_{p^n}$の既約因子$P_1, P_2, \dots$に対応する．
+加群$V = (E/\{\pm 1\}) \otimes \mathbb{Z}_\ell$は，Dirichletの定理により，$\mathbb{Z}_\ell[X]/(\sum_{j=0}^{p^n-1} X^j)$の上の階数$1$の自由加群である．
+$\ell$が$h(k_{p^n})$を割ると仮定する．
+$V$と$C_{k_{p^n}}$の像の，$X^{p^{n-1}} - 1$の因子に属する部分は，体$k_{p^{n-1}}$についての対応する加群である；$\eta$の$k_{p^{n-1}}$へのノルムが，同じ方法で定義されるその体の単数だからである；さらに$h(k_{p^{n-1}}) = 1$である．
+$n = 1$のときは，これらの部分は零であり，以下では$k_{p^n}$についての\cref{lem:index}だけを使う．
 \cref{lem:index}とその証明は，$j \ge 1$であるすべての体$k_{p^j}$について成り立つ．
-したがって，$k_m$と$k_{p^{n-1}}$についての\cref{lem:index}により，ある番号$i$があって，$\Phi_m$の因子$P_i$についての$\eta$の成分は生成元でなく，したがって$V$の成分の$\ell$倍に属する．
-$\sum_{j=0}^{m-1} a_j X^j$の$\ell$を法とする還元が$(X^m - 1)/P_i$になるように，整数$a_j$を選ぶ．
-このとき$\prod_j \tau^j(\eta)^{a_j} \in \pm E^\ell$であるから，すべての$k \in \mathbb{Z}/m\mathbb{Z}$について$\sum_j a_j d_{j+k} = 0$である．
-これは，$\mathbb{F}_\ell[X]/(X^m - 1)$において$P_i(X)$が$\sum_j d_j X^{m-j}$を割ることを意味する．
-したがって，$P_i$の根の逆元は，$\sum_j d_j X^j$と$\Phi_m$の共通根である．
+したがって，$k_{p^n}$と$k_{p^{n-1}}$についての\cref{lem:index}により，ある番号$i$があって，$\Phi_{p^n}$の因子$P_i$についての$\eta$の成分は生成元でなく，したがって$V$の成分の$\ell$倍に属する．
+$\sum_{j=0}^{p^n-1} a_j X^j$の$\ell$を法とする還元が$(X^{p^n} - 1)/P_i$になるように，整数$a_j$を選ぶ．
+このとき$\prod_j \tau^j(\eta)^{a_j} \in \pm E^\ell$であるから，すべての$k \in \mathbb{Z}/p^n\mathbb{Z}$について$\sum_j a_j d_{j+k} = 0$である．
+これは，$\mathbb{F}_\ell[X]/(X^{p^n} - 1)$において$P_i(X)$が$\sum_j d_j X^{p^n-j}$を割ることを意味する．
+したがって，$P_i$の根の逆元は，$\sum_j d_j X^j$と$\Phi_{p^n}$の共通根である．
 \end{proof}
 
 計算では，素イデアル$\mathfrak{r}$を位数$p^{n+1}$の元$z \in \mathbb{F}_R$で選ぶ；このとき$\tau^j(\eta) \bmod \mathfrak{r} = \prod_{a \in H} (1 - z^{(1+p)^{j+1} a})/(1 - z^{(1+p)^j a})$である．
-$\ell \equiv 1 \pmod{m}$のときは，判定に離散対数は要らない．
+$\ell \equiv 1 \pmod{p^n}$のときは，判定に離散対数は要らない．
 
 \begin{lemma} \label{lem:split}
-\cref{lem:units}の状況で，$\ell \equiv 1 \pmod{m}$と仮定する．
-$\theta \in \mathbb{F}_\ell$を位数$m$の元とし，$v_j = ( \tau^j(\eta) \bmod \mathfrak{r} )^{(R-1)/\ell} \in \mathbb{F}_R^\times$とおく．
+\cref{lem:units}の状況で，$\ell \equiv 1 \pmod{p^n}$と仮定する．
+$\theta \in \mathbb{F}_\ell$を位数$p^n$の元とし，$v_j = ( \tau^j(\eta) \bmod \mathfrak{r} )^{(R-1)/\ell} \in \mathbb{F}_R^\times$とおく．
 整数$k$と$j$に対して，$\theta^{kj}$の代表元を$t_{kj} \in \{0, \dots, \ell - 1\}$と書く．
-このとき，\cref{lem:units}の2つの多項式が互いに素であるのは，$p \nmid k$であるすべての$k \in \{1, \dots, m - 1\}$について
+このとき，\cref{lem:units}の2つの多項式が互いに素であるのは，$p \nmid k$であるすべての$k \in \{1, \dots, p^n - 1\}$について
 \[
-\prod_{j=0}^{m-1} v_j^{\,t_{kj}} \ne 1
+\prod_{j=0}^{p^n-1} v_j^{\,t_{kj}} \ne 1
 \]
 が成り立つとき，かつそのときに限る．
 \end{lemma}
 
 \begin{proof}
-$\mathbb{F}_\ell[X]$において$\Phi_m(X) = \prod_k (X - \theta^k)$である；ここで$k$は上に述べた範囲を動く．
+$\mathbb{F}_\ell[X]$において$\Phi_{p^n}(X) = \prod_k (X - \theta^k)$である；ここで$k$は上に述べた範囲を動く．
 $v_j = \beta^{d_j}$であるから，積は$\beta^{\sum_j d_j t_{kj}}$であり，それが$1$であるのは，$\mathbb{F}_\ell$において$\sum_j d_j \theta^{kj} = 0$であるとき，かつそのときに限る．
 \end{proof}
 
 \begin{proposition} \label{prop:ell}
-$m$を\cref{tab:friedman}の8個の値の一つとし，その表の$h(k_m)$の上界を$B_m$と書く；$\ell$を$m$を割らない奇素数とし，$\ell$の$m$を法とする位数を$f$と書く．
-$\ell^f < B_m$ならば，$\ell$は$h(k_m)$を割らない．
+$p^n$を\cref{tab:friedman}の8個の値の一つとし，その表の$h(k_{p^n})$の上界を$B_{p^n}$と書く；$\ell$を$p^n$を割らない奇素数とし，$\ell$の$p^n$を法とする位数を$f$と書く．
+$\ell^f < B_{p^n}$ならば，$\ell$は$h(k_{p^n})$を割らない．
 \end{proposition}
 
 \begin{table}[ht]
@@ -868,7 +868,7 @@ $\ell^f < B_m$ならば，$\ell$は$h(k_m)$を割らない．
 \footnotesize
 \begin{tabular}{crrl}
 \toprule
-$m$ & $\ell \equiv 1 \pmod{m}$ & $f \ge 2$ & 注 \\
+$p^n$ & $\ell \equiv 1 \pmod{p^n}$ & $f \ge 2$ & 注 \\
 \midrule
 $31$ & $2$ & $1$ & $\ell = 5$は$f = 3$；最大の$\ell$は$373$ \\
 $37$ & $37$ & $1$ & $\ell = 73$は$f = 2$；最大の$\ell$は$10\,657$ \\
@@ -880,43 +880,43 @@ $59$ & $58\,012\,365$ & $422$ & $8.1 \cdot 10^{10}$より小さいすべての$\
 $5^3$ & $4\,549\,954$ & $89$ & $10^{10}$より小さいすべての$\ell \equiv 1 \pmod{125}$；$f \in \{2, 4\}$ \\
 \bottomrule
 \end{tabular}
-\caption{\cref{lem:units}を適用した素数$\ell$の個数．$m \in \{53, 59, 5^3\}$では，注が，どの上界より小さい素数$\ell$を判定したかを示す；ほかの$m$では，証明がそれを示す．第3列は，$f \ge 2$かつ$\ell^f < B_m$である素数をすべて含み，注はそれらの位数$f$を示す．$m = 53$では，この上界は\cref{prop:ell}に必要なものより大きい．}
+\caption{\cref{lem:units}を適用した素数$\ell$の個数．$p^n \in \{53, 59, 5^3\}$では，注が，どの上界より小さい素数$\ell$を判定したかを示す；ほかの$p^n$では，証明がそれを示す．第3列は，$f \ge 2$かつ$\ell^f < B_{p^n}$である素数をすべて含み，注はそれらの位数$f$を示す．$p^n = 53$では，この上界は\cref{prop:ell}に必要なものより大きい．}
 \label{tab:ell}
 \end{table}
 
 \begin{proof}
 \cref{tab:ell}で数えたそれぞれの$\ell$について，プログラムが素数$R \equiv 1 \pmod{2\ell p^{n+1}}$を見つけ，それが素数であることを証明し，\cref{lem:units}の2つの多項式が互いに素であることを確かめる．
-$m \in \{53, 59, 5^3\}$で$\ell \equiv 1 \pmod{m}$のときは，\cref{lem:split}を使う；判定は，プログラムが使った最初の素数$R$で成功した；ただし$m = 59$，$\ell = 4013$では2番目の素数が必要だった．
-表で数えた素数は，$\ell^f < B_m$である奇素数$\ell \nmid m$をすべて含む；$m \in \{31, 37, 41, 43, 47\}$では，それらは，$\ell^f$がそれぞれ$445.158$，$10\,731.548$，$67\,081.618$，$67\,100.600$，$146\,459.914$より小さい素数であり，これらの数は$B_m$より少し大きい．
-$m = 53$では，可能な位数は$1$，$2$，$4$，$13$，$26$，$52$である；$f \ge 13$かつ$\ell^f < B_m$ならば$\ell \in \{3, 5\}$であり，この2個の素数の位数はどちらも$52$であるが，$3^{52} > B_m$である；したがって，$f \ge 13$かつ$\ell^f < B_m$である素数$\ell$はない．
-$m = 59$では，可能な位数は$1$，$2$，$29$，$58$であり，位数$29$の最小の素数は$3$で，$3^{29} > B_m$である．
-$m = 5^3$では，$\ell^f < B_m$である奇素数$\ell \ne 5$はどれも$f \in \{1, 2, 4\}$をみたす；$f \ge 5$ならば$\ell < 100$であるから，これは直接確かめられる．
+$p^n \in \{53, 59, 5^3\}$で$\ell \equiv 1 \pmod{p^n}$のときは，\cref{lem:split}を使う；判定は，プログラムが使った最初の素数$R$で成功した；ただし$p^n = 59$，$\ell = 4013$では2番目の素数が必要だった．
+表で数えた素数は，$\ell^f < B_{p^n}$である奇素数$\ell \nmid p^n$をすべて含む；$p^n \in \{31, 37, 41, 43, 47\}$では，それらは，$\ell^f$がそれぞれ$445.158$，$10\,731.548$，$67\,081.618$，$67\,100.600$，$146\,459.914$より小さい素数であり，これらの数は$B_{p^n}$より少し大きい．
+$p^n = 53$では，可能な位数は$1$，$2$，$4$，$13$，$26$，$52$である；$f \ge 13$かつ$\ell^f < B_{p^n}$ならば$\ell \in \{3, 5\}$であり，この2個の素数の位数はどちらも$52$であるが，$3^{52} > B_{p^n}$である；したがって，$f \ge 13$かつ$\ell^f < B_{p^n}$である素数$\ell$はない．
+$p^n = 59$では，可能な位数は$1$，$2$，$29$，$58$であり，位数$29$の最小の素数は$3$で，$3^{29} > B_{p^n}$である．
+$p^n = 5^3$では，$\ell^f < B_{p^n}$である奇素数$\ell \ne 5$はどれも$f \in \{1, 2, 4\}$をみたす；$f \ge 5$ならば$\ell < 100$であるから，これは直接確かめられる．
 \end{proof}
 
 \section{定理の証明} \label{sec:proof}
 
 \begin{proof}[\cref{thm:main}の証明]
-素数$\ell$が$h(k_m)$を割ると仮定する．
-\cref{cor:rank}により，$\ell \nmid m$であり，$\ell^f \le h(k_m)$である；ここで$f$は$\ell$の$m$を法とする位数である．
+素数$\ell$が$h(k_{p^n})$を割ると仮定する．
+\cref{cor:rank}により，$\ell \nmid p^n$であり，$\ell^f \le h(k_{p^n})$である；ここで$f$は$\ell$の$p^n$を法とする位数である．
 
-$m \in \{23, 29, 7^2, 3^4\}$とし，$\ell' \equiv 1 \pmod{m}$をみたす最小の素数を$t$と書く；それぞれ$t = 47$，$59$，$197$，$163$である．
-\cref{prop:boundmiller}により，$\ell^f \le h(k_m) < t$である．
+$p^n \in \{23, 29, 7^2, 3^4\}$とし，$\ell' \equiv 1 \pmod{p^n}$をみたす最小の素数を$t$と書く；それぞれ$t = 47$，$59$，$197$，$163$である．
+\cref{prop:boundmiller}により，$\ell^f \le h(k_{p^n}) < t$である．
 したがって$f \ge 2$であり，$\ell^2 < t$である．
-$\ell^2 < t$である素数$\ell \nmid m$と，その$m$を法とする位数は，次のとおりである：
-$m = 23$では，素数$2$，$3$，$5$の位数が$11$，$11$，$22$；
-$m = 29$では，素数$2$，$3$，$5$，$7$の位数が$28$，$28$，$14$，$7$；
-$m = 7^2$では，素数$2$，$3$，$5$，$11$，$13$の位数が$21$，$42$，$42$，$21$，$14$；
-$m = 3^4$では，素数$2$，$5$，$7$，$11$の位数が$54$，$54$，$27$，$54$．
+$\ell^2 < t$である素数$\ell \nmid p^n$と，その$p^n$を法とする位数は，次のとおりである：
+$p^n = 23$では，素数$2$，$3$，$5$の位数が$11$，$11$，$22$；
+$p^n = 29$では，素数$2$，$3$，$5$，$7$の位数が$28$，$28$，$14$，$7$；
+$p^n = 7^2$では，素数$2$，$3$，$5$，$11$，$13$の位数が$21$，$42$，$42$，$21$，$14$；
+$p^n = 3^4$では，素数$2$，$5$，$7$，$11$の位数が$54$，$54$，$27$，$54$．
 どの場合も$\ell^f > t$である．
 これは矛盾である．
 
-$m$をほかの8個の値の一つとし，$B_m$を\cref{prop:ell}のとおりとする．
-\cref{prop:boundfriedman}により$\ell^f < B_m$であるから，\cref{prop:ell}により$\ell = 2$である．
-$2$の$m$を法とする位数は，$m = 31$，$37$，$41$，$43$，$47$，$53$，$59$，$5^3$について，$5$，$36$，$20$，$14$，$23$，$52$，$58$，$100$である．
-したがって，$m \in \{31, 43\}$でなければ$2^f > B_m$である．
-$m \in \{31, 43\}$では，類数$h(k_m)$は奇数である：IchimuraとNakajima \cite[Proposition 1]{IchimuraNakajima2010AbhHamburg}は，$p$が$p < 500$である奇素数ならば$\mathbb{Q}$の円分$\mathbb{Z}_p$拡大の類群の$2$部分が自明であることを証明した；この拡大の類群は体$k_{p^j}$の類群の帰納極限であり，$k_p$の類群の$2$部分から$k_{p^j}$の類群の$2$部分への写像は，ノルム写像との合成が$p^{j-1}$倍であるから，すべての$j$について単射である．
+$p^n$をほかの8個の値の一つとし，$B_{p^n}$を\cref{prop:ell}のとおりとする．
+\cref{prop:boundfriedman}により$\ell^f < B_{p^n}$であるから，\cref{prop:ell}により$\ell = 2$である．
+$2$の$p^n$を法とする位数は，$p^n = 31$，$37$，$41$，$43$，$47$，$53$，$59$，$5^3$について，$5$，$36$，$20$，$14$，$23$，$52$，$58$，$100$である．
+したがって，$p^n \in \{31, 43\}$でなければ$2^f > B_{p^n}$である．
+$p^n \in \{31, 43\}$では，類数$h(k_{p^n})$は奇数である：IchimuraとNakajima \cite[Proposition 1]{IchimuraNakajima2010AbhHamburg}は，$p$が$p < 500$である奇素数ならば$\mathbb{Q}$の円分$\mathbb{Z}_p$拡大の類群の$2$部分が自明であることを証明した；この拡大の類群は体$k_{p^j}$の類群の帰納極限であり，$k_p$の類群の$2$部分から$k_{p^j}$の類群の$2$部分への写像は，ノルム写像との合成が$p^{j-1}$倍であるから，すべての$j$について単射である．
 これは矛盾である．
-したがって$h(k_m) = 1$である．
+したがって$h(k_{p^n}) = 1$である．
 \end{proof}
 
 % この節は内部メモだけからなる．投稿する版では見出しごと消す．
@@ -926,13 +926,13 @@ $m \in \{31, 43\}$では，類数$h(k_m)$は奇数である：IchimuraとNakajim
 \cref{rem:det}の$l$を法とする値，整数$\operatorname{Nm}(\det C_i)$，実行のログは，\cref{rem:data}に挙げたブランチに保存してある．
 フォルダ\texttt{k53}，\texttt{k59}，\texttt{k125}の記録\texttt{RESULT.md}が，実行の一覧を載せている．
 \cref{prop:boundfriedman}の出力は，フォルダ\texttt{kernel2/out}と\texttt{k125/kernel2/out}にある．
-フォルダ\texttt{paper}にある以前の4個のノートは，より詳しい：\texttt{k49\_k81.tex}（$m \in \{23, 29, 7^2, 3^4\}$），\texttt{first\_layers.tex}（$m \in \{31, 37, 41, 43, 47\}$），\texttt{k53.tex}，\texttt{k125.tex}．}
+フォルダ\texttt{paper}にある以前の4個のノートは，より詳しい：\texttt{k49\_k81.tex}（$p^n \in \{23, 29, 7^2, 3^4\}$），\texttt{first\_layers.tex}（$p^n \in \{31, 37, 41, 43, 47\}$），\texttt{k53.tex}，\texttt{k125.tex}．}
 
 \internal{\textbf{計算時間．}
 以下の時間は実行の記録による．
 $k_{7^2}$の検証器は約$9$秒で終わる．
 $k_{23}$では，関係式の探索は2個のコアで約$4$分かかった．
-$m = 5^3$では，元の探索は約$25$コア時間かかった．}
+$p^n = 5^3$では，元の探索は約$25$コア時間かかった．}
 
 \internal{\textbf{文献．}
 \cref{sec:earlier}の，類数がこれまで知られていなかったという記述のために，2026年12月に次の資料を確かめた．
@@ -943,8 +943,8 @@ $m = 5^3$では，元の探索は約$25$コア時間かかった．}
 \item arXiv：2026年9月から2026年12月23日までのNumber Theoryの部門の一覧，およびキーワードと著者による検索．
 \end{itemize}
 リポジトリのファイル\texttt{docs/literature*.md}が，検索とその結果を載せている．
-$m \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$については，GRHの有無にかかわらず，$h(k_m)$を決定したものも，その予告も見つからなかった．
-$m = 3^4$については，\cite{vanderLinden1982MathComp}にあるGRHのもとでの証明と，\cite[Section 4]{GranthamSmith2026-arXiv}の予告が見つかった；$m = 23$については，リポジトリ\cite{Chakkour2026b23}が見つかり，その最初の版の日付は2026年11月18日である．
+$p^n \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$については，GRHの有無にかかわらず，$h(k_{p^n})$を決定したものも，その予告も見つからなかった．
+$p^n = 3^4$については，\cite{vanderLinden1982MathComp}にあるGRHのもとでの証明と，\cite[Section 4]{GranthamSmith2026-arXiv}の予告が見つかった；$p^n = 23$については，リポジトリ\cite{Chakkour2026b23}が見つかり，その最初の版の日付は2026年11月18日である．
 zbMATH Open，MathSciNet，arXivでの検索は，題名，要旨，レビューを対象とし，本文は対象としない．
 \cite{Friedman1989Invent, IchimuraNakajima2010AbhHamburg, GranthamSmith2026-arXiv, Masley1978Compositio, Miller2014JCM, Neukirch, Washington}から引用した主張は，原典と照合した．
 \cite{Coates2012ICCM}は見ていない；それについて述べたことは\cite{Miller2015JNT}と\cite[Section 1]{Gras2021JNT}による．
