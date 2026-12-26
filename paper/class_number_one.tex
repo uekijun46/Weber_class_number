@@ -545,14 +545,6 @@ $5^3$ & \texttt{7c55f2cd0ce485fb6414e9b582e5d976fd806c4b5a4812224d029a07e4fbc7fb
 \end{center}
 \end{remark}
 
-\internal{\textbf{The search.}
-The elements were found by a search, which is not part of the proof.
-For $p^n \in \{53, 59, 5^3\}$, we kept the elements whose norm is a product of a power of $p$, of split primes below a bound ($10^6$ for $p^n \in \{53, 59\}$ and $10^7$ for $p^n = 5^3$), of at most three further split primes below $10^{10}$, and, for $p^n = 5^3$, of prime numbers that are not split primes.
-This gave $1\,685\,352$, $1\,316\,150$, and $1\,333\,955$ elements, respectively.
-We then removed, repeatedly, every element with a split prime that occurs in no other element, and every element that does not satisfy condition (2) of \cref{def:vector}.
-For $p^n = 59$, the least split primes are $53$ and $137$, and many elements fail condition (2) at these primes: of the $111\,590$ elements that survive the first removal, $69\,863$ remain at the end.
-}
-
 \section{Upper bounds for the class number} \label{sec:bound}
 
 This section carries out step 2: \cref{prop:boundmiller} gives the bounds for the four fields $k_{p^n}$ with $p^n \in \{23, 29, 7^2, 3^4\}$, and \cref{prop:boundfriedman} gives the bounds for the other eight fields.
@@ -905,8 +897,35 @@ This is a contradiction.
 Hence $h(k_{p^n}) = 1$.
 \end{proof}
 
-% This section consists of internal notes only; remove it, with its heading, from the submitted version.
-\section{The record of the computations} \label{sec:record}
+\section*{Acknowledgments}
+The author thanks Hyuga Yoshizaki, who shared expert knowledge of Weber's class number problem.
+%% TODO(Jun): grant numbers, if this work is to be listed under them.
+
+This work was carried out in November and December 2026 in extensive collaboration with Claude (Anthropic; models Fable 5.2, Opus 5.5, and Opus 5.6, accessed through claude.ai and Claude Code) on the programs, on the computations and their audits, and on the manuscript.
+The author takes full responsibility for the content of this note.
+
+{\small
+\bibliographystyle{amsalpha}
+\bibliography{class_number_one}
+}
+
+\medskip
+\noindent Department of Mathematics, Ochanomizu University,
+2-1-1 Otsuka, Bunkyo-ku, Tokyo 112-8610, Japan
+
+\noindent\textit{E-mail address}: \texttt{uekijun46@gmail.com}
+
+\clearpage
+% Internal notes only; remove everything from here to \end{document} in the submitted version.
+\section*{Editorial notes}
+
+\internal{\textbf{The search.}
+The elements were found by a search, which is not part of the proof.
+For $p^n \in \{53, 59, 5^3\}$, we kept the elements whose norm is a product of a power of $p$, of split primes below a bound ($10^6$ for $p^n \in \{53, 59\}$ and $10^7$ for $p^n = 5^3$), of at most three further split primes below $10^{10}$, and, for $p^n = 5^3$, of prime numbers that are not split primes.
+This gave $1\,685\,352$, $1\,316\,150$, and $1\,333\,955$ elements, respectively.
+We then removed, repeatedly, every element with a split prime that occurs in no other element, and every element that does not satisfy condition (2) of \cref{def:vector}.
+For $p^n = 59$, the least split primes are $53$ and $137$, and many elements fail condition (2) at these primes: of the $111\,590$ elements that survive the first removal, $69\,863$ remain at the end.
+}
 
 \internal{\textbf{Data.}
 For $p^n \in \{29, 3^4\}$, the relations of \cref{prop:range} are files of a release of the repository, and the repository itself contains their checksums.
@@ -944,22 +963,4 @@ No audit found an error that breaks a claim.
 The findings that concern the proofs were addressed; some minor findings are only recorded.
 The audits recomputed many quantities with their own programs, but not all; the file \texttt{docs/recomputed.md} states what was recomputed and what was not.
 The text of this note was audited three times in the same way; the last audit examined a version of December 25, 2026.}
-
-\section*{Acknowledgments}
-The author thanks Hyuga Yoshizaki, who shared expert knowledge of Weber's class number problem.
-%% TODO(Jun): grant numbers, if this work is to be listed under them.
-
-This work was carried out in November and December 2026 in extensive collaboration with Claude (Anthropic; models Fable 5.2, Opus 5.5, and Opus 5.6, accessed through claude.ai and Claude Code) on the programs, on the computations and their audits, and on the manuscript.
-The author takes full responsibility for the content of this note.
-
-{\small
-\bibliographystyle{amsalpha}
-\bibliography{class_number_one}
-}
-
-\medskip
-\noindent Department of Mathematics, Ochanomizu University,
-2-1-1 Otsuka, Bunkyo-ku, Tokyo 112-8610, Japan
-
-\noindent\textit{E-mail address}: \texttt{uekijun46@gmail.com}
 \end{document}
