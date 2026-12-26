@@ -18,12 +18,9 @@
 
 \numberwithin{equation}{section}
 \renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
-\newcommand{\internal}[1]{\par\medskip\noindent
-\fbox{\parbox{0.95\linewidth}{\small\textbf{Editorial note.} #1}}\par\medskip}
-%\renewcommand{\internal}[1]{}  % suppressed in the submitted version
 \emergencystretch=3em
 
-\title{\bfseries Class number one for some layers\\ of cyclotomic $\mathbb{Z}_p$-extensions of $\mathbb{Q}$\\[1ex] {\large\mdseries (Draft)}}
+\title{\bfseries Class number one for some layers\\ of cyclotomic $\mathbb{Z}_p$-extensions of $\mathbb{Q}$ {\large\mdseries (Draft)}}
 \author{\Large Jun Ueki}
 \date{}%\today}
 
@@ -919,29 +916,31 @@ The author takes full responsibility for the content of this note.
 % Internal notes only; remove everything from here to \end{document} in the submitted version.
 \section*{Editorial notes}
 
-\internal{\textbf{The search.}
+\textbf{The search.}
 The elements were found by a search, which is not part of the proof.
 For $p^n \in \{53, 59, 5^3\}$, we kept the elements whose norm is a product of a power of $p$, of split primes below a bound ($10^6$ for $p^n \in \{53, 59\}$ and $10^7$ for $p^n = 5^3$), of at most three further split primes below $10^{10}$, and, for $p^n = 5^3$, of prime numbers that are not split primes.
 This gave $1\,685\,352$, $1\,316\,150$, and $1\,333\,955$ elements, respectively.
 We then removed, repeatedly, every element with a split prime that occurs in no other element, and every element that does not satisfy condition (2) of \cref{def:vector}.
 For $p^n = 59$, the least split primes are $53$ and $137$, and many elements fail condition (2) at these primes: of the $111\,590$ elements that survive the first removal, $69\,863$ remain at the end.
-}
 
-\internal{\textbf{Data.}
+
+\textbf{Data.}
 For $p^n \in \{29, 3^4\}$, the relations of \cref{prop:range} are files of a release of the repository, and the repository itself contains their checksums.
 For $p^n \in \{53, 59, 5^3\}$, the elements found by the search are on the branches \texttt{k53-data}, \texttt{k59-data}, and \texttt{k125-data}, and the certificates are built from them by a program; for $p^n = 5^3$, five elements of the output of this program are then removed, as recorded on that branch.
 The values modulo $l$ of \cref{rem:det}, the integers $\operatorname{Nm}(\det C_i)$, and the logs of the runs are kept on the same branches.
 The records \texttt{RESULT.md} in the folders \texttt{k53}, \texttt{k59}, and \texttt{k125} list the runs.
 The outputs for \cref{prop:boundfriedman} are in the folders \texttt{kernel2/out} and \texttt{k125/kernel2/out}.
-Four earlier notes in the folder \texttt{paper} contain more details: \texttt{k49\_k81.tex} (for $p^n \in \{23, 29, 7^2, 3^4\}$), \texttt{first\_layers.tex} (for $p^n \in \{31, 37, 41, 43, 47\}$), \texttt{k53.tex}, and \texttt{k125.tex}.}
+Four earlier notes in the folder \texttt{paper} contain more details: \texttt{k49\_k81.tex} (for $p^n \in \{23, 29, 7^2, 3^4\}$), \texttt{first\_layers.tex} (for $p^n \in \{31, 37, 41, 43, 47\}$), \texttt{k53.tex}, and \texttt{k125.tex}.
 
-\internal{\textbf{Running times.}
+
+\textbf{Running times.}
 The following times are taken from the records of the runs.
 The verifier for $k_{7^2}$ runs in about $9$ seconds.
 For $k_{23}$, the search for the relations took about $4$ minutes on two processor cores.
-For $p^n = 5^3$, the search for the elements took about $25$ core hours.}
+For $p^n = 5^3$, the search for the elements took about $25$ core hours.
 
-\internal{\textbf{The literature.}
+
+\textbf{The literature.}
 For the statement in \cref{sec:earlier} that the class numbers were not known before, we checked the following sources in December 2026.
 \begin{itemize}
 \item Tables 1 and 2 of \cite{Miller2015JNT}, and the list of computed layers in \cite[Section 1.1]{Gras2021JNT}.
@@ -955,12 +954,14 @@ For $p^n = 3^4$, we found the proof under GRH in \cite{vanderLinden1982MathComp}
 The searches in zbMATH Open, MathSciNet, and arXiv concern titles, abstracts, and reviews, and not the full texts.
 We compared the statements that we quote from \cite{Friedman1989Invent, IchimuraNakajima2010AbhHamburg, GranthamSmith2026-arXiv, Masley1978Compositio, Miller2014JCM, Neukirch, Washington} with the originals.
 We have not seen \cite{Coates2012ICCM}; what we say about it follows \cite{Miller2015JNT} and \cite[Section 1]{Gras2021JNT}.
-What we say about the preprint \cite{GranthamSmith2026-arXiv} refers to its first version of December 2, 2026.}
+What we say about the preprint \cite{GranthamSmith2026-arXiv} refers to its first version of December 2, 2026.
 
-\internal{\textbf{Audits.}
+
+\textbf{Audits.}
 For each field, a session of Claude that had not written the programs audited them and reported its findings in the files \texttt{docs/audit\_*.md} of the repository.
 No audit found an error that breaks a claim.
 The findings that concern the proofs were addressed; some minor findings are only recorded.
 The audits recomputed many quantities with their own programs, but not all; the file \texttt{docs/recomputed.md} states what was recomputed and what was not.
-The text of this note was audited three times in the same way; the last audit examined a version of December 25, 2026.}
+The text of this note was audited three times in the same way; the last audit examined a version of December 25, 2026.
+
 \end{document}

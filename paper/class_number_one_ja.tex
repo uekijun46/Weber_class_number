@@ -45,16 +45,13 @@
 }{\popQED\endtrivlist\@endpefalse}
 \makeatother
 
-\title{\bfseries $\mathbb{Q}$の円分$\mathbb{Z}_p$拡大の\\いくつかのlayerの類数は$1$である\\[1ex] {\large\mdseries （草稿，日本語版）}}
+\title{\bfseries $\mathbb{Q}$の円分$\mathbb{Z}_p$拡大の\\いくつかのlayerの類数は$1$である{\large\mdseries （草稿，日本語版）}}
 \author{\Large 植木 潤}
 \date{}
 
 \numberwithin{equation}{section}
 \renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
 \renewcommand{\tablename}{表}
-\newcommand{\internal}[1]{\par\medskip\noindent
-\fbox{\parbox{0.95\linewidth}{\small\textbf{編集メモ．}#1}}\par\medskip}
-%\renewcommand{\internal}[1]{}  % 公表する版では消す
 
 \emergencystretch=3em
 
@@ -958,29 +955,31 @@ Weberの類数問題の専門家として知見を提供してくださった吉
 % 内部メモだけからなる．投稿する版では，ここから \end{document} の前までを消す．
 \section*{編集メモ}
 
-\internal{\textbf{探索．}
+\textbf{探索．}
 元は探索で見つけた；探索は証明の一部ではない．
 $p^n \in \{53, 59, 5^3\}$では，ノルムが，$p$の冪，ある限界（$p^n \in \{53, 59\}$では$10^6$，$p^n = 5^3$では$10^7$）より小さい完全分解する素数，$10^{10}$より小さいほかの完全分解する素数高々3個，および，$p^n = 5^3$では完全分解する素数でない素数の積である元を残した．
 これにより，それぞれ$1\,685\,352$個，$1\,316\,150$個，$1\,333\,955$個の元を得た．
 次に，ほかのどの元にも現れない完全分解する素数をもつ元と，\cref{def:vector}の条件(2)をみたさない元を，繰り返し取り除いた．
 $p^n = 59$では，最小の完全分解する素数は$53$と$137$であり，多くの元がこれらの素数で条件(2)をみたさない：最初の除去で残る$111\,590$個の元のうち，最後に残るのは$69\,863$個である．
-}
 
-\internal{\textbf{データ．}
+
+\textbf{データ．}
 $p^n \in \{29, 3^4\}$では，\cref{prop:range}の関係式はリポジトリのリリースのファイルであり，リポジトリそのものがそのチェックサムを含む．
 $p^n \in \{53, 59, 5^3\}$では，探索で見つけた元はブランチ\texttt{k53-data}，\texttt{k59-data}，\texttt{k125-data}にあり，証明書はそこからプログラムで作る；$p^n = 5^3$では，その後，このプログラムの出力から5個の元を取り除く；これはそのブランチに記録してある．
 \cref{rem:det}の$l$を法とする値，整数$\operatorname{Nm}(\det C_i)$，実行のログは，同じブランチに保存してある．
 フォルダ\texttt{k53}，\texttt{k59}，\texttt{k125}の記録\texttt{RESULT.md}が，実行の一覧を載せている．
 \cref{prop:boundfriedman}の出力は，フォルダ\texttt{kernel2/out}と\texttt{k125/kernel2/out}にある．
-フォルダ\texttt{paper}にある以前の4個のノートは，より詳しい：\texttt{k49\_k81.tex}（$p^n \in \{23, 29, 7^2, 3^4\}$），\texttt{first\_layers.tex}（$p^n \in \{31, 37, 41, 43, 47\}$），\texttt{k53.tex}，\texttt{k125.tex}．}
+フォルダ\texttt{paper}にある以前の4個のノートは，より詳しい：\texttt{k49\_k81.tex}（$p^n \in \{23, 29, 7^2, 3^4\}$），\texttt{first\_layers.tex}（$p^n \in \{31, 37, 41, 43, 47\}$），\texttt{k53.tex}，\texttt{k125.tex}．
 
-\internal{\textbf{計算時間．}
+
+\textbf{計算時間．}
 以下の時間は実行の記録による．
 $k_{7^2}$の検証器は約$9$秒で終わる．
 $k_{23}$では，関係式の探索は2個のコアで約$4$分かかった．
-$p^n = 5^3$では，元の探索は約$25$コア時間かかった．}
+$p^n = 5^3$では，元の探索は約$25$コア時間かかった．
 
-\internal{\textbf{文献．}
+
+\textbf{文献．}
 \cref{sec:earlier}の，類数がこれまで知られていなかったという記述のために，2026年12月に次の資料を確かめた．
 \begin{itemize}
 \item \cite{Miller2015JNT}のTable 1とTable 2，および\cite[Section 1.1]{Gras2021JNT}にある計算済みのlayerの一覧．
@@ -994,12 +993,14 @@ $p^n = 3^4$については，\cite{vanderLinden1982MathComp}にあるGRHのも�
 zbMATH Open，MathSciNet，arXivでの検索は，題名，要旨，レビューを対象とし，本文は対象としない．
 \cite{Friedman1989Invent, IchimuraNakajima2010AbhHamburg, GranthamSmith2026-arXiv, Masley1978Compositio, Miller2014JCM, Neukirch, Washington}から引用した主張は，原典と照合した．
 \cite{Coates2012ICCM}は見ていない；それについて述べたことは\cite{Miller2015JNT}と\cite[Section 1]{Gras2021JNT}による．
-プレプリント\cite{GranthamSmith2026-arXiv}について述べたことは，2026年12月2日の最初の版についてのものである．}
+プレプリント\cite{GranthamSmith2026-arXiv}について述べたことは，2026年12月2日の最初の版についてのものである．
 
-\internal{\textbf{監査．}
+
+\textbf{監査．}
 それぞれの体について，プログラムを書いていないClaudeのセッションがプログラムを監査し，その所見をリポジトリのファイル\texttt{docs/audit\_*.md}に報告した．
 主張を壊す誤りを見つけた監査はない．
 証明にかかわる所見には対応した；小さな所見のいくつかは記録だけである．
 監査は，多くの量を自分のプログラムで計算し直したが，全部ではない；計算し直したものと計算し直していないものは，ファイル\texttt{docs/recomputed.md}に記した．
-このノートの文章も，同じ方法で3回の監査を受けた；最後の監査は2026年12月25日のある版を調べた．}
+このノートの文章も，同じ方法で3回の監査を受けた；最後の監査は2026年12月25日のある版を調べた．
+
 \end{document}

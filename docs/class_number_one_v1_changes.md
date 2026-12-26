@@ -369,3 +369,6 @@ $23\le p\le59$ の素数は 9 個（23、29、31、37、41、43、47、53、59�
 - 命題 4.11 の証明は列挙で終わるので、終了マークが次の行に落ちていた。最後の項目 (d) に \qedhere を置き、同じ行の右端に出るようにした（英語版と日本語版）。
 - §1.2 の「我々の知るかぎり…」の後の編集メモ（第 8 節を参照するもの）を削った（利用者の指示）。第 8 節への参照は本文に残っていない。
 - 残りの編集メモ（探索、データ、計算時間、文献、監査）をすべて文献表と著者の住所の後に移し、見出し "Editorial notes"（日本語版「編集メモ」、番号なし、改ページ）の下にまとめた。第 8 節「The record of the computations」はなくなった。投稿する版では、この見出しから \end{document} の前までを消せばよい（ソースにコメントで記した）。
+- 題名の「(Draft)」「（草稿，日本語版）」を別の行にせず、題名の最後の行に添えた（題名の改行位置は "layers" の後、「拡大の」の後のまま）。
+- 編集メモの枠と、項目ごとの「Editorial note.」「編集メモ．」の見出しをやめた。見出し "Editorial notes"「編集メモ」の下に、太字の小見出しで始まる普通の段落として並べる。マクロ \internal の定義も消した。
+- 文献表の Cohn (1960) の題名を "A numerical study of Weber's real class number calculation. I" に直した（"real class number of calculation" は誤り。MathSciNet の記録 MR 122809 に同じ誤りがあり、そこから写したと思われる。Springer の DOI 10.1007/BF01386236、EuDML、Grantham–Smith と Miller の文献表は "calculation"）。
