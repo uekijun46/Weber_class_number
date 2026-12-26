@@ -75,6 +75,8 @@ $p^n$が$23 \le p \le 59$である素数$p$か，$7^2$，$3^4$，$5^3$のどれ�
 
 \section{序} \label{sec:intro}
 
+\subsection{結果と手法} \label{sec:results}
+
 正の整数$m$に対して，$\mathbb{Q}$の円分$\hat{\mathbb{Z}}$拡大の$m$次のただ一つの部分体を$k_m$と書き，その類数を$h(k_m)$と書く．
 $p$が素数で$n$が正の整数ならば，$k_{p^n}$は$\mathbb{Q}$の円分$\mathbb{Z}_p$拡大の$n$番目のlayerである．
 この体は\cite{Miller2015JNT}では$\mathbb{B}_{p,n}$と書かれている．
@@ -169,34 +171,28 @@ $m \in \{53, 59, 5^3\}$では，第1段が作業の主な部分である：探�
 これらの記録は\cref{sec:record}に述べる．
 
 \subsection{これまでの結果と関連する研究} \label{sec:earlier}
-\cref{tab:known}は，等式$h(k_m) = 1$がこのノートより前に知られていた素数冪$m$を示す．
+このノートより前に，等式$h(k_m) = 1$の次の場合が，一般Riemann予想を仮定せずに証明されていた；この段落の最後の2文を除き，帰属は\cite[Table 1]{Miller2015JNT}に従う．
+$m \in \{2, 3, 2^2\}$の場合は古典的である．
+Cohn \cite{Cohn1960NumerMath}が$m = 2^3$の場合を，Bauer \cite{Bauer1969JNT}が$m \in \{2^4, 3^2, 5, 7\}$の場合を，Masley \cite{Masley1978Compositio}が$m = 3^3$の場合を，van der Linden \cite{vanderLinden1982MathComp}が$m = 2^5$の場合を証明した．
+Millerは，$m = 2^6$の場合\cite{Miller2014ActaArith}，$m \in \{5^2, 11\}$の場合\cite{Miller2014JCM}，$m \in \{13, 17, 19\}$の場合\cite[Theorem 1.8]{Miller2015JNT}を証明した．
+GranthamとSmithが$m = 2^7$の場合を証明した\cite[Theorem 1.1]{GranthamSmith2026-arXiv}．
+Chakkourが$m = 23$の場合を証明した\cite{Chakkour2026b23}．
+
+一般Riemann予想のもとでは，等式は，$m = 3^4$についてvan der Linden \cite[Theorem 2]{vanderLinden1982MathComp}が，$m = 23$について\cite{Coates2012ICCM}で，$m \in \{29, 31\}$についてMiller \cite[Table 2]{Miller2015JNT}が，$m = 2^7$についてMiller \cite{Miller2014ActaArith}が証明した．
+$m = 23$と$m = 2^7$の場合は，上に述べたように，その後この予想を仮定せずに証明された．
 我々の知るかぎり，$m \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$については，$k_m$の類数は，一般Riemann予想のもとでも，これまで知られていなかった．
 \internal{この記述のためにどの資料を確かめたかは\cref{sec:record}に述べる．}
 
-\begin{table}[ht]
-\centering
-\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}ll@{}}
-\toprule
-GRHを仮定しない & $2$, $3$, $2^2$, $5$, $7$, $2^3$, $3^2$, $11$, $13$, $2^4$, $17$, $19$, $23$, $5^2$, $3^3$, $2^5$, $2^6$, $2^7$ \\
-GRHを仮定 & $23$, $29$, $31$, $3^4$, $2^7$ \\
-\cref{thm:main} & $23$, $29$, $31$, $37$, $41$, $43$, $47$, $7^2$, $53$, $59$, $3^4$, $5^3$ \\
-\bottomrule
-\end{tabular}
-\caption{このノートより前に等式$h(k_m) = 1$が知られていた素数冪$m = p^n$と，\cref{thm:main}の素数冪を，小さい順に示す．ここでGRHは一般Riemann予想を表す．第1行は，証明がGRHを仮定しない結果を示す；これらはWeber，Cohn，Bauer，Masley，van der Linden，Millerによるもの（\cite[Table 1 and Theorem 7]{Miller2015JNT}と\cite{Cohn1960NumerMath, Bauer1969JNT, Masley1978Compositio, vanderLinden1982MathComp, Miller2014ActaArith, Miller2014JCM}を見よ），$m = 2^7$についてのGranthamとSmithによるもの\cite[Theorem 1.1]{GranthamSmith2026-arXiv}，および$m = 23$についてのChakkourによるもの\cite{Chakkour2026b23}である．第2行は，証明がGRHを仮定する結果を示す；\cite[Table 1 and Table 2]{Miller2015JNT}，\cite[Theorem 2]{vanderLinden1982MathComp}，\cite{Coates2012ICCM}を見よ．}
-\label{tab:known}
-\end{table}
+$m = 23$についてのChakkourの証明は，Millerの不等式と，係数がすべて$\{-1, 0, 1\}$に属する元$c + \sum_i a_i \eta_i$についての，\cref{sec:one}と同じ種類の関係式を使う．
+$m \in \{23, 29, 7^2, 3^4\}$については，このノートの第1段と第2段は同じ方法を使う；我々は，元を全数探索ではなく格子の簡約で見つける．
+$m = 23$については，我々の計算は，我々自身のプログラムで計算した関係式による，その結果の2度目の検証である（\cref{rem:23}）．
+
+GranthamとSmithの体$k_{2^7}$は$\mathbb{Q}(e^{2\pi i/512})$の最大実部分体である．
+彼らは\cite[Section 4]{GranthamSmith2026-arXiv}で，準備中の原稿において，最大実部分体の次数が$128$より小さいすべての円分体について，その最大実部分体の類数を確認または決定し，さらに次数が$512$より小さいそのような部分体の一部についても同様である，と述べている．
+\cref{thm:main}の12個の体のうち，円分体の最大実部分体であるものは$k_{3^4} = \mathbb{Q}(e^{2\pi i/243})^+$だけである；その次数は$81$である．
 
 総実体のDedekindゼータ関数についてのRiemann予想の証明が，最近報告された\cite{AxiomMath2026ERH-Hexagon, Liu2026ERH-arXiv}．
 このノートには，一般Riemann予想を仮定する結果はない．
-$m = 23$については，Chakkour \cite{Chakkour2026b23}が，一般Riemann予想を仮定せずに等式$h(k_{23}) = 1$を証明した．
-その証明は，Millerの不等式と，係数がすべて$\{-1, 0, 1\}$に属する元$c + \sum_i a_i \eta_i$についての，\cref{sec:one}と同じ種類の関係式を使う．
-$m \in \{23, 29, 7^2, 3^4\}$については，このノートの第1段と第2段は同じ方法を使う；我々は，元を全数探索ではなく格子の簡約で見つける．
-$m = 23$については，我々の計算は，我々自身のプログラムで計算した関係式による，その結果の独立な検証である（\cref{rem:23}）．
-GranthamとSmith \cite[Theorem 1.1]{GranthamSmith2026-arXiv}は，一般Riemann予想を仮定せずに等式$h(k_{2^7}) = 1$を証明した；体$k_{2^7}$は$\mathbb{Q}(e^{2\pi i/512})$の最大実部分体である．
-彼らは\cite[Section 4]{GranthamSmith2026-arXiv}で，準備中の原稿において，最大実部分体の次数が$128$より小さいすべての円分体について，その最大実部分体の類数を確認または決定し，さらに次数が$512$より小さいそのような部分体の一部についても同様である，と述べている．
-\cref{thm:main}の12個の体のうち，円分体の最大実部分体であるものは$k_{3^4} = \mathbb{Q}(e^{2\pi i/243})^+$だけである；その次数は$81$である．
 
 \section{体} \label{sec:field}
 

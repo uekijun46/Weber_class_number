@@ -43,6 +43,8 @@ Each proof has three steps: many prime ideals are shown to be principal, an anal
 
 \section{Introduction} \label{sec:intro}
 
+\subsection{Results and methods} \label{sec:results}
+
 For each positive integer $m$, let $k_m$ denote the unique subfield of degree $m$ of the cyclotomic $\hat{\mathbb{Z}}$-extension of $\mathbb{Q}$, and let $h(k_m)$ denote its class number.
 If $p$ is a prime number and $n$ is a positive integer, then $k_{p^n}$ is the $n$-th layer of the cyclotomic $\mathbb{Z}_p$-extension of $\mathbb{Q}$.
 This field is denoted by $\mathbb{B}_{p,n}$ in \cite{Miller2015JNT}.
@@ -136,34 +138,28 @@ They are available, together with the programs, at
 \Cref{sec:record} describes these records.
 
 \subsection{Earlier results and related work} \label{sec:earlier}
-\Cref{tab:known} shows the prime powers $m$ for which the equality $h(k_m) = 1$ was known before this note.
+Before this note, the following cases of the equality $h(k_m) = 1$ were proved without the generalized Riemann hypothesis; except for the last two sentences of this paragraph, we follow the attributions of \cite[Table 1]{Miller2015JNT}.
+The cases $m \in \{2, 3, 2^2\}$ are classical.
+Cohn \cite{Cohn1960NumerMath} proved the case $m = 2^3$, Bauer \cite{Bauer1969JNT} the cases $m \in \{2^4, 3^2, 5, 7\}$, Masley \cite{Masley1978Compositio} the case $m = 3^3$, and van der Linden \cite{vanderLinden1982MathComp} the case $m = 2^5$.
+Miller proved the cases $m = 2^6$ \cite{Miller2014ActaArith}, $m \in \{5^2, 11\}$ \cite{Miller2014JCM}, and $m \in \{13, 17, 19\}$ \cite[Theorem 1.8]{Miller2015JNT}.
+Grantham and Smith proved the case $m = 2^7$ \cite[Theorem 1.1]{GranthamSmith2026-arXiv}.
+Chakkour proved the case $m = 23$ \cite{Chakkour2026b23}.
+
+Under the generalized Riemann hypothesis, the equality was proved for $m = 3^4$ by van der Linden \cite[Theorem 2]{vanderLinden1982MathComp}, for $m = 23$ in \cite{Coates2012ICCM}, for $m \in \{29, 31\}$ by Miller \cite[Table 2]{Miller2015JNT}, and for $m = 2^7$ by Miller \cite{Miller2014ActaArith}.
+The cases $m = 23$ and $m = 2^7$ were later proved without this hypothesis, as stated above.
 To our knowledge, for $m \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$, the class number of $k_m$ was not known before, even under the generalized Riemann hypothesis.
 \internal{\Cref{sec:record} states which sources we checked for this statement.}
 
-\begin{table}[ht]
-\centering
-\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}ll@{}}
-\toprule
-without GRH & $2$, $3$, $2^2$, $5$, $7$, $2^3$, $3^2$, $11$, $13$, $2^4$, $17$, $19$, $23$, $5^2$, $3^3$, $2^5$, $2^6$, $2^7$ \\
-assuming GRH & $23$, $29$, $31$, $3^4$, $2^7$ \\
-\cref{thm:main} & $23$, $29$, $31$, $37$, $41$, $43$, $47$, $7^2$, $53$, $59$, $3^4$, $5^3$ \\
-\bottomrule
-\end{tabular}
-\caption{The prime powers $m = p^n$ for which the equality $h(k_m) = 1$ was known before this note, and those of \cref{thm:main}, in increasing order. Here GRH stands for the generalized Riemann hypothesis. The first row shows the results whose proofs do not assume GRH; they are due to Weber, Cohn, Bauer, Masley, van der Linden, and Miller, see \cite[Table 1 and Theorem 7]{Miller2015JNT} and \cite{Cohn1960NumerMath, Bauer1969JNT, Masley1978Compositio, vanderLinden1982MathComp, Miller2014ActaArith, Miller2014JCM}, to Grantham and Smith for $m = 2^7$ \cite[Theorem 1.1]{GranthamSmith2026-arXiv}, and to Chakkour for $m = 23$ \cite{Chakkour2026b23}. The second row shows the results whose proofs assume GRH; see \cite[Table 1 and Table 2]{Miller2015JNT}, \cite[Theorem 2]{vanderLinden1982MathComp}, and \cite{Coates2012ICCM}.}
-\label{tab:known}
-\end{table}
+The proof of Chakkour for $m = 23$ uses the inequality of Miller and relations of the same kind as in \cref{sec:one}, for elements $c + \sum_i a_i \eta_i$ whose coefficients all lie in $\{-1, 0, 1\}$.
+For $m \in \{23, 29, 7^2, 3^4\}$, steps 1 and 2 of this note use the same method; we find the elements by lattice reduction and not by an exhaustive search.
+For $m = 23$, our computation verifies his result a second time, with relations that we computed with our own programs (\cref{rem:23}).
+
+The field $k_{2^7}$ of Grantham and Smith is the maximal real subfield of $\mathbb{Q}(e^{2\pi i/512})$.
+They state in \cite[Section 4]{GranthamSmith2026-arXiv} that, in a manuscript in preparation, they have checked or determined the class number of the maximal real subfield of every cyclotomic field for which this subfield has degree less than $128$, and of some such subfields of degree less than $512$.
+Among the twelve fields of \cref{thm:main}, only $k_{3^4} = \mathbb{Q}(e^{2\pi i/243})^+$ is the maximal real subfield of a cyclotomic field; its degree is $81$.
 
 Proofs of the Riemann hypothesis for the Dedekind zeta functions of totally real fields were recently reported \cite{AxiomMath2026ERH-Hexagon, Liu2026ERH-arXiv}.
 This note contains no result that assumes the generalized Riemann hypothesis.
-For $m = 23$, Chakkour \cite{Chakkour2026b23} proved the equality $h(k_{23}) = 1$ without the generalized Riemann hypothesis.
-His proof uses the inequality of Miller and relations of the same kind as in \cref{sec:one}, for elements $c + \sum_i a_i \eta_i$ whose coefficients all lie in $\{-1, 0, 1\}$.
-For $m \in \{23, 29, 7^2, 3^4\}$, steps 1 and 2 of this note use the same method; we find the elements by lattice reduction and not by an exhaustive search.
-For $m = 23$, our computation verifies his result a second time, with relations that we computed with our own programs (\cref{rem:23}).
-Grantham and Smith \cite[Theorem 1.1]{GranthamSmith2026-arXiv} proved the equality $h(k_{2^7}) = 1$ without the generalized Riemann hypothesis; the field $k_{2^7}$ is the maximal real subfield of $\mathbb{Q}(e^{2\pi i/512})$.
-They state in \cite[Section 4]{GranthamSmith2026-arXiv} that, in a manuscript in preparation, they have checked or determined the class number of the maximal real subfield of every cyclotomic field for which this subfield has degree less than $128$, and of some such subfields of degree less than $512$.
-Among the twelve fields of \cref{thm:main}, only $k_{3^4} = \mathbb{Q}(e^{2\pi i/243})^+$ is the maximal real subfield of a cyclotomic field; its degree is $81$.
 
 \section{The fields} \label{sec:field}
 
