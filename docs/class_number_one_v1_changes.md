@@ -322,3 +322,9 @@ $23\le p\le59$ の素数は 9 個（23、29、31、37、41、43、47、53、59�
 - **概要**：$k_{p^n}$ を「the layer of degree $p^n$」で定義し（題名の「layers of degree」と同じ言い方）、主張を題名と同じ形にした：「We prove, without assuming the generalized Riemann hypothesis, that $k_{p^n}$ has class number $1$ if $p^n$ is a prime number $p$ with $23 \le p \le 59$ or one of $7^2$, $3^4$, $5^3$.」12 個の数の列挙、「Together with the known results, … for every prime power $p^n \le 59$」（主張の一部の繰り返し）、「it is a field of degree $p^n$」は除いた。系 1.2 は序に残っている。
 
 英語版と日本語版の両方。ビルドは clean、Overfull 0。`mathdiff.py`：定理類、別行立ての式、表に差なし。未監査。
+
+### 追記（2026-12-26 朝）：系 1.2 を除く
+
+利用者の指摘：定理 1.1 と系 1.2 は同じことを言っているように見える。
+
+系 1.2（「$m\le59$ または $m\in\{2^6,2^7,3^4,5^3\}$ なら $h(k_m)=1$」）は、定理 1.1 に表 1 の既知の結果を足しただけで、数学的に新しい内容を持たない。$3^4$、$5^3$ は定理 1.1 の繰り返し、$2^6$、$2^7$ は先行結果である。系とその証明を除いた（英語版と日本語版）。どこまで分かっているかは表 1 が示している。ほかの番号は節ごとなので変わらない。ビルドは clean、Overfull 0。`mathdiff.py`：定理類は系 1.2 が 1 個減っただけ。未監査。
