@@ -63,8 +63,7 @@ Then the class number of $k_m$ is $1$.
 \end{theorem}
 
 The ingredients of the proofs are known.
-Let $K = k_m$ be one of the twelve fields.
-A \emph{split prime} of $K$ is a prime number that splits completely in $K$, and a prime number is \emph{settled} if every prime ideal of $K$ above it is principal.
+A \emph{split prime} of $k_m$ is a prime number that splits completely in $k_m$, and a prime number is \emph{settled} if every prime ideal of $k_m$ above it is principal.
 Each proof has three steps.
 \begin{enumerate}
 \item \emph{Principal prime ideals.}
@@ -77,15 +76,15 @@ For $m \in \{23, 29, 7^2, 3^4\}$, the relations are used one at a time (\cref{se
 For the other eight fields, the factorizations are regarded as vectors over the ring $\mathbb{Z}[e^{2\pi i/m}]$, and exact linear algebra over this ring shows that the classes are trivial (\cref{sec:joint}).
 By a theorem of Iwasawa, it suffices that these vectors generate a submodule whose index is a power of the prime number $p$ that divides $m$.
 \item \emph{An upper bound.}
-If the prime ideals of step 1 are principal, then an analytic inequality gives an upper bound for $h(K)$.
+If the prime ideals of step 1 are principal, then an analytic inequality gives an upper bound for $h(k_m)$.
 For $m \in \{23, 29, 7^2, 3^4\}$, we use the inequality of Miller \cite{Miller2014ActaArith}.
 For the other eight fields, we use the method of Grantham and Smith \cite{GranthamSmith2026-arXiv}: an identity of Friedman \cite{Friedman1989Invent} expresses the regulator as a sum over the principal ideals, so that the products of the principal prime ideals of step 1 give a lower bound for the regulator.
 For $m \in \{53, 59, 5^3\}$, we use a more general identity of the same paper \cite[Theorem 2.1]{Friedman1989Invent}, which depends on a polynomial $\psi$ (\cref{prop:family}).
 For $m = 53$, a floating point computation indicates that the first identity gives no bound with our prime ideals (\cref{rem:psi}).
 \item \emph{Excluding prime numbers.}
-Let $\ell$ be a prime number that divides $h(K)$.
+Let $\ell$ be a prime number that divides $h(k_m)$.
 Then $\ell \ne p$ by a theorem of Iwasawa; let $f$ denote the order of $\ell$ modulo $m$.
-By a result of Masley and van der Linden, the number $\ell^f$ divides $h(K)$.
+By a result of Masley and van der Linden, the number $\ell^f$ divides $h(k_m)$.
 For $m \in \{23, 29, 7^2, 3^4\}$, the bound of step 2 is smaller than every such number $\ell^f$.
 For the other eight fields, each prime number $\ell$ with $\ell^f$ below the bound is excluded by a criterion with cyclotomic units (\cref{lem:units}).
 \end{enumerate}
@@ -163,7 +162,7 @@ This note contains no result that assumes the generalized Riemann hypothesis.
 
 \section{The fields} \label{sec:field}
 
-For all twelve fields, the prime number $p$ is odd.
+Let $K = k_m$ be one of the twelve fields of \cref{thm:main}; the prime number $p$ that divides $m$ is odd.
 Let $\zeta$ denote the complex number $e^{2\pi i/p^{n+1}}$, and let $H$ denote the subgroup of order $p - 1$ of the cyclic group $(\mathbb{Z}/p^{n+1}\mathbb{Z})^\times$.
 The field $K$ is the subfield of $\mathbb{Q}(\zeta)$ fixed by the automorphisms $\zeta \mapsto \zeta^a$ with $a \in H$; it is totally real, and $K/\mathbb{Q}$ is cyclic of degree $m$.
 The subfields of $K$ are the fields $k_{p^j}$ with $0 \le j \le n$, where $k_1 = \mathbb{Q}$.
