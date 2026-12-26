@@ -210,3 +210,17 @@ MathSciNet での確認と原典の照合（`docs/literature_mathscinet_chat_202
 - Remark 4.6：「found independently」を「computed with our own programs … we did not use the relations of the repository」に替え、全数探索の対象（係数が $\{-1,0,1\}$ の元）を書いた。
 
 リポジトリの内容は 2026-12-26 に README を読み直して確かめた（元の形、行の形、個数、$c=50$、$h<37.717103$。コミットの日付は README からは読めない）。ビルドは clean、Overfull 0、どちらも 22 ページ。`mathdiff.py`：定理類、別行立ての式、表の行に差なし。未監査。
+
+### 追記（2026-12-26 朝）：経緯の説明ではなく先行研究として書く
+
+利用者の指摘：経緯の説明や謝辞ではなく、先行研究として扱うべき。
+
+上の「直したこと」のうち、序の「Related work」に入れた経緯の文（いつ読んだか、何を知ったか）は取り除き、次の形にした（英語版と日本語版）。
+
+- 定理 1.1 の後：「For $m = 23$, Chakkour [Cha26] reported a proof that does not assume it.」を足した。
+- 表 1：$23$ を「without GRH」の列にも [Cha26] をつけて入れ、説明文に「to Chakkour for $m = 23$, whose proof is reported in the software repository [Cha26]」を足した。
+- 第 1 段の説明：「Chakkour [Cha26] used relations in this way for $m = 23$.」を足した。
+- Related work：「Chakkour reported an unconditional proof in the software repository [Cha26]; we found no paper that contains it. His proof uses the inequality of Miller and relations of the same kind as in Section 4.1, for elements $c + \sum_i a_i \eta_i$ whose coefficients all lie in $\{-1, 0, 1\}$. For $m \in \{23, 29, 7^2, 3^4\}$, steps 1 and 2 of this note use the same method; we find the elements by lattice reduction and not by an exhaustive search. Our proof for $m = 23$ uses relations that we computed with our own programs (Remark 4.6).」
+- Remark 4.6 は上の形のまま。
+
+「claims」は「reported」にした（ERH の証明の報告と同じ語）。先方の検証プログラムは、こちらでは実行していない。ビルドは clean、Overfull 0、どちらも 22 ページ。`mathdiff.py`：定理類と別行立ての式に差なし、表の行の差は表 1 の 1 行だけ。未監査。
