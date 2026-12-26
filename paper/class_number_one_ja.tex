@@ -196,21 +196,21 @@ GranthamとSmithの体$k_{2^7}$は$\mathbb{Q}(e^{2\pi i/512})$の最大実部分
 \section{体\texorpdfstring{$k_{p^n}$}{k(p^n)}とGauss周期} \label{sec:field}
 
 $m = p^n$を\cref{thm:main}の12個の次数の一つとする；素数$p$は奇数である．
-複素数$e^{2\pi i/p^{n+1}}$を$\zeta$と書く．
-位数$(p-1)p^n$の巡回群$(\mathbb{Z}/p^{n+1}\mathbb{Z})^\times$を，$\mathbb{Q}(\zeta)/\mathbb{Q}$のGalois群と同一視する：$p$と素な整数$a$の類が自己同型$\zeta \mapsto \zeta^a$に対応する．
+正の整数$j$に対して，複素数$e^{2\pi i/p^j}$を$\zeta_{p^j}$と書く．
+位数$(p-1)p^n$の巡回群$(\mathbb{Z}/p^{n+1}\mathbb{Z})^\times$を，$\mathbb{Q}(\zeta_{p^{n+1}})/\mathbb{Q}$のGalois群と同一視する：$p$と素な整数$a$の類が自己同型$\zeta_{p^{n+1}} \mapsto \zeta_{p^{n+1}}^a$に対応する．
 $(\mathbb{Z}/p^{n+1}\mathbb{Z})^\times$の位数$p - 1$の部分群を$H$と書く．
-$H$で固定される$\mathbb{Q}(\zeta)$の部分体は$m$次のただ一つの部分体であるから，体$k_m$である．
-$H$は$-1$の類を含むので$k_m$は総実であり，$k_m$の部分体は$0 \le j \le n$についての体$k_{p^j}$である；ここで$k_1 = \mathbb{Q}$である．
-Galois群$\operatorname{Gal}(k_m/\mathbb{Q})$は位数$m$の巡回群である．
+$H$で固定される$\mathbb{Q}(\zeta_{p^{n+1}})$の部分体は$p^n$次のただ一つの部分体であるから，体$k_{p^n}$である．
+$H$は$-1$の類を含むので$k_{p^n}$は総実であり，$k_{p^n}$の部分体は$0 \le j \le n$についての体$k_{p^j}$である；ここで$k_1 = \mathbb{Q}$である．
+Galois群$\operatorname{Gal}(k_{p^n}/\mathbb{Q})$は位数$p^n$の巡回群である．
 $k_m$の整数環を$O_{k_m}$と書く．
 
 $g$を$(\mathbb{Z}/p^{n+1}\mathbb{Z})^\times$の生成元とする．
 $g^m \in H$であるから，$i \in \mathbb{Z}/m\mathbb{Z}$に対してGauss周期
 \[
-\eta_i = \sum_{a \in H} \zeta^{g^i a} \in O_{k_m}
+\eta_i = \sum_{a \in H} \zeta_{p^{n+1}}^{g^i a} \in O_{k_m}
 \]
 が定まる．
-$\mathbb{Q}(\zeta)$の自己同型$\zeta \mapsto \zeta^g$の$k_m$への制限を$\sigma$と書く．
+$\mathbb{Q}(\zeta_{p^{n+1}})$の自己同型$\zeta_{p^{n+1}} \mapsto \zeta_{p^{n+1}}^g$の$k_m$への制限を$\sigma$と書く．
 このとき$\sigma$は$\operatorname{Gal}(k_m/\mathbb{Q})$を生成し，すべての$i \in \mathbb{Z}/m\mathbb{Z}$について$\sigma(\eta_i) = \eta_{i+1}$である．
 証明書では，$m \in \{23, 47\}$で$g = 5$，$m = 41$で$g = 6$，$m \in \{31, 43, 7^2\}$で$g = 3$，ほかの体で$g = 2$を使う．
 
@@ -221,7 +221,7 @@ $\mathbb{Q}(\zeta)$の自己同型$\zeta \mapsto \zeta^g$の$k_m$への制限を
 $k_m$における$q$の剰余次数は，$(\mathbb{Z}/p^{n+1}\mathbb{Z})^\times/H$における$q$の類の位数である．
 とくに，$q$が$k_m$で完全分解するのは，$q^{p-1} \equiv 1 \pmod{p^{n+1}}$であるとき，かつそのときに限る．
 \item 素数$p$は$k_m$で完全分岐する．
-$p$の上にある$k_m$の素イデアル$\mathfrak{p}$は$\pi = \prod_{a \in H} (1 - \zeta^a)$で生成され，$N_{k_m/\mathbb{Q}}(\pi) = p$である．
+$p$の上にある$k_m$の素イデアル$\mathfrak{p}$は$\pi = \prod_{a \in H} (1 - \zeta_{p^{n+1}}^a)$で生成され，$N_{k_m/\mathbb{Q}}(\pi) = p$である．
 \item $k_m$に含まれる$1$の冪根は$\pm 1$だけであり，$k_m$の共役差積は$\mathfrak{p}$の冪であるから，単項である．
 \item $c$と$a_i$（$i \in \mathbb{Z}/m\mathbb{Z}$）を整数とし，$\alpha = c + \sum_i a_i \eta_i$とおく．
 このとき$N_{k_m/\mathbb{Q}}(\alpha) = \prod_{j \in \mathbb{Z}/m\mathbb{Z}} ( c + \sum_{i} a_i \eta_{i+j} )$であり，$|N_{k_m/\mathbb{Q}}(\alpha)| \le ( |c| + (p-1) \sum_i |a_i| )^m$である．
@@ -231,7 +231,7 @@ $p$の上にある$k_m$の素イデアル$\mathfrak{p}$は$\pi = \prod_{a \in H}
 \begin{proof}
 これらは円分体の部分体についての標準的な事実である；\cite[Chapters 2 and 3]{Washington}を見よ．
 (1)については，$k_m$に付随するDirichlet指標の群は，$1 \le j \le n$について，導手$p^{j+1}$の指標をちょうど$(p-1)p^{j-1}$個含み，主張は導手判別式公式から従う．
-(3)については，元$\pi$は$1 - \zeta$の$\mathbb{Q}(\zeta)$から$k_m$へのノルムである．
+(3)については，元$\pi$は$1 - \zeta_{p^{n+1}}$の$\mathbb{Q}(\zeta_{p^{n+1}})$から$k_m$へのノルムである．
 \end{proof}
 
 \cref{lem:field}(2)により，$k_m$で完全分解する素数は，$q^{p-1} \equiv 1 \pmod{p^{n+1}}$をみたす素数$q \ne p$である．
@@ -394,13 +394,13 @@ $k_{23}$と$k_{29}$の小さい完全分解する素数についてのノルム$
 この節では，多くの元の分解を同時に使う．
 それぞれの分解は環$A$に成分をもつベクトルを与え，これらのベクトルが生成する部分加群の指数が有限で$p$の冪であれば，完全分解する素数は解決済みである（\cref{prop:span}）．
 
-複素数$e^{2\pi i/m}$を$\omega$と書き，
+
 \[
 A = \mathbb{Z}[x]/(\Phi_m(x)) , \qquad \Phi_m(x) = \sum_{i=0}^{p-1} x^{i p^{n-1}}
 \]
 とおく．
-環$A$は$\mathbb{Z}[\omega]$に同型である．
-$a \in A$に対して，$a$の像の$\mathbb{Q}(\omega)/\mathbb{Q}$についてのノルムを$\operatorname{Nm}(a)$と書く．
+環$A$は$\mathbb{Z}[\zeta_m]$に同型である．
+$a \in A$に対して，$a$の像の$\mathbb{Q}(\zeta_m)/\mathbb{Q}$についてのノルムを$\operatorname{Nm}(a)$と書く．
 有限集合$T$に対して，基底$(e_q)_{q \in T}$をもつ自由$A$加群を$A^T$と書く．
 $k_m$の類群を加法的に書いて$\operatorname{Cl}$とし，イデアル$\mathfrak{a}$の類を$[\mathfrak{a}]$と書く．
 
@@ -480,7 +480,7 @@ $d \ne 0$ならば，$A^t$における$\mathcal{L}$の指数は有限で，$d$�
 
 \begin{proof}
 $C$を，これらの行列のうち$\operatorname{Nm}(\det C) \ne 0$であるものの一つとする．
-$A^t$から$A^t$への$\mathbb{Z}$線形写像$y \mapsto yC$の行列式は$\prod_\iota \det \iota(C) = \operatorname{Nm}(\det C)$である；ここで$\iota$は$\mathbb{Q}(\omega)$の$\mathbb{C}$への埋め込みを動く．
+$A^t$から$A^t$への$\mathbb{Z}$線形写像$y \mapsto yC$の行列式は$\prod_\iota \det \iota(C) = \operatorname{Nm}(\det C)$である；ここで$\iota$は$\mathbb{Q}(\zeta_m)$の$\mathbb{C}$への埋め込みを動く．
 したがって，その像の$A^t$における指数は$|\operatorname{Nm}(\det C)|$である．
 像は$\mathcal{L}$に含まれるので，$\mathcal{L}$の指数は有限で，$\operatorname{Nm}(\det C)$を割る．
 これがそのような行列のすべてについて成り立つので，指数は$d$を割る．
@@ -523,7 +523,7 @@ $5^3$ & $407\,525$ & $251\,373$ & $31\,620\,443$ & $2$ & $4$から$7$ & $313$ & 
 
 \begin{enumerate}
 \item[(a)] プログラムは，すべての元について，ノルムとその素因数分解を検証する．
-\item[(b)] 分解に現れる完全分解する素数$q$のそれぞれについて，プログラムは$\mathfrak{q}_q$を一度だけ固定する；それは，$\mathbb{Z}[\zeta]$から標数$q$の有限体への環準同型であって$\zeta$を位数$p^{n+1}$の元$z$に写すものの核と，$O_{k_m}$との共通部分である．
+\item[(b)] 分解に現れる完全分解する素数$q$のそれぞれについて，プログラムは$\mathfrak{q}_q$を一度だけ固定する；それは，$\mathbb{Z}[\zeta_{p^{n+1}}]$から標数$q$の有限体への環準同型であって$\zeta_{p^{n+1}}$を位数$p^{n+1}$の元$z$に写すものの核と，$O_{k_m}$との共通部分である．
 Gauss周期の像$\rho_i = \sum_{a \in H} z^{g^i a}$は$\mathbb{F}_q$に属し，$\alpha = c + \sum_i a_i \eta_i$について
 \[
 \alpha \in \sigma^{-j}(\mathfrak{q}_q) \iff c + \sum_i a_i \rho_{i+j} = 0 \ \text{ in } \mathbb{F}_q
@@ -793,9 +793,9 @@ $m = 59$では，多項式$\psi_4$は$m = 53$について選んだものであ�
 この節では，\cref{tab:friedman}の8個の体について第3段を行う．
 \cref{lem:units}は円単数による判定法であり，\cref{prop:ell}は，それを第2段の上界より小さい素数に適用した結果を述べる．
 
-$\mathbb{Q}(\zeta)$の自己同型$\zeta \mapsto \zeta^{1+p}$の$k_m$への制限を$\tau$と書く；これは$\operatorname{Gal}(k_m/\mathbb{Q})$を生成する．
+$\mathbb{Q}(\zeta_{p^{n+1}})$の自己同型$\zeta_{p^{n+1}} \mapsto \zeta_{p^{n+1}}^{1+p}$の$k_m$への制限を$\tau$と書く；これは$\operatorname{Gal}(k_m/\mathbb{Q})$を生成する．
 \[
-\eta = \frac{\tau(\pi)}{\pi} = \prod_{a \in H} \frac{1 - \zeta^{(1+p)a}}{1 - \zeta^a}
+\eta = \frac{\tau(\pi)}{\pi} = \prod_{a \in H} \frac{1 - \zeta_{p^{n+1}}^{(1+p)a}}{1 - \zeta_{p^{n+1}}^a}
 \]
 とおく．
 $\tau(\pi)$と$\pi$は同じイデアル$\mathfrak{p}$を生成するので，元$\eta$は$k_m$の単数である．
@@ -807,7 +807,7 @@ $E$における$C_{k_m}$の指数は$2^{m-1} h(k_m)$である．
 
 \begin{proof}
 $C_{k_m}$の単数規準は，$\operatorname{Gal}(k_m/\mathbb{Q})$の自明でない指標$\chi$にわたる数$\sum_{\rho} \chi(\rho) \log|\rho(\pi)|$の積の絶対値である（$\rho$は$\operatorname{Gal}(k_m/\mathbb{Q})$を動く）；これは群行列式についてのDedekindの公式から従う．
-$\chi$の導手が$p^{j+1}$ならば，この数は$\sum_{b} \chi(b) \log|1 - \zeta_j^b|$である；ここで$1 \le j \le n$，$\zeta_j = e^{2\pi i/p^{j+1}}$であり，$b$は$(\mathbb{Z}/p^{j+1}\mathbb{Z})^\times$を動く；その絶対値は$p^{(j+1)/2} |L(1, \bar\chi)|$である\cite[Theorem 4.9]{Washington}．
+$\chi$の導手が$p^{j+1}$ならば，この数は$\sum_{b} \chi(b) \log|1 - \zeta_{p^{j+1}}^b|$である；ここで$1 \le j \le n$であり，$b$は$(\mathbb{Z}/p^{j+1}\mathbb{Z})^\times$を動く；その絶対値は$p^{(j+1)/2} |L(1, \bar\chi)|$である\cite[Theorem 4.9]{Washington}．
 したがって，\cref{lem:field}(1)と\eqref{eq:cnf}により，$C_{k_m}$の単数規準は$2^{m-1} h(k_m) R(k_m)$である．
 \end{proof}
 
