@@ -60,6 +60,7 @@
 $p^n$が12個の数$23$，$29$，$31$，$37$，$41$，$43$，$47$，$7^2$，$53$，$59$，$3^4$，$5^3$のどれかであるとき，$k_{p^n}$の類数が$1$であることを証明する．
 証明は一般Riemann予想を仮定しない．
 我々の知るかぎり，これら12個の体のうち8個については，類数は，この予想のもとでも，これまで知られていなかった．
+$p^n = 23$については，この予想を仮定しない証明が，Chakkourによってすでに与えられている．
 既知の結果と合わせると，$p^n \le 59$であるすべての素数冪$p^n$について$k_{p^n}$の類数は$1$である．
 どの証明も3段からなる：多くの素イデアルが単項であることを示し，そのもとで解析的な不等式が類数を上から抑え，この上界より小さい素数を除く．
 \end{abstract}
@@ -84,7 +85,7 @@ $m \in \{23,\ 29,\ 31,\ 37,\ 41,\ 43,\ 47,\ 7^2,\ 53,\ 59,\ 3^4,\ 5^3\}$とす�
 \cref{tab:known}は，等式$h(k_m) = 1$がこれまで知られていた素数冪$m$を示す．
 我々の知るかぎり，$m \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$については，$k_m$の類数は，一般Riemann予想のもとでも，これまで知られていなかった．
 $m \in \{23, 29, 31, 3^4\}$については，この予想のもとで知られていた．
-$m = 23$については，Chakkour \cite{Chakkour2026b23}が，この予想を仮定しない証明を報告している．
+$m = 23$については，Chakkour \cite{Chakkour2026b23}がこの予想を仮定せずに等式を証明している；\cref{thm:main}のこの場合は新しくない．
 どの資料を確かめたかは\cref{sec:record}に述べ，最近の関連する研究はこの序の最後に述べる．
 
 \begin{table}[ht]
@@ -104,7 +105,7 @@ $23$から$31$ & $23$ \cite{Chakkour2026b23} & $23, 29, 31$ & $23, 29, 31$ \\
 $37$から$59$ & & & $37, 41, 43, 47, 53, 59$ \\
 \bottomrule
 \end{tabular}
-\caption{このノートより前に等式$h(k_m) = 1$が知られていた素数冪$m = p^n$と，\cref{thm:main}の素数冪．ここでGRHは一般Riemann予想を表す．第2列は，証明がGRHを仮定しない結果を示す；これらはWeber，Cohn，Bauer，Masley，van der Linden，Millerによるもの（\cite[Table 1 and Theorem 7]{Miller2015JNT}と\cite{Cohn1960NumerMath, Bauer1969JNT, Masley1978Compositio, vanderLinden1982MathComp, Miller2014ActaArith, Miller2014JCM}を見よ），$m = 2^7$についてのGranthamとSmithによるもの\cite[Theorem 1.1]{GranthamSmith2026-arXiv}，および$m = 23$についてのChakkourによるものである；Chakkourの証明は，ソフトウェアのリポジトリ\cite{Chakkour2026b23}で報告されている．第3列は，証明がGRHを仮定する結果を示す；\cite[Table 1 and Table 2]{Miller2015JNT}，\cite[Theorem 2]{vanderLinden1982MathComp}，\cite{Coates2012ICCM}を見よ．}
+\caption{このノートより前に等式$h(k_m) = 1$が知られていた素数冪$m = p^n$と，\cref{thm:main}の素数冪．ここでGRHは一般Riemann予想を表す．第2列は，証明がGRHを仮定しない結果を示す；これらはWeber，Cohn，Bauer，Masley，van der Linden，Millerによるもの（\cite[Table 1 and Theorem 7]{Miller2015JNT}と\cite{Cohn1960NumerMath, Bauer1969JNT, Masley1978Compositio, vanderLinden1982MathComp, Miller2014ActaArith, Miller2014JCM}を見よ），$m = 2^7$についてのGranthamとSmithによるもの\cite[Theorem 1.1]{GranthamSmith2026-arXiv}，および$m = 23$についてのChakkourによるもの\cite{Chakkour2026b23}である．第3列は，証明がGRHを仮定する結果を示す；\cite[Table 1 and Table 2]{Miller2015JNT}，\cite[Theorem 2]{vanderLinden1982MathComp}，\cite{Coates2012ICCM}を見よ．}
 \label{tab:known}
 \end{table}
 
@@ -196,10 +197,10 @@ $m \in \{53, 59, 5^3\}$では，第1段が作業の主な部分である：探�
 \subsection*{関連する研究}
 総実体のDedekindゼータ関数についてのRiemann予想の証明が，最近報告された\cite{AxiomMath2026ERH-Hexagon, Liu2026ERH-arXiv}．
 このノートには，一般Riemann予想を仮定する結果はない．
-$m = 23$については，Chakkourが，ソフトウェアのリポジトリ\cite{Chakkour2026b23}で無条件の証明を報告している；それを含む論文は見つからなかった．
+$m = 23$については，Chakkour \cite{Chakkour2026b23}が，一般Riemann予想を仮定せずに等式$h(k_{23}) = 1$を証明した．
 その証明は，Millerの不等式と，係数がすべて$\{-1, 0, 1\}$に属する元$c + \sum_i a_i \eta_i$についての，\cref{sec:one}と同じ種類の関係式を使う．
 $m \in \{23, 29, 7^2, 3^4\}$については，このノートの第1段と第2段は同じ方法を使う；我々は，元を全数探索ではなく格子の簡約で見つける．
-$m = 23$についての我々の証明は，我々自身のプログラムで計算した関係式を使う（\cref{rem:23}）．
+$m = 23$については，我々自身のプログラムで計算した関係式を使って，この証明を繰り返す（\cref{rem:23}）．
 GranthamとSmith \cite[Theorem 1.1]{GranthamSmith2026-arXiv}は，一般Riemann予想を仮定せずに等式$h(k_{2^7}) = 1$を証明した；体$k_{2^7}$は$\mathbb{Q}(e^{2\pi i/512})$の最大実部分体である．
 彼らは\cite[Section 4]{GranthamSmith2026-arXiv}で，準備中の原稿において，最大実部分体の次数が$128$より小さいすべての円分体について，その最大実部分体の類数を確認または決定し，さらに次数が$512$より小さいそのような部分体の一部についても同様である，と述べている．
 \cref{thm:main}の12個の体のうち，円分体の最大実部分体であるものは$k_{3^4} = \mathbb{Q}(e^{2\pi i/243})^+$だけである；その次数は$81$である．

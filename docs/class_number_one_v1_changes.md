@@ -224,3 +224,15 @@ MathSciNet での確認と原典の照合（`docs/literature_mathscinet_chat_202
 - Remark 4.6 は上の形のまま。
 
 「claims」は「reported」にした（ERH の証明の報告と同じ語）。先方の検証プログラムは、こちらでは実行していない。ビルドは clean、Overfull 0、どちらも 22 ページ。`mathdiff.py`：定理類と別行立ての式に差なし、表の行の差は表 1 の 1 行だけ。未監査。
+
+### 追記（2026-12-26 朝、続き）：但し書きを除き、$m=23$ が新しくないことを書く
+
+利用者の指摘：「we found no paper that contains it」は不要。すでに出ているものについて、こちらが先取権を主張するような書き方はおかしい。
+
+- 「we found no paper that contains it」を除いた。「reported」もやめ、「Chakkour [Cha26] proved the equality $h(k_{23}) = 1$ without the generalized Riemann hypothesis.」にした。
+- 概要に「For $p^n = 23$, a proof without this hypothesis was given before by Chakkour.」を足した（概要の「8 個は GRH のもとでも知られていなかった」だけだと、残りの 4 個は無条件の証明が新しいと読めるため）。
+- 定理 1.1 の後：「For $m = 23$, the equality was proved without this hypothesis by Chakkour [Cha26]; this case of Theorem 1.1 is not new.」
+- 表 1 の説明文：「and to Chakkour for $m = 23$ [Cha26]」。
+- Related work の最後の文：「For $m = 23$, we repeat the proof with relations that we computed with our own programs (Remark 4.6).」
+
+定理 1.1 の一覧に 23 を残すことは変えていない（利用者の判断、2026-12-24）。英語版と日本語版の両方。ビルドは clean、Overfull 0、どちらも 22 ページ。未監査。

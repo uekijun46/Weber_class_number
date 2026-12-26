@@ -28,6 +28,7 @@ For a prime number $p$ and a positive integer $n$, let $k_{p^n}$ denote the $n$-
 We prove that $k_{p^n}$ has class number $1$ if $p^n$ is one of the twelve numbers $23$, $29$, $31$, $37$, $41$, $43$, $47$, $7^2$, $53$, $59$, $3^4$, $5^3$.
 The proofs do not assume the generalized Riemann hypothesis.
 To our knowledge, for eight of these twelve fields the class number was not known before, even under this hypothesis.
+For $p^n = 23$, a proof without this hypothesis was given before by Chakkour.
 Together with the known results, it follows that $k_{p^n}$ has class number $1$ for every prime power $p^n \le 59$.
 Each proof has three steps: many prime ideals are shown to be principal, an analytic inequality then bounds the class number, and the prime numbers below this bound are excluded.
 \end{abstract}
@@ -54,7 +55,7 @@ The proof does not assume the generalized Riemann hypothesis.
 \Cref{tab:known} shows the prime powers $m$ for which the equality $h(k_m) = 1$ was known before.
 To our knowledge, for $m \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$ the class number of $k_m$ was not known before, even under the generalized Riemann hypothesis.
 For $m \in \{23, 29, 31, 3^4\}$, it was known under this hypothesis.
-For $m = 23$, Chakkour \cite{Chakkour2026b23} reported a proof that does not assume it.
+For $m = 23$, the equality was proved without this hypothesis by Chakkour \cite{Chakkour2026b23}; this case of \cref{thm:main} is not new.
 \Cref{sec:record} states which sources we checked, and the end of this introduction describes recent related work.
 
 \begin{table}[ht]
@@ -74,7 +75,7 @@ $23$ to $31$ & $23$ \cite{Chakkour2026b23} & $23, 29, 31$ & $23, 29, 31$ \\
 $37$ to $59$ & & & $37, 41, 43, 47, 53, 59$ \\
 \bottomrule
 \end{tabular}
-\caption{The prime powers $m = p^n$ for which the equality $h(k_m) = 1$ was known before this note, and those of \cref{thm:main}. Here GRH stands for the generalized Riemann hypothesis. The second column shows the results whose proofs do not assume GRH; they are due to Weber, Cohn, Bauer, Masley, van der Linden, and Miller, see \cite[Table 1 and Theorem 7]{Miller2015JNT} and \cite{Cohn1960NumerMath, Bauer1969JNT, Masley1978Compositio, vanderLinden1982MathComp, Miller2014ActaArith, Miller2014JCM}, to Grantham and Smith for $m = 2^7$ \cite[Theorem 1.1]{GranthamSmith2026-arXiv}, and to Chakkour for $m = 23$, whose proof is reported in the software repository \cite{Chakkour2026b23}. The third column shows the results whose proofs assume GRH; see \cite[Table 1 and Table 2]{Miller2015JNT}, \cite[Theorem 2]{vanderLinden1982MathComp}, and \cite{Coates2012ICCM}.}
+\caption{The prime powers $m = p^n$ for which the equality $h(k_m) = 1$ was known before this note, and those of \cref{thm:main}. Here GRH stands for the generalized Riemann hypothesis. The second column shows the results whose proofs do not assume GRH; they are due to Weber, Cohn, Bauer, Masley, van der Linden, and Miller, see \cite[Table 1 and Theorem 7]{Miller2015JNT} and \cite{Cohn1960NumerMath, Bauer1969JNT, Masley1978Compositio, vanderLinden1982MathComp, Miller2014ActaArith, Miller2014JCM}, to Grantham and Smith for $m = 2^7$ \cite[Theorem 1.1]{GranthamSmith2026-arXiv}, and to Chakkour for $m = 23$ \cite{Chakkour2026b23}. The third column shows the results whose proofs assume GRH; see \cite[Table 1 and Table 2]{Miller2015JNT}, \cite[Theorem 2]{vanderLinden1982MathComp}, and \cite{Coates2012ICCM}.}
 \label{tab:known}
 \end{table}
 
@@ -165,10 +166,10 @@ They are available, together with the programs, at
 \subsection*{Related work}
 Proofs of the Riemann hypothesis for the Dedekind zeta functions of totally real fields were recently reported \cite{AxiomMath2026ERH-Hexagon, Liu2026ERH-arXiv}.
 This note contains no result that assumes the generalized Riemann hypothesis.
-For $m = 23$, Chakkour reported an unconditional proof in the software repository \cite{Chakkour2026b23}; we found no paper that contains it.
+For $m = 23$, Chakkour \cite{Chakkour2026b23} proved the equality $h(k_{23}) = 1$ without the generalized Riemann hypothesis.
 His proof uses the inequality of Miller and relations of the same kind as in \cref{sec:one}, for elements $c + \sum_i a_i \eta_i$ whose coefficients all lie in $\{-1, 0, 1\}$.
 For $m \in \{23, 29, 7^2, 3^4\}$, steps 1 and 2 of this note use the same method; we find the elements by lattice reduction and not by an exhaustive search.
-Our proof for $m = 23$ uses relations that we computed with our own programs (\cref{rem:23}).
+For $m = 23$, we repeat the proof with relations that we computed with our own programs (\cref{rem:23}).
 Grantham and Smith \cite[Theorem 1.1]{GranthamSmith2026-arXiv} proved the equality $h(k_{2^7}) = 1$ without the generalized Riemann hypothesis; the field $k_{2^7}$ is the maximal real subfield of $\mathbb{Q}(e^{2\pi i/512})$.
 They state in \cite[Section 4]{GranthamSmith2026-arXiv} that, in a manuscript in preparation, they have checked or determined the class number of the maximal real subfield of every cyclotomic field for which this subfield has degree less than $128$, and of some such subfields of degree less than $512$.
 Among the twelve fields of \cref{thm:main}, only $k_{3^4} = \mathbb{Q}(e^{2\pi i/243})^+$ is the maximal real subfield of a cyclotomic field; its degree is $81$.
