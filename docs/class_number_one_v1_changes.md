@@ -366,3 +366,4 @@ $23\le p\le59$ の素数は 9 個（23、29、31、37、41、43、47、53、59�
 - abstract の最後の文を "In each case, after showing that many prime ideals are principal, we bound … and exclude …" にした（"we show that many prime ideals are principal, bound …" では、bound と exclude の主語が that 節の "many prime ideals" とも読める）。
 - さらに abstract の最後の文を "Each proof has three steps: showing that …, bounding …, and excluding …" にした（動名詞を 3 つ並べる。"after showing that" はぎこちない）。
 - abstract の最後の文を "In each case, we first show that …; we then bound … and exclude the prime numbers below this bound." に決めた（利用者の判断。上界は第2段と第3段に共通なので、後半の 1 節にまとめる）。
+- 命題 4.11 の証明は列挙で終わるので、終了マークが次の行に落ちていた。最後の項目 (d) に \qedhere を置き、同じ行の右端に出るようにした（英語版と日本語版）。
