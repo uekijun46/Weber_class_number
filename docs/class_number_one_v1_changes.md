@@ -375,3 +375,4 @@ $23\le p\le59$ の素数は 9 個（23、29、31、37、41、43、47、53、59�
 - §1.2 の「$p^n \in \{2, 3, 2^2\}$ の場合は古典的である」を "follow from the Minkowski bound (see also [GS26, Section 1])" に替えた（日本語版「Minkowskiの限界から従う（[GS26, Section 1]も見よ）」）。Miller の Table 1 にこの 3 つの体はない。GS26 の序文は $k_2$ を Wantzel、$k_{2^2}$ を（Cohn によれば）Weber の Lehrbuch II、$k_{2^3}$ を Cohn に帰す。吉崎さんの概説の「Weber が $n=1,2,3$」は、本人に確かめたところ詳しく調べたものではなかった（利用者が LINE で確認、2026-12-26）。
 - 日本語版の題名の改行を「いくつかのlayerの」の後に移した（2 行の長さの釣り合い）。
 - 謝辞を \subsection* にし、住所と電子メールを小さい字の 1 段落にした。日本語版は電子メールの行だけが 1 ページに落ちていたので、23 ページから 22 ページに減った。
+- 1 ページ目の脚注と文献 [Uek26b] のリンクを、リポジトリの先頭（main の日本語の README が出る）ではなく、共有用ブランチ https://github.com/uekijun46/Weber_class_number/tree/class-number-one に向けた。
