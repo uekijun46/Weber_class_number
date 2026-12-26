@@ -62,20 +62,14 @@ For $m = 23$, the equality was proved without this hypothesis by Chakkour \cite{
 \centering
 \small
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{llll}
+\begin{tabular}{@{}ll@{}}
 \toprule
-$p$ & without GRH & assuming GRH & \cref{thm:main} \\
-\midrule
-$2$ & $2, 2^2, \dots, 2^6$, and $2^7$ \cite{GranthamSmith2026-arXiv} & $2^7$ & \\
-$3$ & $3, 3^2, 3^3$ & $3^4$ & $3^4$ \\
-$5$ & $5, 5^2$ & & $5^3$ \\
-$7$ & $7$ & & $7^2$ \\
-$11$ to $19$ & $11, 13, 17, 19$ & & \\
-$23$ to $31$ & $23$ \cite{Chakkour2026b23} & $23, 29, 31$ & $23, 29, 31$ \\
-$37$ to $59$ & & & $37, 41, 43, 47, 53, 59$ \\
+without GRH & $2$, $3$, $2^2$, $5$, $7$, $2^3$, $3^2$, $11$, $13$, $2^4$, $17$, $19$, $23$, $5^2$, $3^3$, $2^5$, $2^6$, $2^7$ \\
+assuming GRH & $23$, $29$, $31$, $3^4$, $2^7$ \\
+\cref{thm:main} & $23$, $29$, $31$, $37$, $41$, $43$, $47$, $7^2$, $53$, $59$, $3^4$, $5^3$ \\
 \bottomrule
 \end{tabular}
-\caption{The prime powers $m = p^n$ for which the equality $h(k_m) = 1$ was known before this note, and those of \cref{thm:main}. Here GRH stands for the generalized Riemann hypothesis. The second column shows the results whose proofs do not assume GRH; they are due to Weber, Cohn, Bauer, Masley, van der Linden, and Miller, see \cite[Table 1 and Theorem 7]{Miller2015JNT} and \cite{Cohn1960NumerMath, Bauer1969JNT, Masley1978Compositio, vanderLinden1982MathComp, Miller2014ActaArith, Miller2014JCM}, to Grantham and Smith for $m = 2^7$ \cite[Theorem 1.1]{GranthamSmith2026-arXiv}, and to Chakkour for $m = 23$ \cite{Chakkour2026b23}. The third column shows the results whose proofs assume GRH; see \cite[Table 1 and Table 2]{Miller2015JNT}, \cite[Theorem 2]{vanderLinden1982MathComp}, and \cite{Coates2012ICCM}.}
+\caption{The prime powers $m = p^n$ for which the equality $h(k_m) = 1$ was known before this note, and those of \cref{thm:main}, in increasing order. Here GRH stands for the generalized Riemann hypothesis. The first row shows the results whose proofs do not assume GRH; they are due to Weber, Cohn, Bauer, Masley, van der Linden, and Miller, see \cite[Table 1 and Theorem 7]{Miller2015JNT} and \cite{Cohn1960NumerMath, Bauer1969JNT, Masley1978Compositio, vanderLinden1982MathComp, Miller2014ActaArith, Miller2014JCM}, to Grantham and Smith for $m = 2^7$ \cite[Theorem 1.1]{GranthamSmith2026-arXiv}, and to Chakkour for $m = 23$ \cite{Chakkour2026b23}. The second row shows the results whose proofs assume GRH; see \cite[Table 1 and Table 2]{Miller2015JNT}, \cite[Theorem 2]{vanderLinden1982MathComp}, and \cite{Coates2012ICCM}.}
 \label{tab:known}
 \end{table}
 
@@ -85,7 +79,7 @@ If $m \le 59$, or if $m \in \{2^6, 2^7, 3^4, 5^3\}$, then $h(k_m) = 1$.
 \end{corollary}
 
 \begin{proof}
-Every prime power $m \le 59$ belongs to the second column of \cref{tab:known} or to the list of \cref{thm:main}, and so does every $m \in \{2^6, 2^7, 3^4, 5^3\}$.
+Every prime power $m \le 59$ belongs to the first row of \cref{tab:known} or to the list of \cref{thm:main}, and so does every $m \in \{2^6, 2^7, 3^4, 5^3\}$.
 \end{proof}
 
 The ingredients of the proofs are known.
