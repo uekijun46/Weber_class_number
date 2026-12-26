@@ -238,3 +238,13 @@ MathSciNet での確認と原典の照合（`docs/literature_mathscinet_chat_202
 定理 1.1 の一覧に 23 を残すことは変えていない（利用者の判断、2026-12-24）。英語版と日本語版の両方。ビルドは clean、Overfull 0、どちらも 22 ページ。未監査。
 
 利用者の補足（同日）：$m=23$ は「ついでの独立検証」という位置づけになる。概要、定理 1.1 の後、Related work の 3 箇所を「our computation is a second verification of his result」（日本語版は「その結果の独立な検証である」）の形にした。英語版で independent を避けたのは、一次独立の語と紛れないようにするため。
+
+### 追記（2026-12-26 朝）：題名と概要を、個数ではなく範囲で書く
+
+利用者の判断：題名は範囲で書く形にする（「twelve」は新しい結果の個数に読めるが、実際は新しいもの 8 個、GRH のもとで既知 3 個、先行結果の検証 1 個）。
+
+- 題名：「Class number one for the layers of degree at most $59$ of cyclotomic $\mathbb{Z}_p$-extensions of $\mathbb{Q}$」（柱は「Layers of degree at most 59」）。日本語版：「$\mathbb{Q}$の円分$\mathbb{Z}_p$拡大の次数$59$以下のlayerの類数は$1$である」。どちらも改行の位置を手で指定した。
+- 概要：最初に「$p^n\le59$ のすべての素数冪と $3^4$、$5^3$ で類数は 1」を述べ、次に「そのために 12 個の場合を証明する。$59$ 以下のほかの素数冪では既知」と書く形にした。最後のほうにあった「Together with the known results, …」の文は除いた。
+- 定理 1.1 の一覧（12 個）と系 1.2 は変えていない。一覧から 23 を外すかどうかは、Chakkour 氏への連絡の結果を見てから決める。
+
+英語版と日本語版の両方。ビルドは clean、Overfull 0、どちらも 22 ページ。`mathdiff.py`：定理類、別行立ての式、表の行に差なし。未監査。
