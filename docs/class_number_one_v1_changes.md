@@ -267,3 +267,18 @@ $23\le p\le59$ の素数は 9 個（23、29、31、37、41、43、47、53、59�
 - 説明文の「second column」「third column」を「first row」「second row」に、系 1.2 の証明の「second column」を「first row」に直した（日本語版は「第2列」「第3列」を「第1行」「第2行」に）。説明文に「in increasing order」（小さい順に）を足した。
 
 並びは確かめた：第 1 行は 2, 3, 4, 5, 7, 8, 9, 11, 13, 16, 17, 19, 23, 25, 27, 32, 64, 128、第 2 行は 23, 29, 31, 81, 128、第 3 行は 23, 29, 31, 37, 41, 43, 47, 49, 53, 59, 81, 125。$59$ 以下の素数冪 25 個は、第 1 行と第 3 行の和に全部入る。ビルドは clean、Overfull 0、どちらも 22 ページ。`mathdiff.py`：定理類と別行立ての式に差なし、表の行の差は表 1 だけ。英語版では表が低くなったため、2 ページ目の下に空きができた（削る段階で変わる）。未監査。
+
+## 2026-12-26 朝：利用者のプレプリント（mkc シリーズ）の体裁に合わせる、内部メモの印、概要の整理
+
+利用者の指示：(1) 直近のプレプリント（mkc シリーズなど）の体裁に合わせる。(2) 英語版も題名に「ドラフト」と入れる。(3) 特に第 8 節で、研究ノート的で投稿論文向きでない箇所は、それと分かるようにする。(4) 概要に先行文献の解説が混ざっている。
+
+参照したもの：Dropbox の `ju_mkc2_Lie_arXiv.tex` と `ju_mkc1_arXiv.tex`（2026-11-30）。
+
+- **体裁**（英語版）：`amsart` から `article`（11pt、a4paper、余白 30 mm）。`hyperref` は `linktocpage=true`（目次はページ番号だけがリンク）、色付きのリンクはやめた（mkc と同じ）。`lineno` と `time` を読み込む（`\linenumbers` は mkc と同じく注釈のまま）。式の番号は節ごと（`\numberwithin{equation}{section}`）、列挙は「(1)」。題名は太字で、著者は `\Large`、日付の行はなし。概要の後に、印のない脚注で日付（`\today` と `\now`、ビルドした機械の時刻なので UTC と書いた）、2020 MSC、Keywords を置き、`{\small\tableofcontents}`。謝辞は `\section*{Acknowledgments}` に、研究費の欄は `%% TODO(Jun)` の注釈だけ（番号は入れていない）。AI の利用は mkc と同じく謝辞の中に移した（「Use of AI」の節はなくした）。文献表は `{\small …}`、住所と電子メールは文献表の後。環境の名前（theorem など）は変えていない（出力は同じ）。
+- **題名**：最後の行に「(Draft)」。日本語版は「（草稿，日本語版）」を題名の中に移した。
+- **MSC と Keywords**（私の案、要確認）：11R29（主）；11R18、11R23、11Y40（副）。Keywords：Weber's class number problem, cyclotomic $\mathbb{Z}_p$-extension, class number, identity of Friedman, cyclotomic unit。
+- **AI の文**：mkc の文に合わせて「This work was carried out in November and December 2026 in extensive collaboration with Claude (Anthropic; models Fable 5.2, Opus 5.5, and Opus 5.6, accessed through claude.ai and Claude Code) on the programs, on the computations and their audits, and on the manuscript. The author takes full responsibility for the content of this note.」とした。mkc にある「All mathematical content has been verified by the author」は入れていない（まだ利用者が読む前のため）。モデルの一覧は要確認。
+- **内部メモ**：mkc の `\internal` と同じ命令（枠つき、「Internal note, not for the published version.」、日本語版は「内部メモ．公表する版には入れない．」）を定義し、表示する設定にした。公表する版では `\renewcommand{\internal}[1]{}` の注釈を外せば消える。印を付けたのは次の 6 箇所：序の「どの資料を確かめたかは第 8 節」の文、Remark 4.13（探索）、第 8 節の Data の後半（ブランチ上のファイル、RESULT.md、以前の 4 個のノート）、Running times、The literature、Audits。Data の前半（リポジトリ、証明書のチェックサム）と Floating point numbers（証明が使う仮定）は本文のまま。序の「Section 8 describes these records and the audits of the programs」は「… these records」にした。
+- **概要**：「To our knowledge, … not known before」と「For $p^n = 23$, … Chakkour …」の 2 文を除いた（新しさと先行結果の話は序に任せる）。「Together with the known results, … $p^n\le59$」は結果（系 1.2）なので残した。
+
+ビルドは clean、Overfull 0、未定義の参照なし。英語版 20 ページ、日本語版 22 ページ。`mathdiff.py`：定理類 27、別行立ての式 19、表の行 57 に差なし。`enja.py`：ラベル、引用、cref、texttt は一致。未監査。

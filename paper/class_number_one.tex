@@ -1,8 +1,11 @@
-\documentclass[11pt]{amsart}
+\documentclass[11pt,a4paper]{article}
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=30mm]{geometry}
 \usepackage{booktabs}
-\usepackage[colorlinks=true,allcolors=blue,linktoc=page]{hyperref}
-\usepackage[capitalize]{cleveref}   % without the option nameinlink, only the number is a link
+\usepackage[linktocpage=true]{hyperref}
+\usepackage[capitalize]{cleveref}   % no nameinlink: only the number is a link
+\usepackage[pagewise, mathlines]{lineno} %\linenumbers
+\usepackage{time}
 
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
@@ -13,27 +16,32 @@
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
 
-\title[Layers of class number one]{Class number one for the layers of degree \\ $p$ ($23 \le p \le 59$), $7^2$, $3^4$, $5^3$ \\ of cyclotomic $\mathbb{Z}_p$-extensions of $\mathbb{Q}$}
-\author{Jun Ueki}
-\address{Department of Mathematics, Faculty of Science, Ochanomizu University, 2-1-1 Otsuka, Bunkyo-ku, Tokyo 112-8610, Japan}
-\email{uekijun46@gmail.com}
-\date{December 26, 2026 (draft)}
+\numberwithin{equation}{section}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\newcommand{\internal}[1]{\par\medskip\noindent
+\fbox{\parbox{0.95\linewidth}{\small\textbf{Internal note, not for the
+published version.}\\ #1}}\par\medskip}
+%\renewcommand{\internal}[1]{}  % suppressed in the submitted version
+\emergencystretch=3em
 
-\emergencystretch=1.5em
+\title{\bfseries Class number one for the layers of degree\\ $p$ \textup{(}$23 \le p \le 59$\textup{)}, $7^2$, $3^4$, $5^3$\\ of cyclotomic $\mathbb{Z}_p$-extensions of $\mathbb{Q}$\\[1ex] {\large\mdseries (Draft)}}
+\author{\Large Jun Ueki}
+\date{}%\today}
 
 \begin{document}
-
+\maketitle
 \begin{abstract}
 For a prime number $p$ and a positive integer $n$, let $k_{p^n}$ denote the $n$-th layer of the cyclotomic $\mathbb{Z}_p$-extension of $\mathbb{Q}$; it is a field of degree $p^n$.
 We prove that $k_{p^n}$ has class number $1$ if $p^n$ is one of the twelve numbers $23$, $29$, $31$, $37$, $41$, $43$, $47$, $7^2$, $53$, $59$, $3^4$, $5^3$.
 The proofs do not assume the generalized Riemann hypothesis.
-To our knowledge, for eight of these twelve fields the class number was not known before, even under this hypothesis.
-For $p^n = 23$, a proof without this hypothesis was given before by Chakkour, and our computation is a second verification of his result.
 Together with the known results, it follows that $k_{p^n}$ has class number $1$ for every prime power $p^n \le 59$.
 Each proof has three steps: many prime ideals are shown to be principal, an analytic inequality then bounds the class number, and the prime numbers below this bound are excluded.
 \end{abstract}
 
-\maketitle
+{\renewcommand{\thefootnote}{}\footnotetext{\textit{Date:} \today \ \ \now\ (UTC). \\
+\textit{2020 Mathematics Subject Classification.} 11R29 (primary); 11R18, 11R23, 11Y40 (secondary).\\ \textit{Keywords.} Weber's class number problem, cyclotomic $\mathbb{Z}_p$-extension, class number, identity of Friedman, cyclotomic unit.}}
+
+{\small \setcounter{tocdepth}{2}\tableofcontents}
 
 \section{Introduction} \label{sec:intro}
 
@@ -56,7 +64,8 @@ The proof does not assume the generalized Riemann hypothesis.
 To our knowledge, for $m \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$ the class number of $k_m$ was not known before, even under the generalized Riemann hypothesis.
 For $m \in \{23, 29, 31, 3^4\}$, it was known under this hypothesis.
 For $m = 23$, the equality was proved without this hypothesis by Chakkour \cite{Chakkour2026b23}; this case of \cref{thm:main} is not new, and our computation is a second verification of his result.
-\Cref{sec:record} states which sources we checked, and the end of this introduction describes recent related work.
+The end of this introduction describes recent related work.
+\internal{\Cref{sec:record} states which sources we checked for this statement.}
 
 \begin{table}[ht]
 \centering
@@ -155,7 +164,7 @@ They are available, together with the programs, at
 \begin{center}
 \url{https://github.com/uekijun46/Weber_class_number}
 \end{center}
-\Cref{sec:record} describes these records and the audits of the programs.
+\Cref{sec:record} describes these records.
 
 \subsection*{Related work}
 Proofs of the Riemann hypothesis for the Dedekind zeta functions of totally real fields were recently reported \cite{AxiomMath2026ERH-Hexagon, Liu2026ERH-arXiv}.
@@ -523,13 +532,13 @@ The program that combines them checks that the value for every required $l$ is p
 For $m = 5^3$, the program computes the coefficients of $\det C_i \in A$ in the same way and then the norm as a resultant.
 \end{remark}
 
-\begin{remark} \label{rem:search}
+\internal{\begin{remark} \label{rem:search}
 The elements were found by a search, which is not part of the proof.
 For $m \in \{53, 59, 5^3\}$, we kept the elements whose norm is a product of a power of $p$, of split primes below a bound ($10^6$ for $m \in \{53, 59\}$ and $10^7$ for $m = 5^3$), of at most three further split primes below $10^{10}$, and, for $m = 5^3$, of prime numbers that are not split primes.
 This gave $1\,685\,352$, $1\,316\,150$, and $1\,333\,955$ elements, respectively.
 We then removed, repeatedly, every element with a split prime that occurs in no other element, and every element that does not satisfy condition (2) of \cref{def:vector}.
 For $m = 59$, the least split primes are $53$ and $137$, and many elements fail condition (2) at these primes: of the $111\,590$ elements that survive the first removal, $69\,863$ remain at the end.
-\end{remark}
+\end{remark}}
 
 \section{Upper bounds for the class number} \label{sec:bound}
 
@@ -881,16 +890,16 @@ $59$ & \texttt{509a5e1efe6295e7125cee956435fdffdeba48218490bbd2bd83f9ca7dfe8c32}
 $5^3$ & \texttt{7c55f2cd0ce485fb6414e9b582e5d976fd806c4b5a4812224d029a07e4fbc7fb}
 \end{tabular}
 \end{center}
-The values modulo $l$ of \cref{rem:det}, the integers $\operatorname{Nm}(\det C_i)$, and the logs of the runs are kept on the same branches.
+\internal{The values modulo $l$ of \cref{rem:det}, the integers $\operatorname{Nm}(\det C_i)$, and the logs of the runs are kept on the same branches.
 The records \texttt{RESULT.md} in the folders \texttt{k53}, \texttt{k59}, and \texttt{k125} list the runs.
 The outputs for \cref{prop:boundfriedman} are in the folders \texttt{kernel2/out} and \texttt{k125/kernel2/out}.
-Four earlier notes in the folder \texttt{paper} contain more details: \texttt{k49\_k81.tex} (for $m \in \{23, 29, 7^2, 3^4\}$), \texttt{first\_layers.tex} (for $m \in \{31, 37, 41, 43, 47\}$), \texttt{k53.tex}, and \texttt{k125.tex}.
+Four earlier notes in the folder \texttt{paper} contain more details: \texttt{k49\_k81.tex} (for $m \in \{23, 29, 7^2, 3^4\}$), \texttt{first\_layers.tex} (for $m \in \{31, 37, 41, 43, 47\}$), \texttt{k53.tex}, and \texttt{k125.tex}.}
 
-\subsection*{Running times}
+\internal{\textbf{Running times.}
 The following times are taken from the records of the runs.
 The verifier for $k_{7^2}$ runs in about $9$ seconds.
 For $k_{23}$, the search for the relations took about $4$ minutes on two processor cores.
-For $m = 5^3$, the search for the elements took about $25$ core hours.
+For $m = 5^3$, the search for the elements took about $25$ core hours.}
 
 \subsection*{Floating point numbers}
 The verifier for $m \in \{53, 59, 5^3\}$ uses floating point numbers of double precision in the evaluation of the matrices modulo $l$ in \cref{rem:det}, and for $m = 5^3$ also in the test of the norms modulo prime numbers $l < 2^{31}$.
@@ -898,7 +907,7 @@ It uses them only for sums of products of integers for which the sum of the abso
 We assume that the numerical library computes each entry of a product of matrices by adding up the products of the entries, however the additions are arranged; then every partial sum is an integer that is represented exactly.
 For $m = 59$, the condition is $58 \cdot 2^{47} < 2^{53}$.
 
-\subsection*{The literature}
+\internal{\textbf{The literature.}
 For the statement after \cref{thm:main} that the class numbers were not known before, we checked the following sources in December 2026.
 \begin{itemize}
 \item Tables 1 and 2 of \cite{Miller2015JNT}, and the list of computed layers in \cite[Section 1.1]{Gras2021JNT}.
@@ -912,23 +921,30 @@ For $m = 3^4$, we found the proof under the generalized Riemann hypothesis in \c
 The searches in zbMATH Open, MathSciNet, and arXiv concern titles, abstracts, and reviews, and not the full texts.
 We compared the statements that we quote from \cite{Friedman1989Invent, IchimuraNakajima2010AbhHamburg, GranthamSmith2026-arXiv, Masley1978Compositio, Miller2014JCM, Neukirch, Washington} with the originals.
 We have not seen \cite{Coates2012ICCM}; what we say about it follows \cite{Miller2015JNT} and \cite[Section 1]{Gras2021JNT}.
-What we say about the preprint \cite{GranthamSmith2026-arXiv} refers to its first version of December 2, 2026.
+What we say about the preprint \cite{GranthamSmith2026-arXiv} refers to its first version of December 2, 2026.}
 
-\subsection*{Audits}
+\internal{\textbf{Audits.}
 For each field, a session of Claude that had not written the programs audited them and reported its findings in the files \texttt{docs/audit\_*.md} of the repository.
 No audit found an error that breaks a claim.
 The findings that concern the proofs were addressed; some minor findings are only recorded.
 The audits recomputed many quantities with their own programs, but not all; the file \texttt{docs/recomputed.md} states what was recomputed and what was not.
-The text of this note was audited three times in the same way; the last audit examined a version of December 25, 2026.
+The text of this note was audited three times in the same way; the last audit examined a version of December 25, 2026.}
 
 \section*{Acknowledgments}
 The author thanks Hyuga Yoshizaki, who shared expert knowledge of Weber's class number problem.
+%% TODO(Jun): grant numbers, if this work is to be listed under them.
 
-\section*{Use of AI}
-The programs, the audits, and the text of this note were produced with Claude (Anthropic), in sessions that the author directed.
-The author is responsible for the content of this note.
+This work was carried out in November and December 2026 in extensive collaboration with Claude (Anthropic; models Fable 5.2, Opus 5.5, and Opus 5.6, accessed through claude.ai and Claude Code) on the programs, on the computations and their audits, and on the manuscript.
+The author takes full responsibility for the content of this note.
 
+{\small
 \bibliographystyle{amsalpha}
 \bibliography{class_number_one}
+}
 
+\medskip
+\noindent Department of Mathematics, Ochanomizu University,
+2-1-1 Otsuka, Bunkyo-ku, Tokyo 112-8610, Japan
+
+\noindent\textit{E-mail address}: \texttt{uekijun46@gmail.com}
 \end{document}

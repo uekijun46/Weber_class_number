@@ -4,9 +4,12 @@
 \RequirePackage{fix-cm}   % CM フォントを任意の大きさで使う（フォントの大きさの置き換えの警告を出さないため）
 \documentclass[11pt,a4paper]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=30mm]{geometry}
 \usepackage{booktabs}
-\usepackage[colorlinks=true,allcolors=blue,linktoc=page]{hyperref}
+\usepackage[linktocpage=true]{hyperref}
 \usepackage{cleveref}   % オプション nameinlink をつけないので，番号だけがリンクになる
+\usepackage[pagewise, mathlines]{lineno} %\linenumbers
+\usepackage{time}
 
 \crefformat{theorem}{定理#2#1#3}
 \crefformat{proposition}{命題#2#1#3}
@@ -42,14 +45,18 @@
 }{\popQED\endtrivlist\@endpefalse}
 \makeatother
 
-\title{$\mathbb{Q}$の円分$\mathbb{Z}_p$拡大の次数$p$（$23 \le p \le 59$），\\$7^2$，$3^4$，$5^3$のlayerの類数は$1$である}
-\author{植木 潤\thanks{お茶の水女子大学 理学部 数学科．\texttt{uekijun46@gmail.com}}}
-\date{2026年12月26日（草稿，日本語版）}
+\title{\bfseries $\mathbb{Q}$の円分$\mathbb{Z}_p$拡大の次数$p$（$23 \le p \le 59$），\\$7^2$，$3^4$，$5^3$のlayerの類数は$1$である\\[1ex] {\large\mdseries （草稿，日本語版）}}
+\author{\Large 植木 潤}
+\date{}
 
-\renewcommand{\labelenumi}{(\theenumi)}
+\numberwithin{equation}{section}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
 \renewcommand{\tablename}{表}
+\newcommand{\internal}[1]{\par\medskip\noindent
+\fbox{\parbox{0.95\linewidth}{\small\textbf{内部メモ．公表する版には入れない．}\\ #1}}\par\medskip}
+%\renewcommand{\internal}[1]{}  % 公表する版では消す
 
-\emergencystretch=1.5em
+\emergencystretch=3em
 
 \begin{document}
 
@@ -59,11 +66,14 @@
 素数$p$と正の整数$n$に対して，$\mathbb{Q}$の円分$\mathbb{Z}_p$拡大の$n$番目のlayerを$k_{p^n}$と書く；これは$p^n$次の体である．
 $p^n$が12個の数$23$，$29$，$31$，$37$，$41$，$43$，$47$，$7^2$，$53$，$59$，$3^4$，$5^3$のどれかであるとき，$k_{p^n}$の類数が$1$であることを証明する．
 証明は一般Riemann予想を仮定しない．
-我々の知るかぎり，これら12個の体のうち8個については，類数は，この予想のもとでも，これまで知られていなかった．
-$p^n = 23$については，この予想を仮定しない証明がChakkourによってすでに与えられており，我々の計算はその結果の独立な検証である．
 既知の結果と合わせると，$p^n \le 59$であるすべての素数冪$p^n$について$k_{p^n}$の類数は$1$である．
 どの証明も3段からなる：多くの素イデアルが単項であることを示し，そのもとで解析的な不等式が類数を上から抑え，この上界より小さい素数を除く．
 \end{abstract}
+
+{\renewcommand{\thefootnote}{}\footnotetext{日付：\today\ \now（UTC）．\\
+2020 Mathematics Subject Classification：11R29（主），11R18，11R23，11Y40（副）．\\ キーワード：Weberの類数問題，円分$\mathbb{Z}_p$拡大，類数，Friedmanの恒等式，円単数．}}
+
+{\small \setcounter{tocdepth}{2}\tableofcontents}
 
 \section{序} \label{sec:intro}
 
@@ -86,7 +96,8 @@ $m \in \{23,\ 29,\ 31,\ 37,\ 41,\ 43,\ 47,\ 7^2,\ 53,\ 59,\ 3^4,\ 5^3\}$とす�
 我々の知るかぎり，$m \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$については，$k_m$の類数は，一般Riemann予想のもとでも，これまで知られていなかった．
 $m \in \{23, 29, 31, 3^4\}$については，この予想のもとで知られていた．
 $m = 23$については，Chakkour \cite{Chakkour2026b23}がこの予想を仮定せずに等式を証明している；\cref{thm:main}のこの場合は新しくなく，我々の計算はその結果の独立な検証である．
-どの資料を確かめたかは\cref{sec:record}に述べ，最近の関連する研究はこの序の最後に述べる．
+最近の関連する研究はこの序の最後に述べる．
+\internal{この記述のためにどの資料を確かめたかは\cref{sec:record}に述べる．}
 
 \begin{table}[ht]
 \centering
@@ -186,7 +197,7 @@ $m \in \{53, 59, 5^3\}$では，第1段が作業の主な部分である：探�
 \url{https://github.com/uekijun46/Weber_class_number}
 \end{center}
 にある．
-これらの記録とプログラムの監査は\cref{sec:record}に述べる．
+これらの記録は\cref{sec:record}に述べる．
 
 \subsection*{関連する研究}
 総実体のDedekindゼータ関数についてのRiemann予想の証明が，最近報告された\cite{AxiomMath2026ERH-Hexagon, Liu2026ERH-arXiv}．
@@ -557,13 +568,13 @@ $m = 59$では，上界は$269\,981$桁と$275\,109$桁であり，$28\,943$個�
 $m = 5^3$では，プログラムは同じ方法で$\det C_i \in A$の係数を計算し，その後，ノルムを終結式として計算する．
 \end{remark}
 
-\begin{remark} \label{rem:search}
+\internal{\begin{remark} \label{rem:search}
 元は探索で見つけた；探索は証明の一部ではない．
 $m \in \{53, 59, 5^3\}$では，ノルムが，$p$の冪，ある限界（$m \in \{53, 59\}$では$10^6$，$m = 5^3$では$10^7$）より小さい完全分解する素数，$10^{10}$より小さいほかの完全分解する素数高々3個，および，$m = 5^3$では完全分解する素数でない素数の積である元を残した．
 これにより，それぞれ$1\,685\,352$個，$1\,316\,150$個，$1\,333\,955$個の元を得た．
 次に，ほかのどの元にも現れない完全分解する素数をもつ元と，\cref{def:vector}の条件(2)をみたさない元を，繰り返し取り除いた．
 $m = 59$では，最小の完全分解する素数は$53$と$137$であり，多くの元がこれらの素数で条件(2)をみたさない：最初の除去で残る$111\,590$個の元のうち，最後に残るのは$69\,863$個である．
-\end{remark}
+\end{remark}}
 
 \section{類数の上界} \label{sec:bound}
 
@@ -921,16 +932,16 @@ $5^3$ & \texttt{7c55f2cd0ce485fb6414e9b582e5d976fd806c4b5a4812224d029a07e4fbc7fb
 \end{tabular}
 \end{center}
 である．
-\cref{rem:det}の$l$を法とする値，整数$\operatorname{Nm}(\det C_i)$，実行のログは，同じブランチに保存してある．
+\internal{\cref{rem:det}の$l$を法とする値，整数$\operatorname{Nm}(\det C_i)$，実行のログは，同じブランチに保存してある．
 フォルダ\texttt{k53}，\texttt{k59}，\texttt{k125}の記録\texttt{RESULT.md}が，実行の一覧を載せている．
 \cref{prop:boundfriedman}の出力は，フォルダ\texttt{kernel2/out}と\texttt{k125/kernel2/out}にある．
-フォルダ\texttt{paper}にある以前の4個のノートは，より詳しい：\texttt{k49\_k81.tex}（$m \in \{23, 29, 7^2, 3^4\}$），\texttt{first\_layers.tex}（$m \in \{31, 37, 41, 43, 47\}$），\texttt{k53.tex}，\texttt{k125.tex}．
+フォルダ\texttt{paper}にある以前の4個のノートは，より詳しい：\texttt{k49\_k81.tex}（$m \in \{23, 29, 7^2, 3^4\}$），\texttt{first\_layers.tex}（$m \in \{31, 37, 41, 43, 47\}$），\texttt{k53.tex}，\texttt{k125.tex}．}
 
-\subsection*{計算時間}
+\internal{\textbf{計算時間．}
 以下の時間は実行の記録による．
 $k_{7^2}$の検証器は約$9$秒で終わる．
 $k_{23}$では，関係式の探索は2個のコアで約$4$分かかった．
-$m = 5^3$では，元の探索は約$25$コア時間かかった．
+$m = 5^3$では，元の探索は約$25$コア時間かかった．}
 
 \subsection*{浮動小数}
 $m \in \{53, 59, 5^3\}$の検証器は，\cref{rem:det}の行列を$l$を法として評価するところで倍精度の浮動小数を使い，$m = 5^3$では，素数$l < 2^{31}$を法とするノルムの判定にも使う．
@@ -938,7 +949,7 @@ $m \in \{53, 59, 5^3\}$の検証器は，\cref{rem:det}の行列を$l$を法と�
 数値計算のライブラリは，行列の積のそれぞれの成分を，加算をどのように並べるにせよ，成分の積を足し合わせて計算すると仮定する；このとき，どの部分和も厳密に表される整数である．
 $m = 59$では，条件は$58 \cdot 2^{47} < 2^{53}$である．
 
-\subsection*{文献}
+\internal{\textbf{文献．}
 \cref{thm:main}の後の，類数がこれまで知られていなかったという記述のために，2026年12月に次の資料を確かめた．
 \begin{itemize}
 \item \cite{Miller2015JNT}のTable 1とTable 2，および\cite[Section 1.1]{Gras2021JNT}にある計算済みのlayerの一覧．
@@ -952,23 +963,29 @@ $m = 3^4$については，\cite{vanderLinden1982MathComp}にある一般Riemann
 zbMATH Open，MathSciNet，arXivでの検索は，題名，要旨，レビューを対象とし，本文は対象としない．
 \cite{Friedman1989Invent, IchimuraNakajima2010AbhHamburg, GranthamSmith2026-arXiv, Masley1978Compositio, Miller2014JCM, Neukirch, Washington}から引用した主張は，原典と照合した．
 \cite{Coates2012ICCM}は見ていない；それについて述べたことは\cite{Miller2015JNT}と\cite[Section 1]{Gras2021JNT}による．
-プレプリント\cite{GranthamSmith2026-arXiv}について述べたことは，2026年12月2日の最初の版についてのものである．
+プレプリント\cite{GranthamSmith2026-arXiv}について述べたことは，2026年12月2日の最初の版についてのものである．}
 
-\subsection*{監査}
+\internal{\textbf{監査．}
 それぞれの体について，プログラムを書いていないClaudeのセッションがプログラムを監査し，その所見をリポジトリのファイル\texttt{docs/audit\_*.md}に報告した．
 主張を壊す誤りを見つけた監査はない．
 証明にかかわる所見には対応した；小さな所見のいくつかは記録だけである．
 監査は，多くの量を自分のプログラムで計算し直したが，全部ではない；計算し直したものと計算し直していないものは，ファイル\texttt{docs/recomputed.md}に記した．
-このノートの文章も，同じ方法で3回の監査を受けた；最後の監査は2026年12月25日のある版を調べた．
+このノートの文章も，同じ方法で3回の監査を受けた；最後の監査は2026年12月25日のある版を調べた．}
 
 \section*{謝辞}
 Weberの類数問題の専門家として知見を提供してくださった吉崎彪雅氏に感謝する．
+%% TODO(Jun): 研究費の番号（この研究をそれに含める場合）．
 
-\section*{AIの利用}
-プログラム，監査，およびこのノートの文章は，著者が指示したセッションで，Claude（Anthropic）を使って作った．
+この研究は，2026年11月から12月に，Claude（Anthropic；モデルはFable 5.2，Opus 5.5，Opus 5.6で，claude.aiとClaude Codeを通じて使った）との広範な協働で，プログラム，計算とその監査，および原稿について行った．
 このノートの内容についての責任は著者にある．
 
+{\small
 \bibliographystyle{amsalpha}
 \bibliography{class_number_one}
+}
 
+\medskip
+\noindent お茶の水女子大学 理学部 数学科，〒112-8610 東京都文京区大塚2-1-1
+
+\noindent 電子メール：\texttt{uekijun46@gmail.com}
 \end{document}
