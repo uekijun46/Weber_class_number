@@ -363,3 +363,4 @@ $23\le p\le59$ の素数は 9 個（23、29、31、37、41、43、47、53、59�
 - §1.1 の Coates の文の後に "We call this question the Weber--Coates class number problem." を足した（利用者の判断。この呼び名が文献で使われているかは確かめていない。「とよぶ」としたので新しさの主張はない）。Keywords の "Weber's class number problem" は検索のためにそのまま残した。
 - abstract を組み直した（2 文を足しただけでは長いので）。問題 → 結果 → 3 つの段、の 3 文にした。記号 $k_{p^n}$ の定義と "further evidence" の文はやめた（問題を最初に述べれば位置づけは伝わる）。§1.1 の呼び名の文は前の文とセミコロンでつないだ。
 - abstract をさらに直した（利用者との検討、案 B'）：$p$ と $n$ の量化は 1 文目の "for every prime number $p$ and every $n \in \mathbb{Z}_{>0}$" で行い、結果は "if $n = 1$ and $23 \le p \le 59$, or if $(p, n)$ is one of …" と条件で書く。数論の読者向けなので "without GRH" と略す。
+- abstract の最後の文を "In each case, after showing that many prime ideals are principal, we bound … and exclude …" にした（"we show that many prime ideals are principal, bound …" では、bound と exclude の主語が that 節の "many prime ideals" とも読める）。
