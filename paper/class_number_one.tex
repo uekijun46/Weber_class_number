@@ -161,13 +161,14 @@ This note contains no result that assumes GRH.
 
 \section{The fields \texorpdfstring{$k_{p^n}$}{k(p^n)} and Gaussian periods} \label{sec:field}
 
-Let $m$ be one of the twelve degrees in \cref{thm:main}; the prime number $p$ is odd.
+Let $m = p^n$ be one of the twelve degrees in \cref{thm:main}; the prime number $p$ is odd.
 Let $\zeta$ denote the complex number $e^{2\pi i/p^{n+1}}$.
-The Galois group of $\mathbb{Q}(\zeta)/\mathbb{Q}$ is the cyclic group $(\mathbb{Z}/p^{n+1}\mathbb{Z})^\times$ of order $(p-1)p^n$, where $a$ acts by $\zeta \mapsto \zeta^a$.
-Let $H$ denote its subgroup of order $p - 1$.
-The fixed field of $H$ is the unique subfield of $\mathbb{Q}(\zeta)$ of degree $m$; hence it is the field $k_m$.
-It is totally real, since $H$ contains $-1$, and its subfields are the fields $k_{p^j}$ with $0 \le j \le n$, where $k_1 = \mathbb{Q}$.
-Let $O_{k_m}$ denote the ring of integers of $k_m$, and let $G$ denote the cyclic group $\operatorname{Gal}(k_m/\mathbb{Q})$ of order $m$.
+We identify the cyclic group $(\mathbb{Z}/p^{n+1}\mathbb{Z})^\times$ of order $(p-1)p^n$ with the Galois group of $\mathbb{Q}(\zeta)/\mathbb{Q}$: the class of an integer $a$ prime to $p$ corresponds to the automorphism $\zeta \mapsto \zeta^a$.
+Let $H$ denote the subgroup of order $p - 1$ of $(\mathbb{Z}/p^{n+1}\mathbb{Z})^\times$.
+The subfield of $\mathbb{Q}(\zeta)$ fixed by $H$ is the unique subfield of degree $m$; hence it is the field $k_m$.
+It is totally real, since $H$ contains the class of $-1$, and its subfields are the fields $k_{p^j}$ with $0 \le j \le n$, where $k_1 = \mathbb{Q}$.
+The Galois group $\operatorname{Gal}(k_m/\mathbb{Q})$ is cyclic of order $m$.
+Let $O_{k_m}$ denote the ring of integers of $k_m$.
 
 Let $g$ be a generator of $(\mathbb{Z}/p^{n+1}\mathbb{Z})^\times$.
 Since $g^m \in H$, the Gaussian period
@@ -176,7 +177,7 @@ Since $g^m \in H$, the Gaussian period
 \]
 is defined for $i \in \mathbb{Z}/m\mathbb{Z}$.
 Let $\sigma$ denote the restriction to $k_m$ of the automorphism $\zeta \mapsto \zeta^g$ of $\mathbb{Q}(\zeta)$.
-Then $\sigma$ generates $G$, and $\sigma(\eta_i) = \eta_{i+1}$ for every $i \in \mathbb{Z}/m\mathbb{Z}$.
+Then $\sigma$ generates $\operatorname{Gal}(k_m/\mathbb{Q})$, and $\sigma(\eta_i) = \eta_{i+1}$ for every $i \in \mathbb{Z}/m\mathbb{Z}$.
 The certificates use $g = 5$ for $m \in \{23, 47\}$, $g = 6$ for $m = 41$, $g = 3$ for $m \in \{31, 43, 7^2\}$, and $g = 2$ for the other fields.
 
 \begin{lemma} \label{lem:field}
@@ -206,7 +207,7 @@ The analytic class number formula reads
 \begin{equation} \label{eq:cnf}
 h(k_m) R(k_m) = \frac{\sqrt{D}}{2^{m-1}} \prod_\chi L(1, \chi) ,
 \end{equation}
-where $\chi$ runs over the $m - 1$ nontrivial characters of $G$, regarded as primitive Dirichlet characters.
+where $\chi$ runs over the $m - 1$ nontrivial characters of $\operatorname{Gal}(k_m/\mathbb{Q})$, regarded as primitive Dirichlet characters.
 
 \section{Preliminaries} \label{sec:known}
 
@@ -752,7 +753,7 @@ For $m = 59$, the polynomial $\psi_4$ is the one chosen for $m = 53$.
 This section carries out step 3 for the eight fields of \cref{tab:friedman}.
 \Cref{lem:units} is a criterion with cyclotomic units, and \cref{prop:ell} states the result of its application to the prime numbers below the bounds of step 2.
 
-Let $\tau$ denote the restriction to $k_m$ of the automorphism $\zeta \mapsto \zeta^{1+p}$ of $\mathbb{Q}(\zeta)$; it generates $G$.
+Let $\tau$ denote the restriction to $k_m$ of the automorphism $\zeta \mapsto \zeta^{1+p}$ of $\mathbb{Q}(\zeta)$; it generates $\operatorname{Gal}(k_m/\mathbb{Q})$.
 Put
 \[
 \eta = \frac{\tau(\pi)}{\pi} = \prod_{a \in H} \frac{1 - \zeta^{(1+p)a}}{1 - \zeta^a} .
@@ -765,7 +766,7 @@ The index of $C_{k_m}$ in $E$ is $2^{m-1} h(k_m)$.
 \end{lemma}
 
 \begin{proof}
-The regulator of $C_{k_m}$ is the absolute value of the product of the numbers $\sum_{\rho \in G} \chi(\rho) \log|\rho(\pi)|$ over the nontrivial characters $\chi$ of $G$; this follows from the formula of Dedekind for the group determinant.
+The regulator of $C_{k_m}$ is the absolute value of the product of the numbers $\sum_{\rho} \chi(\rho) \log|\rho(\pi)|$ over the nontrivial characters $\chi$ of $\operatorname{Gal}(k_m/\mathbb{Q})$, where $\rho$ runs over $\operatorname{Gal}(k_m/\mathbb{Q})$; this follows from the formula of Dedekind for the group determinant.
 If $\chi$ has conductor $p^{j+1}$, then this number is $\sum_{b} \chi(b) \log|1 - \zeta_j^b|$, where $1 \le j \le n$, $\zeta_j = e^{2\pi i/p^{j+1}}$, and $b$ runs over $(\mathbb{Z}/p^{j+1}\mathbb{Z})^\times$, and its absolute value is $p^{(j+1)/2} |L(1, \bar\chi)|$ \cite[Theorem 4.9]{Washington}.
 By \cref{lem:field}(1) and \eqref{eq:cnf}, the regulator of $C_{k_m}$ is therefore $2^{m-1} h(k_m) R(k_m)$.
 \end{proof}

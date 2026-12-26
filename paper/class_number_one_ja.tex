@@ -195,13 +195,14 @@ GranthamとSmithの体$k_{2^7}$は$\mathbb{Q}(e^{2\pi i/512})$の最大実部分
 
 \section{体\texorpdfstring{$k_{p^n}$}{k(p^n)}とGauss周期} \label{sec:field}
 
-$m$を\cref{thm:main}の12個の次数の一つとする；素数$p$は奇数である．
+$m = p^n$を\cref{thm:main}の12個の次数の一つとする；素数$p$は奇数である．
 複素数$e^{2\pi i/p^{n+1}}$を$\zeta$と書く．
-$\mathbb{Q}(\zeta)/\mathbb{Q}$のGalois群は，$a$が$\zeta \mapsto \zeta^a$として作用する位数$(p-1)p^n$の巡回群$(\mathbb{Z}/p^{n+1}\mathbb{Z})^\times$である．
-その位数$p - 1$の部分群を$H$と書く．
-$H$の固定体は$\mathbb{Q}(\zeta)$の$m$次のただ一つの部分体であるから，体$k_m$である．
-$H$は$-1$を含むので$k_m$は総実であり，$k_m$の部分体は$0 \le j \le n$についての体$k_{p^j}$である；ここで$k_1 = \mathbb{Q}$である．
-$k_m$の整数環を$O_{k_m}$と書き，位数$m$の巡回群$\operatorname{Gal}(k_m/\mathbb{Q})$を$G$と書く．
+位数$(p-1)p^n$の巡回群$(\mathbb{Z}/p^{n+1}\mathbb{Z})^\times$を，$\mathbb{Q}(\zeta)/\mathbb{Q}$のGalois群と同一視する：$p$と素な整数$a$の類が自己同型$\zeta \mapsto \zeta^a$に対応する．
+$(\mathbb{Z}/p^{n+1}\mathbb{Z})^\times$の位数$p - 1$の部分群を$H$と書く．
+$H$で固定される$\mathbb{Q}(\zeta)$の部分体は$m$次のただ一つの部分体であるから，体$k_m$である．
+$H$は$-1$の類を含むので$k_m$は総実であり，$k_m$の部分体は$0 \le j \le n$についての体$k_{p^j}$である；ここで$k_1 = \mathbb{Q}$である．
+Galois群$\operatorname{Gal}(k_m/\mathbb{Q})$は位数$m$の巡回群である．
+$k_m$の整数環を$O_{k_m}$と書く．
 
 $g$を$(\mathbb{Z}/p^{n+1}\mathbb{Z})^\times$の生成元とする．
 $g^m \in H$であるから，$i \in \mathbb{Z}/m\mathbb{Z}$に対してGauss周期
@@ -210,7 +211,7 @@ $g^m \in H$であるから，$i \in \mathbb{Z}/m\mathbb{Z}$に対してGauss周�
 \]
 が定まる．
 $\mathbb{Q}(\zeta)$の自己同型$\zeta \mapsto \zeta^g$の$k_m$への制限を$\sigma$と書く．
-このとき$\sigma$は$G$を生成し，すべての$i \in \mathbb{Z}/m\mathbb{Z}$について$\sigma(\eta_i) = \eta_{i+1}$である．
+このとき$\sigma$は$\operatorname{Gal}(k_m/\mathbb{Q})$を生成し，すべての$i \in \mathbb{Z}/m\mathbb{Z}$について$\sigma(\eta_i) = \eta_{i+1}$である．
 証明書では，$m \in \{23, 47\}$で$g = 5$，$m = 41$で$g = 6$，$m \in \{31, 43, 7^2\}$で$g = 3$，ほかの体で$g = 2$を使う．
 
 \begin{lemma} \label{lem:field}
@@ -240,7 +241,7 @@ $k_m$の単数規準を$R(k_m)$と書く．
 \begin{equation} \label{eq:cnf}
 h(k_m) R(k_m) = \frac{\sqrt{D}}{2^{m-1}} \prod_\chi L(1, \chi)
 \end{equation}
-である；ここで$\chi$は，$G$の自明でない$m - 1$個の指標を，原始的なDirichlet指標とみなして動く．
+である；ここで$\chi$は，$\operatorname{Gal}(k_m/\mathbb{Q})$の自明でない$m - 1$個の指標を，原始的なDirichlet指標とみなして動く．
 
 \section{準備} \label{sec:known}
 
@@ -792,7 +793,7 @@ $m = 59$では，多項式$\psi_4$は$m = 53$について選んだものであ�
 この節では，\cref{tab:friedman}の8個の体について第3段を行う．
 \cref{lem:units}は円単数による判定法であり，\cref{prop:ell}は，それを第2段の上界より小さい素数に適用した結果を述べる．
 
-$\mathbb{Q}(\zeta)$の自己同型$\zeta \mapsto \zeta^{1+p}$の$k_m$への制限を$\tau$と書く；これは$G$を生成する．
+$\mathbb{Q}(\zeta)$の自己同型$\zeta \mapsto \zeta^{1+p}$の$k_m$への制限を$\tau$と書く；これは$\operatorname{Gal}(k_m/\mathbb{Q})$を生成する．
 \[
 \eta = \frac{\tau(\pi)}{\pi} = \prod_{a \in H} \frac{1 - \zeta^{(1+p)a}}{1 - \zeta^a}
 \]
@@ -805,7 +806,7 @@ $E$における$C_{k_m}$の指数は$2^{m-1} h(k_m)$である．
 \end{lemma}
 
 \begin{proof}
-$C_{k_m}$の単数規準は，$G$の自明でない指標$\chi$にわたる数$\sum_{\rho \in G} \chi(\rho) \log|\rho(\pi)|$の積の絶対値である；これは群行列式についてのDedekindの公式から従う．
+$C_{k_m}$の単数規準は，$\operatorname{Gal}(k_m/\mathbb{Q})$の自明でない指標$\chi$にわたる数$\sum_{\rho} \chi(\rho) \log|\rho(\pi)|$の積の絶対値である（$\rho$は$\operatorname{Gal}(k_m/\mathbb{Q})$を動く）；これは群行列式についてのDedekindの公式から従う．
 $\chi$の導手が$p^{j+1}$ならば，この数は$\sum_{b} \chi(b) \log|1 - \zeta_j^b|$である；ここで$1 \le j \le n$，$\zeta_j = e^{2\pi i/p^{j+1}}$であり，$b$は$(\mathbb{Z}/p^{j+1}\mathbb{Z})^\times$を動く；その絶対値は$p^{(j+1)/2} |L(1, \bar\chi)|$である\cite[Theorem 4.9]{Washington}．
 したがって，\cref{lem:field}(1)と\eqref{eq:cnf}により，$C_{k_m}$の単数規準は$2^{m-1} h(k_m) R(k_m)$である．
 \end{proof}
