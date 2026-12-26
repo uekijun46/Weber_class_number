@@ -179,23 +179,28 @@ Among the twelve fields of \cref{thm:main}, only $k_{3^4} = \mathbb{Q}(e^{2\pi i
 
 \section{The fields} \label{sec:field}
 
+This section fixes the notation for the field $k_{p^n}$ and recalls its standard properties.
+For all twelve fields of \cref{thm:main}, the prime number $p$ is odd.
+
 Let $p$ be an odd prime number and let $n$ be a positive integer.
-Put $N = p^n$ and $M = p^{n+1}$, and let $\zeta$ denote the complex number $e^{2\pi i/M}$.
-The group $(\mathbb{Z}/M\mathbb{Z})^\times$ is cyclic of order $(p-1)N$.
-Let $H$ denote its subgroup of order $p - 1$, and let $K$ denote the subfield of $\mathbb{Q}(\zeta)$ fixed by the automorphisms $\zeta \mapsto \zeta^a$ with $a \in H$.
-Then $K = k_{p^n}$; in the notation of \cref{sec:intro}, this is the field $k_m$ with $m = N$.
-The field $K$ is totally real, and it is cyclic of degree $N$ over $\mathbb{Q}$.
-Its subfields are the fields $k_{p^j}$ with $0 \le j \le n$, where $k_1 = \mathbb{Q}$.
+Put $N = p^n$ and $M = p^{n+1}$; the number $N$ is the number $m$ of \cref{sec:intro}.
+Let $\zeta$ denote the complex number $e^{2\pi i/M}$.
+The group $(\mathbb{Z}/M\mathbb{Z})^\times$ is cyclic of order $(p-1)N$; let $H$ denote its subgroup of order $p - 1$.
+Let $K$ denote the subfield of $\mathbb{Q}(\zeta)$ fixed by the automorphisms $\zeta \mapsto \zeta^a$ with $a \in H$.
+Then $K = k_{p^n}$, the field $K$ is totally real, and the extension $K/\mathbb{Q}$ is cyclic of degree $N$.
+The subfields of $K$ are the fields $k_{p^j}$ with $0 \le j \le n$, where $k_1 = \mathbb{Q}$.
 Let $O_K$ denote the ring of integers of $K$, and let $G$ denote the group $\operatorname{Gal}(K/\mathbb{Q})$.
 
 Let $g$ be a generator of $(\mathbb{Z}/M\mathbb{Z})^\times$.
-For $i \in \mathbb{Z}/N\mathbb{Z}$, define the Gaussian period
+Since $g^N$ belongs to $H$, the element
 \[
-\eta_i = \sum_{a \in H} \zeta^{g^i a} \in O_K .
+\eta_i = \sum_{a \in H} \zeta^{g^i a} \in O_K
 \]
+depends only on the class of $i$ in $\mathbb{Z}/N\mathbb{Z}$; it is a Gaussian period.
 Let $\sigma$ denote the restriction to $K$ of the automorphism $\zeta \mapsto \zeta^g$ of $\mathbb{Q}(\zeta)$.
 Then $\sigma$ generates $G$, and $\sigma(\eta_i) = \eta_{i+1}$ for every $i \in \mathbb{Z}/N\mathbb{Z}$.
-We take $g = 5$ for $m = 23$, $g = 3$ for $m \in \{31, 43, 7^2\}$, $g = 6$ for $m = 41$, $g = 5$ for $m = 47$, and $g = 2$ for the other fields.
+For the twelve fields, we take $g = 5$ for $m \in \{23, 47\}$, $g = 6$ for $m = 41$, $g = 3$ for $m \in \{31, 43, 7^2\}$, and $g = 2$ for $m \in \{29, 37, 53, 59, 3^4, 5^3\}$.
+The indices $i$ of the Gaussian periods in the certificates and in the examples of \cref{sec:principal} refer to these choices.
 
 \begin{lemma} \label{lem:field}
 \begin{enumerate}

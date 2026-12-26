@@ -212,24 +212,28 @@ GranthamとSmith \cite[Theorem 1.1]{GranthamSmith2026-arXiv}は，一般Riemann�
 
 \section{体} \label{sec:field}
 
+この節では，体$k_{p^n}$の記号を定め，その標準的な性質を述べる．
+\cref{thm:main}の12個の体では，素数$p$はどれも奇数である．
+
 $p$を奇素数とし，$n$を正の整数とする．
-$N = p^n$，$M = p^{n+1}$とおき，複素数$e^{2\pi i/M}$を$\zeta$と書く．
-群$(\mathbb{Z}/M\mathbb{Z})^\times$は位数$(p-1)N$の巡回群である．
-その位数$p - 1$の部分群を$H$と書き，$a \in H$についての自己同型$\zeta \mapsto \zeta^a$で固定される$\mathbb{Q}(\zeta)$の部分体を$K$と書く．
-このとき$K = k_{p^n}$である；\cref{sec:intro}の記号では，これは$m = N$としたときの体$k_m$である．
-体$K$は総実であり，$\mathbb{Q}$上$N$次の巡回体である．
-その部分体は，$0 \le j \le n$についての体$k_{p^j}$である；ここで$k_1 = \mathbb{Q}$である．
+$N = p^n$，$M = p^{n+1}$とおく；数$N$は\cref{sec:intro}の数$m$である．
+複素数$e^{2\pi i/M}$を$\zeta$と書く．
+群$(\mathbb{Z}/M\mathbb{Z})^\times$は位数$(p-1)N$の巡回群である；その位数$p - 1$の部分群を$H$と書く．
+$a \in H$についての自己同型$\zeta \mapsto \zeta^a$で固定される$\mathbb{Q}(\zeta)$の部分体を$K$と書く．
+このとき$K = k_{p^n}$であり，体$K$は総実で，拡大$K/\mathbb{Q}$は$N$次の巡回拡大である．
+$K$の部分体は，$0 \le j \le n$についての体$k_{p^j}$である；ここで$k_1 = \mathbb{Q}$である．
 $K$の整数環を$O_K$と書き，群$\operatorname{Gal}(K/\mathbb{Q})$を$G$と書く．
 
 $g$を$(\mathbb{Z}/M\mathbb{Z})^\times$の生成元とする．
-$i \in \mathbb{Z}/N\mathbb{Z}$に対して，Gauss周期を
+$g^N$は$H$に属するので，元
 \[
 \eta_i = \sum_{a \in H} \zeta^{g^i a} \in O_K
 \]
-で定める．
+は$i$の$\mathbb{Z}/N\mathbb{Z}$における類だけによる；これはGauss周期である．
 $\mathbb{Q}(\zeta)$の自己同型$\zeta \mapsto \zeta^g$の$K$への制限を$\sigma$と書く．
 このとき$\sigma$は$G$を生成し，すべての$i \in \mathbb{Z}/N\mathbb{Z}$について$\sigma(\eta_i) = \eta_{i+1}$である．
-$m = 23$では$g = 5$，$m \in \{31, 43, 7^2\}$では$g = 3$，$m = 41$では$g = 6$，$m = 47$では$g = 5$，ほかの体では$g = 2$を取る．
+12個の体については，$m \in \{23, 47\}$では$g = 5$，$m = 41$では$g = 6$，$m \in \{31, 43, 7^2\}$では$g = 3$，$m \in \{29, 37, 53, 59, 3^4, 5^3\}$では$g = 2$を取る．
+証明書と\cref{sec:principal}の例のGauss周期の番号$i$は，この選び方による．
 
 \begin{lemma} \label{lem:field}
 \begin{enumerate}
