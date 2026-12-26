@@ -358,3 +358,6 @@ $23\le p\le59$ の素数は 9 個（23、29、31、37、41、43、47、53、59�
 ## 2026-12-26 夜：題名
 
 - 題名を "Class number one in cyclotomic $\mathbb{Z}_p$-extensions of $\mathbb{Q}$" にした（日本語版は「$\mathbb{Q}$の円分$\mathbb{Z}_p$拡大における類数$1$」）。次数の列挙は abstract と定理 1.1 にあるので題名からは外した。Miller の "Class numbers in cyclotomic $\mathbb{Z}_p$-extensions" (J. Number Theory 150, 2015) をもじった形。$\mathbb{Q}$ 以外の円分 $\mathbb{Z}_p$ 拡大での Weber の類数問題の研究もあるので "of $\mathbb{Q}$" は残した。
+- 同日、さらに題名を "Class number one for some layers of cyclotomic $\mathbb{Z}_p$-extensions of $\mathbb{Q}$"（日本語版「$\mathbb{Q}$の円分$\mathbb{Z}_p$拡大のいくつかのlayerの類数は$1$である」）に変えた。"Class number one in …" は一般の場合を解いたように読めるので、一般の場合が解けたときのために取っておく。
+- abstract の最後に 2 文を足した："The Weber--Coates class number problem asks whether every layer of every cyclotomic $\mathbb{Z}_p$-extension of $\mathbb{Q}$ has class number $1$. Our results give further evidence for a positive answer."
+- §1.1 の Coates の文の後に "We call this question the Weber--Coates class number problem." を足した（利用者の判断。この呼び名が文献で使われているかは確かめていない。「とよぶ」としたので新しさの主張はない）。Keywords の "Weber's class number problem" は検索のためにそのまま残した。
