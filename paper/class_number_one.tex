@@ -31,10 +31,8 @@ published version.}\\ #1}}\par\medskip}
 \begin{document}
 \maketitle
 \begin{abstract}
-For a prime number $p$ and a positive integer $n$, let $k_{p^n}$ denote the $n$-th layer of the cyclotomic $\mathbb{Z}_p$-extension of $\mathbb{Q}$; it is a field of degree $p^n$.
-We prove that $k_{p^n}$ has class number $1$ if $p^n$ is one of the twelve numbers $23$, $29$, $31$, $37$, $41$, $43$, $47$, $7^2$, $53$, $59$, $3^4$, $5^3$.
-The proofs do not assume the generalized Riemann hypothesis.
-Together with the known results, it follows that $k_{p^n}$ has class number $1$ for every prime power $p^n \le 59$.
+For a prime number $p$ and a positive integer $n$, let $k_{p^n}$ denote the layer of degree $p^n$ of the cyclotomic $\mathbb{Z}_p$-extension of $\mathbb{Q}$.
+We prove, without assuming the generalized Riemann hypothesis, that $k_{p^n}$ has class number $1$ if $p^n$ is a prime number $p$ with $23 \le p \le 59$ or one of $7^2$, $3^4$, $5^3$.
 Each proof has three steps: many prime ideals are shown to be principal, an analytic inequality then bounds the class number, and the prime numbers below this bound are excluded.
 \end{abstract}
 
@@ -48,7 +46,7 @@ Each proof has three steps: many prime ideals are shown to be principal, an anal
 For each positive integer $m$, let $k_m$ denote the unique subfield of degree $m$ of the cyclotomic $\hat{\mathbb{Z}}$-extension of $\mathbb{Q}$, and let $h(k_m)$ denote its class number.
 If $p$ is a prime number and $n$ is a positive integer, then $k_{p^n}$ is the $n$-th layer of the cyclotomic $\mathbb{Z}_p$-extension of $\mathbb{Q}$.
 This field is denoted by $\mathbb{B}_{p,n}$ in \cite{Miller2015JNT}.
-In this note, we consider only the case that $m$ is a power of a prime number.
+In this note, we consider only the case that $m = p^n$ is a power of a prime number $p$.
 
 Weber \cite{HWeber1886} proved that $h(k_{2^n})$ is odd for every $n$.
 Whether $h(k_{2^n}) = 1$ holds for every $n$ is known as Weber's class number problem.
@@ -92,7 +90,7 @@ Every prime power $m \le 59$ belongs to the first row of \cref{tab:known} or to 
 \end{proof}
 
 The ingredients of the proofs are known.
-Let $K$ be one of the twelve fields.
+Let $K = k_m$ be one of the twelve fields.
 A \emph{split prime} of $K$ is a prime number that splits completely in $K$, and a prime number is \emph{settled} if every prime ideal of $K$ above it is principal.
 Each proof has three steps.
 \begin{enumerate}
@@ -179,9 +177,9 @@ Among the twelve fields of \cref{thm:main}, only $k_{3^4} = \mathbb{Q}(e^{2\pi i
 
 \section{The fields} \label{sec:field}
 
-Let $p$ be an odd prime number, let $n$ be a positive integer, and let $m = p^n$.
+For all twelve fields, the prime number $p$ is odd.
 Let $\zeta$ denote the complex number $e^{2\pi i/p^{n+1}}$, and let $H$ denote the subgroup of order $p - 1$ of the cyclic group $(\mathbb{Z}/p^{n+1}\mathbb{Z})^\times$.
-Let $K$ denote the field $k_m$; it is the subfield of $\mathbb{Q}(\zeta)$ fixed by the automorphisms $\zeta \mapsto \zeta^a$ with $a \in H$, it is totally real, and $K/\mathbb{Q}$ is cyclic of degree $m$.
+The field $K$ is the subfield of $\mathbb{Q}(\zeta)$ fixed by the automorphisms $\zeta \mapsto \zeta^a$ with $a \in H$; it is totally real, and $K/\mathbb{Q}$ is cyclic of degree $m$.
 The subfields of $K$ are the fields $k_{p^j}$ with $0 \le j \le n$, where $k_1 = \mathbb{Q}$.
 Let $O_K$ denote the ring of integers of $K$, and let $G$ denote the group $\operatorname{Gal}(K/\mathbb{Q})$.
 
@@ -269,7 +267,6 @@ Hence the norm map between the class groups is surjective, so that $h(k_{5^2}) =
 \end{proof}
 
 By \cref{prop:sub}, every proper subfield of each of the twelve fields of \cref{thm:main} has class number $1$.
-In the rest of this note, $K = k_{p^n}$ denotes one of these twelve fields.
 
 \begin{corollary} \label{cor:rank}
 Let $\ell$ be a prime number that divides $h(K)$.

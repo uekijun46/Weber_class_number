@@ -313,3 +313,12 @@ $23\le p\le59$ の素数は 9 個（23、29、31、37、41、43、47、53、59�
 削ったもの：節の目的の文、「12 個の体ではどれも $p$ は奇数」の文（直後の「$p$ を奇素数とする」と重複）、「it is a Gaussian period」の独立した言い方、証明書と例の番号についての文（$g$ の選び方の文に「The certificates use …」としてまとめた）、$g=2$ の体の書き出し（「the other fields」に戻した）。$H$ と巡回群、$K$ の定義と性質を、それぞれ 1 文にまとめた。
 
 長さ（英語版、式は 1 語と数える）：今朝の最初の書き直しの前 182 語・13 文、最初の書き直しの後 226 語・15 文、今回 165 語・10 文。日本語版は 1064 字から 850 字。数学の内容は変えていない（定理類、別行立ての式、表に差なし）。未監査。
+
+### 追記（2026-12-26 朝）：$m$、$K$ を置き直さない；概要を題名に合わせる
+
+利用者の指摘：(1) 第 2 節で $m=p^n$ と置く必要も $K=k_m$ と置く必要もない。(2) 概要の書き方が良くない。題名の改訂の考えが活かされていない。同じ主張の一部分だけが繰り返されている。
+
+- **$m$ と $K$**：第 1 節で一度だけ決める形にした。「In this note, we consider only the case that $m = p^n$ is a power of a prime number $p$.」と「Let $K = k_m$ be one of the twelve fields.」。第 2 節の冒頭は「For all twelve fields, the prime number $p$ is odd.」から始め、$K$ の性質を「The field $K$ is the subfield of …」と述べる。第 3 節の終わりの「In the rest of this note, $K = k_{p^n}$ denotes one of these twelve fields.」も、同じことの繰り返しなので除いた。
+- **概要**：$k_{p^n}$ を「the layer of degree $p^n$」で定義し（題名の「layers of degree」と同じ言い方）、主張を題名と同じ形にした：「We prove, without assuming the generalized Riemann hypothesis, that $k_{p^n}$ has class number $1$ if $p^n$ is a prime number $p$ with $23 \le p \le 59$ or one of $7^2$, $3^4$, $5^3$.」12 個の数の列挙、「Together with the known results, … for every prime power $p^n \le 59$」（主張の一部の繰り返し）、「it is a field of degree $p^n$」は除いた。系 1.2 は序に残っている。
+
+英語版と日本語版の両方。ビルドは clean、Overfull 0。`mathdiff.py`：定理類、別行立ての式、表に差なし。未監査。
