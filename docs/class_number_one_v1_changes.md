@@ -365,3 +365,4 @@ $23\le p\le59$ の素数は 9 個（23、29、31、37、41、43、47、53、59�
 - abstract をさらに直した（利用者との検討、案 B'）：$p$ と $n$ の量化は 1 文目の "for every prime number $p$ and every $n \in \mathbb{Z}_{>0}$" で行い、結果は "if $n = 1$ and $23 \le p \le 59$, or if $(p, n)$ is one of …" と条件で書く。数論の読者向けなので "without GRH" と略す。
 - abstract の最後の文を "In each case, after showing that many prime ideals are principal, we bound … and exclude …" にした（"we show that many prime ideals are principal, bound …" では、bound と exclude の主語が that 節の "many prime ideals" とも読める）。
 - さらに abstract の最後の文を "Each proof has three steps: showing that …, bounding …, and excluding …" にした（動名詞を 3 つ並べる。"after showing that" はぎこちない）。
+- abstract の最後の文を "In each case, we first show that …; we then bound … and exclude the prime numbers below this bound." に決めた（利用者の判断。上界は第2段と第3段に共通なので、後半の 1 節にまとめる）。
