@@ -236,3 +236,5 @@ MathSciNet での確認と原典の照合（`docs/literature_mathscinet_chat_202
 - Related work の最後の文：「For $m = 23$, we repeat the proof with relations that we computed with our own programs (Remark 4.6).」
 
 定理 1.1 の一覧に 23 を残すことは変えていない（利用者の判断、2026-12-24）。英語版と日本語版の両方。ビルドは clean、Overfull 0、どちらも 22 ページ。未監査。
+
+利用者の補足（同日）：$m=23$ は「ついでの独立検証」という位置づけになる。概要、定理 1.1 の後、Related work の 3 箇所を「our computation is a second verification of his result」（日本語版は「その結果の独立な検証である」）の形にした。英語版で independent を避けたのは、一次独立の語と紛れないようにするため。
