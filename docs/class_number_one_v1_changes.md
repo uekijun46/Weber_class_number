@@ -377,3 +377,4 @@ $23\le p\le59$ の素数は 9 個（23、29、31、37、41、43、47、53、59�
 - 謝辞を \subsection* にし、住所と電子メールを小さい字の 1 段落にした。日本語版は電子メールの行だけが 1 ページに落ちていたので、23 ページから 22 ページに減った。
 - 1 ページ目の脚注と文献 [Uek26b] のリンクを、リポジトリの先頭（main の日本語の README が出る）ではなく、共有用ブランチ https://github.com/uekijun46/Weber_class_number/tree/class-number-one に向けた。
 - リポジトリを分けた（利用者の判断、案 A：ノートごとに 1 つの公開リポジトリ）。プログラムと証明書の一式は https://github.com/uekijun46/class-number-one（MIT License）。ノートの脚注と文献 [Uek26b]（題名 class-number-one）をそこに向けた。[Uek26a]（lindiv）のリンクは main の paper/lindiv.pdf そのものに向けた（リポジトリの先頭だと日本語の README が出るため）。
+- 編集メモ「データ」を書き直した：大きなデータは class-number-one のリリース data-2026-12、整数 Nm(det C_i) と gcd の確認と RESULT.md は records/、上界の出力は step2/friedman/out と checks/。監査と文献検索の記録は「作業用のリポジトリ」（URL を明記）にあると書いた。作業用リポジトリの main の README の冒頭に、新しいリポジトリへの英語の案内を 1 行足した（利用者の了承）。class-number-one ブランチは、このセッションからは消せなかった（プロキシが削除を通さない）。

@@ -963,12 +963,12 @@ $p^n = 59$では，最小の完全分解する素数は$53$と$137$であり，�
 
 
 \textbf{データ．}
-$p^n \in \{29, 3^4\}$では，\cref{prop:range}の関係式はリポジトリのリリースのファイルであり，リポジトリそのものがそのチェックサムを含む．
-$p^n \in \{53, 59, 5^3\}$では，探索で見つけた元はブランチ\texttt{k53-data}，\texttt{k59-data}，\texttt{k125-data}にあり，証明書はそこからプログラムで作る；$p^n = 5^3$では，その後，このプログラムの出力から5個の元を取り除く；これはそのブランチに記録してある．
-\cref{rem:det}の$l$を法とする値，整数$\operatorname{Nm}(\det C_i)$，実行のログは，同じブランチに保存してある．
-フォルダ\texttt{k53}，\texttt{k59}，\texttt{k125}の記録\texttt{RESULT.md}が，実行の一覧を載せている．
-\cref{prop:boundfriedman}の出力は，フォルダ\texttt{kernel2/out}と\texttt{k125/kernel2/out}にある．
-フォルダ\texttt{paper}にある以前の4個のノートは，より詳しい：\texttt{k49\_k81.tex}（$p^n \in \{23, 29, 7^2, 3^4\}$），\texttt{first\_layers.tex}（$p^n \in \{31, 37, 41, 43, 47\}$），\texttt{k53.tex}，\texttt{k125.tex}．
+大きなデータのファイルは，リポジトリ\cite{Ueki2026repo}のリリース\texttt{data-2026-12}にある．
+$p^n \in \{29, 3^4\}$では，\cref{prop:range}の関係式はこのリリースのファイルであり，リポジトリがそのチェックサムを含む．
+$p^n \in \{53, 59, 5^3\}$では，探索で見つけた元も同じリリースにあり，証明書はそこからプログラムで作る；$p^n = 5^3$では，その後，このプログラムの出力から5個の元を取り除く；これはそこに記録してある．
+\cref{rem:det}の$l$を法とする値と実行のログは同じリリースにある；整数$\operatorname{Nm}(\det C_i)$，最大公約数の確認の出力，実行の記録\texttt{RESULT.md}は，リポジトリのフォルダ\texttt{records}にある．
+\cref{prop:boundfriedman}の出力は，リポジトリのフォルダ\texttt{step2/friedman/out}と\texttt{checks}にある．
+計算は作業用のリポジトリ\url{https://github.com/uekijun46/Weber_class_number}で行った；そこには，監査，文献の検索の記録，およびより詳しい以前の4個のノートがフォルダ\texttt{paper}にある：\texttt{k49\_k81.tex}（$p^n \in \{23, 29, 7^2, 3^4\}$），\texttt{first\_layers.tex}（$p^n \in \{31, 37, 41, 43, 47\}$），\texttt{k53.tex}，\texttt{k125.tex}．
 
 
 \textbf{計算時間．}
@@ -986,7 +986,7 @@ $p^n = 5^3$では，元の探索は約$25$コア時間かかった．
 \item MathSciNet：この主題の主な論文（\cite{Masley1978Compositio, vanderLinden1982MathComp, Miller2014ActaArith, Miller2014JCM, Miller2015JNT, Gras2021JNT, IchimuraNakajima2010AbhHamburg}を含む）のどれかを，文献表またはレビューで引用する出版物．これらの論文のどれかをレビューで引用する出版物のうち$12$件は，検索が返さなかった．キーワード，分類，著者でも検索した．
 \item arXiv：2026年9月から2026年12月23日までのNumber Theoryの部門の一覧，およびキーワードと著者による検索．
 \end{itemize}
-リポジトリのファイル\texttt{docs/literature*.md}が，検索とその結果を載せている．
+作業用のリポジトリのファイル\texttt{docs/literature*.md}が，検索とその結果を載せている．
 $p^n \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$については，GRHの有無にかかわらず，$h(k_{p^n})$を決定したものも，その予告も見つからなかった．
 $p^n = 3^4$については，\cite{vanderLinden1982MathComp}にあるGRHのもとでの証明と，\cite[Section 4]{GranthamSmith2026-arXiv}の予告が見つかった；$p^n = 23$については，リポジトリ\cite{Chakkour2026b23}が見つかり，その最初の版の日付は2026年11月18日である．
 zbMATH Open，MathSciNet，arXivでの検索は，題名，要旨，レビューを対象とし，本文は対象としない．
@@ -996,7 +996,7 @@ zbMATH Open，MathSciNet，arXivでの検索は，題名，要旨，レビュー
 
 
 \textbf{監査．}
-それぞれの体について，プログラムを書いていないClaudeのセッションがプログラムを監査し，その所見をリポジトリのファイル\texttt{docs/audit\_*.md}に報告した．
+それぞれの体について，プログラムを書いていないClaudeのセッションがプログラムを監査し，その所見を作業用のリポジトリのファイル\texttt{docs/audit\_*.md}に報告した．
 主張を壊す誤りを見つけた監査はない．
 証明にかかわる所見には対応した；小さな所見のいくつかは記録だけである．
 監査は，多くの量を自分のプログラムで計算し直したが，全部ではない；計算し直したものと計算し直していないものは，ファイル\texttt{docs/recomputed.md}に記した．

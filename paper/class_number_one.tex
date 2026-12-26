@@ -924,12 +924,12 @@ For $p^n = 59$, the least split primes are $53$ and $137$, and many elements fai
 
 
 \textbf{Data.}
-For $p^n \in \{29, 3^4\}$, the relations of \cref{prop:range} are files of a release of the repository, and the repository itself contains their checksums.
-For $p^n \in \{53, 59, 5^3\}$, the elements found by the search are on the branches \texttt{k53-data}, \texttt{k59-data}, and \texttt{k125-data}, and the certificates are built from them by a program; for $p^n = 5^3$, five elements of the output of this program are then removed, as recorded on that branch.
-The values modulo $l$ of \cref{rem:det}, the integers $\operatorname{Nm}(\det C_i)$, and the logs of the runs are kept on the same branches.
-The records \texttt{RESULT.md} in the folders \texttt{k53}, \texttt{k59}, and \texttt{k125} list the runs.
-The outputs for \cref{prop:boundfriedman} are in the folders \texttt{kernel2/out} and \texttt{k125/kernel2/out}.
-Four earlier notes in the folder \texttt{paper} contain more details: \texttt{k49\_k81.tex} (for $p^n \in \{23, 29, 7^2, 3^4\}$), \texttt{first\_layers.tex} (for $p^n \in \{31, 37, 41, 43, 47\}$), \texttt{k53.tex}, and \texttt{k125.tex}.
+The large data files are in the release \texttt{data-2026-12} of the repository \cite{Ueki2026repo}.
+For $p^n \in \{29, 3^4\}$, the relations of \cref{prop:range} are files of this release, and the repository contains their checksums.
+For $p^n \in \{53, 59, 5^3\}$, the release also contains the elements found by the search, from which the certificates are built by a program; for $p^n = 5^3$, five elements of the output of this program are then removed, as recorded there.
+The values modulo $l$ of \cref{rem:det} and the logs of the runs are in the same release; the integers $\operatorname{Nm}(\det C_i)$, the outputs of the gcd checks, and the records \texttt{RESULT.md} of the runs are in the folder \texttt{records} of the repository.
+The outputs for \cref{prop:boundfriedman} are in the folders \texttt{step2/friedman/out} and \texttt{checks} of the repository.
+The computations were carried out in the working repository \url{https://github.com/uekijun46/Weber_class_number}, which also contains the audits, the searches of the literature, and four earlier notes with more details in the folder \texttt{paper}: \texttt{k49\_k81.tex} (for $p^n \in \{23, 29, 7^2, 3^4\}$), \texttt{first\_layers.tex} (for $p^n \in \{31, 37, 41, 43, 47\}$), \texttt{k53.tex}, and \texttt{k125.tex}.
 
 
 \textbf{Running times.}
@@ -947,7 +947,7 @@ For the statement in \cref{sec:earlier} that the class numbers were not known be
 \item MathSciNet: the publications that cite one of the main papers on this subject, among them \cite{Masley1978Compositio, vanderLinden1982MathComp, Miller2014ActaArith, Miller2014JCM, Miller2015JNT, Gras2021JNT, IchimuraNakajima2010AbhHamburg}, in their lists of references or in their reviews. The search did not return $12$ further publications that cite one of these papers in a review. We also searched by keywords, by classification, and by authors.
 \item arXiv: the listings of the section Number Theory from September 2026 to December 23, 2026, and searches by keywords and by authors.
 \end{itemize}
-The files \texttt{docs/literature*.md} of the repository list the searches and their results.
+The files \texttt{docs/literature*.md} of the working repository list the searches and their results.
 For $p^n \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$, we found no determination of $h(k_{p^n})$, with or without GRH, and no announcement.
 For $p^n = 3^4$, we found the proof under GRH in \cite{vanderLinden1982MathComp} and the announcement in \cite[Section 4]{GranthamSmith2026-arXiv}; for $p^n = 23$, the repository \cite{Chakkour2026b23}, whose first version is dated November 18, 2026.
 The searches in zbMATH Open, MathSciNet, and arXiv concern titles, abstracts, and reviews, and not the full texts.
@@ -957,7 +957,7 @@ What we say about the preprint \cite{GranthamSmith2026-arXiv} refers to its firs
 
 
 \textbf{Audits.}
-For each field, a session of Claude that had not written the programs audited them and reported its findings in the files \texttt{docs/audit\_*.md} of the repository.
+For each field, a session of Claude that had not written the programs audited them and reported its findings in the files \texttt{docs/audit\_*.md} of the working repository.
 No audit found an error that breaks a claim.
 The findings that concern the proofs were addressed; some minor findings are only recorded.
 The audits recomputed many quantities with their own programs, but not all; the file \texttt{docs/recomputed.md} states what was recomputed and what was not.
