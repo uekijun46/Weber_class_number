@@ -376,3 +376,4 @@ $23\le p\le59$ の素数は 9 個（23、29、31、37、41、43、47、53、59�
 - 日本語版の題名の改行を「いくつかのlayerの」の後に移した（2 行の長さの釣り合い）。
 - 謝辞を \subsection* にし、住所と電子メールを小さい字の 1 段落にした。日本語版は電子メールの行だけが 1 ページに落ちていたので、23 ページから 22 ページに減った。
 - 1 ページ目の脚注と文献 [Uek26b] のリンクを、リポジトリの先頭（main の日本語の README が出る）ではなく、共有用ブランチ https://github.com/uekijun46/Weber_class_number/tree/class-number-one に向けた。
+- リポジトリを分けた（利用者の判断、案 A：ノートごとに 1 つの公開リポジトリ）。プログラムと証明書の一式は https://github.com/uekijun46/class-number-one（MIT License）。ノートの脚注と文献 [Uek26b]（題名 class-number-one）をそこに向けた。[Uek26a]（lindiv）のリンクは main の paper/lindiv.pdf そのものに向けた（リポジトリの先頭だと日本語の README が出るため）。
