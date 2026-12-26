@@ -1,5 +1,7 @@
 # Weber_class_number
 
+> **For readers of the note:** the programs and certificates for the note *Class number one for some layers of cyclotomic ℤ_p-extensions of ℚ* are in https://github.com/uekijun46/class-number-one. This repository is the working repository; it also contains other notes and the records of the work, mostly in Japanese.
+
 $\mathbb{Q}$ の円分 $\hat{\mathbb{Z}}$ 拡大の部分体の類数を、GRH を仮定せずに決めるための計算と証明。
 
 状態：作業中・未査読（2026-12-23 時点。ブランチの整理と取り込みの記録は `docs/branches.md`）。
