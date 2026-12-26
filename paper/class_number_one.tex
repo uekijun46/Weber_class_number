@@ -179,27 +179,21 @@ Among the twelve fields of \cref{thm:main}, only $k_{3^4} = \mathbb{Q}(e^{2\pi i
 
 \section{The fields} \label{sec:field}
 
-This section fixes the notation for the field $k_{p^n}$ and recalls its standard properties.
-For all twelve fields of \cref{thm:main}, the prime number $p$ is odd.
-
-Let $m = p^n$, where $p$ is an odd prime number and $n$ is a positive integer.
-Let $\zeta$ denote the complex number $e^{2\pi i/p^{n+1}}$.
-The group $(\mathbb{Z}/p^{n+1}\mathbb{Z})^\times$ is cyclic of order $(p-1)m$; let $H$ denote its subgroup of order $p - 1$.
-Let $K$ denote the subfield of $\mathbb{Q}(\zeta)$ fixed by the automorphisms $\zeta \mapsto \zeta^a$ with $a \in H$.
-Then $K = k_m$, the field $K$ is totally real, and the extension $K/\mathbb{Q}$ is cyclic of degree $m$.
+Let $p$ be an odd prime number, let $n$ be a positive integer, and let $m = p^n$.
+Let $\zeta$ denote the complex number $e^{2\pi i/p^{n+1}}$, and let $H$ denote the subgroup of order $p - 1$ of the cyclic group $(\mathbb{Z}/p^{n+1}\mathbb{Z})^\times$.
+Let $K$ denote the field $k_m$; it is the subfield of $\mathbb{Q}(\zeta)$ fixed by the automorphisms $\zeta \mapsto \zeta^a$ with $a \in H$, it is totally real, and $K/\mathbb{Q}$ is cyclic of degree $m$.
 The subfields of $K$ are the fields $k_{p^j}$ with $0 \le j \le n$, where $k_1 = \mathbb{Q}$.
 Let $O_K$ denote the ring of integers of $K$, and let $G$ denote the group $\operatorname{Gal}(K/\mathbb{Q})$.
 
 Let $g$ be a generator of $(\mathbb{Z}/p^{n+1}\mathbb{Z})^\times$.
-Since $g^m$ belongs to $H$, the element
+Since $g^m \in H$, the Gaussian period
 \[
 \eta_i = \sum_{a \in H} \zeta^{g^i a} \in O_K
 \]
-depends only on the class of $i$ in $\mathbb{Z}/m\mathbb{Z}$; it is a Gaussian period.
+is defined for $i \in \mathbb{Z}/m\mathbb{Z}$.
 Let $\sigma$ denote the restriction to $K$ of the automorphism $\zeta \mapsto \zeta^g$ of $\mathbb{Q}(\zeta)$.
 Then $\sigma$ generates $G$, and $\sigma(\eta_i) = \eta_{i+1}$ for every $i \in \mathbb{Z}/m\mathbb{Z}$.
-For the twelve fields, we take $g = 5$ for $m \in \{23, 47\}$, $g = 6$ for $m = 41$, $g = 3$ for $m \in \{31, 43, 7^2\}$, and $g = 2$ for $m \in \{29, 37, 53, 59, 3^4, 5^3\}$.
-The indices $i$ of the Gaussian periods in the certificates and in the examples of \cref{sec:principal} refer to these choices.
+The certificates use $g = 5$ for $m \in \{23, 47\}$, $g = 6$ for $m = 41$, $g = 3$ for $m \in \{31, 43, 7^2\}$, and $g = 2$ for the other fields.
 
 \begin{lemma} \label{lem:field}
 \begin{enumerate}
