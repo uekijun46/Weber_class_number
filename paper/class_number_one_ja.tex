@@ -45,7 +45,7 @@
 }{\popQED\endtrivlist\@endpefalse}
 \makeatother
 
-\title{\bfseries $\mathbb{Q}$の円分$\mathbb{Z}_p$拡大の次数$p$（$23 \le p \le 59$），\\$7^2$，$3^4$，$5^3$のlayerの類数は$1$である\\[1ex] {\large\mdseries （草稿，日本語版）}}
+\title{\bfseries $\mathbb{Q}$の円分$\mathbb{Z}_p$拡大の次数$23 \le p \le 59$，\\および$7^2$，$3^4$，$5^3$のlayerの類数は$1$である\\[1ex] {\large\mdseries （草稿，日本語版）}}
 \author{\Large 植木 潤}
 \date{}
 
@@ -83,34 +83,19 @@ $p$が素数で$n$が正の整数ならば，$k_{p^n}$は$\mathbb{Q}$の円分$\
 Weber \cite{HWeber1886}は，すべての$n$について$h(k_{2^n})$が奇数であることを証明した．
 すべての$n$について$h(k_{2^n}) = 1$が成り立つかという問いは，Weberの類数問題とよばれる．
 Coates \cite{Coates2012ICCM}は，すべての素数$p$とすべての正の整数$n$について$h(k_{p^n}) = 1$が成り立つかを問うた．
+このノートより前に，等式$h(k_m) = 1$は，一般Riemann予想を仮定せずに，$m \le 19$を満たすすべての素数冪$m$と$m \in \{5^2, 3^3, 2^5, 2^6, 2^7\}$について証明され，最近$m = 23$についてChakkour \cite{Chakkour2026b23}が証明した．
+このノートでは，一般Riemann予想を仮定せずに次の定理を証明する．
 
 \begin{theorem} \label{thm:main}
 $m \in \{23,\ 29,\ 31,\ 37,\ 41,\ 43,\ 47,\ 7^2,\ 53,\ 59,\ 3^4,\ 5^3\}$とする．
 このとき$k_m$の類数は$1$である．
 \end{theorem}
 
-証明は一般Riemann予想を仮定しない．
-\cref{tab:known}は，等式$h(k_m) = 1$がこれまで知られていた素数冪$m$を示す．
-我々の知るかぎり，$m \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$については，$k_m$の類数は，一般Riemann予想のもとでも，これまで知られていなかった．
-$m \in \{23, 29, 31, 3^4\}$については，この予想のもとで知られていた．
-$m = 23$については，Chakkour \cite{Chakkour2026b23}がこの予想を仮定せずに等式を証明している；\cref{thm:main}のこの場合は新しくなく，我々の計算はその結果の独立な検証である．
-最近の関連する研究はこの序の最後に述べる．
+$m = 23$については定理はChakkourによるもので，我々の計算はその結果の2度目の検証である．
+ほかの11個の$m$については，我々の知るかぎり定理は新しい．
+$m \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$については，$k_m$の類数は，一般Riemann予想のもとでも，これまで知られていなかった．$m \in \{29, 31, 3^4\}$については，この予想のもとでのみ知られていた．
+これまでの結果の詳細と最近の関連する研究は，この序の最後に述べる．
 \internal{この記述のためにどの資料を確かめたかは\cref{sec:record}に述べる．}
-
-\begin{table}[ht]
-\centering
-\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}ll@{}}
-\toprule
-GRHを仮定しない & $2$, $3$, $2^2$, $5$, $7$, $2^3$, $3^2$, $11$, $13$, $2^4$, $17$, $19$, $23$, $5^2$, $3^3$, $2^5$, $2^6$, $2^7$ \\
-GRHを仮定 & $23$, $29$, $31$, $3^4$, $2^7$ \\
-\cref{thm:main} & $23$, $29$, $31$, $37$, $41$, $43$, $47$, $7^2$, $53$, $59$, $3^4$, $5^3$ \\
-\bottomrule
-\end{tabular}
-\caption{このノートより前に等式$h(k_m) = 1$が知られていた素数冪$m = p^n$と，\cref{thm:main}の素数冪を，小さい順に示す．ここでGRHは一般Riemann予想を表す．第1行は，証明がGRHを仮定しない結果を示す；これらはWeber，Cohn，Bauer，Masley，van der Linden，Millerによるもの（\cite[Table 1 and Theorem 7]{Miller2015JNT}と\cite{Cohn1960NumerMath, Bauer1969JNT, Masley1978Compositio, vanderLinden1982MathComp, Miller2014ActaArith, Miller2014JCM}を見よ），$m = 2^7$についてのGranthamとSmithによるもの\cite[Theorem 1.1]{GranthamSmith2026-arXiv}，および$m = 23$についてのChakkourによるもの\cite{Chakkour2026b23}である．第2行は，証明がGRHを仮定する結果を示す；\cite[Table 1 and Table 2]{Miller2015JNT}，\cite[Theorem 2]{vanderLinden1982MathComp}，\cite{Coates2012ICCM}を見よ．}
-\label{tab:known}
-\end{table}
 
 証明の材料は既知のものである．
 $K = k_m$を12個の体の一つとする．
@@ -188,7 +173,24 @@ $m \in \{53, 59, 5^3\}$では，第1段が作業の主な部分である：探�
 にある．
 これらの記録は\cref{sec:record}に述べる．
 
-\subsection*{関連する研究}
+\subsection*{これまでの結果と関連する研究}
+\cref{tab:known}は，等式$h(k_m) = 1$がこのノートより前に知られていた素数冪$m$を示す．
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ll@{}}
+\toprule
+GRHを仮定しない & $2$, $3$, $2^2$, $5$, $7$, $2^3$, $3^2$, $11$, $13$, $2^4$, $17$, $19$, $23$, $5^2$, $3^3$, $2^5$, $2^6$, $2^7$ \\
+GRHを仮定 & $23$, $29$, $31$, $3^4$, $2^7$ \\
+\cref{thm:main} & $23$, $29$, $31$, $37$, $41$, $43$, $47$, $7^2$, $53$, $59$, $3^4$, $5^3$ \\
+\bottomrule
+\end{tabular}
+\caption{このノートより前に等式$h(k_m) = 1$が知られていた素数冪$m = p^n$と，\cref{thm:main}の素数冪を，小さい順に示す．ここでGRHは一般Riemann予想を表す．第1行は，証明がGRHを仮定しない結果を示す；これらはWeber，Cohn，Bauer，Masley，van der Linden，Millerによるもの（\cite[Table 1 and Theorem 7]{Miller2015JNT}と\cite{Cohn1960NumerMath, Bauer1969JNT, Masley1978Compositio, vanderLinden1982MathComp, Miller2014ActaArith, Miller2014JCM}を見よ），$m = 2^7$についてのGranthamとSmithによるもの\cite[Theorem 1.1]{GranthamSmith2026-arXiv}，および$m = 23$についてのChakkourによるもの\cite{Chakkour2026b23}である．第2行は，証明がGRHを仮定する結果を示す；\cite[Table 1 and Table 2]{Miller2015JNT}，\cite[Theorem 2]{vanderLinden1982MathComp}，\cite{Coates2012ICCM}を見よ．}
+\label{tab:known}
+\end{table}
+
 総実体のDedekindゼータ関数についてのRiemann予想の証明が，最近報告された\cite{AxiomMath2026ERH-Hexagon, Liu2026ERH-arXiv}．
 このノートには，一般Riemann予想を仮定する結果はない．
 $m = 23$については，Chakkour \cite{Chakkour2026b23}が，一般Riemann予想を仮定せずに等式$h(k_{23}) = 1$を証明した．
