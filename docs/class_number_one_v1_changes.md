@@ -379,3 +379,11 @@ $23\le p\le59$ の素数は 9 個（23、29、31、37、41、43、47、53、59�
 - リポジトリを分けた（利用者の判断、案 A：ノートごとに 1 つの公開リポジトリ）。プログラムと証明書の一式は https://github.com/uekijun46/class-number-one（MIT License）。ノートの脚注と文献 [Uek26b]（題名 class-number-one）をそこに向けた。[Uek26a]（lindiv）のリンクは main の paper/lindiv.pdf そのものに向けた（リポジトリの先頭だと日本語の README が出るため）。
 - 編集メモ「データ」を書き直した：大きなデータは class-number-one のリリース data-2026-12、整数 Nm(det C_i) と gcd の確認と RESULT.md は records/、上界の出力は step2/friedman/out と checks/。監査と文献検索の記録は「作業用のリポジトリ」（URL を明記）にあると書いた。作業用リポジトリの main の README の冒頭に、新しいリポジトリへの英語の案内を 1 行足した（利用者の了承）。class-number-one ブランチは、このセッションからは消せなかった（プロキシが削除を通さない）。
 - 文献のキー Ueki2026repo を Ueki-class-number-one-repo に改めた（ju_refs.bib のほかの研究の資料と区別するため。利用者の指示）。
+
+## 2026-12-28：Chakkour 氏の返事を受けて
+
+- Chakkour 氏（博士号はまだなので「Mr」）は共著を辞退。引用と謝辞を希望。指導教員 Henry H. Kim 氏との論文 "Class number one for some cyclic extensions"（投稿中、原稿を受領）がある。$h(B_{23,1})=1$ を、リポジトリの証明書で GRH なしに示している（ほかに $K_{19}$ と、GRH のもとの $K_p$；これらは円分 $\mathbb{Z}_p$ 拡大の layer ではない）。
+- 氏の提案どおり、$p^n=23$ の先行結果を "Chakkour and Kim [CK26], with the certificate in [Cha26]" の形で引くようにした（§1.1 の 2 か所、§1.2 の 2 か所、注意 4.5 に "see also [CK26, Section 3.1]"、編集メモ「文献」）。文献表に ChakkourKim2026-B23（unpublished, "submitted"）を足した。"his result" は "their result" に。
+- 原稿と照合：99,222 個（= 99,167 + 55）、$h<37.7172$、係数 $\{-1,0,1\}$、Miller の不等式（Acta Arith. の Lemma）は、注意 4.5 と §1.2 の記述と合う。
+- 謝辞に 1 文を足した（文言は送ったメールに合わせた。利用者の確認待ち）。
+- §1.2 の GRH のもとの $p^n=23$ を "by Coates, Liang, and Mihăilescu (see [Coa12])" にした（Miller の Table 1 と Chakkour–Kim の序文の帰属）。
