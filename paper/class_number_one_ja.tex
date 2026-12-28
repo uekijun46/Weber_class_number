@@ -61,7 +61,8 @@
 
 \begin{abstract}
 Weber--Coatesの類数問題は，すべての素数$p$とすべての$n \in \mathbb{Z}_{>0}$について，$\mathbb{Q}$の円分$\mathbb{Z}_p$拡大の$n$番目のlayerの類数が$1$であるかを問う．
-このノートでは，$n = 1$かつ$23 \le p \le 59$であるとき，または$(p, n)$が$(7, 2)$，$(3, 4)$，$(5, 3)$のどれかであるとき，これが成り立つことをGRHを仮定せずに証明する．
+このノートでは，$n = 1$かつ$29 \le p \le 59$であるとき，または$(p, n)$が$(7, 2)$，$(3, 4)$，$(5, 3)$のどれかであるとき，これが成り立つことをGRHを仮定せずに証明する．
+ChakkourとKimによる$p = 23$の場合を含む既知の結果と合わせると，$59$以下のすべての$p$について，最初のlayerの類数は$1$であることが従う．
 どの場合も，まず多くの素イデアルが単項であることを示す；次に，解析的な不等式で類数を上から抑え，この上界より小さい素数を除く．
 \end{abstract}
 
@@ -87,9 +88,12 @@ Coates \cite{Coates2012ICCM}は，すべての素数$p$とすべての正の整�
 このノートでは，GRHを仮定せずに次の定理を証明する．
 
 \begin{theorem} \label{thm:main}
-$p^n \in \{23,\ 29,\ 31,\ 37,\ 41,\ 43,\ 47,\ 7^2,\ 53,\ 59,\ 3^4,\ 5^3\}$とする．
+$p^n \in \{29,\ 31,\ 37,\ 41,\ 43,\ 47,\ 7^2,\ 53,\ 59,\ 3^4,\ 5^3\}$とする．
 このとき$k_{p^n}$の類数は$1$である．
 \end{theorem}
+
+既知の結果と合わせると，\cref{thm:main}から，$59$以下のすべての素数$p$について$h(k_p) = 1$が従う．
+我々の方法は$p^n = 23$にも適用でき，ChakkourとKimの定理の2つ目の証明を与える（\cref{rem:23}）．
 
 証明の材料は既知のものである．
 以下，\emph{完全分解する素数}といえば，$k_{p^n}$で完全分解する素数を指す；素数は，その上にある$k_{p^n}$の素イデアルがすべて単項であるとき，\emph{解決済み}であるという．
@@ -143,7 +147,7 @@ $59$ & $58\,566$個，すべての$q < 10^6$ & $\psi \ne 1$ & $7.6823020 \cdot 1
 $5^3$ & $251\,373$個，すべての$q < 31\,620\,443$ & $\psi \ne 1$ & $9.5691 \cdot 10^9$ & $4\,550\,043$ \\
 \bottomrule
 \end{tabular}
-\caption{それぞれの体についての3つの段．第2列で，$q$は$k_{p^n}$で完全分解する素数を動き，完全分解する素数は，その上にある素イデアルが単項であるとき解決済みであるという．第3列は第2段の不等式を示す：Millerの不等式か，\cref{prop:family}の多項式$\psi$についてのFriedmanの恒等式である．最後の列は，\cref{lem:units}を適用した奇素数$\ell$の個数である；\cref{tab:ell}を見よ．}
+\caption{それぞれの体についての3つの段．第2列で，$q$は$k_{p^n}$で完全分解する素数を動き，完全分解する素数は，その上にある素イデアルが単項であるとき解決済みであるという．第3列は第2段の不等式を示す：Millerの不等式か，\cref{prop:family}の多項式$\psi$についてのFriedmanの恒等式である．最後の列は，\cref{lem:units}を適用した奇素数$\ell$の個数である；\cref{tab:ell}を見よ．$p^n = 23$の行は，ChakkourとKim \cite{ChakkourKim2026-B23}の結果の2つ目の証明を与える．}
 \label{tab:summary}
 \end{table}
 
@@ -182,14 +186,14 @@ $p^n = 23$については，我々の計算は，我々自身のプログラム�
 GranthamとSmithの体$k_{2^7}$は$\mathbb{Q}(e^{2\pi i/512})$の最大実部分体である．
 彼らは準備中の原稿も予告している\cite[Section 4]{GranthamSmith2026-arXiv}．
 その原稿では，次数が$128$より小さい円分体の最大実部分体すべての類数を確認または決定し，次数が$512$より小さいそのような部分体の一部についても同様である．
-\cref{thm:main}の12個の体のうち，円分体の最大実部分体であるものは$k_{3^4} = \mathbb{Q}(e^{2\pi i/243})^+$だけである；その次数は$81$である．
+\cref{thm:main}の体のうち，円分体の最大実部分体であるものは$k_{3^4} = \mathbb{Q}(e^{2\pi i/243})^+$だけである；その次数は$81$である．
 
 総実体のDedekindゼータ関数についてのRiemann予想の証明が，最近報告された\cite{AxiomMath2026ERH-Hexagon, Liu2026ERH-arXiv}．
 このノートには，GRHを仮定する結果はない．
 
 \section{体\texorpdfstring{$k_{p^n}$}{k(p^n)}とGauss周期} \label{sec:field}
 
-$p^n$を\cref{thm:main}の12個の次数の一つとする；素数$p$は奇数である．
+$p^n$を$23$または\cref{thm:main}の11個の次数の一つとする；素数$p$は奇数である．
 $0$でない整数$m$に対して，$\zeta_m = e^{2\pi i/m} \in \mathbb{C}$とおく．
 位数$(p-1)p^n$の巡回群$(\mathbb{Z}/p^{n+1}\mathbb{Z})^\times$を，$\mathbb{Q}(\zeta_{p^{n+1}})/\mathbb{Q}$のGalois群と同一視する：$p$と素な整数$a$の類が自己同型$\zeta_{p^{n+1}} \mapsto \zeta_{p^{n+1}}^a$に対応する．
 $(\mathbb{Z}/p^{n+1}\mathbb{Z})^\times$の位数$p - 1$の部分群を$H$と書く．
@@ -239,7 +243,7 @@ h(k_{p^n}) R(k_{p^n}) = \frac{\sqrt{D}}{2^{p^n-1}} \prod_\chi L(1, \chi)
 
 \section{準備} \label{sec:known}
 
-この節では，3つの段が使う既知の事実をまとめる：岩澤の定理，Masleyとvan der Lindenの結果，および12個の体の真部分体の類数である．
+この節では，3つの段が使う既知の事実をまとめる：岩澤の定理，Masleyとvan der Lindenの結果，および\cref{tab:summary}の12個の体の真部分体の類数である．
 
 \begin{proposition}[岩澤] \label{prop:iwasawa}
 素数$p$は$h(k_{p^n})$を割らない．
@@ -283,7 +287,7 @@ Millerは$\mathbb{Q}(e^{2\pi i/125})^+$の類数が$1$であることを証明�
 したがって類群の間のノルム写像は全射であり，$h(k_{5^2}) = 1$である．
 \end{proof}
 
-\cref{prop:sub}により，\cref{thm:main}の12個の体のそれぞれについて，その真の部分体の類数はどれも$1$である．
+\cref{prop:sub}により，\cref{tab:summary}の12個の体のそれぞれについて，その真の部分体の類数はどれも$1$である．
 
 \begin{corollary} \label{cor:rank}
 $\ell$を$h(k_{p^n})$を割る素数とする．
@@ -907,6 +911,7 @@ $p^n = 5^3$では，$\ell^f < B_{p^n}$である奇素数$\ell \ne 5$はどれも
 \section{定理の証明} \label{sec:proof}
 
 \begin{proof}[\cref{thm:main}の証明]
+$p^n = 23$の場合も，\cref{thm:main}の次数と合わせて扱う．
 素数$\ell$が$h(k_{p^n})$を割ると仮定する．
 \cref{cor:rank}により，$\ell \nmid p^n$であり，$\ell^f \le h(k_{p^n})$である；ここで$f$は$\ell$の$p^n$を法とする位数である．
 
