@@ -382,7 +382,7 @@ $23\le p\le59$ の素数は 9 個（23、29、31、37、41、43、47、53、59�
 
 ## 2026-12-28：Chakkour 氏の返事を受けて
 
-- Chakkour 氏（博士号はまだなので「Mr」）は共著を辞退。引用と謝辞を希望。指導教員 Henry H. Kim 氏との論文 "Class number one for some cyclic extensions"（投稿中、原稿を受領）がある。$h(B_{23,1})=1$ を、リポジトリの証明書で GRH なしに示している（ほかに $K_{19}$ と、GRH のもとの $K_p$；これらは円分 $\mathbb{Z}_p$ 拡大の layer ではない）。
+- Chakkour 氏（博士号はまだなので「Mr」）は共著を辞退。引用と謝辞を希望。指導教員 Henry H. Kim 氏との論文 "Class number one for some cyclic extensions"（投稿中、原稿を受領）がある。$h(B_{23,1})=1$ を、リポジトリの証明書で GRH なしに示している。未公表の原稿なので、その内容の記録は公開リポジトリには置かない（プロジェクトの `claude/chakkour_kim_review.md`）。
 - 氏の提案どおり、$p^n=23$ の先行結果を "Chakkour and Kim [CK26], with the certificate in [Cha26]" の形で引くようにした（§1.1 の 2 か所、§1.2 の 2 か所、注意 4.5 に "see also [CK26, Section 3.1]"、編集メモ「文献」）。文献表に ChakkourKim2026-B23（unpublished, "submitted"）を足した。"his result" は "their result" に。
 - 原稿と照合：99,222 個（= 99,167 + 55）、$h<37.7172$、係数 $\{-1,0,1\}$、Miller の不等式（Acta Arith. の Lemma）は、注意 4.5 と §1.2 の記述と合う。
 - 謝辞に 1 文を足した（文言は送ったメールに合わせた。利用者の確認待ち）。
