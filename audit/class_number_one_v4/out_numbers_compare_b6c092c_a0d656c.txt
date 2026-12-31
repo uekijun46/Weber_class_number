@@ -1,0 +1,24 @@
+== numbers in the body (before the bibliography) ==
+distinct numbers: old 267 new 274
+numbers only in old (6): [('24', 1), ('137', 1), ('111590', 1), ('1316150', 1), ('1333955', 1), ('1685352', 1)]
+numbers only in new (13): [('16', 1), ('40', 1), ('1.8', 1), ('5.2', 1), ('5.5', 1), ('5.6', 1), ('2020', 1), ('7669', 1), ('85903', 1), ('246319', 1), ('478139', 1), ('926633', 1), ('1047779', 2)]
+numbers of >=3 characters whose multiplicity changed (5): [('1.1', (4, 2)), ('125', (8, 4)), ('3.1', (1, 2)), ('2026', (7, 1)), ('69863', (2, 1))]
+
+== tables ==
+number of tabular environments: old 7 new 6
+-- new table 0 (14 rows) vs old table 1 (14 rows): identical rows 13
+   new only: \begin{tabular}{clllr} \toprule $p^n$ & settled split primes (step 1) & step 2 & $h(k_{p^n}) <$ & $\ell$ tested
+   old only: \begin{tabular}{clllr} \toprule $m$ & settled split primes (step 1) & step 2 & $h(k_m) <$ & $\ell$ tested
+-- new table 1 (10 rows) vs old table 2 (10 rows): identical rows 9
+   new only: \begin{tabular}{crrrrrcl} \toprule $p^n$ & $r$ & $|T|$ & $Y$ & $|c| \le$ & $a_i \ne 0$ & $t$ & digits of the values $\operatorname{Nm}(\det C_i)$
+   old only: \begin{tabular}{crrrrrcl} \toprule $m$ & $r$ & $|T|$ & $Y$ & $|c| \le$ & $a_i \ne 0$ & $t$ & digits of the values $\operatorname{Nm}(\det C_i)$
+-- new table 2 (3 rows) vs old table 6 (3 rows): identical rows 3
+-- new table 3 (6 rows) vs old table 3 (6 rows): identical rows 5
+   new only: \begin{tabular}{crcccc} \toprule $p^n$ & $c$ & $\log \operatorname{rd}(k_{p^n}) \le$ & $I(c) \le$ & $B \ge$ & $h(k_{p^n}) <$
+   old only: \begin{tabular}{crcccc} \toprule $m$ & $c$ & $\log \operatorname{rd}(k_m) \le$ & $I(c) \le$ & $B \ge$ & $h(k_m) <$
+-- new table 4 (10 rows) vs old table 4 (10 rows): identical rows 9
+   new only: \begin{tabular}{ccrccc} \toprule $p^n$ & $\psi$ & $Y_0$ & $G_{\mathcal{M}}^\psi \ge$ & negative terms $\le$ & $h(k_{p^n}) <$
+   old only: \begin{tabular}{ccrccc} \toprule $m$ & $\psi$ & $Y_0$ & $G_{\mathcal{M}}^\psi \ge$ & negative terms $\le$ & $h(k_m) <$
+-- new table 5 (10 rows) vs old table 5 (10 rows): identical rows 9
+   new only: \begin{tabular}{crrl} \toprule $p^n$ & $\ell \equiv 1 \pmod{p^n}$ & $f \ge 2$ & remarks
+   old only: \begin{tabular}{crrl} \toprule $m$ & $\ell \equiv 1 \pmod{m}$ & $f \ge 2$ & remarks

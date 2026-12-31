@@ -1,0 +1,225 @@
+== A. generators g of (Z/p^{n+1})^x (Section 2) ==
+OK       p^n=23: order of g=5 mod 529: computed 506
+OK       p^n=29: order of g=2 mod 841: computed 812
+OK       p^n=7^2: order of g=3 mod 343: computed 294
+OK       p^n=3^4: order of g=2 mod 243: computed 162
+OK       p^n=31: order of g=3 mod 961: computed 930
+OK       p^n=37: order of g=2 mod 1369: computed 1332
+OK       p^n=41: order of g=6 mod 1681: computed 1640
+OK       p^n=43: order of g=3 mod 1849: computed 1806
+OK       p^n=47: order of g=5 mod 2209: computed 2162
+OK       p^n=53: order of g=2 mod 2809: computed 2756
+OK       p^n=59: order of g=2 mod 3481: computed 3422
+OK       p^n=5^3: order of g=2 mod 625: computed 500
+
+== B. the two examples (after Definition 4.1 and after Definition 4.7) ==
+   k_23: N(-eta_1+eta_16-eta_17-eta_19+eta_20) = 1979275917217169  (11 CRT primes, |H| = 22)
+OK       k_23 example: |N| = 7669*246319*1047779: computed 1979275917217169
+OK          7669 prime and split in k_23: computed (True, True)
+OK          246319 prime and split in k_23: computed (True, True)
+OK          1047779 prime and split in k_23: computed (True, True)
+   k_31: N(-2+eta_0+eta_2+eta_17-eta_25) = -38060129575411261  (14 CRT primes, |H| = 30)
+OK       k_31 example: N = -85903*478139*926633: computed -38060129575411261
+OK          85903 prime and split in k_31: computed (True, True)
+OK          478139 prime and split in k_31: computed (True, True)
+OK          926633 prime and split in k_31: computed (True, True)
+   row for q=1047779 in the k_23 certificate of the public repository: ['1047779 | 0 | 1:-1 16:1 17:-1 19:-1 20:1 | 7669^1 246319^1 1047779^1']
+OK       k_23 example is the row for q = 1047779: computed ['1047779 | 0 | 1:-1 16:1 17:-1 19:-1 20:1 | 7669^1 246319^1 1047779^1']
+   row in the k_31 certificate of the public repository: ['-2 | 0:1 2:1 17:1 25:-1 | 85903^1 478139^1 926633^1']
+OK       k_31 example is a row of span_cert.txt: computed ['-2 | 0:1 2:1 17:1 25:-1 | 85903^1 478139^1 926633^1']
+
+== C. Section 7 ==
+OK       p^n=23: least prime = 1 mod p^n: computed 47
+OK          bound 30.1354 < t: computed True
+OK          primes l with l^2 < t and their orders: computed {2: 11, 3: 11, 5: 22}
+OK          l^f > t for all of them: computed True
+OK       p^n=29: least prime = 1 mod p^n: computed 59
+OK          bound 42.7877 < t: computed True
+OK          primes l with l^2 < t and their orders: computed {2: 28, 3: 28, 5: 14, 7: 7}
+OK          l^f > t for all of them: computed True
+OK       p^n=7^2: least prime = 1 mod p^n: computed 197
+OK          bound 152.0639 < t: computed True
+OK          primes l with l^2 < t and their orders: computed {2: 21, 3: 42, 5: 42, 11: 21, 13: 14}
+OK          l^f > t for all of them: computed True
+OK       p^n=3^4: least prime = 1 mod p^n: computed 163
+OK          bound 99.8767 < t: computed True
+OK          primes l with l^2 < t and their orders: computed {2: 54, 5: 54, 7: 27, 11: 54}
+OK          l^f > t for all of them: computed True
+OK       p^n=31: order of 2: computed 5
+OK       p^n=37: order of 2: computed 36
+OK       p^n=41: order of 2: computed 20
+OK       p^n=43: order of 2: computed 14
+OK       p^n=47: order of 2: computed 23
+OK       p^n=53: order of 2: computed 52
+OK       p^n=59: order of 2: computed 58
+OK       p^n=5^3: order of 2: computed 100
+OK       values with 2^f < B: computed ['31', '43']
+
+== D. Proposition 6.4, Table 5, last column of Table 1 ==
+OK       p^n=31: tested bound > B: computed True
+OK          (#l=1 mod p^n, primes with f>=2, largest l) below 445.158: computed (2, {5: 3}, 373)
+      for information: primes l = 1 mod p^n below B itself: 2
+OK       p^n=37: tested bound > B: computed True
+OK          (#l=1 mod p^n, primes with f>=2, largest l) below 10731.548: computed (37, {73: 2}, 10657)
+      for information: primes l = 1 mod p^n below B itself: 36
+OK       p^n=41: tested bound > B: computed True
+OK          (#l=1 mod p^n, primes with f>=2, largest l) below 67081.618: computed (165, {3: 8, 163: 2}, 66749)
+      for information: primes l = 1 mod p^n below B itself: 163
+OK       p^n=43: tested bound > B: computed True
+OK          (#l=1 mod p^n, primes with f>=2, largest l) below 67100.6: computed (165, {257: 2}, 66221)
+      for information: primes l = 1 mod p^n below B itself: 165
+OK       p^n=47: tested bound > B: computed True
+OK          (#l=1 mod p^n, primes with f>=2, largest l) below 146459.914: computed (293, {281: 2}, 146359)
+      for information: primes l = 1 mod p^n below B itself: 289
+OK       p^n=53: possible orders: computed [1, 2, 4, 13, 26, 52]
+OK          odd primes l != 53 with l^13 < B: computed [3, 5]
+OK          orders of 3 and 5 mod 53: computed (52, 52)
+OK          3^52 > B and 5^52 > B: computed (True, True)
+OK          odd primes with f >= 13 and l^f < 10^11 (none expected): computed []
+OK          number of primes with f in {2,4} and l^f < 10^11: computed 528
+      of these, f = 4: [23, 83, 401]
+OK       p^n=59: possible orders: computed [1, 2, 29, 58]
+OK          least prime of order 29: computed 3
+OK          3^29 > B: computed True
+OK          odd primes with f in {29,58} and l^f < B (none expected): computed []
+OK          number of primes with f = 2 and l^2 < B: computed 422
+      for information: with l^2 < 8.1e10 instead of B: 436
+OK       p^n=5^3: odd primes l<100 with f >= 5 and l^f < B (none expected): computed []
+OK          f >= 5 and l^f < B imply l < 100: computed True
+OK          number of primes with f in {2,4} and l^f < B: computed 89
+      for information: with l^f < 10^10 instead of B: 90
+OK          bounds of the remarks exceed B: 10^11 > B_53, 8.1e10 > B_59, 10^10 > B_125: computed (True, True, True)
+OK       Table 1 last column, p^n=31: 2+1: computed 3
+OK       Table 1 last column, p^n=37: 37+1: computed 38
+OK       Table 1 last column, p^n=41: 165+2: computed 167
+OK       Table 1 last column, p^n=43: 165+1: computed 166
+OK       Table 1 last column, p^n=47: 293+1: computed 294
+OK       Table 1 last column, p^n=53: 79192515+528: computed 79193043
+OK       Table 1 last column, p^n=59: 58012365+422: computed 58012787
+OK       Table 1 last column, p^n=5^3: 4549954+89: computed 4550043
+OK       Proposition 4.4: 8160 + 16041617: computed 16049777
+OK       Proposition 4.4(3): 29834 + 1: computed 29835
+
+== E. coverage statements of Section 1 ==
+OK       prime powers <= 19 not in the list of Section 1.2: computed []
+OK       list of Section 1.2 = {prime powers <= 19} + {25,27,32,64,128} + {23}: computed True
+OK       primes p <= 59 covered neither by Section 1.2 nor by Theorem 1.1: computed []
+OK       primes p <= 59 covered only through [CK26]: computed [23]
+OK       abstract: {p prime, 29 <= p <= 59} + {49, 81, 125} = Theorem 1.1: computed True
+OK       number of degrees in Theorem 1.1: computed 11
+OK       twelve fields = 4 (Miller) + 8 (Friedman): computed (12, 4, 8)
+
+== F. discriminants, Table 3 (float comparison, not a proof) ==
+   p^n=23: e=44 (check 44), log rd = 5.9983367609 (table: <= 5.998336761), table value is an upper bound: True, excess 9.21e-11
+      2c sqrt(pi)/(d B_table) = 30.1353 (table h < 30.1354); the table value is computed before rounding, so it may be smaller by rounding: diff -5.43e-05
+      prime sum implied by the table: B + log rd + I - const >= 2.1990442
+   p^n=29: e=56 (check 56), log rd = 6.5023643614 (table: <= 6.5023643614), table value is an upper bound: True, excess 4.68e-11
+      2c sqrt(pi)/(d B_table) = 42.7877 (table h < 42.7877); the table value is computed before rounding, so it may be smaller by rounding: diff -2.03e-05
+      prime sum implied by the table: B + log rd + I - const >= 2.6238431
+   p^n=7^2: e=138 (check 138), log rd = 5.4803183790 (table: <= 5.480318379), table value is an upper bound: True, excess 2.79e-11
+      2c sqrt(pi)/(d B_table) = 152.0641 (table h < 152.0639); the table value is computed before rounding, so it may be smaller by rounding: diff 1.78e-04
+      prime sum implied by the table: B + log rd + I - const >= 1.4113090
+   p^n=3^4: e=364 (check 364), log rd = 4.9369737417 (table: <= 4.9369737417), table value is an upper bound: True, excess 3.10e-11
+      2c sqrt(pi)/(d B_table) = 99.8767 (table h < 99.8767); the table value is computed before rounding, so it may be smaller by rounding: diff 4.70e-05
+      prime sum implied by the table: B + log rd + I - const >= 0.8733014
+   k_23: aggregate_output.txt of the public repository gives prime sum >= 2.1990442041 for c=60; const - logrd - I + sum = 0.3068684 (table B >= 0.3068684)
+
+== G. Minkowski bound for p^n in {2, 3, 2^2} (float, for the sentence of Section 1.2) ==
+   k_2 = Q(sqrt 2): degree 2, discriminant 8, Minkowski bound 1.4142
+   k_3 (conductor 9): degree 3, discriminant 81, Minkowski bound 2.0000
+   k_4 = Q(zeta_16)^+: degree 4, discriminant 2048, Minkowski bound 4.2426
+   k_3: residue degree of 2 = order of 2 in (Z/9)^x/{+-1} = 3
+   k_4: residue degree of 3 = order of 3 in (Z/16)^x/{+-1} = 4
+
+== H. polynomials psi_4, psi_12 at s = 1 (u = 1/2), Remark 4.12 ==
+   psi_4(1) = 9999993/10000000 = 0.9999993  positive: True
+   psi_12(1) = 5120000067/5120000000 = 1.0000000130859374  positive: True
+OK       58 * 2^47 < 2^53: computed True
+OK       28943 and 29493 primes below 2^31 can reach 269981 and 275109 digits: computed (True, True)
+
+== I. split primes: small counts (sieve) ==
+OK       k_23: split q < 5e7: computed 130425
+OK       k_23: split q < 3e4: computed 150
+OK       k_29: split q < 1e5: computed 327
+OK       k_49: split q <= 2.2e7: computed 28381
+OK       k_49: least split prime: computed 19
+OK       k_81: split q < 1e7: computed 8160
+OK       k_31: split q < 1e6: computed 2498
+OK       k_31: least split q >= 1e6: computed 1000849
+OK       k_53: split q < 1e6: computed 1457
+OK       k_53: least split q >= 1e6: computed 1000003
+OK       k_59: split q < 1e6: computed 1317
+OK       k_59: least split q >= 1e6: computed 1001023
+OK       k_125: split q < 1e7: computed 5333
+OK       k_125: least split q >= 1e7: computed 10002943
+OK       k_125: split q < 31620443: computed 15677
+
+== J. Table 2 from the certificates of the public repository (parsing only; norms are not recomputed) ==
+   p^n=31: header "# field 31 1"
+OK          p^n=31: r: computed 24689
+OK             |T| (split primes that divide a norm in the certificate): computed 2498
+OK             max |c|: computed 2
+OK             number of nonzero a_i: (min, max): computed (3, 8)
+OK             coefficients a_i outside {-1, 1}: computed 0
+OK             least split prime not in T: computed 1000849
+OK             Y is at most this prime (T contains every split prime < Y): computed True
+   p^n=37: header "# field 37 1"
+OK          p^n=37: r: computed 6039
+OK             |T| (split primes that divide a norm in the certificate): computed 3832
+OK             max |c|: computed 2
+OK             number of nonzero a_i: (min, max): computed (3, 7)
+OK             coefficients a_i outside {-1, 1}: computed 0
+OK             least split prime not in T: computed 347609
+OK             Y is at most this prime (T contains every split prime < Y): computed True
+   p^n=41: header "# field 41 1"
+OK          p^n=41: r: computed 7800
+OK             |T| (split primes that divide a norm in the certificate): computed 4434
+OK             max |c|: computed 2
+OK             number of nonzero a_i: (min, max): computed (3, 8)
+OK             coefficients a_i outside {-1, 1}: computed 0
+OK             least split prime not in T: computed 597133
+OK             Y is at most this prime (T contains every split prime < Y): computed True
+   p^n=43: header "# field 43 1"
+OK          p^n=43: r: computed 5371
+OK             |T| (split primes that divide a norm in the certificate): computed 3528
+OK             max |c|: computed 2
+OK             number of nonzero a_i: (min, max): computed (3, 8)
+OK             coefficients a_i outside {-1, 1}: computed 0
+OK             least split prime not in T: computed 359129
+OK             Y is at most this prime (T contains every split prime < Y): computed True
+   p^n=47: header "# field 47 1"
+OK          p^n=47: r: computed 13107
+OK             |T| (split primes that divide a norm in the certificate): computed 9154
+OK             max |c|: computed 2
+OK             number of nonzero a_i: (min, max): computed (3, 8)
+OK             coefficients a_i outside {-1, 1}: computed 0
+OK             least split prime not in T: computed 1000793
+OK             Y is at most this prime (T contains every split prime < Y): computed True
+   p^n=53: header "# field 53 1"
+OK          p^n=53: r: computed 163976
+OK             |T| (split primes that divide a norm in the certificate): computed 126761
+OK             max |c|: computed 6
+OK             number of nonzero a_i: (min, max): computed (8, 10)
+OK             coefficients a_i outside {-1, 1}: computed 0
+OK             least split prime not in T: computed 6835883
+OK             Y is at most this prime (T contains every split prime < Y): computed True
+   p^n=59: header "# field 59 1"
+OK          p^n=59: r: computed 69863
+OK             |T| (split primes that divide a norm in the certificate): computed 58566
+OK             max |c|: computed 6
+OK             number of nonzero a_i: (min, max): computed (7, 11)
+OK             coefficients a_i outside {-1, 1}: computed 0
+OK             least split prime not in T: computed 3187489
+OK             Y is at most this prime (T contains every split prime < Y): computed True
+   p^n=5^3: header "# field 5 3"
+OK          p^n=5^3: r: computed 407525
+OK             |T| (split primes that divide a norm in the certificate): computed 251373
+OK             max |c|: computed 2
+OK             number of nonzero a_i: (min, max): computed (4, 7)
+OK             coefficients a_i outside {-1, 1}: computed 0
+OK             least split prime not in T: computed 31620443
+OK             Y is at most this prime (T contains every split prime < Y): computed True
+
+number of MISMATCH lines: 0
+
+(run time 18 s)

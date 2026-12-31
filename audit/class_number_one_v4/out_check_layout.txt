@@ -1,0 +1,33 @@
+=== audited PDF (SHA-256 f48e97b6...)
+page size (pt): 595.280000 841.890000
+page 18: word outside the text block: x from 342.1 to 581.3 pt (block 85.04 to 510.24), excess 71.0 pt = 25.1 mm, y = 538: https://github.com/uekijun46/class-number-one,
+pages: 18  words outside the text block: 1
+URL annotations (pdfinfo -url): 0
+named destinations (pdfinfo -dests): 0
+Creator:          TeX output 2027.01.01:0101
+Producer:        dvipdfmx (20180506)
+CreationDate:    Fri Jan  1 01:01:22 2027 JST
+Pages:           18
+
+=== PDF built by the auditor from a0d656c with latexmk -pdf (pdfLaTeX), in /tmp
+page size (pt): 595.276000 841.890000
+pages: 20  words outside the text block: 0
+URL annotations (pdfinfo -url): 11
+    1  Annotation    https://github.com/uekijun46/class-number-one
+    17  Annotation    https://hexagonmath.org/2611.01389v1
+    17  Annotation    https://github.com/johnchakkour/b23-class-number
+    17  Annotation    https://github.com/johnchakkour/b23-class-number
+    17  Annotation    https://flintlib.org
+    18  Annotation    https://pari.math.u-bordeaux.fr
+    18  Annotation    https://github.com/uekijun46/Weber_class_number/blob/main/paper/lindiv.pdf
+    18  Annotation    https://github.com/uekijun46/Weber_class_number/blob/main/paper/lindiv.pdf
+    18  Annotation    https://github.com/uekijun46/class-number-one
+    18  Annotation    https://github.com/uekijun46/class-number-one
+    19  Annotation    https://github.com/uekijun46/Weber_class_number
+named destinations (pdfinfo -dests): 122
+Title:           
+Author:          
+Creator:         LaTeX with hyperref
+Producer:        pdfTeX-1.40.25
+CreationDate:    Fri Jan  1 01:10:16 2027 JST
+Pages:           20

@@ -1,0 +1,6 @@
+labels in the reference list (27): Axi26 Bau69 Buc90 CK26 Cha26 Coa12 Coh60 FLI Fri89 GS26 HM89 IN10 Iwa56 Joh17 Joh18 Liu26 Mas78 Mil14a Mil14b Mil15 Neu99 PAR Uek26a Uek26b Was97 Web86 vdL82
+labels cited in the body (28): Axi26 Bau69 Buc90 CK26 Cha26 Coa12 Coh60 FLI Fri89 GS26 HM89 IN10 Iwa56 Joh17 Joh18 Liu26 Mas78 Mil14a Mil14b Mil15 Neu99 PAR Uek26a Uek26b Was97 Web86 qq vdL82
+cited but not listed: ['qq']
+listed but not cited: []
+occurrences of "Gra21" in the whole text: 0
+occurrences of "??": 0  of "[?]": 0

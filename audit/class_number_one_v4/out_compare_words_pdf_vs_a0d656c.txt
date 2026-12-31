@@ -1,0 +1,330 @@
+words: 10926 11777
+--- [1] insert  A[11:11] B[11:12]
+   context: for some layers of cyclotomic Zp-extensions of Q
+   A: 
+   B: (Draft)
+--- [2] insert  A[401:401] B[402:437]
+   context: class number. In this note, we consider only
+   A: 
+   B: Date: January 1, 2027 1:10am (UTC). 2020 Mathematics Subject Classification. 11R29 (primary); 11R18, 11R23, 11Y40 (secondary). Keywords. Weber's class number problem, cyclotomic Zp -extension, class number, identity of Friedman, cyclotomic unit. Programs and certificates. https://github.com/uekijun46/class-number-one
+--- [3] delete  A[439:468] B[475:475]
+   context: This field is denoted by Bp,n in [Mil15].
+   A: 2020 Mathematics Subject Classification. 11R29 (primary); 11R18, 11R23, 11Y40 (secondary). Keywords. Weber's class number problem, cyclotomic Zp -extension, class number, identity of Friedman, cyclotomic unit. Programs and certificates. https://github.com/uekijun46/class-number-one
+   B: 
+--- [4] replace  A[728:729] B[735:736]
+   context: show that the prime ideals above many split
+   A: ∑
+   B: P
+--- [5] delete  A[1127:1165] B[1134:1134]
+   context: 1 shows the three steps for each field.
+   A: For pn ∈ {23, 29, 72 , 34 }, the inequality of Miller requires that all split primes up to a large bound are settled, and they are settled one at a time. For the other eight fields,
+   B: 
+--- [6] insert  A[1419:1419] B[1388:1426]
+   context: of the result of Chakkour and Kim [CK26].
+   A: 
+   B: For pn ∈ {23, 29, 72 , 34 }, the inequality of Miller requires that all split primes up to a large bound are settled, and they are settled one at a time. For the other eight fields,
+--- [7] replace  A[1925:1926] B[1932:1933]
+   context: and Kim for pn = 23 uses the
+   A: ∑
+   B: P
+--- [8] delete  A[2296:2299] B[2303:2303]
+   context: Since g p ∈ H, the Gaussian period
+   A: ∑ gi a
+   B: 
+--- [9] replace  A[2301:2302] B[2305:2309]
+   context: the Gaussian period ∑ gi a ηi =
+   A: ζpn+1
+   B: X i a ζpgn+1
+--- [10] replace  A[2380:2381] B[2387:2388]
+   context: and g = 2 for the other fields.
+   A: ∑
+   B: P
+--- [11] replace  A[2451:2452] B[2458:2459]
+   context: ≡ 1 (mod pn+1 ). (3) The prime
+   A: number∏p
+   B: numberQp
+--- [12] replace  A[2507:2508] B[2514:2515]
+   context: power of p, so that it is principal.
+   A: ∑
+   B: P
+--- [13] replace  A[2534:2537] B[2541:2544]
+   context: ai ηi . Then Nkpn /Q (α) =
+   A: ∏ ∑ ∑
+   B: Q P P
+--- [14] replace  A[2685:2689] B[2692:2693]
+   context: The analytic class number formula reads √ D
+   A: ∏ L(1, χ), (2.1)
+   B: Y
+--- [15] insert  A[2695:2695] B[2699:2702]
+   context: χ), (2.1) h(kpn )R(kpn ) = pn −1
+   A: 
+   B: L(1, χ), (2.1)
+--- [16] replace  A[4361:4362] B[4368:4369]
+   context: a power of p (Proposition 4.8). Put p−1
+   A: ∑
+   B: X
+--- [17] insert  A[4466:4466] B[4473:4474]
+   context: for every nonzero ideal a of Okpn .
+   A: 
+   B: n
+--- [18] delete  A[4523:4524] B[4531:4531]
+   context: principal; recall that kpn−1 has class number 1.
+   A: n
+   B: 
+--- [19] replace  A[4659:4661] B[4666:4668]
+   context: the split primes that divide Nkpn /Q (α).
+   A: ∑ ∑
+   B: P P
+--- [20] replace  A[5147:5148] B[5154:5155]
+   context: inclusion is surjective, since u is a unit
+   A: and∑v0
+   B: andPv0
+--- [21] replace  A[5286:5287] B[5293:5294]
+   context: 0. The Z-linear map y 7→ yC from
+   A: ∏
+   B: Q
+--- [22] replace  A[5395:5396] B[5402:5403]
+   context: of the values in Table 2. Then there
+   A: are∑a
+   B: arePa
+--- [23] replace  A[5805:5806] B[5812:5813]
+   context: the intersection of Okpn and the kernel of
+   A: ∑
+   B: P
+--- [24] replace  A[5820:5821] B[5827:5828]
+   context: periods lie in F , this homomorphism. q
+   A: ∑
+   B: P
+--- [25] replace  A[5838:5839] B[5845:5846]
+   context: = c + i ai ηi we have
+   A: ∑
+   B: X
+--- [26] replace  A[6507:6510] B[6514:6517]
+   context: completely in L into principal prime ideals. Put
+   A: ( ) ∫
+   B:   Z
+--- [27] replace  A[6523:6525] B[6530:6532]
+   context: I(c) = + dx sinh(x/2) cosh(x/2) and ∞
+   A: ∑ ∑
+   B: X X
+--- [28] replace  A[6684:6685] B[6691:6692]
+   context: and a real number y > 0, put
+   A: ∫
+   B: Z
+--- [29] replace  A[6813:6816] B[6820:6823]
+   context: different of L is a principal ideal. Then
+   A: ∑ ψ( )
+   B: X ψ 
+--- [30] replace  A[6902:6903] B[6909:6910]
+   context: include a proof in the present notation. √
+   A: ∑
+   B: P
+--- [31] replace  A[7051:7052] B[7058:7059]
+   context: − 1)ψ(s), so that P (1 − s)
+   A: ∫=
+   B: R=
+--- [32] replace  A[7226:7231] B[7233:7236]
+   context: all products of elements of P, and put
+   A: ∑ ψ( ) Gψ =
+   B: X ψ 
+--- [33] insert  A[7236:7236] B[7241:7243]
+   context: ) Gψ = gpn N (a)2 /D .
+   A: 
+   B: Gψ =
+--- [34] replace  A[7254:7255] B[7261:7262]
+   context: exchange of the sum and the integral gives
+   A: ∫
+   B: Z
+--- [35] replace  A[7256:7257] B[7263:7264]
+   context: the sum and the integral gives ∫ ∞
+   A: (
+   B: 
+--- [36] replace  A[7258:7260] B[7265:7267]
+   context: and the integral gives ∫ ∞ ( pn
+   A: ) ∏(
+   B:  Y
+--- [37] replace  A[7261:7262] B[7268:7269]
+   context: gives ∫ ∞ ( pn ) ∏( −z
+   A: )−1
+   B: −1
+--- [38] replace  A[7328:7330] B[7335:7336]
+   context: , σ2 > 1/2 be real numbers. Put
+   A: { }
+   B: 
+--- [39] replace  A[7347:7349] B[7353:7354]
+   context: 2σ1 y ∈ [Y0 , Nfar ) ,
+   A: { }
+   B: 
+--- [40] replace  A[7370:7372] B[7375:7376]
+   context: , ∞) . If ψ(1) > 0, then
+   A: ) (
+   B: 
+--- [41] replace  A[7416:7419] B[7420:7421]
+   context: (2.1), ψ(1) h(kpn )R(kpn ) h(kpn ) ≤
+   A: ( ψ ).
+   B: .
+--- [42] replace  A[7420:7421] B[7422:7423]
+   context: ) h(kpn ) ≤ ( ψ ). 4
+   A: GM
+   B: Gψ
+--- [43] replace  A[7422:7425] B[7424:7427]
+   context: ) ≤ ( ψ ). 4 GM −
+   A: A1 ζkpn (2σ1
+   B: A ζ (2σ
+--- [44] replace  A[7427:7430] B[7429:7432]
+   context: 4 GM − A1 ζkpn (2σ1 ) −
+   A: A2 ζkpn (2σ2
+   B: A ζ (2σ
+--- [45] insert  A[7431:7431] B[7433:7440]
+   context: ζkpn (2σ1 ) − A2 ζkpn (2σ2 )
+   A: 
+   B: n n k k p p M
+--- [46] insert  A[7615:7615] B[7624:7627]
+   context: last column. pn ψ Y0 Gψ M ≥
+   A: 
+   B: negative terms ≤
+--- [47] delete  A[7676:7682] B[7688:7688]
+   context: 53 ψ12 10 002 943 6.1938047 · 10114
+   A: negative terms ≤ h(kpn ) <
+   B: 
+--- [48] insert  A[7706:7706] B[7712:7715]
+   context: · 1060 1.0733 · 1072 4.6306 · 10106
+   A: 
+   B: h(kpn ) <
+--- [49] replace  A[8022:8023] B[8031:8032]
+   context: u , 2 500 000 100 000 2500
+   A: ∑
+   B: P
+--- [50] replace  A[8477:8478] B[8486:8487]
+   context: Q(ζpn+1 ); it generates Gal(kpn /Q). Put (1+p)a
+   A: ∏
+   B: Y
+--- [51] insert  A[8484:8484] B[8493:8494]
+   context: (1+p)a ∏ 1 − ζpn+1 τ (π) η=
+   A: 
+   B: .
+--- [52] delete  A[8485:8486] B[8495:8495]
+   context: ∏ 1 − ζpn+1 τ (π) η= =
+   A: .
+   B: 
+--- [53] insert  A[8535:8535] B[8544:8545]
+   context: generated by −1 and the conjugates of η.
+   A: 
+   B: n
+--- [54] delete  A[8548:8549] B[8558:8558]
+   context: Ckpn in E is 2p −1 h(kpn ).
+   A: n
+   B: 
+--- [55] replace  A[8564:8565] B[8573:8574]
+   context: the group determinant, the regulator of Ckpn is
+   A: ∏∑
+   B: YX
+--- [56] replace  A[8591:8592] B[8600:8601]
+   context: runs over Gal(kpn /Q). Let χ be such
+   A: ∑
+   B: P
+--- [57] replace  A[8709:8710] B[8718:8719]
+   context: ∈ Z/pn Z, define dj ∈ Z/lZ by
+   A: (
+   B: τ
+--- [58] delete  A[8711:8713] B[8720:8720]
+   context: Z, define dj ∈ Z/lZ by ( j
+   A: )(R−1)/l τ
+   B: 
+--- [59] delete  A[8716:8720] B[8723:8723]
+   context: by ( j )(R−1)/l τ (η) mod r
+   A: = β dj .
+   B: 
+--- [60] replace  A[8725:8726] B[8728:8729]
+   context: β dj . If the polynomials h(kpn ).
+   A: ∑pn
+   B: Ppn
+--- [61] insert  A[8728:8728] B[8731:8736]
+   context: If the polynomials h(kpn ). ∑pn −1 j=0
+   A: 
+   B: (R−1)/l = β dj .
+--- [62] replace  A[8863:8866] B[8871:8872]
+   context: modulo l. By the theorem of Dirichlet, the
+   A: ∑pn −1 j
+   B: Pn
+--- [63] replace  A[8880:8881] B[8886:8887]
+   context: is free of rank 1 over Zl [X]/(
+   A: j=0
+   B: pj=0−1
+--- [64] insert  A[8882:8882] B[8888:8889]
+   context: of rank 1 over Zl [X]/( j=0 X
+   A: 
+   B: j
+--- [65] replace  A[9004:9006] B[9011:9012]
+   context: factor Pi of Φpn is not a generator,
+   A: ∑pn −1
+   B: Pn
+--- [66] replace  A[9023:9024] B[9029:9030]
+   context: of V . Choose integers aj such that
+   A: j=0
+   B: pj=0−1
+--- [67] replace  A[9027:9029] B[9033:9035]
+   context: integers aj such that j=0 aj X j
+   A: ∏ ∑
+   B: Q P
+--- [68] replace  A[9055:9056] B[9061:9062]
+   context: so that j aj dj+k = 0 for
+   A: ∑
+   B: P
+--- [69] replace  A[9081:9082] B[9087:9088]
+   context: −j in Fl [X]/(X p − 1). Hence
+   A: ∑
+   B: P
+--- [70] replace  A[9104:9105] B[9110:9111]
+   context: X j and Φpn . In the computation,
+   A: ∏
+   B: Q
+--- [71] replace  A[9233:9234] B[9239:9240]
+   context: are coprime if and only if n −1
+   A: p∏
+   B: pY
+--- [72] replace  A[9256:9257] B[9262:9263]
+   context: pn − 1} with p ∤ k. j=0
+   A: ∏
+   B: Q
+--- [73] replace  A[9260:9261] B[9266:9267]
+   context: p ∤ k. j=0 ∏ Proof. We have
+   A: ∑
+   B: P
+--- [74] replace  A[9283:9284] B[9289:9290]
+   context: as stated. Since vj = β dj ,
+   A: ∑
+   B: P
+--- [75] delete  A[10264:10266] B[10270:10270]
+   context: repository [Cha26] helped the author to move forward.
+   A: AI Declaration
+   B: 
+--- [76] replace  A[10403:10404] B[10407:10409]
+   context: 27-41. MR 1104698 [Cha26] John Chakkour, b23-class-number, Software
+   A: https://github.com/johnchakkour/b23-class-number,
+   B: repository, johnchakkour/b23-class-number,
+--- [77] replace  A[10405:10406] B[10410:10411]
+   context: 1104698 [Cha26] John Chakkour, b23-class-number, Software https://github.com/johnchakkour/b23-class-number, 2026.
+   A: repository,
+   B: https://github.com/
+--- [78] insert  A[10509:10509] B[10514:10537]
+   context: Math. 98 (1989), no. 3, 599-622. MR 1022309
+   A: 
+   B: b [Gra21] Georges Gras, Tate-Shafarevich groups in the cyclotomic Z-extension and Weber's class number problem, J. Number Theory 228 (2021), 219-252. MR 4271818
+--- [79] replace  A[10842:10843] B[10870:10872]
+   context: 11, 13, draft (fourth draft, December 12, 2026);
+   A: https://github.com/uekijun46/Weber_class_number/blob/main/paper/lindiv.pdf,
+   B: https: //github.com/uekijun46/Weber_class_number/blob/main/paper/lindiv.pdf,
+--- [80] delete  A[10845:10846] B[10874:10874]
+   context: (fourth draft, December 12, 2026); https://github.com/uekijun46/Weber_class_number/blob/main/paper/lindiv.pdf, 2026. [Uek26b]
+   A: 2026.
+   B: 
+--- [81] replace  A[10850:10851] B[10878:10881]
+   context: https://github.com/uekijun46/Weber_class_number/blob/main/paper/lindiv.pdf, 2026. [Uek26b] 2026. , class-number-one, Software repository,
+   A: https://github.com/uekijun46/class-number-one,
+   B: https://github.com/uekijun46/ class-number-one, 2026.
+--- [82] insert  A[10926:10926] B[10956:11777]
+   context: Otsuka, Bunkyo-ku, Tokyo 112-8610, Japan E-mail address: uekijun46@gmail.com
+   A: 
+   B: Editorial notes The search. The elements were found by a search, which is not part of the proof. For pn ∈ {53, 59, 53 }, we kept the elements whose norm is a product of a power of p, of split primes below a bound (106 for pn ∈ {53, 59} and 107 for pn = 53 ), of at most three further split primes below 1010 , and, for pn = 53 , of prime numbers that are not split primes. This gave 1 685 352, 1 316 150, and 1 333 955 elements, respectively. We then removed, repeatedly, every element with a split prime that occurs in no other element, and every element that does not satisfy condition (2) of Definition 4.7. For pn = 59, the least split primes are 53 and 137, and many elements fail condition (2) at these primes: of the 111 590 elements that survive the first removal, 69 863 remain at the end. Data. The large data files are in the release data-2026-12 of the repository [Uek26b]. For pn ∈ {29, 34 }, the relations of Proposition 4.3 are files of this release, and the repository contains their checksums. For pn ∈ {53, 59, 53 }, the release also contains the elements found by the search, from which the certificates are built by a program; for pn = 53 , five elements of the output of this program are then removed, as recorded there. The values modulo l of Remark 4.12 and the logs of the runs are in the same release; the integers Nm(det Ci ), the outputs of the gcd checks, and the records RESULT.md of the runs are in the folder records of the repository. The outputs for Proposition 5.6 a
+number of differing blocks: 82
