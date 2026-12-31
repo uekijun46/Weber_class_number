@@ -399,3 +399,6 @@ $23\le p\le59$ の素数は 9 個（23、29、31、37、41、43、47、53、59�
 - B1 を直した：§1.2 の `[Mil15, Theorem 1.8]` は arXiv 版の番号で、文献表の出版版では Theorem 7（`docs/literature.md` に記録がある。2026-12-25 に §1.2 を文章に書き直したときに入った誤り）。英日両版。
 - B2（利用者の PDF で [Uek26b] の URL がはみ出す）は利用者の手元のコンパイルの問題、B3（公開リポジトリの草稿の記述）は投稿する版を公開するときの作業。(C) は利用者の判断を待つ。
 - 利用者の判断：文献の確認は今の範囲で足りる。長い計算はやり直さない。
+- 第 4 回の監査の (C) を、利用者の指示で一通り反映した（英日両版と、利用者の投稿用の tex）。入れたもの：C3（23 次は "second proof" にそろえ、§7 の最初の文に $h(k_{23})=1$ も得られることを書いた）、C4（注意 4.13 への参照の文と、大きなファイルがリリースにあること）、C5 の (ii)（[GS26, Section 1] は $p^n\in\{2,2^2\}$ だけ）、C6、C7（"mainly by lattice reduction"）、C8、C9、C10、C11、C12、C13、C14、C15、C19、C20 の (ii)（英語版に pdftitle）、C21 の (i) と (iii)。文献 [Mil14a] に suppl. A を足した（C18）。
+- 入れなかったもの：C1（要旨は利用者と決めた形）、C2（"with the certificate in [Cha26]" は Chakkour 氏の提案の言い方）、C5 の (i)（"cf." は利用者の指定）、C16（期間。作業は UTC では 12 月 31 日）、C17、C20 の (i)、C21 の (ii) と (iv)、C22。
+- 利用者の投稿用の tex には、1 行目に `\pdfoutput=1`（arXiv が pdfLaTeX を使うため。ドライバーなしの latex では [Uek26b] の URL が 71 pt はみ出す）と `\PassOptionsToPackage{hyphens}{url}` を入れ、`\end{document}` の後ろの Editorial notes を消した（arXiv ではソースが公開されるため）。
