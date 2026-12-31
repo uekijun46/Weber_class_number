@@ -407,3 +407,4 @@ $23\le p\le59$ の素数は 9 個（23、29、31、37、41、43、47、53、59�
 - 利用者の指示で、名前のついた結果を所有格の形にそろえた（Miller's inequality、Friedman's identity、Masley's rank corollary、a Hadamard-type bound。§5.1、§5.2 の題名とキーワードも）。"a theorem of Iwasawa" のような不定冠詞の形と、"the theorem of Chakkour and Kim" はそのまま。
 - 表 2 を命題 4.11 の前に移した（証明の (a) と (b) の間に入っていたため）。英語版。
 - 謝辞に研究費の文を入れた："The author is partially supported by JSPS KAKENHI Grant Number JP23K12969."（文面と番号は arXiv:2604.09469 の謝辞による）。英日両版。
+- 2027-01-01（JST）：公開リポジトリ class-number-one をリリース v1.0.0 として公開し（commit 289bc9b、利用者の操作）、Zenodo で DOI 10.5281/zenodo.25841901 を得た。文献 [Uek26b] に版と DOI を入れた。研究費の文は "The author has been partially supported by …" に直した（JSPS の推奨の形、利用者の指示）。arXiv に上げる tex と bbl の写しを `paper/arxiv_v1/` に置いた。
