@@ -34,7 +34,7 @@ In each case, we first show that many prime ideals are principal; we then bound 
 \end{abstract}
 
 {\renewcommand{\thefootnote}{}\footnotetext{\textit{Date:} \today \ \ \now\ (UTC). \\
-\textit{2020 Mathematics Subject Classification.} 11R29 (primary); 11R18, 11R23, 11Y40 (secondary).\\ \textit{Keywords.} Weber's class number problem, cyclotomic $\mathbb{Z}_p$-extension, class number, identity of Friedman, cyclotomic unit.\\ \textit{Programs and certificates.} \url{https://github.com/uekijun46/class-number-one}}}
+\textit{2020 Mathematics Subject Classification.} 11R29 (primary); 11R18, 11R23, 11Y40 (secondary).\\ \textit{Keywords.} Weber's class number problem, cyclotomic $\mathbb{Z}_p$-extension, class number, Friedman's identity, cyclotomic unit.\\ \textit{Programs and certificates.} \url{https://github.com/uekijun46/class-number-one}}}
 
 {\small \setcounter{tocdepth}{2}\tableofcontents}
 
@@ -77,7 +77,7 @@ For the other eight fields, the factorizations are regarded as vectors over the 
 By a theorem of Iwasawa, it suffices that these vectors generate a submodule whose index is a power of $p$.
 \item \emph{An upper bound.}
 If the prime ideals of step 1 are principal, then an analytic inequality gives an upper bound for $h(k_{p^n})$.
-For $p^n \in \{23, 29, 7^2, 3^4\}$, we use the inequality of Miller \cite{Miller2014ActaArith}.
+For $p^n \in \{23, 29, 7^2, 3^4\}$, we use Miller's inequality \cite{Miller2014ActaArith}.
 For the other eight fields, we use the method of Grantham and Smith \cite{GranthamSmith2026-arXiv}.
 An identity of Friedman \cite{Friedman1989Invent} expresses the regulator as a sum over the principal ideals, and the products of the principal prime ideals of step 1 give a lower bound for the regulator.
 For $p^n \in \{53, 59, 5^3\}$, we use a more general identity of the same paper \cite[Theorem 2.1]{Friedman1989Invent}, which depends on a polynomial $\psi$ (\cref{prop:family}).
@@ -114,13 +114,13 @@ $59$ & $58\,566$ primes, all $q < 10^6$ & $\psi \ne 1$ & $7.6823020 \cdot 10^{10
 $5^3$ & $251\,373$ primes, all $q < 31\,620\,443$ & $\psi \ne 1$ & $9.5691 \cdot 10^9$ & $4\,550\,043$ \\
 \bottomrule
 \end{tabular}
-\caption{The three steps for each field. In the second column, $q$ runs over the split primes of $k_{p^n}$, and a split prime is settled if the prime ideals above it are principal. The third column shows the inequality of step 2: that of Miller, or the identity of Friedman with the polynomial $\psi$ of \cref{prop:family}. The last column counts the odd prime numbers $\ell$ to which \cref{lem:units} was applied; see \cref{tab:ell}. The row $p^n = 23$ gives a second proof of the result of Chakkour and Kim \cite{ChakkourKim2026-B23}.}
+\caption{The three steps for each field. In the second column, $q$ runs over the split primes of $k_{p^n}$, and a split prime is settled if the prime ideals above it are principal. The third column shows the inequality of step 2: Miller's inequality, or Friedman's identity with the polynomial $\psi$ of \cref{prop:family}. The last column counts the odd prime numbers $\ell$ to which \cref{lem:units} was applied; see \cref{tab:ell}. The row $p^n = 23$ gives a second proof of the result of Chakkour and Kim \cite{ChakkourKim2026-B23}.}
 \label{tab:summary}
 \end{table}
 
-For $p^n \in \{23, 29, 7^2, 3^4\}$, the inequality of Miller requires that all split primes up to a large bound are settled, and they are settled one by one.
-For the other eight fields, the norms of the elements with small coefficients are too large for this; for $p^n = 31$, for example, the inequality of Miller would require split primes up to about $10^{11}$ or more.
-The identity of Friedman needs far fewer prime ideals, but its bound is large, so that step 3 requires a computation.
+For $p^n \in \{23, 29, 7^2, 3^4\}$, Miller's inequality requires that all split primes up to a large bound are settled, and they are settled one by one.
+For the other eight fields, the norms of the elements with small coefficients are too large for this; for $p^n = 31$, for example, Miller's inequality would require split primes up to about $10^{11}$ or more.
+Friedman's identity needs far fewer prime ideals, but its bound is large, so that step 3 requires a computation.
 For $p^n \in \{53, 59, 5^3\}$, step 1 is the main part of the work: it uses about $7 \cdot 10^4$ to $4 \cdot 10^5$ elements, chosen among more than $10^6$ elements that were found by a search.
 
 In each proof, a computer verifies finitely many statements.
@@ -146,7 +146,7 @@ Under GRH, the equality was proved for $p^n = 3^4$ by van der Linden \cite[Theor
 The cases $p^n = 23$ and $p^n = 2^7$ were later proved without GRH, as stated above.
 To our knowledge, for $p^n \in \{37, 41, 43, 47, 7^2, 53, 59, 5^3\}$, the class number of $k_{p^n}$ was not known before, even under GRH.
 
-The proof of Chakkour and Kim for $p^n = 23$ uses the inequality of Miller and relations of the same kind as in \cref{sec:one}, for elements $c + \sum_i a_i \eta_i$ whose coefficients all lie in $\{-1, 0, 1\}$.
+The proof of Chakkour and Kim for $p^n = 23$ uses Miller's inequality and relations of the same kind as in \cref{sec:one}, for elements $c + \sum_i a_i \eta_i$ whose coefficients all lie in $\{-1, 0, 1\}$.
 For $p^n \in \{23, 29, 7^2, 3^4\}$, steps 1 and 2 of this note use the same method; we find the elements mainly by lattice reduction, and not by an exhaustive search.
 For $p^n = 23$, our computation gives a second proof of their result, with relations that we computed with our own programs (\cref{rem:23}).
 
@@ -221,7 +221,7 @@ The extension $k_{p^n}/\mathbb{Q}$ is cyclic of degree $p^n$, and $p$ is the onl
 Hence the assertion follows from a theorem of Iwasawa \cite{Iwasawa1956c}; see \cite[Theorem 10.4]{Washington}.
 \end{proof}
 
-The following is the rank corollary of Masley \cite[Corollary 2.15]{Masley1978Compositio}; see also \cite[Theorems 6 and 8]{vanderLinden1982MathComp}.
+The following is Masley's rank corollary \cite[Corollary 2.15]{Masley1978Compositio}; see also \cite[Theorems 6 and 8]{vanderLinden1982MathComp}.
 We include a short proof.
 
 \begin{proposition}[Masley, van der Linden] \label{prop:masley}
@@ -355,7 +355,7 @@ It also checks the conditions on the split primes that divide the norm, and it c
 
 \begin{remark} \label{rem:23}
 For $k_{23}$, the repository \cite{Chakkour2026b23} obtains relations for $99\,167$ split primes below $5 \cdot 10^7$ and for $55$ larger split primes, by an exhaustive search over the elements whose coefficients lie in $\{-1, 0, 1\}$.
-It then deduces $h(k_{23}) < 37.72$ from the inequality of Miller; see also \cite[Section 3.1]{ChakkourKim2026-B23}.
+It then deduces $h(k_{23}) < 37.72$ from Miller's inequality; see also \cite[Section 3.1]{ChakkourKim2026-B23}.
 Our relations were computed with our own programs, by lattice reduction for each split prime; we did not use the relations of the repository.
 The elements of norm $\pm q$ for the small split primes of $k_{23}$ and $k_{29}$ were computed with PARI/GP \cite{PARI}, whose function \texttt{bnfinit} assumes GRH.
 This does not affect the proof, since the proof uses only the elements themselves, and their norms are verified.
@@ -461,17 +461,6 @@ Since this holds for every such matrix, the index divides $d$.
 The elements $\pm x^j$ of $A$ are units, and \cref{lem:pivot} is applied only with such units $u$.
 Vectors may be discarded at any step, since this can only increase the index.
 
-\begin{proposition} \label{prop:joint}
-Let $p^n$ be one of the values in \cref{tab:joint}.
-Then there exist a finite set $T$ of split primes of $k_{p^n}$ and elements $\alpha_1, \dots, \alpha_r \in O_{k_{p^n}}$ of the form $c + \sum_i a_i \eta_i$ with $a_i \in \{-1, 0, 1\}$ that have the following properties.
-\begin{enumerate}
-\item The numbers $|T|$ and $r$ are those of the table, and $T$ contains every split prime $q < Y$, with $Y$ as in the table.
-\item The elements $\alpha_1, \dots, \alpha_r$ are admissible for $T$.
-\item The index of the submodule generated by their vectors is $1$ if $p^n \ne 31$, and it divides $31$ if $p^n = 31$.
-\end{enumerate}
-Consequently, every prime number in $T$ is settled.
-\end{proposition}
-
 \begin{table}[ht]
 \centering
 \footnotesize
@@ -493,6 +482,17 @@ $5^3$ & $407\,525$ & $251\,373$ & $31\,620\,443$ & $2$ & $4$ to $7$ & $313$ & $1
 \caption{The parameters of \cref{prop:joint}. The sixth column shows the number of elements $i \in \mathbb{Z}/p^n\mathbb{Z}$ with $a_i \ne 0$. After $|T| - t$ applications of \cref{lem:pivot}, there remain $t$ elements of $T$, and \cref{lem:det} is applied to matrices of size $t$. For $p^n \in \{31, 53, 59\}$, the least split prime that does not belong to $T$ is $1\,000\,849$, $6\,835\,883$, and $3\,187\,489$, respectively; for the other fields, it is $Y$.}
 \label{tab:joint}
 \end{table}
+
+\begin{proposition} \label{prop:joint}
+Let $p^n$ be one of the values in \cref{tab:joint}.
+Then there exist a finite set $T$ of split primes of $k_{p^n}$ and elements $\alpha_1, \dots, \alpha_r \in O_{k_{p^n}}$ of the form $c + \sum_i a_i \eta_i$ with $a_i \in \{-1, 0, 1\}$ that have the following properties.
+\begin{enumerate}
+\item The numbers $|T|$ and $r$ are those of the table, and $T$ contains every split prime $q < Y$, with $Y$ as in the table.
+\item The elements $\alpha_1, \dots, \alpha_r$ are admissible for $T$.
+\item The index of the submodule generated by their vectors is $1$ if $p^n \ne 31$, and it divides $31$ if $p^n = 31$.
+\end{enumerate}
+Consequently, every prime number in $T$ is settled.
+\end{proposition}
 
 \begin{proof}
 The last assertion follows from \cref{prop:span}.
@@ -520,7 +520,7 @@ By \cref{lem:det,lem:pivot}, the index of $\mathcal{L}$ divides this greatest co
 The integers $\operatorname{Nm}(\det C_i)$ are computed by the Chinese remainder theorem.
 Let $l \equiv 1 \pmod{p^n}$ be a prime number, and let $w \in \mathbb{F}_l$ be an element of order $p^n$.
 The maps $x \mapsto w^e$ with $e \in (\mathbb{Z}/p^n\mathbb{Z})^\times$ are the ring homomorphisms $A \to \mathbb{F}_l$, so that $\operatorname{Nm}(\det C_i) \bmod l$ is the product of the determinants of the $\varphi(p^n)$ reductions of $C_i$.
-A bound of Hadamard type for $|\operatorname{Nm}(\det C_i)|$ shows how many prime numbers $l$ are needed.
+A Hadamard-type bound for $|\operatorname{Nm}(\det C_i)|$ shows how many prime numbers $l$ are needed.
 For $p^n = 59$, the bounds have $269\,981$ and $275\,109$ digits, and $28\,943$ and $29\,493$ prime numbers $l < 2^{31}$ were used.
 The values $\operatorname{Nm}(\det C_i) \bmod l$ for different $l$ were computed in many separate processes.
 A program combines them.
@@ -551,7 +551,7 @@ $5^3$ & \texttt{7c55f2cd0ce485fb6414e9b582e5d976fd806c4b5a4812224d029a07e4fbc7fb
 
 This section carries out step 2: \cref{prop:boundmiller} gives the bounds for the four fields $k_{p^n}$ with $p^n \in \{23, 29, 7^2, 3^4\}$, and \cref{prop:boundfriedman} gives the bounds for the other eight fields.
 
-\subsection{The inequality of Miller}
+\subsection{Miller's inequality}
 
 Let $\gamma$ denote Euler's constant, and let $\operatorname{rd}(L)$ denote the root discriminant of a number field $L$.
 The following is \cite[Lemma 5.1]{Miller2014ActaArith}.
@@ -597,7 +597,7 @@ $3^4$ & $100$ & $4.9369737417$ & $1.2646927462$ & $0.0438183$ & $99.8767$ \\
 \label{tab:miller}
 \end{table}
 
-\subsection{The identities of Friedman}
+\subsection{Friedman's identities}
 
 For a positive integer $d$, an even polynomial $\psi$ in $s - 1/2$ with real coefficients, and a real number $y > 0$, put
 \[
@@ -903,7 +903,7 @@ Hence $h(k_{p^n}) = 1$.
 \subsection*{Acknowledgments}
 The author thanks Hyuga Yoshizaki, who shared expert knowledge of Weber's class number problem.
 The author also thanks John Chakkour for helpful communication and for sharing the manuscript \cite{ChakkourKim2026-B23}; at one stage of this work, the method of his repository \cite{Chakkour2026b23} helped the author to move forward.
-%% TODO(Jun): grant numbers, if this work is to be listed under them.
+The author is partially supported by JSPS KAKENHI Grant Number JP23K12969.
 
 This work was carried out in November and December 2026 in extensive collaboration with Claude (Anthropic; models Fable 5.2, Opus 5.5, and Opus 5.6, accessed through claude.ai and Claude Code) on the programs, on the computations and their audits, and on the manuscript.
 The author takes full responsibility for the content of this note.

@@ -404,3 +404,6 @@ $23\le p\le59$ の素数は 9 個（23、29、31、37、41、43、47、53、59�
 - 利用者の投稿用の tex には、1 行目に `\pdfoutput=1`（arXiv が pdfLaTeX を使うため。ドライバーなしの latex では [Uek26b] の URL が 71 pt はみ出す）と `\PassOptionsToPackage{hyphens}{url}` を入れ、`\end{document}` の後ろの Editorial notes を消した（arXiv ではソースが公開されるため）。
 - 英語の言い回しを見直した（利用者の指摘："used one at a time" は数学の論文で見ない）。§4.1 と §4.2 の題名を "Settling split primes one by one"、"Settling split primes by linear algebra" にした。ほかに 28 か所：floating-point、a criterion involving、facts about、used simultaneously、$A$-module structure、has determinant、Euler's constant、Dedekind's formula、Dirichlet's unit theorem、Hecke's theorem、interchanging、shift the line of integration、justified、left-hand / right-hand side、statement about、applications of など。内容は変えていないので、日本語版は変えていない。"the inequality of Miller"、"the identity of Friedman" はそのまま。
 - 利用者の投稿用の tex では、`\end{document}` の後ろの Editorial notes を戻した（利用者の意図）。
+- 利用者の指示で、名前のついた結果を所有格の形にそろえた（Miller's inequality、Friedman's identity、Masley's rank corollary、a Hadamard-type bound。§5.1、§5.2 の題名とキーワードも）。"a theorem of Iwasawa" のような不定冠詞の形と、"the theorem of Chakkour and Kim" はそのまま。
+- 表 2 を命題 4.11 の前に移した（証明の (a) と (b) の間に入っていたため）。英語版。
+- 謝辞に研究費の文を入れた："The author is partially supported by JSPS KAKENHI Grant Number JP23K12969."（文面と番号は arXiv:2604.09469 の謝辞による）。英日両版。
